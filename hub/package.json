@@ -1,0 +1,23 @@
+{
+  "name": "htmlcoin-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/ui.mjs --bundle --minify --format=iife --target=es2020 --outfile=web/public/app.js",
+    "test": "node test/wallet.test.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "@scure/base": "^2.5.1",
+    "@scure/bip32": "^2.5.0",
+    "@scure/bip39": "^2.5.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "bip39": "^2.6.0",
+    "bitcoinjs-lib": "^3.3.2",
+    "esbuild": "^0.28.2"
+  }
+}
