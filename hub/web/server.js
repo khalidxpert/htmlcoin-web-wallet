@@ -1,5 +1,5 @@
 'use strict';
-// HTMLCOIN hub: serves the pages and read-only chain data from our own node. It never sees keys or phrases.
+// HTMLCOIN hub: pages, read-only chain data from our own node, support tickets and team news. It never sees keys or phrases.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const PORT = +(process.env.PORT || 8799), HOST = process.env.HOST || '0.0.0.0';
 const RPC = process.env.RPC_URL || 'http://htmlcoin-node:4889/';
@@ -8,6 +8,7 @@ const KNOWN = 3758979, PUB = path.join(__dirname, 'public');
 const TOKENS = [
   ['SVM', 'Sovereign Money', '87125f3510cb8bb56fb5177f05f91327bd488ecc', 8], ['CDEX', 'Codex', '911106d88ae972bd06d68dc627c2997a6fe8205f', 8],
   ['SFUN', 'SuperFun', '91004bf2b100f3a06821e713dbd847b01e4a0d2a', 8], ['ROY', 'Roy', 'aff123aab8e8e2f02ed07e366b18e9a5f2479d32', 8]];
+const desk = require('./desk.js');
 const now = () => Math.floor(Date.now() / 1000);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 class RpcError extends Error { constructor(m, code) { super(m); this.code = code; } }
@@ -59,17 +60,21 @@ const hits = new Map(); setInterval(() => hits.clear(), 60000).unref();
 const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); return c > n; };
 const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Cross-Origin-Opener-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Strict-Transport-Security': 'max-age=31536000',
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
-const FILES = { '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript; charset=utf-8'], '/style.css': ['style.css', 'text/css; charset=utf-8'] };
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
+const FILES = { '/': 'landing.html', '/app': 'app.html', '/whitepaper': 'book.html', '/admin': 'admin.html' };
+for (const f of ['landing.js', 'app.js', 'book.js', 'admin.js', 'style.css', 'site.css', 'logo.png', 'map.svg', 'b3.woff2', 'b6.woff2']) FILES['/' + f] = f;
 const json = (res, c, o) => { res.writeHead(c, { ...HEAD, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
 http.createServer(async (req, res) => {
   try {
-    if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Not allowed' });
     const p = new URL(req.url, 'http://x').pathname, f = Object.hasOwn(FILES, p) && FILES[p];
-    if (f) { res.writeHead(200, { ...HEAD, 'Content-Type': f[1], 'Cache-Control': 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f[0]))); }
+    // Caddy writes the real visitor address last. Other headers can be faked by the visitor.
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',').pop().trim();
+    if (req.method === 'POST' || p.startsWith('/api/desk/')) { const [c, o] = await desk(req, p, ip); return json(res, c, o); }
+    if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Not allowed' });
+    if (f) { const x = f.split('.').pop(); res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
     if (p === '/api/status') return json(res, 200, st);
     const m = /^\/api\/(address|tokens)\/([A-Za-z0-9]{26,64})$/.exec(p); if (!m) return json(res, 404, { error: 'Not found' });
-    const ip = String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',').pop().trim();
     if (lim(ip, 60)) return json(res, 429, { error: 'Too many requests. Wait a minute.' });
     if (m[1] === 'tokens' && !/^[0-9a-f]{40}$/.test(m[2])) return json(res, 400, { error: 'Bad address' });
     try {

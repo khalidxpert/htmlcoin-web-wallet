@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/ui.mjs --bundle --minify --format=iife --target=es2020 --outfile=web/public/app.js",
+    "build": "bash build.sh",
     "test": "node test/wallet.test.mjs"
   },
   "dependencies": {

@@ -1,5 +1,6 @@
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
+import { desk } from './desk.mjs';
 const KEY = 'htmlcoinWallet1', $main = document.getElementById('main');
 const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
 const show = (...n) => $main.replaceChildren(...n.flat(9).filter(Boolean));
@@ -104,16 +105,17 @@ const remove = w => { const ck = h('input', { type: 'checkbox', id: 'ck' }); ask
 
 /* ---------- spin demo ---------- */
 function spin() {
-  const N = 10, c = h('canvas', { width: 680, height: 680, role: 'img', 'aria-label': 'Wheel with ten demo players' }), x = c.getContext('2d'), R = 340, col = ['#e8b21c', '#7a3e12', '#f3d98b', '#1f5b4c', '#d9772b'], ink = ['#231a00', '#fff', '#231a00', '#fff', '#231a00'];
-  for (let i = 0; i < N; i++) { const a = i * 2 * Math.PI / N - Math.PI / 2, b = a + 2 * Math.PI / N; x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 8, a, b); x.fillStyle = col[i % 5]; x.fill(); x.strokeStyle = '#0b0a06'; x.lineWidth = 5; x.stroke(); x.save(); x.translate(R, R); x.rotate((a + b) / 2); x.fillStyle = ink[i % 5]; x.font = '700 32px system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(i ? 'Player ' + (i + 1) : 'You', R - 36, 0); x.restore(); }
-  x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = '#0b0a06'; x.fill();
+  const N = 10, c = h('canvas', { width: 680, height: 680, role: 'img', 'aria-label': 'Wheel with ten demo players' }), x = c.getContext('2d'), R = 340, col = ['#ffd034', '#3d4fae', '#cfe9f5', '#7b3f9e', '#0793b8'], ink = ['#231a00', '#fff', '#1c2350', '#fff', '#fff'];
+  for (let i = 0; i < N; i++) { const a = i * 2 * Math.PI / N - Math.PI / 2, b = a + 2 * Math.PI / N; x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 8, a, b); x.fillStyle = col[i % 5]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(); x.save(); x.translate(R, R); x.rotate((a + b) / 2); x.fillStyle = ink[i % 5]; x.font = '700 32px system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(i ? 'Player ' + (i + 1) : 'You', R - 36, 0); x.restore(); }
+  x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = '#fff'; x.fill();
   let turn = 0; const out = h('p', { role: 'status' }, 'Ten demo players, one winner.'), btn = h('button', {}, 'Spin for free');
   btn.onclick = () => { btn.disabled = true; out.textContent = 'Spinning…'; const u = new Uint32Array(1); do crypto.getRandomValues(u); while (u[0] >= 4294967290); const win = u[0] % N, target = 360 - (win + .5) * 36; turn += 360 * 5 + ((target - turn % 360) + 360) % 360; c.style.transform = 'rotate(' + turn + 'deg)';
     setTimeout(() => { out.textContent = win ? 'Player ' + (win + 1) + ' wins this demo round.' : 'You win this demo round!'; btn.disabled = false; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 50 : 4600); };
   show(h('h2', {}, 'Lucky Spin demo'), h('div', { class: 'c' }, h('div', { class: 'wheel' }, c), out, btn), h('p', { class: 'm' }, 'This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.'));
 }
 
-const pages = { home, wallet, spin };
+const D = desk({ h, show, errBox, busy });
+const pages = { home, wallet, spin, news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === page; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
-addEventListener('hashchange', route); route(); tick(); setInterval(tick, 20000);
+addEventListener('hashchange', route); route(); tick(); setInterval(tick, 20000); D.poll(); setInterval(D.poll, 60000);
