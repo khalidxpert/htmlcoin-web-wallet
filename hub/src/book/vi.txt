@@ -1,0 +1,48 @@
+Sách trắng HTMLCOIN|Bản nháp, tháng 12 năm 2026|KhalidXpert soạn cho đội ngũ HTMLCOIN|Mục lục|Tiếp|Quay lại|Trang
+# Tóm tắt
+HTMLCOIN là đồng coin của mạng Althash. Nó lưu số dư giống Bitcoin và chạy hợp đồng thông minh giống Ethereum.
+Chuỗi bắt đầu ngày 24 tháng 9 năm 2017. Khối được tạo bằng cả đào và staking.
+Khối mới nhất chúng tôi tìm thấy được tạo ngày 21 tháng 5 năm 2025. Tài liệu này giải thích cách chuỗi hoạt động và kế hoạch khởi động lại của đội ngũ.
+# Nguồn gốc
+Amando Boncales ra mắt đồng coin vào tháng 3 năm 2014.
+Năm 2017, dự án chuyển sang chuỗi mới xây trên Bitcoin Core, với hợp đồng dựa trên thiết kế của Qtum. Người giữ coin cũ có thể đổi sang coin mới.
+Tháng 7 năm 2018, mạng lưới lấy tên Althash. HTMLCOIN vẫn là đồng coin trả phí giao dịch.
+# Hai hệ thống trong một
+Bitcoin không có tài khoản. Số dư là tập hợp các đầu ra chưa chi tiêu, và khi chi một đầu ra thì các đầu ra mới được tạo. Nhờ vậy mỗi khoản thanh toán đều dễ kiểm tra.
+Hợp đồng Ethereum cần tài khoản. HTMLCOIN đặt một lớp ở giữa: hợp đồng thấy tài khoản, còn chuỗi giữ các đầu ra.
+Lập trình viên có thể dùng Solidity. Bộ máy hợp đồng tương ứng với phiên bản Constantinople của máy ảo Ethereum.
+# Khối được tạo thế nào
+Thợ đào cạnh tranh bằng SHA-256 kép, cùng hàm mà Bitcoin sử dụng.
+Người giữ coin cũng có thể tạo khối bằng staking. Ví của họ luôn trực tuyến và dùng coin để giành quyền thêm khối. Sau đó số coin đã dùng phải chờ 500 khối mới tiêu được.
+Đào và staking cùng hướng tới khoảng một khối mỗi phút.
+# Nguồn cung và phần thưởng
+Nguồn cung tối đa là 90 tỷ HTML.
+Mỗi khối trả 1.250 HTML. Phần thưởng giảm một nửa sau mỗi 7.680.000 khối, khoảng 14,6 năm nếu mỗi phút có một khối. Chưa có lần giảm nào diễn ra.
+Mỗi khối trong 798 khối đầu có thể phát hành tới 100 triệu HTML. Theo mã nguồn, số này dành cho coin đã có từ trước, quỹ phát triển và khoản bồi hoàn cho sàn giao dịch.
+Số coin chính xác đang tồn tại sẽ được công bố khi nút của chúng tôi kiểm tra xong chuỗi.
+# Phí, token và vật phẩm sưu tầm
+Mức phí thấp nhất mà các nút chấp nhận là 0,004 HTML mỗi kilobyte.
+HRC20 là tiêu chuẩn cho token. HRC721 là tiêu chuẩn cho vật phẩm sưu tầm, trong đó mỗi món là duy nhất. Cả hai theo tiêu chuẩn tương ứng của Ethereum.
+Chạy hợp đồng cũng tốn gas, trả bằng HTML.
+# Bảo mật
+Mỗi nút tự kiểm tra từng khối.
+Phần mềm cũng hỗ trợ điểm kiểm tra có chữ ký. Chúng bảo vệ chuỗi khi còn ít người đào hoặc staking, nhưng trao ảnh hưởng đặc biệt cho người giữ khóa ký. Đội ngũ nên cho biết ai giữ khóa và khóa được bảo vệ ra sao.
+Phần mềm lõi phát hành lần cuối năm 2022. Cần đánh giá bảo mật trước khi chuỗi mang giá trị thật trở lại.
+# Tình trạng chuỗi hôm nay
+Tháng 12 năm 2026, bốn máy chủ cũ vẫn trả lời, mỗi máy dừng ở một khối khác nhau. Cả bốn đều giữ các phần của cùng một chuỗi.
+Khối cao nhất trong số đó là 3.758.979, tạo ngày 21 tháng 5 năm 2025.
+Chúng tôi chưa biết có ai giữ khối mới hơn không. Nếu bạn có, hãy liên hệ đội ngũ trước khi khởi động lại.
+# Con đường trở lại
+Thứ nhất, sao chép và kiểm tra từng khối, đồng thời giữ bản sao lưu ở nhiều nơi.
+Thứ hai, chạy các nút mới, trình khám phá và ví mà ai cũng dùng được.
+Thứ ba, hỏi cộng đồng về các khối mới hơn và thống nhất sẽ tiếp tục từ khối nào.
+Thứ tư, công bố ngày và bắt đầu đào, staking công khai để không ai có lợi thế ngầm.
+# Ví và ứng dụng
+Ví mới chạy trong trình duyệt. Khóa được tạo trên thiết bị của bạn và không bao giờ gửi tới máy chủ. 12 từ cũ của bạn mở đúng địa chỉ như trước.
+Chức năng gửi sẽ mở sau khi khởi động lại. Tiếp theo là kế hoạch cho không gian cộng đồng với thẻ số, hồ sơ thú cưng, việc tự do và chợ.
+Không có ngày nào được hứa hẹn cho các mục này.
+# Rủi ro
+Chuỗi có thể không khởi động lại, hoặc khởi động lại với ít người dùng.
+Hiện đồng coin gần như không được giao dịch, nên bạn có thể không bán được.
+Phần mềm có thể có lỗi, và khóa đã mất không thể khôi phục.
+Tài liệu này để cung cấp thông tin. Đây không phải lời chào bán và không phải lời khuyên đầu tư.

@@ -1,0 +1,138 @@
+Simula
+Wallet
+Spin
+Balita
+Tulong
+Nananatili sa iyong device ang mga susi. Hindi namin nakikita ang mga ito, at hindi namin mababawi ang nawalang mga salita.
+Pansubok na bersyon. Maaaring bumaba ang halaga ng crypto.
+Naglo-load…
+Network
+Kinokopya ang chain
+Nakahinto ang chain
+Tumatakbo ang chain
+Offline ang node
+sa {0} block
+{0}% ang nakopya. Pinakabagong block dito: {1}. Mga nakakonektang node: {2}.
+Hindi namin maabot ang node ngayon.
+Walang dumarating na bagong block, kaya hindi pa makukumpirma ang mga bayad.
+Magsimula rito
+Buksan ang iyong wallet at tingnan ang iyong mga asset.
+Gumawa ng wallet, o buksan ang luma gamit ang 12 salita nito.
+Lucky Spin
+Subukan ang gulong nang libre. Walang coin na ginagamit.
+Suriin ang anumang address
+HTMLCOIN address
+Tingnan ang balanse
+Hindi ito HTMLCOIN address.
+Hindi pa ito pinal. Hanggang {0} pa lang ang mga block na nakopya ng aming node, kaya hindi pa kasama ang mga mas bagong coin.
+Balanse noong {0}, ang pinakabagong block na mayroon kami.
+Offline ang node, kaya maaaring luma na ito.
+Hindi ma-load ang mga balanse ng token.
+Hindi pa magagastos mula sa staking o pagmimina: {0} HTML
+Buksan ang pahinang ito gamit ang https
+Kailangan ng wallet ang ligtas na koneksiyon bago ito makagawa ng mga susi.
+Ang iyong HTMLCOIN wallet
+Sa device na ito ginagawa ang wallet. Hindi kailanman ipinapadala sa amin ang iyong mga salita at susi.
+Gumawa ng bagong wallet
+Mayroon na akong wallet
+Pansubok na bersyon
+Maaari kang tumanggap at tumingin ng mga coin. Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain. Huwag munang maglipat ng malalaking halaga rito.
+Isulat ang 12 salitang ito
+Isulat ang mga ito sa papel, ayon sa pagkakasunod-sunod. Makukuha ng sinumang may hawak ng mga salitang ito ang iyong mga coin. Kapag nawala mo ang mga ito, walang makapagbabalik ng wallet.
+Naisulat ko na
+Kanselahin
+Hindi tugma sa iyong papel ang isa sa mga salita. Suriin at subukan muli.
+Suriin ang iyong mga salita
+Ika-{0} salita
+Magpatuloy
+Magsimula muli
+I-save ang wallet
+Gumamit ng hindi bababa sa 10 character.
+Magkaiba ang dalawang password.
+I-lock ang device na ito
+Pinoprotektahan lang ng password na ito ang wallet sa device na ito. Mabubuksan pa rin kahit saan ang wallet gamit ang iyong 12 salita o private key.
+Bagong password
+Ulitin ang password
+Hindi ito HTMLCOIN private key.
+Buksan gamit ang private key
+Private key (WIF)
+Gamitin ang 12 salita
+Hindi wasto ang mga salitang ito. Suriin ang baybay at pagkakasunod-sunod.
+Buksan ang luma mong wallet
+Ang iyong 12 salita
+Password ng lumang web wallet
+Iwanang blangko kung galing sa mobile wallet o sa site na ito ang iyong mga salita. Inihalo ng lumang HTMLCOIN web wallet ang password nito sa mga salita, kaya kung wala ito, ibang wallet na walang laman ang mabubuksan.
+Gumamit ng private key
+Piliin ang iyong address
+Ang unang address ang ginamit ng web wallet. Maaaring gamitin ng mobile wallet ang alinman sa sampung ito.
+Hindi pa pinal ang mga balanse hangga't hindi tapos ang pagkopya ng chain.
+Bumalik
+I-refresh
+Nakopya
+Piliin at kopyahin nang mano-mano
+Kopyahin ang address
+Ang iyong mga asset
+Magpadala
+Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain.
+Tumanggap
+Backup at kaligtasan
+Ipakita ang aking backup
+Alisin sa device na ito
+Password
+Tiyaking walang ibang nakakakita sa iyong screen. Huwag kailanman i-type ang mga salitang ito sa ibang website o ipadala kaninuman.
+Ipakita
+Ang iyong backup
+Kailangan mo rin ang password ng lumang web wallet na itinype mo noong binuksan mo ang wallet na ito.
+Ika-{0} address sa listahan.
+Kusa itong magsasara pagkatapos ng isang minuto.
+Itago
+Buburahin ang wallet sa browser na ito. Mabubuksan mo lang ito muli gamit ang iyong 12 salita o private key.
+Alisin
+Kumpirmahin na mayroon kang backup.
+Nasa papel ang aking backup
+Mali ang password.
+Demo ng Lucky Spin
+Ikaw
+Manlalaro {0}
+Sampung manlalaro sa demo, isang panalo.
+Paikutin nang libre
+Umiikot…
+Panalo si Manlalaro {0} sa demo na ito.
+Panalo ka sa demo na ito!
+Demo lamang ito. Walang coin na ibinabayad o napapanalunan. Hindi pa bukas ang mga round na may HTMLCOIN.
+Balita mula sa team
+BAGO
+Wala pang balita. Dito lalabas ang mga update tungkol sa muling pagsisimula.
+Ang iyong mga ticket
+Inalis ng team
+Bagong sagot
+Sarado
+Hinihintay ang team
+Nasagot na
+Magtanong sa team
+Huwag kailanman ipadala ang iyong 12 salita, private key o password.
+Hinding-hindi hihingin ng team ang mga ito.
+Paksa
+Node at pagmimina
+Mga token
+Iba pa
+Pamagat
+Mensahe
+Ipadala ang ticket
+Isulat ang pamagat at mensahe.
+May mga salita ng wallet o private key sa iyong mensahe. Alisin ito. Hindi ito kailanman kailangan ng support.
+Magbukas ng ticket mula sa ibang device
+Code ng ticket
+Buksan ang ticket
+Naipadala na ang ticket
+Naka-save ito sa device na ito. Para mabasa ang sagot sa ibang device, itago ang code na ito. Mababasa ng sinumang may code ang ticket.
+Ticket {0}
+HTMLCOIN team
+Bisita
+Ang iyong sagot
+Ipadala ang sagot
+Kalimutan sa device na ito
+May nangyaring mali. Subukan muli.
+Masyadong maraming pagsubok. Maghintay at subukan muli.
+Hindi nakita ang ticket. Suriin ang code.
+Abala o offline ang node. Subukan muli mamaya.

@@ -1,0 +1,138 @@
+Trang chủ
+Ví
+Vòng quay
+Tin tức
+Hỗ trợ
+Khóa của bạn ở lại trên thiết bị của bạn. Chúng tôi không thấy được và không thể khôi phục cụm từ đã mất.
+Bản thử nghiệm. Tiền mã hóa có thể mất giá.
+Đang tải…
+Mạng lưới
+Đang sao chép chuỗi
+Chuỗi đang tạm dừng
+Chuỗi đang chạy
+Nút đang ngoại tuyến
+trên {0} khối
+Đã sao chép {0}%. Khối mới nhất ở đây: {1}. Số nút kết nối: {2}.
+Hiện không thể kết nối tới nút.
+Không có khối mới nên chưa thể xác nhận thanh toán.
+Bắt đầu tại đây
+Mở ví và xem tài sản của bạn.
+Tạo ví, hoặc mở ví cũ bằng 12 từ.
+Vòng quay may mắn
+Thử vòng quay miễn phí. Không dùng coin.
+Kiểm tra địa chỉ bất kỳ
+Địa chỉ HTMLCOIN
+Xem số dư
+Đây không phải địa chỉ HTMLCOIN.
+Chưa phải con số cuối. Nút của chúng tôi đã sao chép khối đến {0}, nên coin mới hơn chưa được tính.
+Số dư vào {0}, ngày của khối mới nhất chúng tôi có.
+Nút đang ngoại tuyến nên thông tin này có thể đã cũ.
+Không tải được số dư token.
+Chưa tiêu được, từ staking hoặc đào: {0} HTML
+Hãy mở trang này bằng https
+Ví cần kết nối an toàn trước khi tạo khóa.
+Ví HTMLCOIN của bạn
+Ví được tạo trên thiết bị này. Cụm từ và khóa của bạn không bao giờ được gửi cho chúng tôi.
+Tạo ví mới
+Tôi đã có ví
+Bản thử nghiệm
+Bạn có thể nhận và xem coin. Chức năng gửi mở khi chuỗi chạy trở lại. Chưa nên chuyển số tiền lớn vào đây.
+Hãy ghi lại 12 từ này
+Viết ra giấy theo đúng thứ tự. Ai có những từ này đều có thể lấy coin của bạn. Nếu bạn làm mất, không ai khôi phục được ví.
+Tôi đã ghi lại
+Hủy
+Có một từ không khớp với tờ giấy của bạn. Hãy kiểm tra và thử lại.
+Kiểm tra các từ của bạn
+Từ số {0}
+Tiếp tục
+Làm lại từ đầu
+Lưu ví
+Dùng ít nhất 10 ký tự.
+Hai mật khẩu khác nhau.
+Khóa thiết bị này
+Mật khẩu này chỉ bảo vệ ví trên thiết bị này. 12 từ hoặc khóa riêng của bạn vẫn mở được ví ở bất cứ đâu.
+Mật khẩu mới
+Nhập lại mật khẩu
+Đây không phải khóa riêng HTMLCOIN.
+Mở bằng khóa riêng
+Khóa riêng (WIF)
+Dùng 12 từ
+Các từ này không hợp lệ. Hãy kiểm tra chính tả và thứ tự.
+Mở ví cũ của bạn
+12 từ của bạn
+Mật khẩu ví web cũ
+Để trống nếu các từ đến từ ví di động hoặc trang này. Ví web HTMLCOIN cũ trộn mật khẩu vào cụm từ, nên thiếu mật khẩu thì một ví khác, trống sẽ mở ra.
+Dùng khóa riêng
+Chọn địa chỉ của bạn
+Ví web dùng địa chỉ đầu tiên. Ví di động có thể dùng bất kỳ địa chỉ nào trong mười địa chỉ này.
+Số dư chưa phải con số cuối cho đến khi sao chép xong chuỗi.
+Quay lại
+Làm mới
+Đã sao chép
+Hãy chọn và tự sao chép
+Sao chép địa chỉ
+Tài sản của bạn
+Gửi
+Chức năng gửi mở khi chuỗi chạy trở lại.
+Nhận
+Sao lưu và an toàn
+Hiện bản sao lưu
+Xóa khỏi thiết bị này
+Mật khẩu
+Hãy chắc rằng không ai nhìn thấy màn hình của bạn. Đừng bao giờ nhập các từ này ở trang khác hoặc gửi cho ai.
+Hiện
+Bản sao lưu của bạn
+Bạn cũng cần mật khẩu ví web cũ đã nhập khi mở ví này.
+Địa chỉ số {0} trong danh sách.
+Mục này tự đóng sau một phút.
+Ẩn
+Ví sẽ bị xóa khỏi trình duyệt này. Bạn chỉ có thể mở lại bằng 12 từ hoặc khóa riêng.
+Xóa
+Hãy xác nhận rằng bạn có bản sao lưu.
+Tôi đã có bản sao lưu trên giấy
+Sai mật khẩu.
+Bản thử vòng quay may mắn
+Bạn
+Người chơi {0}
+Mười người chơi thử, một người thắng.
+Quay miễn phí
+Đang quay…
+Người chơi {0} thắng lượt thử này.
+Bạn thắng lượt thử này!
+Đây chỉ là bản thử. Không trả hay thắng coin nào. Các lượt dùng HTMLCOIN chưa mở.
+Tin từ đội ngũ
+MỚI
+Chưa có tin. Thông tin về việc khởi động lại sẽ xuất hiện ở đây.
+Yêu cầu của bạn
+Đội ngũ đã xóa
+Trả lời mới
+Đã đóng
+Đang chờ đội ngũ
+Đã trả lời
+Hỏi đội ngũ
+Đừng bao giờ gửi 12 từ, khóa riêng hoặc mật khẩu của bạn.
+Đội ngũ sẽ không bao giờ hỏi những thứ này.
+Chủ đề
+Nút và đào
+Token
+Khác
+Tiêu đề
+Tin nhắn
+Gửi yêu cầu
+Hãy viết tiêu đề và tin nhắn.
+Tin nhắn có cụm từ ví hoặc khóa riêng. Hãy xóa đi. Bộ phận hỗ trợ không bao giờ cần thông tin này.
+Mở yêu cầu từ thiết bị khác
+Mã yêu cầu
+Mở yêu cầu
+Đã gửi yêu cầu
+Yêu cầu được lưu trên thiết bị này. Để đọc trả lời trên thiết bị khác, hãy giữ mã này. Ai có mã đều đọc được yêu cầu.
+Yêu cầu {0}
+Đội ngũ HTMLCOIN
+Khách
+Trả lời của bạn
+Gửi trả lời
+Quên trên thiết bị này
+Đã xảy ra lỗi. Hãy thử lại.
+Quá nhiều lần thử. Hãy đợi rồi thử lại.
+Không tìm thấy yêu cầu. Hãy kiểm tra mã.
+Nút đang bận hoặc ngoại tuyến. Hãy thử lại sau.

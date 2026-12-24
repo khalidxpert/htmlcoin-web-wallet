@@ -1,11 +1,11 @@
 import { BOOK } from './book.mjs';
-import { NAMES } from './lang.mjs';
+import { NAMES, RTL } from './lang.mjs';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-let L; try { L = localStorage.getItem('hcLang'); } catch {} if (!BOOK[L]) L = 'en';
+let L; try { L = localStorage.getItem('hcLang'); } catch {} if (!BOOK[L]) L = (navigator.languages || []).map(x => x.toLowerCase().replace(/^fil/, 'tl').slice(0, 2)).find(x => BOOK[x]) || 'en';
 const sel = $('lang'); for (const k of Object.keys(BOOK)) sel.add(new Option(NAMES[k], k));
 const wide = matchMedia('(min-width:960px)'); let at = 0, leaves = [], faces = [], two = false;
 function build() {
-  const b = BOOK[L], book = $('book'); document.documentElement.lang = L; document.documentElement.dir = L === 'ur' ? 'rtl' : 'ltr'; sel.value = L; document.title = b.title; two = wide.matches;
+  const b = BOOK[L], book = $('book'); document.documentElement.lang = L; document.documentElement.dir = RTL.includes(L) ? 'rtl' : 'ltr'; sel.value = L; document.title = b.title; two = wide.matches;
   const cover = el('section', 'face cover'), im = el('img'); im.src = '/logo.png'; im.alt = ''; im.width = 110; cover.append(im, el('h1', '', b.title), el('p', '', b.draft), el('p', '', b.by));
   const toc = el('section', 'face'), ol = el('ol', 'toc'); toc.append(el('h2', '', b.contents), ol);
   b.pages.forEach((p, i) => { const li = el('li'), a = el('button', 'link', p[0]); a.onclick = () => go(i + 2); li.append(a); ol.append(li); });

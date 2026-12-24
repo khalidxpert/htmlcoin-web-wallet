@@ -1,0 +1,138 @@
+Accueil
+Portefeuille
+Roue
+Actualités
+Aide
+Vos clés restent sur votre appareil. Nous ne pouvons ni les voir ni récupérer une phrase perdue.
+Version de test. Les cryptomonnaies peuvent perdre de la valeur.
+Chargement…
+Réseau
+Copie de la chaîne en cours
+La chaîne est en pause
+La chaîne fonctionne
+Le nœud est hors ligne
+sur {0} blocs
+{0} % copiés. Dernier bloc ici : {1}. Nœuds connectés : {2}.
+Nous ne pouvons pas joindre le nœud pour le moment.
+Aucun nouveau bloc n'arrive, les paiements ne peuvent donc pas encore être confirmés.
+Commencez ici
+Ouvrez votre portefeuille et voyez vos avoirs.
+Créez un portefeuille ou ouvrez l'ancien avec ses 12 mots.
+Roue de la chance
+Essayez la roue gratuitement. Aucune pièce n'est utilisée.
+Vérifier une adresse
+Adresse HTMLCOIN
+Voir le solde
+Ce n'est pas une adresse HTMLCOIN.
+Pas définitif. Notre nœud a copié les blocs jusqu'au {0}, les pièces plus récentes ne sont donc pas encore comptées.
+Solde au {0}, date du dernier bloc que nous avons.
+Le nœud est hors ligne, ceci peut donc être ancien.
+Impossible de charger les soldes de jetons.
+Pas encore dépensable, issu du staking ou du minage : {0} HTML
+Ouvrez cette page en https
+Le portefeuille a besoin d'une connexion sécurisée avant de créer des clés.
+Votre portefeuille HTMLCOIN
+Le portefeuille est créé sur cet appareil. Votre phrase et vos clés ne nous sont jamais envoyées.
+Créer un portefeuille
+J'ai déjà un portefeuille
+Version de test
+Vous pouvez recevoir et voir des pièces. L'envoi ouvrira quand la chaîne fonctionnera à nouveau. N'apportez pas encore de grosses sommes ici.
+Notez ces 12 mots
+Écrivez-les sur papier, dans cet ordre. Toute personne qui a ces mots peut prendre vos pièces. Si vous les perdez, personne ne peut récupérer le portefeuille.
+Je les ai notés
+Annuler
+Un des mots ne correspond pas à votre papier. Vérifiez et réessayez.
+Vérifiez vos mots
+Mot numéro {0}
+Continuer
+Recommencer
+Enregistrer
+Utilisez au moins 10 caractères.
+Les deux mots de passe sont différents.
+Verrouillez cet appareil
+Ce mot de passe protège le portefeuille sur cet appareil seulement. Vos 12 mots ou votre clé privée l'ouvrent toujours n'importe où.
+Nouveau mot de passe
+Répétez le mot de passe
+Ce n'est pas une clé privée HTMLCOIN.
+Ouvrir avec une clé privée
+Clé privée (WIF)
+Utiliser 12 mots
+Ces mots ne forment pas une phrase valide. Vérifiez l'orthographe et l'ordre.
+Ouvrez votre ancien portefeuille
+Vos 12 mots
+Mot de passe de l'ancien portefeuille web
+Laissez vide si vos mots viennent du portefeuille mobile ou de ce site. L'ancien portefeuille web HTMLCOIN mêlait son mot de passe à la phrase ; sans lui, un autre portefeuille vide s'ouvre.
+Utiliser une clé privée
+Choisissez votre adresse
+Le portefeuille web utilisait la première adresse. Le portefeuille mobile pouvait utiliser l'une de ces dix.
+Les soldes ne sont pas définitifs tant que la copie de la chaîne n'est pas finie.
+Retour
+Actualiser
+Copié
+Sélectionnez-la et copiez-la à la main
+Copier l'adresse
+Vos avoirs
+Envoyer
+L'envoi ouvrira quand la chaîne fonctionnera à nouveau.
+Recevoir
+Sauvegarde et sécurité
+Afficher ma sauvegarde
+Retirer de cet appareil
+Mot de passe
+Assurez-vous que personne ne voit votre écran. Ne tapez jamais ces mots sur un autre site et ne les envoyez à personne.
+Afficher
+Votre sauvegarde
+Il vous faut aussi le mot de passe de l'ancien portefeuille web saisi en ouvrant ce portefeuille.
+Adresse numéro {0} de la liste.
+Ceci se ferme tout seul après une minute.
+Masquer
+Le portefeuille sera effacé de ce navigateur. Vous ne pourrez le rouvrir qu'avec vos 12 mots ou votre clé privée.
+Retirer
+Confirmez que vous avez votre sauvegarde.
+J'ai ma sauvegarde sur papier
+Mot de passe incorrect.
+Démo de la roue
+Vous
+Joueur {0}
+Dix joueurs de démonstration, un gagnant.
+Tourner gratuitement
+La roue tourne…
+Le joueur {0} gagne cette manche de démonstration.
+Vous gagnez cette manche de démonstration !
+Ce n'est qu'une démo. Aucune pièce n'est payée ni gagnée. Les manches avec HTMLCOIN ne sont pas ouvertes.
+Actualités de l'équipe
+NOUVEAU
+Pas encore d'actualités. Les nouvelles de la relance paraîtront ici.
+Vos tickets
+Supprimé par l'équipe
+Nouvelle réponse
+Fermé
+En attente de l'équipe
+Répondu
+Contacter l'équipe
+N'envoyez jamais vos 12 mots, votre clé privée ou votre mot de passe.
+L'équipe ne vous les demandera jamais.
+Sujet
+Nœud et minage
+Jetons
+Autre
+Objet
+Message
+Envoyer le ticket
+Écrivez un objet et un message.
+Votre message contient une phrase de portefeuille ou une clé privée. Retirez-la. L'aide n'en a jamais besoin.
+Ouvrir un ticket d'un autre appareil
+Code du ticket
+Ouvrir le ticket
+Ticket envoyé
+Il est enregistré sur cet appareil. Pour lire la réponse ailleurs, gardez ce code. Toute personne qui a le code peut lire le ticket.
+Ticket {0}
+Équipe HTMLCOIN
+Visiteur
+Votre réponse
+Envoyer la réponse
+Oublier sur cet appareil
+Une erreur est survenue. Réessayez.
+Trop de tentatives. Attendez puis réessayez.
+Ticket introuvable. Vérifiez le code.
+Le nœud est occupé ou hors ligne. Réessayez bientôt.

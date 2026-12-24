@@ -1,5 +1,21 @@
+import tl from './book/tl.txt';
+import hi from './book/hi.txt';
+import ar from './book/ar.txt';
+import fa from './book/fa.txt';
+import es from './book/es.txt';
+import pt from './book/pt.txt';
+import fr from './book/fr.txt';
+import de from './book/de.txt';
+import nl from './book/nl.txt';
+import ru from './book/ru.txt';
+import tr from './book/tr.txt';
+import id from './book/id.txt';
+import vi from './book/vi.txt';
+import ko from './book/ko.txt';
+import ja from './book/ja.txt';
+import zh from './book/zh.txt';
 // White paper text. Facts come from the HTMLCOIN source code (v2.5.3) and from our own node.
-export const BOOK = {
+const BASE = {
 en: { title: 'HTMLCOIN White Paper', draft: 'Draft, December 2026', by: 'Prepared by KhalidXpert for the HTMLCOIN team', contents: 'Contents', next: 'Next', prev: 'Back', page: 'Page', pages: [
 ['Summary', ['HTMLCOIN is the coin of the Althash network. It keeps balances the way Bitcoin does and runs smart contracts the way Ethereum does.', 'The chain began on 24 September 2017. It makes blocks through both mining and staking.', 'The newest block we have found was made on 21 May 2025. This paper explains how the chain works and how the team plans to start it again.']],
 ['Where it came from', ['Amando Boncales launched the coin in March 2014.', 'In 2017 the project moved to a new chain built on Bitcoin Core, with contract support based on the Qtum design. Holders of the earlier coin could swap to the new one.', 'In July 2018 the network took the name Althash. HTMLCOIN stayed as the coin that pays for its transactions.']],
@@ -26,3 +42,6 @@ ur: { title: 'HTMLCOIN وائٹ پیپر', draft: 'مسودہ، دسمبر 2026'
 ['والٹ اور ایپس', ['نیا والٹ براؤزر میں چلتا ہے۔ کیز آپ کے ڈیوائس پر بنتی ہیں اور کبھی سرور کو نہیں جاتیں۔ آپ کے پرانے 12 الفاظ وہی پرانا ایڈریس کھولتے ہیں۔', 'کوائن بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔ اس کے بعد ڈیجیٹل کارڈ، پالتو جانوروں کے پروفائل، فری لانسنگ اور مارکیٹ پلیس کا منصوبہ ہے۔', 'ان میں سے کسی کی تاریخ کا وعدہ نہیں کیا جا رہا۔']],
 ['خطرات', ['ہو سکتا ہے چین دوبارہ شروع نہ ہو، یا بہت کم صارفین کے ساتھ شروع ہو۔', 'آج اس کوائن کی خرید و فروخت تقریباً نہیں ہے، اس لیے ہو سکتا ہے آپ اسے بیچ نہ سکیں۔', 'سافٹ ویئر میں غلطیاں ہو سکتی ہیں، اور کھوئی ہوئی کیز واپس نہیں آ سکتیں۔', 'یہ پیپر معلومات کے لیے ہے۔ یہ کسی چیز کی فروخت کی پیشکش یا سرمایہ کاری کا مشورہ نہیں۔']],
 ] } };
+// The other languages are plain text files: one line of labels, then "# heading" followed by its paragraphs.
+function parse(t) { const a = t.trim().split('\n'), [title, draft, by, contents, next, prev, page] = a[0].split('|'), pages = []; for (const x of a.slice(1)) x.startsWith('# ') ? pages.push([x.slice(2), []]) : pages[pages.length - 1][1].push(x); return { title, draft, by, contents, next, prev, page, pages }; }
+export const BOOK = { en: BASE.en, tl: parse(tl), ur: BASE.ur, hi: parse(hi), ar: parse(ar), fa: parse(fa), es: parse(es), pt: parse(pt), fr: parse(fr), de: parse(de), nl: parse(nl), ru: parse(ru), tr: parse(tr), id: parse(id), vi: parse(vi), ko: parse(ko), ja: parse(ja), zh: parse(zh) };

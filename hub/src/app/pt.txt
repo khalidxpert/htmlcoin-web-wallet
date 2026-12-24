@@ -1,0 +1,138 @@
+Início
+Carteira
+Roleta
+Notícias
+Suporte
+Suas chaves ficam no seu aparelho. Não podemos vê-las nem recuperar uma frase perdida.
+Versão de teste. Criptomoedas podem perder valor.
+Carregando…
+Rede
+Copiando a rede
+A rede está pausada
+A rede está funcionando
+O nó está offline
+de {0} blocos
+{0}% copiado. Último bloco aqui: {1}. Nós conectados: {2}.
+Não conseguimos acessar o nó agora.
+Não chegam blocos novos, então os pagamentos ainda não podem ser confirmados.
+Comece aqui
+Abra sua carteira e veja seus ativos.
+Crie uma carteira ou abra a antiga com as 12 palavras.
+Roleta da sorte
+Teste a roleta de graça. Nenhuma moeda é usada.
+Consultar um endereço
+Endereço HTMLCOIN
+Ver saldo
+Isto não é um endereço HTMLCOIN.
+Não é definitivo. Nosso nó copiou os blocos até {0}, então as moedas mais novas ainda não foram contadas.
+Saldo em {0}, o último bloco que temos.
+O nó está offline, então isto pode estar antigo.
+Não foi possível carregar os saldos de tokens.
+Ainda não pode ser gasto, de staking ou mineração: {0} HTML
+Abra esta página com https
+A carteira precisa de uma conexão segura antes de criar chaves.
+Sua carteira HTMLCOIN
+A carteira é criada neste aparelho. Sua frase e suas chaves nunca são enviadas para nós.
+Criar carteira nova
+Já tenho uma carteira
+Versão de teste
+Você pode receber e ver moedas. O envio será aberto quando a rede voltar a funcionar. Não traga valores altos para cá ainda.
+Anote estas 12 palavras
+Escreva-as em papel, nesta ordem. Quem tiver estas palavras pode levar suas moedas. Se você perdê-las, ninguém consegue recuperar a carteira.
+Já anotei
+Cancelar
+Uma das palavras não confere com o seu papel. Verifique e tente de novo.
+Confira suas palavras
+Palavra número {0}
+Continuar
+Começar de novo
+Salvar carteira
+Use pelo menos 10 caracteres.
+As duas senhas são diferentes.
+Bloqueie este aparelho
+Esta senha protege a carteira apenas neste aparelho. Suas 12 palavras ou a chave privada ainda abrem a carteira em qualquer lugar.
+Nova senha
+Repita a senha
+Isto não é uma chave privada HTMLCOIN.
+Abrir com uma chave privada
+Chave privada (WIF)
+Usar 12 palavras
+Estas palavras não são uma frase válida. Confira a grafia e a ordem.
+Abra sua carteira antiga
+Suas 12 palavras
+Senha da carteira web antiga
+Deixe vazio se suas palavras vieram da carteira do celular ou deste site. A antiga carteira web da HTMLCOIN misturava a senha com a frase; sem ela, abre-se outra carteira vazia.
+Usar uma chave privada
+Escolha seu endereço
+A carteira web usava o primeiro endereço. A do celular podia usar qualquer um destes dez.
+Os saldos não são definitivos até a cópia da rede terminar.
+Voltar
+Atualizar
+Copiado
+Selecione e copie manualmente
+Copiar endereço
+Seus ativos
+Enviar
+O envio será aberto quando a rede voltar a funcionar.
+Receber
+Backup e segurança
+Mostrar meu backup
+Remover deste aparelho
+Senha
+Garanta que ninguém veja sua tela. Nunca digite estas palavras em outro site nem as envie a ninguém.
+Mostrar
+Seu backup
+Você também precisa da senha da carteira web antiga que digitou ao abrir esta carteira.
+Endereço número {0} da lista.
+Isto fecha sozinho depois de um minuto.
+Ocultar
+A carteira será apagada deste navegador. Você só poderá abri-la de novo com as 12 palavras ou a chave privada.
+Remover
+Confirme que você tem o backup.
+Tenho meu backup em papel
+Senha incorreta.
+Demonstração da roleta
+Você
+Jogador {0}
+Dez jogadores de teste, um vencedor.
+Girar de graça
+Girando…
+O jogador {0} venceu esta rodada de teste.
+Você venceu esta rodada de teste!
+É só uma demonstração. Nenhuma moeda é paga ou ganha. As rodadas com HTMLCOIN não estão abertas.
+Notícias da equipe
+NOVO
+Ainda não há notícias. As novidades sobre o reinício aparecerão aqui.
+Seus chamados
+Removido pela equipe
+Nova resposta
+Fechado
+Aguardando a equipe
+Respondido
+Fale com a equipe
+Nunca envie suas 12 palavras, chave privada ou senha.
+A equipe nunca vai pedir isso.
+Tema
+Nó e mineração
+Tokens
+Outro
+Assunto
+Mensagem
+Enviar chamado
+Escreva um assunto e uma mensagem.
+Sua mensagem contém uma frase de carteira ou chave privada. Remova-a. O suporte nunca precisa disso.
+Abrir um chamado de outro aparelho
+Código do chamado
+Abrir chamado
+Chamado enviado
+Ele está salvo neste aparelho. Para ler a resposta em outro, guarde este código. Quem tiver o código pode ler o chamado.
+Chamado {0}
+Equipe HTMLCOIN
+Visitante
+Sua resposta
+Enviar resposta
+Esquecer neste aparelho
+Algo deu errado. Tente de novo.
+Tentativas demais. Espere e tente de novo.
+Chamado não encontrado. Confira o código.
+O nó está ocupado ou offline. Tente em breve.

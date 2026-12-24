@@ -1,0 +1,138 @@
+Inicio
+Monedero
+Ruleta
+Noticias
+Ayuda
+Tus claves se quedan en tu dispositivo. No podemos verlas ni recuperar una frase perdida.
+Versión de prueba. Las criptomonedas pueden perder valor.
+Cargando…
+Red
+Copiando la cadena
+La cadena está en pausa
+La cadena está en marcha
+El nodo está desconectado
+de {0} bloques
+{0}% copiado. Último bloque aquí: {1}. Nodos conectados: {2}.
+Ahora no podemos conectar con el nodo.
+No llegan bloques nuevos, así que los pagos aún no pueden confirmarse.
+Empieza aquí
+Abre tu monedero y mira tus activos.
+Crea un monedero o abre el antiguo con sus 12 palabras.
+Ruleta de la suerte
+Prueba la ruleta gratis. No se usan monedas.
+Consultar una dirección
+Dirección HTMLCOIN
+Ver saldo
+Esto no es una dirección HTMLCOIN.
+No es definitivo. Nuestro nodo ha copiado los bloques hasta el {0}, así que las monedas más recientes aún no cuentan.
+Saldo al {0}, el último bloque que tenemos.
+El nodo está desconectado, así que esto puede ser antiguo.
+No se pudieron cargar los saldos de tokens.
+Aún no se puede gastar, de staking o minería: {0} HTML
+Abre esta página con https
+El monedero necesita una conexión segura antes de crear claves.
+Tu monedero HTMLCOIN
+El monedero se crea en este dispositivo. Tu frase y tus claves nunca se nos envían.
+Crear monedero nuevo
+Ya tengo un monedero
+Versión de prueba
+Puedes recibir y ver monedas. Los envíos se abrirán cuando la cadena vuelva a funcionar. No traigas aquí grandes cantidades todavía.
+Escribe estas 12 palabras
+Escríbelas en papel, en este orden. Quien tenga estas palabras puede llevarse tus monedas. Si las pierdes, nadie puede recuperar el monedero.
+Ya las escribí
+Cancelar
+Una de las palabras no coincide con tu papel. Revísala e inténtalo de nuevo.
+Comprueba tus palabras
+Palabra número {0}
+Continuar
+Empezar de nuevo
+Guardar monedero
+Usa al menos 10 caracteres.
+Las dos contraseñas son distintas.
+Bloquea este dispositivo
+Esta contraseña protege el monedero solo en este dispositivo. Tus 12 palabras o tu clave privada siguen abriendo el monedero en cualquier lugar.
+Contraseña nueva
+Repite la contraseña
+Esto no es una clave privada de HTMLCOIN.
+Abrir con una clave privada
+Clave privada (WIF)
+Usar 12 palabras
+Estas palabras no son una frase válida. Revisa la ortografía y el orden.
+Abre tu monedero antiguo
+Tus 12 palabras
+Contraseña del monedero web antiguo
+Déjalo vacío si tus palabras vienen del monedero móvil o de este sitio. El antiguo monedero web de HTMLCOIN mezclaba su contraseña con la frase; sin ella se abre otro monedero vacío.
+Usar una clave privada
+Elige tu dirección
+El monedero web usaba la primera dirección. El móvil podía usar cualquiera de estas diez.
+Los saldos no son definitivos hasta que termine la copia de la cadena.
+Atrás
+Actualizar
+Copiado
+Selecciónala y cópiala a mano
+Copiar dirección
+Tus activos
+Enviar
+Los envíos se abrirán cuando la cadena vuelva a funcionar.
+Recibir
+Copia de seguridad y protección
+Mostrar mi copia
+Quitar de este dispositivo
+Contraseña
+Asegúrate de que nadie vea tu pantalla. Nunca escribas estas palabras en otro sitio web ni se las envíes a nadie.
+Mostrar
+Tu copia de seguridad
+También necesitas la contraseña del monedero web antiguo que escribiste al abrir este monedero.
+Dirección número {0} de la lista.
+Esto se cierra solo después de un minuto.
+Ocultar
+El monedero se borrará de este navegador. Solo podrás abrirlo de nuevo con tus 12 palabras o tu clave privada.
+Quitar
+Confirma que tienes tu copia de seguridad.
+Tengo mi copia en papel
+Contraseña incorrecta.
+Demo de la ruleta
+Tú
+Jugador {0}
+Diez jugadores de prueba, un ganador.
+Girar gratis
+Girando…
+El jugador {0} gana esta ronda de prueba.
+¡Ganas esta ronda de prueba!
+Es solo una demo. No se pagan ni se ganan monedas. Las rondas con HTMLCOIN no están abiertas.
+Noticias del equipo
+NUEVO
+Aún no hay noticias. Aquí aparecerán las novedades del reinicio.
+Tus consultas
+Eliminada por el equipo
+Respuesta nueva
+Cerrada
+Esperando al equipo
+Respondida
+Pregunta al equipo
+Nunca envíes tus 12 palabras, tu clave privada ni tu contraseña.
+El equipo nunca te las pedirá.
+Tema
+Nodo y minería
+Tokens
+Otro
+Asunto
+Mensaje
+Enviar consulta
+Escribe un asunto y un mensaje.
+Tu mensaje contiene una frase de monedero o una clave privada. Quítala. El equipo de ayuda nunca la necesita.
+Abrir una consulta de otro dispositivo
+Código de la consulta
+Abrir consulta
+Consulta enviada
+Está guardada en este dispositivo. Para leer la respuesta en otro, guarda este código. Cualquiera que tenga el código puede leer la consulta.
+Consulta {0}
+Equipo HTMLCOIN
+Visitante
+Tu respuesta
+Enviar respuesta
+Olvidar en este dispositivo
+Algo salió mal. Inténtalo de nuevo.
+Demasiados intentos. Espera e inténtalo de nuevo.
+No se encontró la consulta. Revisa el código.
+El nodo está ocupado o desconectado. Inténtalo pronto.

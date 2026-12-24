@@ -1,0 +1,138 @@
+Start
+Wallet
+Glücksrad
+Neuigkeiten
+Hilfe
+Deine Schlüssel bleiben auf deinem Gerät. Wir können sie nicht sehen und verlorene Wörter nicht wiederherstellen.
+Testversion. Kryptowährungen können an Wert verlieren.
+Lädt…
+Netzwerk
+Chain wird kopiert
+Chain pausiert
+Chain läuft
+Node ist offline
+von {0} Blöcken
+{0} % kopiert. Neuester Block hier: {1}. Verbundene Nodes: {2}.
+Der Node ist gerade nicht erreichbar.
+Es kommen keine neuen Blöcke, deshalb können Zahlungen noch nicht bestätigt werden.
+Hier starten
+Öffne deine Wallet und sieh dein Guthaben.
+Erstelle eine Wallet oder öffne deine alte mit ihren 12 Wörtern.
+Glücksrad
+Probiere das Rad kostenlos aus. Es werden keine Coins verwendet.
+Beliebige Adresse prüfen
+HTMLCOIN-Adresse
+Guthaben prüfen
+Das ist keine HTMLCOIN-Adresse.
+Nicht endgültig. Unser Node hat die Blöcke bis zum {0} kopiert, neuere Coins sind noch nicht gezählt.
+Guthaben am {0}, dem Datum unseres neuesten Blocks.
+Der Node ist offline, diese Angabe kann alt sein.
+Token-Guthaben konnten nicht geladen werden.
+Noch nicht ausgebbar, aus Staking oder Mining: {0} HTML
+Öffne diese Seite mit https
+Die Wallet braucht eine sichere Verbindung, bevor sie Schlüssel erstellen kann.
+Deine HTMLCOIN-Wallet
+Die Wallet entsteht auf diesem Gerät. Deine Wörter und Schlüssel werden nie an uns gesendet.
+Neue Wallet erstellen
+Ich habe schon eine Wallet
+Testversion
+Du kannst Coins empfangen und ansehen. Das Senden öffnet, wenn die Chain wieder läuft. Bringe noch keine großen Beträge hierher.
+Schreibe diese 12 Wörter auf
+Schreibe sie in dieser Reihenfolge auf Papier. Wer diese Wörter hat, kann deine Coins nehmen. Gehen sie verloren, kann niemand die Wallet zurückholen.
+Ich habe sie notiert
+Abbrechen
+Eines der Wörter stimmt nicht mit deinem Zettel überein. Prüfe es und versuche es erneut.
+Prüfe deine Wörter
+Wort Nummer {0}
+Weiter
+Neu beginnen
+Wallet speichern
+Verwende mindestens 10 Zeichen.
+Die beiden Passwörter sind verschieden.
+Dieses Gerät sperren
+Dieses Passwort schützt die Wallet nur auf diesem Gerät. Deine 12 Wörter oder dein privater Schlüssel öffnen sie weiterhin überall.
+Neues Passwort
+Passwort wiederholen
+Das ist kein privater HTMLCOIN-Schlüssel.
+Mit privatem Schlüssel öffnen
+Privater Schlüssel (WIF)
+12 Wörter verwenden
+Diese Wörter sind nicht gültig. Prüfe Schreibweise und Reihenfolge.
+Alte Wallet öffnen
+Deine 12 Wörter
+Passwort der alten Web-Wallet
+Lass das leer, wenn deine Wörter aus der mobilen Wallet oder von dieser Seite stammen. Die alte HTMLCOIN-Web-Wallet mischte ihr Passwort in die Wörter; ohne es öffnet sich eine andere, leere Wallet.
+Privaten Schlüssel verwenden
+Wähle deine Adresse
+Die Web-Wallet nutzte die erste Adresse. Die mobile Wallet konnte jede dieser zehn nutzen.
+Guthaben sind erst endgültig, wenn die Chain fertig kopiert ist.
+Zurück
+Aktualisieren
+Kopiert
+Bitte von Hand markieren und kopieren
+Adresse kopieren
+Dein Guthaben
+Senden
+Das Senden öffnet, wenn die Chain wieder läuft.
+Empfangen
+Backup und Sicherheit
+Mein Backup zeigen
+Von diesem Gerät entfernen
+Passwort
+Achte darauf, dass niemand deinen Bildschirm sieht. Gib diese Wörter nie auf einer anderen Website ein und sende sie niemandem.
+Zeigen
+Dein Backup
+Du brauchst außerdem das Passwort der alten Web-Wallet, das du beim Öffnen dieser Wallet eingegeben hast.
+Adresse Nummer {0} in der Liste.
+Das schließt sich nach einer Minute von selbst.
+Ausblenden
+Die Wallet wird aus diesem Browser gelöscht. Du kannst sie nur mit deinen 12 Wörtern oder deinem privaten Schlüssel wieder öffnen.
+Entfernen
+Bitte bestätige, dass du dein Backup hast.
+Ich habe mein Backup auf Papier
+Falsches Passwort.
+Glücksrad-Demo
+Du
+Spieler {0}
+Zehn Demo-Spieler, ein Gewinner.
+Kostenlos drehen
+Dreht sich…
+Spieler {0} gewinnt diese Demo-Runde.
+Du gewinnst diese Demo-Runde!
+Das ist nur eine Demo. Es werden keine Coins gezahlt oder gewonnen. Runden mit HTMLCOIN sind nicht offen.
+Neuigkeiten vom Team
+NEU
+Noch keine Neuigkeiten. Meldungen zum Neustart erscheinen hier.
+Deine Tickets
+Vom Team entfernt
+Neue Antwort
+Geschlossen
+Wartet auf das Team
+Beantwortet
+Frag das Team
+Sende niemals deine 12 Wörter, deinen privaten Schlüssel oder dein Passwort.
+Das Team wird nie danach fragen.
+Thema
+Node und Mining
+Token
+Sonstiges
+Betreff
+Nachricht
+Ticket senden
+Schreibe einen Betreff und eine Nachricht.
+Deine Nachricht enthält Wallet-Wörter oder einen privaten Schlüssel. Entferne sie. Der Support braucht sie nie.
+Ticket von einem anderen Gerät öffnen
+Ticket-Code
+Ticket öffnen
+Ticket gesendet
+Es ist auf diesem Gerät gespeichert. Um die Antwort auf einem anderen Gerät zu lesen, bewahre diesen Code auf. Wer den Code hat, kann das Ticket lesen.
+Ticket {0}
+HTMLCOIN-Team
+Besucher
+Deine Antwort
+Antwort senden
+Auf diesem Gerät vergessen
+Etwas ist schiefgelaufen. Bitte versuche es erneut.
+Zu viele Versuche. Warte kurz und versuche es erneut.
+Ticket nicht gefunden. Prüfe den Code.
+Der Node ist ausgelastet oder offline. Versuche es bald erneut.

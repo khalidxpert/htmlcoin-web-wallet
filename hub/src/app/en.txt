@@ -1,0 +1,138 @@
+Home
+Wallet
+Spin
+News
+Support
+Your keys stay on your device. We cannot see them, and we cannot recover a lost phrase.
+Test version. Crypto can lose value.
+Loading…
+Network
+Copying the chain
+Chain is paused
+Chain is running
+Node is offline
+of {0} blocks
+{0}% copied. Latest block here: {1}. Connected nodes: {2}.
+We cannot reach the node right now.
+No new blocks are arriving, so payments cannot be confirmed yet.
+Start here
+Open your wallet and see your assets.
+Create a wallet, or open your old one with its 12 words.
+Lucky Spin
+Try the wheel for free. No coins are used.
+Check any address
+HTMLCOIN address
+Check balance
+This is not an HTMLCOIN address.
+Not final. Our node has copied blocks up to {0}, so newer coins are not counted yet.
+Balance on {0}, the latest block we have.
+The node is offline, so this may be old.
+Token balances could not be loaded.
+Still maturing from staking or mining: {0} HTML
+Open this page with https
+The wallet needs a secure connection before it can create keys.
+Your HTMLCOIN wallet
+The wallet is made on this device. Your phrase and keys are never sent to us.
+Create new wallet
+I already have a wallet
+Test version
+You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.
+Write down these 12 words
+Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back.
+I wrote them down
+Cancel
+One of the words does not match your paper. Check and try again.
+Check your words
+Word number {0}
+Continue
+Start again
+Save wallet
+Use at least 10 characters.
+The two passwords are different.
+Lock this device
+This password protects the wallet on this device only. Your 12 words or private key can still open the wallet anywhere.
+New password
+Same password again
+This is not an HTMLCOIN private key.
+Open with a private key
+Private key (WIF)
+Use 12 words
+These words are not a valid phrase. Check the spelling and the order.
+Open your old wallet
+Your 12 words
+Old web wallet password
+Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens.
+Use a private key
+Choose your address
+The web wallet used the first address. The mobile wallet could use any of these ten.
+Balances are not final until the chain copy is finished.
+Back
+Refresh
+Copied
+Select and copy it by hand
+Copy address
+Your assets
+Send
+Sending opens after the chain is running again.
+Receive
+Backup and safety
+Show my backup
+Remove from this device
+Password
+Make sure nobody can see your screen. Never type these words on another website or send them to anyone.
+Show
+Your backup
+You also need the old web wallet password that you typed when you opened this wallet.
+Address number {0} in the list.
+This closes by itself after one minute.
+Hide
+The wallet is deleted from this browser. You can open it again only with your 12 words or private key.
+Remove
+Please confirm that you have your backup.
+I have my backup on paper
+Wrong password.
+Lucky Spin demo
+You
+Player {0}
+Ten demo players, one winner.
+Spin for free
+Spinning…
+Player {0} wins this demo round.
+You win this demo round!
+This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.
+News from the team
+NEW
+No news yet. Updates about the restart will appear here.
+Your tickets
+Removed by the team
+New reply
+Closed
+Waiting for the team
+Answered
+Ask the team
+Never send your 12 words, private key or password.
+The team will never ask for them.
+Topic
+Node and mining
+Tokens
+Other
+Subject
+Message
+Send ticket
+Write a subject and a message.
+Your message contains a wallet phrase or private key. Remove it. Support never needs it.
+Open a ticket from another device
+Ticket code
+Open ticket
+Ticket sent
+It is saved on this device. To read the answer on another device, keep this code. Anyone with the code can read the ticket.
+Ticket {0}
+HTMLCOIN team
+Visitor
+Your reply
+Send reply
+Forget on this device
+Something went wrong. Please try again.
+Too many tries. Please wait and try again.
+Ticket not found. Check the code.
+The node is busy or offline. Try again soon.

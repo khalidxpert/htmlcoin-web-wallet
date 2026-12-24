@@ -1,0 +1,138 @@
+Start
+Wallet
+Rad
+Nieuws
+Hulp
+Je sleutels blijven op je apparaat. Wij kunnen ze niet zien en verloren woorden niet terughalen.
+Testversie. Crypto kan in waarde dalen.
+Laden…
+Netwerk
+Keten wordt gekopieerd
+Keten staat stil
+Keten draait
+Node is offline
+van {0} blokken
+{0}% gekopieerd. Nieuwste blok hier: {1}. Verbonden nodes: {2}.
+We kunnen de node nu niet bereiken.
+Er komen geen nieuwe blokken, dus betalingen kunnen nog niet worden bevestigd.
+Begin hier
+Open je wallet en bekijk je tegoeden.
+Maak een wallet of open je oude met de 12 woorden.
+Geluksrad
+Probeer het rad gratis. Er worden geen munten gebruikt.
+Een adres controleren
+HTMLCOIN-adres
+Saldo bekijken
+Dit is geen HTMLCOIN-adres.
+Niet definitief. Onze node heeft blokken gekopieerd tot {0}, dus nieuwere munten tellen nog niet mee.
+Saldo op {0}, de datum van ons nieuwste blok.
+De node is offline, dus dit kan verouderd zijn.
+De tokensaldo's konden niet worden geladen.
+Nog niet uit te geven, van staken of minen: {0} HTML
+Open deze pagina met https
+De wallet heeft een veilige verbinding nodig voordat er sleutels worden gemaakt.
+Je HTMLCOIN-wallet
+De wallet wordt op dit apparaat gemaakt. Je woorden en sleutels worden nooit naar ons gestuurd.
+Nieuwe wallet maken
+Ik heb al een wallet
+Testversie
+Je kunt munten ontvangen en bekijken. Verzenden gaat open als de keten weer draait. Breng hier nog geen grote bedragen naartoe.
+Schrijf deze 12 woorden op
+Schrijf ze in deze volgorde op papier. Wie deze woorden heeft, kan je munten nemen. Raak je ze kwijt, dan kan niemand de wallet terughalen.
+Ik heb ze opgeschreven
+Annuleren
+Een van de woorden klopt niet met je papier. Controleer het en probeer opnieuw.
+Controleer je woorden
+Woord nummer {0}
+Doorgaan
+Opnieuw beginnen
+Wallet opslaan
+Gebruik minstens 10 tekens.
+De twee wachtwoorden zijn verschillend.
+Vergrendel dit apparaat
+Dit wachtwoord beschermt de wallet alleen op dit apparaat. Je 12 woorden of privésleutel openen de wallet nog steeds overal.
+Nieuw wachtwoord
+Herhaal het wachtwoord
+Dit is geen HTMLCOIN-privésleutel.
+Openen met een privésleutel
+Privésleutel (WIF)
+12 woorden gebruiken
+Deze woorden zijn niet geldig. Controleer de spelling en de volgorde.
+Open je oude wallet
+Je 12 woorden
+Wachtwoord van de oude webwallet
+Laat dit leeg als je woorden uit de mobiele wallet of van deze site komen. De oude HTMLCOIN-webwallet mengde het wachtwoord met de woorden; zonder dat wachtwoord opent een andere, lege wallet.
+Een privésleutel gebruiken
+Kies je adres
+De webwallet gebruikte het eerste adres. De mobiele wallet kon elk van deze tien gebruiken.
+Saldo's zijn pas definitief als de keten volledig is gekopieerd.
+Terug
+Vernieuwen
+Gekopieerd
+Selecteer en kopieer het zelf
+Adres kopiëren
+Je tegoeden
+Verzenden
+Verzenden gaat open als de keten weer draait.
+Ontvangen
+Back-up en veiligheid
+Mijn back-up tonen
+Van dit apparaat verwijderen
+Wachtwoord
+Zorg dat niemand je scherm ziet. Typ deze woorden nooit op een andere website en stuur ze naar niemand.
+Tonen
+Je back-up
+Je hebt ook het wachtwoord van de oude webwallet nodig dat je intypte toen je deze wallet opende.
+Adres nummer {0} in de lijst.
+Dit sluit vanzelf na één minuut.
+Verbergen
+De wallet wordt uit deze browser gewist. Je kunt hem alleen weer openen met je 12 woorden of privésleutel.
+Verwijderen
+Bevestig dat je een back-up hebt.
+Ik heb mijn back-up op papier
+Verkeerd wachtwoord.
+Demo van het geluksrad
+Jij
+Speler {0}
+Tien demospelers, één winnaar.
+Gratis draaien
+Draait…
+Speler {0} wint deze demoronde.
+Jij wint deze demoronde!
+Dit is alleen een demo. Er worden geen munten betaald of gewonnen. Rondes met HTMLCOIN zijn niet open.
+Nieuws van het team
+NIEUW
+Nog geen nieuws. Berichten over de herstart verschijnen hier.
+Je tickets
+Verwijderd door het team
+Nieuw antwoord
+Gesloten
+Wacht op het team
+Beantwoord
+Vraag het team
+Stuur nooit je 12 woorden, privésleutel of wachtwoord.
+Het team zal er nooit om vragen.
+Onderwerp
+Node en minen
+Tokens
+Anders
+Titel
+Bericht
+Ticket versturen
+Schrijf een titel en een bericht.
+Je bericht bevat walletwoorden of een privésleutel. Verwijder die. De hulpdienst heeft ze nooit nodig.
+Een ticket van een ander apparaat openen
+Ticketcode
+Ticket openen
+Ticket verstuurd
+Het is op dit apparaat opgeslagen. Bewaar deze code om het antwoord op een ander apparaat te lezen. Iedereen met de code kan het ticket lezen.
+Ticket {0}
+HTMLCOIN-team
+Bezoeker
+Je antwoord
+Antwoord versturen
+Vergeten op dit apparaat
+Er ging iets mis. Probeer het opnieuw.
+Te veel pogingen. Wacht even en probeer het opnieuw.
+Ticket niet gevonden. Controleer de code.
+De node is bezet of offline. Probeer het straks opnieuw.

@@ -1,4 +1,4 @@
-(()=>{var Zc=Object.defineProperty;var Yc=(n,e,r)=>e in n?Zc(n,e,{enumerable:!0,configurable:!0,writable:!0,value:r}):n[e]=r;var O=(n,e,r)=>Yc(n,typeof e!="symbol"?e+"":e,r);function ts(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}var yt=n=>n?`"${n}" `:"",ur=(n,e)=>Object.prototype.hasOwnProperty.call(n,e);function ve(n,e=""){if(typeof n!="number")throw new TypeError(yt(e)+"expected number, got "+typeof n);if(!Number.isSafeInteger(n)||n<0)throw new RangeError(yt(e)+"expected integer >= 0, got "+n);return n}function wt(n,e="outputLen"){if(ve(n,e),n>=2**29)throw new RangeError(yt(e)+"expected fewer than 2^29 bytes");return n}function rs(n,e=""){if(typeof n!="boolean")throw new TypeError(yt(e)+"expected boolean, got type="+typeof n);return n}function Ve(n,e,r=""){if(ts(n)&&(e===void 0||n.length===e))return n;e!==void 0&&ve(e,"length");let t=ts(n),o=e!==void 0?` of length ${e}`:"",a=t?`length=${n.length}`:`type=${typeof n}`,i=yt(r)+"expected Uint8Array"+o+", got "+a;throw t?new RangeError(i):new TypeError(i)}function cn(n){if(typeof n!="function"||typeof n.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(Object.prototype.hasOwnProperty.call(n,"tupleMode")&&n.tupleMode)throw new TypeError("expected a byte-stream hash");if(ve(n.outputLen),ve(n.blockLen),n.outputLen<1||n.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}var Xc=(n,e)=>{if(n===null||typeof n!="object"||Array.isArray(n)||Object.prototype.toString.call(n)!=="[object Object]")throw new TypeError(yt(e==="object"?"":e)+"expected object, got type="+typeof n)},ns=(n,e)=>{if(Xc(n,e),ArrayBuffer.isView(n))throw new TypeError(`"${e}" expected object, got ArrayBuffer view`);if(ur(n,"__proto__"))throw new TypeError(`"${e}.__proto__" is not allowed`)};function st(n,e=!0){if(e!==!0&&e!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof e);if(n.destroyed)throw new Error("hash was destroyed");if(e&&n.finished)throw new Error("digest() was already called")}function an(n,e){Ve(n,void 0,"output");let r=e.outputLen;if(!(n.length>=r))throw new RangeError('"output" expected length >= '+r)}function Te(...n){for(let e=0;e<n.length;e++)n[e].fill(0)}function Ut(n){return new DataView(n.buffer,n.byteOffset,n.byteLength)}function Gc(n){if(typeof n!="string")throw new TypeError("string expected");let e=new TextEncoder().encode(n);try{return new Uint8Array(e)}finally{Te(e)}}function hr(n,e=""){return typeof n=="string"?Gc(n):Ve(n,void 0,e)}function os(n,e,r="opts",t=[]){ns(n,"defaults"),e!==void 0&&ns(e,r);let o=Object.assign(Object.create(null),n,e);if(e===void 0)return o;let a=Object.getPrototypeOf(e);if((a===Object.prototype||a===null)&&Object.getOwnPropertyNames(e).length===Object.keys(e).length)return o;for(let i of t.concat(Object.keys(n)))if(ur(e,i))Object.prototype.propertyIsEnumerable.call(e,i)||(o[i]=e[i]);else if(i in e){for(let s=a;s!==null;s=Object.getPrototypeOf(s))if(ur(s,i)){if(s===Object.prototype)break;throw new TypeError(`"${i}" option must be an own property`)}}return o}function ss(n,e){try{return wt(n.outputLen),n.update(e).digest()}catch(r){throw n.destroy(),r}}function is(n){let e;try{return e=new Uint8Array(wt(n.outputLen)),n.digestInto(e),e}catch(r){throw e&&Te(e),n.destroy(),r}}function pr(n,e,r,t=!1){let o=Uint8Array.prototype,a=Object.getPrototypeOf,i=ArrayBuffer.isView,s=Object.prototype.hasOwnProperty,f=Object.getOwnPropertyDescriptor(a(o),Symbol.toStringTag).get;return Object.freeze(Object.assign((d,h)=>t&&h!==void 0||!i(d)||a(d)!==o||f.call(d)!=="Uint8Array"||s.call(d,"length")||s.call(d,"buffer")||s.call(d,"byteOffset")||s.call(d,"byteLength")||d.length>e?n(d,h):r(d,d.length),n))}function Jc(n,e,r){let t=e(void 0);return n.outputLen=t.outputLen,n.blockLen=t.blockLen,n.canXOF=t.canXOF,n.create=o=>e(o),r&&Object.assign(n,r),Object.freeze(n)}function br(n,e){return Jc((t,o)=>{let a=n(o);try{return a.update(t).digest()}catch(i){throw a.destroy(),i}},n,e)}function cs(n=32){ve(n,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(n>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${n}`);return e.getRandomValues(new Uint8Array(n))}var gr=n=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,n])});var fn=class{constructor(e,r){O(this,"oHash");O(this,"iHash");O(this,"blockLen");O(this,"outputLen");O(this,"canXOF",!1);O(this,"finished",!1);O(this,"destroyed",!1);if(cn(e),Ve(r,void 0,"key"),this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("expected Hash instance");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let t=this.blockLen,o=new Uint8Array(t),a,i;try{if(r.length>t){let s=e.create();try{a=new Uint8Array(wt(s.outputLen)),s.update(r).digestInto(a)}finally{s.destroy()}}o.set(a??r);for(let s=0;s<o.length;s++)o[s]^=54;this.iHash.update(o),this.oHash=i=e.create();for(let s=0;s<o.length;s++)o[s]^=106;i.update(o)}catch(s){throw this.iHash.destroy(),i?.destroy(),s}finally{Te(o),a&&Te(a)}}update(e){return st(this),this.iHash.update(e),this}digestInto(e){st(this),an(e,this),this.finished=!0;let r=e.subarray(0,this.outputLen);this.iHash.digestInto(r),this.oHash.update(r),this.oHash.digestInto(r),this.destroy()}digest(){return st(this),is(this)}_cloneInto(e){let r=e;e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:t,iHash:o,finished:a,destroyed:i,blockLen:s,outputLen:f,canXOF:l}=this;return e=e,e.finished=a,e.destroyed=i,e.blockLen=s,e.outputLen=f,e.canXOF=l,e.oHash=t._cloneInto(r?.oHash),e.iHash=o._cloneInto(r?.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},as=(()=>{let n=((e,r,t)=>ss(new fn(e,r),t));return n.create=(e,r)=>new fn(e,r),n})();function Qc(n,e,r,t){cn(n);let o=os({dkLen:32,asyncTick:10},t,"opts",["c"]),{c:a,dkLen:i,asyncTick:s}=o;if(ve(a,"c"),ve(i,"dkLen"),ve(s,"asyncTick"),a<1)throw new Error('"c" (iterations) must be >= 1');if(i<1)throw new RangeError('"dkLen" must be >= 1');if(i>(2**32-1)*n.outputLen)throw new RangeError("derived key too long");wt(i,"dkLen");let f=hr(e,"password");try{let l=hr(r,"salt");try{let d=new Uint8Array(i),{iHash:h,oHash:c,outputLen:u}=as.create(n,f),B=new Uint8Array(u),y=Wc(h,c,l,B);return{c:a,dkLen:i,asyncTick:s,DK:d,outputLen:u,eng:y}}finally{typeof r=="string"&&Te(l)}}finally{typeof e=="string"&&Te(f)}}function Wc(n,e,r,t){let o=new Uint8Array(4),a=Ut(o),i=n._cloneInto().update(r),s=e._cloneInto(),f=n._cloneInto,l=e._cloneInto;return{u1:(d,h)=>{a.setInt32(0,d,!1),i._cloneInto(s).update(o).digestInto(t),e._cloneInto(s).update(t).digestInto(t),h.set(t.subarray(0,h.length))},rounds:(d,h)=>{for(let c=1;c<d;c++){f.call(n,s).update(t).digestInto(t),l.call(e,s).update(t).digestInto(t);for(let u=0;u<h.length;u++)h[u]^=t[u]}},output:d=>(n.destroy(),e.destroy(),i.destroy(),s.destroy(),Te(t),d)}}function fs(n,e,r,t){let{c:o,dkLen:a,DK:i,outputLen:s,eng:f}=Qc(n,e,r,t);for(let l=1,d=0;d<a;l++,d+=s){let h=i.subarray(d,d+s);f.u1(l,h),f.rounds(o,h)}return f.output(i)}var ea=n=>n/2**32|0,ta=n=>n>>>0;function ls(n,e,r,t){let o=ea(r),a=ta(r);n.setUint32(e,t?a:o,t),n.setUint32(e+4,t?o:a,t)}var Ht=class{constructor(e,r,t,o){O(this,"blockLen");O(this,"outputLen");O(this,"canXOF",!1);O(this,"padOffset");O(this,"isLE");O(this,"buffer");O(this,"view");O(this,"finished",!1);O(this,"length",0);O(this,"pos",0);O(this,"destroyed",!1);ve(e,"blockLen"),ve(r,"outputLen"),ve(t,"padOffset"),rs(o,"isLE"),this.blockLen=e,this.outputLen=r,this.padOffset=t,this.isLE=o,this.buffer=new Uint8Array(e),this.view=Ut(this.buffer)}update(e){st(this),Ve(e);let{view:r,buffer:t,blockLen:o}=this,a=e.length,i=!1;for(let s=0;s<a;){let f=Math.min(o-this.pos,a-s);if(f===o){if(a-s<2*o&&e.byteLength-s>=o){t.set(a===o?e:e.subarray(s,s+o)),this.process(r,0),t.fill(0),s+=o,i=!0;continue}let l=Ut(e);for(;o<=a-s;s+=o)this.process(l,s);i=!0;continue}t.set(s===0&&f===a?e:e.subarray(s,s+f),this.pos),this.pos+=f,s+=f,this.pos===o&&(this.process(r,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){st(this),an(e,this),this.finished=!0;let{buffer:r,view:t,blockLen:o,isLE:a}=this,{pos:i}=this;r[i++]=128,r.fill(0,i),this.padOffset>o-i&&(this.process(t,0),r.fill(0)),ls(t,o-8,this.length*8,a),this.process(t,0),this.roundClean();let s=this.outputLen,f=s/4,l=this.get();if(s%4||f>l.length)throw new Error("invalid outputLen");for(let d=0,h=0;d<f;d++,h+=4){let c=l[d];a?(e[h]=c,e[h+1]=c>>>8,e[h+2]=c>>>16,e[h+3]=c>>>24):(e[h]=c>>>24,e[h+1]=c>>>16,e[h+2]=c>>>8,e[h+3]=c)}}digest(){let{buffer:e,outputLen:r}=this;this.digestInto(e);let t=e.slice(0,r);return this.destroy(),t}_cloneIntoMeta(e){let{buffer:r,length:t,finished:o,destroyed:a,pos:i}=this;return e.destroyed=a,e.finished=o,e.length=t,e.pos=i,i&&e.buffer.set(r),e}clone(){return this._cloneInto()}};function yr(n,e,r){let t=0;for(let o=2,a=0;a<n.length;o++){let i=2;for(;o%i;)i++;if(i===o){let s=e(o)%1*4294967296|0;n[a++]=s,t=(t<<5)-t+s|0}}if(t!==r)throw new Error("invalid SHA2 constants");return n}var wr=yr(new Uint32Array(8),Math.sqrt,-1516613119);var xr=Uint32Array.from([1779033703,4089235720,3144134277,2227873595,1013904242,4271175723,2773480762,1595750129,1359893119,2917565137,2600822924,725511199,528734635,4215389547,1541459225,327033209]);var ds=yr(new Int32Array(64),Math.cbrt,-366505483),ln=new Int32Array(new ArrayBuffer(64)),mr=!1;function ps(n,e,r){n[e]=r>>>24,n[e+1]=r>>>16,n[e+2]=r>>>8,n[e+3]=r}var na=new Int32Array(8);function bs(n,e){let r=n[0],t=n[1],o=n[2],a=n[3],i=n[4],s=n[5],f=n[6],l=n[7],d=0,h=0;for(let c=0;c<64;c+=2){let u=c&15,B=e[u];if(c>=16){let _=e[u+1&15],L=e[u+14&15];B=(B+((_>>>7|_<<25)^(_>>>18|_<<14)^_>>>3)|0)+(e[u+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[u]=B}d=((l+ds[c]|0)+B|0)+(f^i&(s^f))|0,d=d+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,l=f,f=s,s=i,i=a+d|0,a=o,o=t,t=r,r=d+h|0;let y=c+1&15,m=e[y];if(c>=16){let _=e[y+1&15],L=e[y+14&15];m=(m+((_>>>7|_<<25)^(_>>>18|_<<14)^_>>>3)|0)+(e[y+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[y]=m}d=((l+ds[c+1]|0)+m|0)+(f^i&(s^f))|0,d=d+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,l=f,f=s,s=i,i=a+d|0,a=o,o=t,t=r,r=d+h|0}n[0]=r+n[0]|0,n[1]=t+n[1]|0,n[2]=o+n[2]|0,n[3]=a+n[3]|0,n[4]=i+n[4]|0,n[5]=s+n[5]|0,n[6]=f+n[6]|0,n[7]=l+n[7]|0}function ra(n,e,r,t,o,a){a.set(r);for(let s=0;;s+=64){let f=Math.min(64,Math.max(0,e-s)),l=0;for(;l+4<=f;l+=4){let u=s+l;o[l>>>2]=n[u]<<24|n[u+1]<<16|n[u+2]<<8|n[u+3]}for(let u=l>>>2;u<16;u++)o[u]=0;let d=0,h=24;for(;l<f;l++,h-=8)d|=n[s+l]<<h;e>=s&&f<64&&(o[l>>>2]=d|128<<h);let c=e-s<56;if(c&&(o[15]=e*8),bs(a,o),c)break}let i=new Uint8Array(t);for(let s=0;s<t;s+=4)ps(i,s,a[s>>>2]);return i}function oa(n,e,r,t){let o=!mr,a=o?ln:new Int32Array(16),i=o?na:new Int32Array(8);o&&(mr=!0);try{return ra(n,e,r,t,a,i)}finally{for(let s=0;s<16;s++)a[s]=0;for(let s=0;s<8;s++)i[s]=0;o&&(mr=!1)}}function sa(n,e){let r=n.outputLen;return pr(n,119,(t,o)=>oa(t,o,e,r))}var vr=class extends Ht{constructor(r,t){super(64,r,8,!1);O(this,"S");let o=new Int32Array(8);o.set(t),this.S=o}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)ln[o]=r.getInt32(t,!1);bs(this.S,ln)}roundClean(){for(let r=0;r<16;r++)ln[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<8;r++)this.S[r]=0}},Br=class extends vr{constructor(){super(32,wr)}};var us=(()=>{let n=new Uint32Array(160),e=BigInt,r=e(2),t=e(3),o=e(2**32);for(let a=2,i=0;i<160;a++){let s=2;for(;a%s;)s++;if(s<a)continue;let f=e(a)<<e(192),l=e(Math.ceil(Math.cbrt(a)*2**40))<<e(24),d;do d=l,l=(r*d+f/(d*d))/t;while(l<d);n[i++]=Number(d/o),n[i++]=Number(d%o)}return n})(),dn=new Uint32Array(16),un=new Uint32Array(16),ia=new Int32Array(16),Er=!1;function gs(n,e,r){let t=n[0]|0,o=n[1]|0,a=n[2]|0,i=n[3]|0,s=n[4]|0,f=n[5]|0,l=n[6]|0,d=n[7]|0,h=n[8]|0,c=n[9]|0,u=n[10]|0,B=n[11]|0,y=n[12]|0,m=n[13]|0,_=n[14]|0,L=n[15]|0;for(let re=0;re<80;re++){let $=re&15;if(re>=16){let te=e[$+1&15],P=r[$+1&15],Z=e[$+14&15],Y=r[$+14&15],he=te>>>1^P<<31^te>>>8^P<<24^te>>>7,le=te<<31^P>>>1^te<<24^P>>>8^te<<25^P>>>7,k=Z>>>19^Y<<13^Z<<3^Y>>>29^Z>>>6,b=Z<<13^Y>>>19^Z>>>29^Y<<3^Z<<26^Y>>>6,p=r[$+9&15]+r[$]+(le>>>0)+(b>>>0);e[$]=e[$+9&15]+e[$]+he+k+(p/2**32|0),r[$]=p}let ie=h>>>14^c<<18^h>>>18^c<<14^h<<23^c>>>9,v=h<<18^c>>>14^h<<14^c>>>18^h>>>9^c<<23,R=(L>>>0)+us[2*re+1]+r[$]+((m^c&(B^m))>>>0)+(v>>>0),w=_+us[2*re]+e[$]+(y^h&(u^y))+ie,A=t>>>28^o<<4^t<<30^o>>>2^t<<25^o>>>7,I=t<<4^o>>>28^t>>>2^o<<30^t>>>7^o<<25,j=t&a^s&(t^a),K=o&i^f&(o^i);_=y,L=m,y=u,m=B,u=h,B=c;let X=(d>>>0)+R;h=l+w+(X/2**32|0)|0,c=X|0,l=s,d=f,s=a,f=i,a=t,i=o;let Q=R+(I>>>0)+(K>>>0);t=w+A+j+(Q/2**32|0)|0,o=Q|0}let F=(n[1]>>>0)+(o>>>0);n[0]+=t+(F/2**32|0),n[1]=F,F=(n[3]>>>0)+(i>>>0),n[2]+=a+(F/2**32|0),n[3]=F,F=(n[5]>>>0)+(f>>>0),n[4]+=s+(F/2**32|0),n[5]=F,F=(n[7]>>>0)+(d>>>0),n[6]+=l+(F/2**32|0),n[7]=F,F=(n[9]>>>0)+(c>>>0),n[8]+=h+(F/2**32|0),n[9]=F,F=(n[11]>>>0)+(B>>>0),n[10]+=u+(F/2**32|0),n[11]=F,F=(n[13]>>>0)+(m>>>0),n[12]+=y+(F/2**32|0),n[13]=F,F=(n[15]>>>0)+(L>>>0),n[14]+=_+(F/2**32|0),n[15]=F}function hs(n,e,r){if(r+4<=e)return n[r]<<24|n[r+1]<<16|n[r+2]<<8|n[r+3];let t=0;for(let o=0;o<4&&r+o<=e;o++)t|=(r+o<e?n[r+o]:128)<<24-8*o;return t}function ca(n,e,r,t,o,a,i){o.set(r);let s=e<112?128:256;for(let l=0;l<s;l+=128){for(let d=0;d<16;d++)a[d]=hs(n,e,l+d*8),i[d]=hs(n,e,l+d*8+4);l+128===s&&(i[15]=e*8),gs(o,a,i)}let f=new Uint8Array(t);for(let l=0;l<t;l+=4)ps(f,l,o[l>>>2]);return f}function aa(n,e,r,t){let o=!Er,a=o?ia:new Int32Array(16),i=o?dn:new Uint32Array(16),s=o?un:new Uint32Array(16);o&&(Er=!0);try{return ca(n,e,r,t,a,i,s)}finally{Te(a,i,s),o&&(Er=!1)}}function fa(n,e){let r=n.outputLen;return pr(n,239,(t,o)=>aa(t,o,e,r))}var Ar=class extends Ht{constructor(r,t){super(128,r,16,!1);O(this,"S");this.S=new Int32Array(t)}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=8)dn[o]=r.getUint32(t),un[o]=r.getUint32(t+4);gs(this.S,dn,un)}roundClean(){Te(dn,un)}destroy(){this.destroyed=!0,Te(this.buffer,this.S)}},Or=class extends Ar{constructor(){super(64,xr)}};var ys=sa(br(()=>new Br,gr(1)),wr);var ws=fa(br(()=>new Or,gr(3)),xr);var la=n=>n[0]==="あいこくしん";function xs(n){for(let e=0;e<n.length;e++){let r=n.charCodeAt(e);if(r>=55296&&r<=56319){if(e+1>=n.length)return!1;let t=n.charCodeAt(++e);if(t<56320||t>57343)return!1}else if(r>=56320&&r<=57343)return!1}return!0}function ms(n){if(typeof n!="string")throw new TypeError("invalid mnemonic type: "+typeof n);if(!xs(n))throw new TypeError("expected well-formed Unicode string");return n.normalize("NFKD")}function Es(n){let e=ms(n),r=e.split(" ");if(![12,15,18,21,24].includes(r.length))throw new Error("Invalid mnemonic");return{nfkd:e,words:r}}function vs(n){if(Ve(n),![16,20,24,28,32].includes(n.length))throw new RangeError("invalid entropy length")}function Bs(n,e=128){if(ve(e),e%32!==0||e>256)throw new RangeError("Invalid entropy");return pa(cs(e/8),n)}var As=n=>{let e=8-n.length/4;return ys(n)[0]>>e<<e};function Os(n){if(!Array.isArray(n)||n.length!==2048||typeof n[0]!="string")throw new TypeError("Wordlist: expected array of 2048 strings");n.forEach(e=>{if(typeof e!="string")throw new TypeError("wordlist: non-string element: "+e);if(!xs(e))throw new TypeError("wordlist: expected well-formed Unicode string")})}function da(n,e){Os(e);let r=new Uint8Array(n.length+1);r.set(n),r[n.length]=As(n);let t=[],o=0,a=0;for(let i of r)o=o<<8|i,a+=8,a>=11&&(a-=11,t.push(e[o>>>a&2047]),o&=(1<<a)-1);return t}function ua(n,e){Os(e);let r=n.length/3*4,t=new Uint8Array(r+1),o=0,a=0,i=0;for(let f of n){let l=e.indexOf(f);if(l===-1)throw new Error("Unknown word: "+f);for(o=o<<11|l,a+=11;a>=8;)a-=8,t[i++]=o>>>a&255;o&=(1<<a)-1}a>0&&(t[i]=o<<8-a);let s=t.subarray(0,r);if(t[r]!==As(s))throw new Error("Invalid checksum");return Uint8Array.from(s)}function ha(n,e){let{words:r}=Es(n),t=ua(r,e);return vs(t),t}function pa(n,e){return vs(n),da(n,e).join(la(e)?"　":" ")}function ks(n,e){try{ha(n,e)}catch{return!1}return!0}var ba=n=>{if(typeof n!="string")throw new TypeError("invalid passphrase type: "+typeof n);return ms("mnemonic"+n)};function _s(n,e=""){return fs(ws,Es(n).nfkd,ba(e),{c:2048,dkLen:64})}var kr=Object.freeze(`abandon
+(()=>{var Oc=Object.defineProperty;var Cc=(n,e,r)=>e in n?Oc(n,e,{enumerable:!0,configurable:!0,writable:!0,value:r}):n[e]=r;var T=(n,e,r)=>Cc(n,typeof e!="symbol"?e+"":e,r);function pa(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}var kt=n=>n?`"${n}" `:"",kr=(n,e)=>Object.prototype.hasOwnProperty.call(n,e);function Ee(n,e=""){if(typeof n!="number")throw new TypeError(kt(e)+"expected number, got "+typeof n);if(!Number.isSafeInteger(n)||n<0)throw new RangeError(kt(e)+"expected integer >= 0, got "+n);return n}function vt(n,e="outputLen"){if(Ee(n,e),n>=2**29)throw new RangeError(kt(e)+"expected fewer than 2^29 bytes");return n}function ma(n,e=""){if(typeof n!="boolean")throw new TypeError(kt(e)+"expected boolean, got type="+typeof n);return n}function Ye(n,e,r=""){if(pa(n)&&(e===void 0||n.length===e))return n;e!==void 0&&Ee(e,"length");let t=pa(n),o=e!==void 0?` of length ${e}`:"",c=t?`length=${n.length}`:`type=${typeof n}`,i=kt(r)+"expected Uint8Array"+o+", got "+c;throw t?new RangeError(i):new TypeError(i)}function fn(n){if(typeof n!="function"||typeof n.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(Object.prototype.hasOwnProperty.call(n,"tupleMode")&&n.tupleMode)throw new TypeError("expected a byte-stream hash");if(Ee(n.outputLen),Ee(n.blockLen),n.outputLen<1||n.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}var Ic=(n,e)=>{if(n===null||typeof n!="object"||Array.isArray(n)||Object.prototype.toString.call(n)!=="[object Object]")throw new TypeError(kt(e==="object"?"":e)+"expected object, got type="+typeof n)},ga=(n,e)=>{if(Ic(n,e),ArrayBuffer.isView(n))throw new TypeError(`"${e}" expected object, got ArrayBuffer view`);if(kr(n,"__proto__"))throw new TypeError(`"${e}.__proto__" is not allowed`)};function st(n,e=!0){if(e!==!0&&e!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof e);if(n.destroyed)throw new Error("hash was destroyed");if(e&&n.finished)throw new Error("digest() was already called")}function hn(n,e){Ye(n,void 0,"output");let r=e.outputLen;if(!(n.length>=r))throw new RangeError('"output" expected length >= '+r)}function Ie(...n){for(let e=0;e<n.length;e++)n[e].fill(0)}function zt(n){return new DataView(n.buffer,n.byteOffset,n.byteLength)}function Nc(n){if(typeof n!="string")throw new TypeError("string expected");let e=new TextEncoder().encode(n);try{return new Uint8Array(e)}finally{Ie(e)}}function vr(n,e=""){return typeof n=="string"?Nc(n):Ye(n,void 0,e)}function ba(n,e,r="opts",t=[]){ga(n,"defaults"),e!==void 0&&ga(e,r);let o=Object.assign(Object.create(null),n,e);if(e===void 0)return o;let c=Object.getPrototypeOf(e);if((c===Object.prototype||c===null)&&Object.getOwnPropertyNames(e).length===Object.keys(e).length)return o;for(let i of t.concat(Object.keys(n)))if(kr(e,i))Object.prototype.propertyIsEnumerable.call(e,i)||(o[i]=e[i]);else if(i in e){for(let a=c;a!==null;a=Object.getPrototypeOf(a))if(kr(a,i)){if(a===Object.prototype)break;throw new TypeError(`"${i}" option must be an own property`)}}return o}function ya(n,e){try{return vt(n.outputLen),n.update(e).digest()}catch(r){throw n.destroy(),r}}function wa(n){let e;try{return e=new Uint8Array(vt(n.outputLen)),n.digestInto(e),e}catch(r){throw e&&Ie(e),n.destroy(),r}}function Er(n,e,r,t=!1){let o=Uint8Array.prototype,c=Object.getPrototypeOf,i=ArrayBuffer.isView,a=Object.prototype.hasOwnProperty,l=Object.getOwnPropertyDescriptor(c(o),Symbol.toStringTag).get;return Object.freeze(Object.assign((u,h)=>t&&h!==void 0||!i(u)||c(u)!==o||l.call(u)!=="Uint8Array"||a.call(u,"length")||a.call(u,"buffer")||a.call(u,"byteOffset")||a.call(u,"byteLength")||u.length>e?n(u,h):r(u,u.length),n))}function Lc(n,e,r){let t=e(void 0);return n.outputLen=t.outputLen,n.blockLen=t.blockLen,n.canXOF=t.canXOF,n.create=o=>e(o),r&&Object.assign(n,r),Object.freeze(n)}function Br(n,e){return Lc((t,o)=>{let c=n(o);try{return c.update(t).digest()}catch(i){throw c.destroy(),i}},n,e)}function xa(n=32){Ee(n,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(n>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${n}`);return e.getRandomValues(new Uint8Array(n))}var Tr=n=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,n])});var pn=class{constructor(e,r){T(this,"oHash");T(this,"iHash");T(this,"blockLen");T(this,"outputLen");T(this,"canXOF",!1);T(this,"finished",!1);T(this,"destroyed",!1);if(fn(e),Ye(r,void 0,"key"),this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("expected Hash instance");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let t=this.blockLen,o=new Uint8Array(t),c,i;try{if(r.length>t){let a=e.create();try{c=new Uint8Array(vt(a.outputLen)),a.update(r).digestInto(c)}finally{a.destroy()}}o.set(c??r);for(let a=0;a<o.length;a++)o[a]^=54;this.iHash.update(o),this.oHash=i=e.create();for(let a=0;a<o.length;a++)o[a]^=106;i.update(o)}catch(a){throw this.iHash.destroy(),i?.destroy(),a}finally{Ie(o),c&&Ie(c)}}update(e){return st(this),this.iHash.update(e),this}digestInto(e){st(this),hn(e,this),this.finished=!0;let r=e.subarray(0,this.outputLen);this.iHash.digestInto(r),this.oHash.update(r),this.oHash.digestInto(r),this.destroy()}digest(){return st(this),wa(this)}_cloneInto(e){let r=e;e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:t,iHash:o,finished:c,destroyed:i,blockLen:a,outputLen:l,canXOF:d}=this;return e=e,e.finished=c,e.destroyed=i,e.blockLen=a,e.outputLen=l,e.canXOF=d,e.oHash=t._cloneInto(r?.oHash),e.iHash=o._cloneInto(r?.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},ka=(()=>{let n=((e,r,t)=>ya(new pn(e,r),t));return n.create=(e,r)=>new pn(e,r),n})();function Hc(n,e,r,t){fn(n);let o=ba({dkLen:32,asyncTick:10},t,"opts",["c"]),{c,dkLen:i,asyncTick:a}=o;if(Ee(c,"c"),Ee(i,"dkLen"),Ee(a,"asyncTick"),c<1)throw new Error('"c" (iterations) must be >= 1');if(i<1)throw new RangeError('"dkLen" must be >= 1');if(i>(2**32-1)*n.outputLen)throw new RangeError("derived key too long");vt(i,"dkLen");let l=vr(e,"password");try{let d=vr(r,"salt");try{let u=new Uint8Array(i),{iHash:h,oHash:s,outputLen:f}=ka.create(n,l),E=new Uint8Array(f),b=Mc(h,s,d,E);return{c,dkLen:i,asyncTick:a,DK:u,outputLen:f,eng:b}}finally{typeof r=="string"&&Ie(d)}}finally{typeof e=="string"&&Ie(l)}}function Mc(n,e,r,t){let o=new Uint8Array(4),c=zt(o),i=n._cloneInto().update(r),a=e._cloneInto(),l=n._cloneInto,d=e._cloneInto;return{u1:(u,h)=>{c.setInt32(0,u,!1),i._cloneInto(a).update(o).digestInto(t),e._cloneInto(a).update(t).digestInto(t),h.set(t.subarray(0,h.length))},rounds:(u,h)=>{for(let s=1;s<u;s++){l.call(n,a).update(t).digestInto(t),d.call(e,a).update(t).digestInto(t);for(let f=0;f<h.length;f++)h[f]^=t[f]}},output:u=>(n.destroy(),e.destroy(),i.destroy(),a.destroy(),Ie(t),u)}}function va(n,e,r,t){let{c:o,dkLen:c,DK:i,outputLen:a,eng:l}=Hc(n,e,r,t);for(let d=1,u=0;u<c;d++,u+=a){let h=i.subarray(u,u+a);l.u1(d,h),l.rounds(o,h)}return l.output(i)}var Rc=n=>n/2**32|0,Sc=n=>n>>>0;function Ea(n,e,r,t){let o=Rc(r),c=Sc(r);n.setUint32(e,t?c:o,t),n.setUint32(e+4,t?o:c,t)}var Ut=class{constructor(e,r,t,o){T(this,"blockLen");T(this,"outputLen");T(this,"canXOF",!1);T(this,"padOffset");T(this,"isLE");T(this,"buffer");T(this,"view");T(this,"finished",!1);T(this,"length",0);T(this,"pos",0);T(this,"destroyed",!1);Ee(e,"blockLen"),Ee(r,"outputLen"),Ee(t,"padOffset"),ma(o,"isLE"),this.blockLen=e,this.outputLen=r,this.padOffset=t,this.isLE=o,this.buffer=new Uint8Array(e),this.view=zt(this.buffer)}update(e){st(this),Ye(e);let{view:r,buffer:t,blockLen:o}=this,c=e.length,i=!1;for(let a=0;a<c;){let l=Math.min(o-this.pos,c-a);if(l===o){if(c-a<2*o&&e.byteLength-a>=o){t.set(c===o?e:e.subarray(a,a+o)),this.process(r,0),t.fill(0),a+=o,i=!0;continue}let d=zt(e);for(;o<=c-a;a+=o)this.process(d,a);i=!0;continue}t.set(a===0&&l===c?e:e.subarray(a,a+l),this.pos),this.pos+=l,a+=l,this.pos===o&&(this.process(r,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){st(this),hn(e,this),this.finished=!0;let{buffer:r,view:t,blockLen:o,isLE:c}=this,{pos:i}=this;r[i++]=128,r.fill(0,i),this.padOffset>o-i&&(this.process(t,0),r.fill(0)),Ea(t,o-8,this.length*8,c),this.process(t,0),this.roundClean();let a=this.outputLen,l=a/4,d=this.get();if(a%4||l>d.length)throw new Error("invalid outputLen");for(let u=0,h=0;u<l;u++,h+=4){let s=d[u];c?(e[h]=s,e[h+1]=s>>>8,e[h+2]=s>>>16,e[h+3]=s>>>24):(e[h]=s>>>24,e[h+1]=s>>>16,e[h+2]=s>>>8,e[h+3]=s)}}digest(){let{buffer:e,outputLen:r}=this;this.digestInto(e);let t=e.slice(0,r);return this.destroy(),t}_cloneIntoMeta(e){let{buffer:r,length:t,finished:o,destroyed:c,pos:i}=this;return e.destroyed=c,e.finished=o,e.length=t,e.pos=i,i&&e.buffer.set(r),e}clone(){return this._cloneInto()}};function Ar(n,e,r){let t=0;for(let o=2,c=0;c<n.length;o++){let i=2;for(;o%i;)i++;if(i===o){let a=e(o)%1*4294967296|0;n[c++]=a,t=(t<<5)-t+a|0}}if(t!==r)throw new Error("invalid SHA2 constants");return n}var Or=Ar(new Uint32Array(8),Math.sqrt,-1516613119);var Cr=Uint32Array.from([1779033703,4089235720,3144134277,2227873595,1013904242,4271175723,2773480762,1595750129,1359893119,2917565137,2600822924,725511199,528734635,4215389547,1541459225,327033209]);var Ba=Ar(new Int32Array(64),Math.cbrt,-366505483),gn=new Int32Array(new ArrayBuffer(64)),Ir=!1;function Oa(n,e,r){n[e]=r>>>24,n[e+1]=r>>>16,n[e+2]=r>>>8,n[e+3]=r}var _c=new Int32Array(8);function Ca(n,e){let r=n[0],t=n[1],o=n[2],c=n[3],i=n[4],a=n[5],l=n[6],d=n[7],u=0,h=0;for(let s=0;s<64;s+=2){let f=s&15,E=e[f];if(s>=16){let O=e[f+1&15],L=e[f+14&15];E=(E+((O>>>7|O<<25)^(O>>>18|O<<14)^O>>>3)|0)+(e[f+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[f]=E}u=((d+Ba[s]|0)+E|0)+(l^i&(a^l))|0,u=u+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,d=l,l=a,a=i,i=c+u|0,c=o,o=t,t=r,r=u+h|0;let b=s+1&15,x=e[b];if(s>=16){let O=e[b+1&15],L=e[b+14&15];x=(x+((O>>>7|O<<25)^(O>>>18|O<<14)^O>>>3)|0)+(e[b+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[b]=x}u=((d+Ba[s+1]|0)+x|0)+(l^i&(a^l))|0,u=u+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,d=l,l=a,a=i,i=c+u|0,c=o,o=t,t=r,r=u+h|0}n[0]=r+n[0]|0,n[1]=t+n[1]|0,n[2]=o+n[2]|0,n[3]=c+n[3]|0,n[4]=i+n[4]|0,n[5]=a+n[5]|0,n[6]=l+n[6]|0,n[7]=d+n[7]|0}function jc(n,e,r,t,o,c){c.set(r);for(let a=0;;a+=64){let l=Math.min(64,Math.max(0,e-a)),d=0;for(;d+4<=l;d+=4){let f=a+d;o[d>>>2]=n[f]<<24|n[f+1]<<16|n[f+2]<<8|n[f+3]}for(let f=d>>>2;f<16;f++)o[f]=0;let u=0,h=24;for(;d<l;d++,h-=8)u|=n[a+d]<<h;e>=a&&l<64&&(o[d>>>2]=u|128<<h);let s=e-a<56;if(s&&(o[15]=e*8),Ca(c,o),s)break}let i=new Uint8Array(t);for(let a=0;a<t;a+=4)Oa(i,a,c[a>>>2]);return i}function Dc(n,e,r,t){let o=!Ir,c=o?gn:new Int32Array(16),i=o?_c:new Int32Array(8);o&&(Ir=!0);try{return jc(n,e,r,t,c,i)}finally{for(let a=0;a<16;a++)c[a]=0;for(let a=0;a<8;a++)i[a]=0;o&&(Ir=!1)}}function zc(n,e){let r=n.outputLen;return Er(n,119,(t,o)=>Dc(t,o,e,r))}var Lr=class extends Ut{constructor(r,t){super(64,r,8,!1);T(this,"S");let o=new Int32Array(8);o.set(t),this.S=o}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)gn[o]=r.getInt32(t,!1);Ca(this.S,gn)}roundClean(){for(let r=0;r<16;r++)gn[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<8;r++)this.S[r]=0}},Hr=class extends Lr{constructor(){super(32,Or)}};var Ta=(()=>{let n=new Uint32Array(160),e=BigInt,r=e(2),t=e(3),o=e(2**32);for(let c=2,i=0;i<160;c++){let a=2;for(;c%a;)a++;if(a<c)continue;let l=e(c)<<e(192),d=e(Math.ceil(Math.cbrt(c)*2**40))<<e(24),u;do u=d,d=(r*u+l/(u*u))/t;while(d<u);n[i++]=Number(u/o),n[i++]=Number(u%o)}return n})(),mn=new Uint32Array(16),bn=new Uint32Array(16),Uc=new Int32Array(16),Nr=!1;function Ia(n,e,r){let t=n[0]|0,o=n[1]|0,c=n[2]|0,i=n[3]|0,a=n[4]|0,l=n[5]|0,d=n[6]|0,u=n[7]|0,h=n[8]|0,s=n[9]|0,f=n[10]|0,E=n[11]|0,b=n[12]|0,x=n[13]|0,O=n[14]|0,L=n[15]|0;for(let re=0;re<80;re++){let V=re&15;if(re>=16){let te=e[V+1&15],P=r[V+1&15],$=e[V+14&15],Z=r[V+14&15],pe=te>>>1^P<<31^te>>>8^P<<24^te>>>7,ue=te<<31^P>>>1^te<<24^P>>>8^te<<25^P>>>7,A=$>>>19^Z<<13^$<<3^Z>>>29^$>>>6,g=$<<13^Z>>>19^$>>>29^Z<<3^$<<26^Z>>>6,p=r[V+9&15]+r[V]+(ue>>>0)+(g>>>0);e[V]=e[V+9&15]+e[V]+pe+A+(p/2**32|0),r[V]=p}let ie=h>>>14^s<<18^h>>>18^s<<14^h<<23^s>>>9,v=h<<18^s>>>14^h<<14^s>>>18^h>>>9^s<<23,N=(L>>>0)+Ta[2*re+1]+r[V]+((x^s&(E^x))>>>0)+(v>>>0),y=O+Ta[2*re]+e[V]+(b^h&(f^b))+ie,B=t>>>28^o<<4^t<<30^o>>>2^t<<25^o>>>7,I=t<<4^o>>>28^t>>>2^o<<30^t>>>7^o<<25,j=t&c^a&(t^c),q=o&i^l&(o^i);O=b,L=x,b=f,x=E,f=h,E=s;let G=(u>>>0)+N;h=d+y+(G/2**32|0)|0,s=G|0,d=a,u=l,a=c,l=i,c=t,i=o;let Q=N+(I>>>0)+(q>>>0);t=y+B+j+(Q/2**32|0)|0,o=Q|0}let z=(n[1]>>>0)+(o>>>0);n[0]+=t+(z/2**32|0),n[1]=z,z=(n[3]>>>0)+(i>>>0),n[2]+=c+(z/2**32|0),n[3]=z,z=(n[5]>>>0)+(l>>>0),n[4]+=a+(z/2**32|0),n[5]=z,z=(n[7]>>>0)+(u>>>0),n[6]+=d+(z/2**32|0),n[7]=z,z=(n[9]>>>0)+(s>>>0),n[8]+=h+(z/2**32|0),n[9]=z,z=(n[11]>>>0)+(E>>>0),n[10]+=f+(z/2**32|0),n[11]=z,z=(n[13]>>>0)+(x>>>0),n[12]+=b+(z/2**32|0),n[13]=z,z=(n[15]>>>0)+(L>>>0),n[14]+=O+(z/2**32|0),n[15]=z}function Aa(n,e,r){if(r+4<=e)return n[r]<<24|n[r+1]<<16|n[r+2]<<8|n[r+3];let t=0;for(let o=0;o<4&&r+o<=e;o++)t|=(r+o<e?n[r+o]:128)<<24-8*o;return t}function Pc(n,e,r,t,o,c,i){o.set(r);let a=e<112?128:256;for(let d=0;d<a;d+=128){for(let u=0;u<16;u++)c[u]=Aa(n,e,d+u*8),i[u]=Aa(n,e,d+u*8+4);d+128===a&&(i[15]=e*8),Ia(o,c,i)}let l=new Uint8Array(t);for(let d=0;d<t;d+=4)Oa(l,d,o[d>>>2]);return l}function Fc(n,e,r,t){let o=!Nr,c=o?Uc:new Int32Array(16),i=o?mn:new Uint32Array(16),a=o?bn:new Uint32Array(16);o&&(Nr=!0);try{return Pc(n,e,r,t,c,i,a)}finally{Ie(c,i,a),o&&(Nr=!1)}}function qc(n,e){let r=n.outputLen;return Er(n,239,(t,o)=>Fc(t,o,e,r))}var Mr=class extends Ut{constructor(r,t){super(128,r,16,!1);T(this,"S");this.S=new Int32Array(t)}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=8)mn[o]=r.getUint32(t),bn[o]=r.getUint32(t+4);Ia(this.S,mn,bn)}roundClean(){Ie(mn,bn)}destroy(){this.destroyed=!0,Ie(this.buffer,this.S)}},Rr=class extends Mr{constructor(){super(64,Cr)}};var Na=zc(Br(()=>new Hr,Tr(1)),Or);var La=qc(Br(()=>new Rr,Tr(3)),Cr);var Kc=n=>n[0]==="あいこくしん";function Ha(n){for(let e=0;e<n.length;e++){let r=n.charCodeAt(e);if(r>=55296&&r<=56319){if(e+1>=n.length)return!1;let t=n.charCodeAt(++e);if(t<56320||t>57343)return!1}else if(r>=56320&&r<=57343)return!1}return!0}function Ma(n){if(typeof n!="string")throw new TypeError("invalid mnemonic type: "+typeof n);if(!Ha(n))throw new TypeError("expected well-formed Unicode string");return n.normalize("NFKD")}function Ra(n){let e=Ma(n),r=e.split(" ");if(![12,15,18,21,24].includes(r.length))throw new Error("Invalid mnemonic");return{nfkd:e,words:r}}function Sa(n){if(Ye(n),![16,20,24,28,32].includes(n.length))throw new RangeError("invalid entropy length")}function _a(n,e=128){if(Ee(e),e%32!==0||e>256)throw new RangeError("Invalid entropy");return Zc(xa(e/8),n)}var ja=n=>{let e=8-n.length/4;return Na(n)[0]>>e<<e};function Da(n){if(!Array.isArray(n)||n.length!==2048||typeof n[0]!="string")throw new TypeError("Wordlist: expected array of 2048 strings");n.forEach(e=>{if(typeof e!="string")throw new TypeError("wordlist: non-string element: "+e);if(!Ha(e))throw new TypeError("wordlist: expected well-formed Unicode string")})}function Vc(n,e){Da(e);let r=new Uint8Array(n.length+1);r.set(n),r[n.length]=ja(n);let t=[],o=0,c=0;for(let i of r)o=o<<8|i,c+=8,c>=11&&(c-=11,t.push(e[o>>>c&2047]),o&=(1<<c)-1);return t}function Yc(n,e){Da(e);let r=n.length/3*4,t=new Uint8Array(r+1),o=0,c=0,i=0;for(let l of n){let d=e.indexOf(l);if(d===-1)throw new Error("Unknown word: "+l);for(o=o<<11|d,c+=11;c>=8;)c-=8,t[i++]=o>>>c&255;o&=(1<<c)-1}c>0&&(t[i]=o<<8-c);let a=t.subarray(0,r);if(t[r]!==ja(a))throw new Error("Invalid checksum");return Uint8Array.from(a)}function $c(n,e){let{words:r}=Ra(n),t=Yc(r,e);return Sa(t),t}function Zc(n,e){return Sa(n),Vc(n,e).join(Kc(e)?"　":" ")}function za(n,e){try{$c(n,e)}catch{return!1}return!0}var Gc=n=>{if(typeof n!="string")throw new TypeError("invalid passphrase type: "+typeof n);return Ma("mnemonic"+n)};function Ua(n,e=""){return va(La,Ra(n).nfkd,Gc(e),{c:2048,dkLen:64})}var Sr=Object.freeze(`abandon
 ability
 able
 about
@@ -2046,9 +2046,2494 @@ zebra
 zero
 zone
 zoo`.split(`
-`));var ga=n=>n/2**32|0,ya=n=>n>>>0;function Ts(n,e,r,t){let o=ga(r),a=ya(r);n.setUint32(e,t?a:o,t),n.setUint32(e+4,t?o:a,t)}function hn(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}var jt=n=>n?`"${n}" `:"";function Be(n,e=""){if(typeof n!="number")throw new TypeError(jt(e)+"expected number, got "+typeof n);if(!Number.isSafeInteger(n)||n<0)throw new RangeError(jt(e)+"expected integer >= 0, got "+n);return n}function pn(n,e="outputLen"){if(Be(n,e),n>=2**29)throw new RangeError(jt(e)+"expected fewer than 2^29 bytes");return n}function Rs(n,e=""){if(typeof n!="boolean")throw new TypeError(jt(e)+"expected boolean, got type="+typeof n);return n}function xe(n,e,r=""){if(hn(n)&&(e===void 0||n.length===e))return n;e!==void 0&&Be(e,"length");let t=hn(n),o=e!==void 0?` of length ${e}`:"",a=t?`length=${n.length}`:`type=${typeof n}`,i=jt(r)+"expected Uint8Array"+o+", got "+a;throw t?new RangeError(i):new TypeError(i)}function bn(n){if(typeof n!="function"||typeof n.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(Object.prototype.hasOwnProperty.call(n,"tupleMode")&&n.tupleMode)throw new TypeError("expected a byte-stream hash");if(Be(n.outputLen),Be(n.blockLen),n.outputLen<1||n.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}function it(n,e=!0){if(e!==!0&&e!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof e);if(n.destroyed)throw new Error("hash was destroyed");if(e&&n.finished)throw new Error("digest() was already called")}function gn(n,e){xe(n,void 0,"output");let r=e.outputLen;if(!(n.length>=r))throw new RangeError('"output" expected length >= '+r)}function $e(...n){for(let e=0;e<n.length;e++)n[e].fill(0)}function ct(n){return new DataView(n.buffer,n.byteOffset,n.byteLength)}var Ss=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",wa=Array.from({length:256},(n,e)=>e.toString(16).padStart(2,"0"));function yn(n){if(xe(n),Ss)return n.toHex();let e=[],r="";for(let t of n)e.push(wa[t]),e.length===4096&&(r+=e.join(""),e.length=0);return r+e.join("")}function Is(n){return n>=48&&n<=57?n-48:n>=65&&n<=70?n-55:n>=97&&n<=102?n-87:void 0}function _r(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);if(Ss)try{return Uint8Array.fromHex(n)}catch(o){throw o instanceof SyntaxError?new RangeError(o.message):o}let e=n.length,r=e/2;if(e%2)throw new RangeError("hex string expected, got unpadded hex of length "+e);let t=new Uint8Array(r);for(let o=0,a=0;o<r;o++,a+=2){let i=Is(n.charCodeAt(a)),s=Is(n.charCodeAt(a+1));if(i===void 0||s===void 0){let f=n[a]+n[a+1];throw new RangeError('hex string expected, got non-hex character "'+f+'" at index '+a)}t[o]=i*16+s}return t}function at(...n){let e=0;for(let t=0;t<n.length;t++){let o=n[t];xe(o),e+=o.length}let r=new Uint8Array(e);for(let t=0,o=0;t<n.length;t++){let a=n[t];r.set(a,o),o+=a.length}return r}function Ls(n,e){try{return pn(n.outputLen),n.update(e).digest()}catch(r){throw n.destroy(),r}}function Ns(n){let e;try{return e=new Uint8Array(pn(n.outputLen)),n.digestInto(e),e}catch(r){throw e&&$e(e),n.destroy(),r}}function Mt(n,e,r,t=!1){let o=Uint8Array.prototype,a=Object.getPrototypeOf,i=ArrayBuffer.isView,s=Object.prototype.hasOwnProperty,f=Object.getOwnPropertyDescriptor(a(o),Symbol.toStringTag).get;return Object.freeze(Object.assign((d,h)=>t&&h!==void 0||!i(d)||a(d)!==o||f.call(d)!=="Uint8Array"||s.call(d,"length")||s.call(d,"buffer")||s.call(d,"byteOffset")||s.call(d,"byteLength")||d.length>e?n(d,h):r(d,d.length),n))}function xa(n,e,r){let t=e(void 0);return n.outputLen=t.outputLen,n.blockLen=t.blockLen,n.canXOF=t.canXOF,n.create=o=>e(o),r&&Object.assign(n,r),Object.freeze(n)}function Ft(n,e){return xa((t,o)=>{let a=n(o);try{return a.update(t).digest()}catch(i){throw a.destroy(),i}},n,e)}function Cs(n=32){Be(n,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(n>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${n}`);return e.getRandomValues(new Uint8Array(n))}var Tr=n=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,n])});var ft=class{constructor(e,r,t,o){O(this,"blockLen");O(this,"outputLen");O(this,"canXOF",!1);O(this,"padOffset");O(this,"isLE");O(this,"buffer");O(this,"view");O(this,"finished",!1);O(this,"length",0);O(this,"pos",0);O(this,"destroyed",!1);Be(e,"blockLen"),Be(r,"outputLen"),Be(t,"padOffset"),Rs(o,"isLE"),this.blockLen=e,this.outputLen=r,this.padOffset=t,this.isLE=o,this.buffer=new Uint8Array(e),this.view=ct(this.buffer)}update(e){it(this),xe(e);let{view:r,buffer:t,blockLen:o}=this,a=e.length,i=!1;for(let s=0;s<a;){let f=Math.min(o-this.pos,a-s);if(f===o){if(a-s<2*o&&e.byteLength-s>=o){t.set(a===o?e:e.subarray(s,s+o)),this.process(r,0),t.fill(0),s+=o,i=!0;continue}let l=ct(e);for(;o<=a-s;s+=o)this.process(l,s);i=!0;continue}t.set(s===0&&f===a?e:e.subarray(s,s+f),this.pos),this.pos+=f,s+=f,this.pos===o&&(this.process(r,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){it(this),gn(e,this),this.finished=!0;let{buffer:r,view:t,blockLen:o,isLE:a}=this,{pos:i}=this;r[i++]=128,r.fill(0,i),this.padOffset>o-i&&(this.process(t,0),r.fill(0)),Ts(t,o-8,this.length*8,a),this.process(t,0),this.roundClean();let s=this.outputLen,f=s/4,l=this.get();if(s%4||f>l.length)throw new Error("invalid outputLen");for(let d=0,h=0;d<f;d++,h+=4){let c=l[d];a?(e[h]=c,e[h+1]=c>>>8,e[h+2]=c>>>16,e[h+3]=c>>>24):(e[h]=c>>>24,e[h+1]=c>>>16,e[h+2]=c>>>8,e[h+3]=c)}}digest(){let{buffer:e,outputLen:r}=this;this.digestInto(e);let t=e.slice(0,r);return this.destroy(),t}_cloneIntoMeta(e){let{buffer:r,length:t,finished:o,destroyed:a,pos:i}=this;return e.destroyed=a,e.finished=o,e.length=t,e.pos=i,i&&e.buffer.set(r),e}clone(){return this._cloneInto()}};function Ir(n,e,r){let t=0;for(let o=2,a=0;a<n.length;o++){let i=2;for(;o%i;)i++;if(i===o){let s=e(o)%1*4294967296|0;n[a++]=s,t=(t<<5)-t+s|0}}if(t!==r)throw new Error("invalid SHA2 constants");return n}var Rr=Ir(new Uint32Array(8),Math.sqrt,-1516613119);var Sr=Uint32Array.from([1779033703,4089235720,3144134277,2227873595,1013904242,4271175723,2773480762,1595750129,1359893119,2917565137,2600822924,725511199,528734635,4215389547,1541459225,327033209]);var Us=Ir(new Int32Array(64),Math.cbrt,-366505483),wn=new Int32Array(new ArrayBuffer(64)),Lr=!1;function Ms(n,e,r){n[e]=r>>>24,n[e+1]=r>>>16,n[e+2]=r>>>8,n[e+3]=r}var ma=new Int32Array(8);function Fs(n,e){let r=n[0],t=n[1],o=n[2],a=n[3],i=n[4],s=n[5],f=n[6],l=n[7],d=0,h=0;for(let c=0;c<64;c+=2){let u=c&15,B=e[u];if(c>=16){let _=e[u+1&15],L=e[u+14&15];B=(B+((_>>>7|_<<25)^(_>>>18|_<<14)^_>>>3)|0)+(e[u+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[u]=B}d=((l+Us[c]|0)+B|0)+(f^i&(s^f))|0,d=d+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,l=f,f=s,s=i,i=a+d|0,a=o,o=t,t=r,r=d+h|0;let y=c+1&15,m=e[y];if(c>=16){let _=e[y+1&15],L=e[y+14&15];m=(m+((_>>>7|_<<25)^(_>>>18|_<<14)^_>>>3)|0)+(e[y+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[y]=m}d=((l+Us[c+1]|0)+m|0)+(f^i&(s^f))|0,d=d+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,l=f,f=s,s=i,i=a+d|0,a=o,o=t,t=r,r=d+h|0}n[0]=r+n[0]|0,n[1]=t+n[1]|0,n[2]=o+n[2]|0,n[3]=a+n[3]|0,n[4]=i+n[4]|0,n[5]=s+n[5]|0,n[6]=f+n[6]|0,n[7]=l+n[7]|0}function Ea(n,e,r,t,o,a){a.set(r);for(let s=0;;s+=64){let f=Math.min(64,Math.max(0,e-s)),l=0;for(;l+4<=f;l+=4){let u=s+l;o[l>>>2]=n[u]<<24|n[u+1]<<16|n[u+2]<<8|n[u+3]}for(let u=l>>>2;u<16;u++)o[u]=0;let d=0,h=24;for(;l<f;l++,h-=8)d|=n[s+l]<<h;e>=s&&f<64&&(o[l>>>2]=d|128<<h);let c=e-s<56;if(c&&(o[15]=e*8),Fs(a,o),c)break}let i=new Uint8Array(t);for(let s=0;s<t;s+=4)Ms(i,s,a[s>>>2]);return i}function va(n,e,r,t){let o=!Lr,a=o?wn:new Int32Array(16),i=o?ma:new Int32Array(8);o&&(Lr=!0);try{return Ea(n,e,r,t,a,i)}finally{for(let s=0;s<16;s++)a[s]=0;for(let s=0;s<8;s++)i[s]=0;o&&(Lr=!1)}}function Ba(n,e){let r=n.outputLen;return Mt(n,119,(t,o)=>va(t,o,e,r))}var Cr=class extends ft{constructor(r,t){super(64,r,8,!1);O(this,"S");let o=new Int32Array(8);o.set(t),this.S=o}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)wn[o]=r.getInt32(t,!1);Fs(this.S,wn)}roundClean(){for(let r=0;r<16;r++)wn[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<8;r++)this.S[r]=0}},Ur=class extends Cr{constructor(){super(32,Rr)}};var Hs=(()=>{let n=new Uint32Array(160),e=BigInt,r=e(2),t=e(3),o=e(2**32);for(let a=2,i=0;i<160;a++){let s=2;for(;a%s;)s++;if(s<a)continue;let f=e(a)<<e(192),l=e(Math.ceil(Math.cbrt(a)*2**40))<<e(24),d;do d=l,l=(r*d+f/(d*d))/t;while(l<d);n[i++]=Number(d/o),n[i++]=Number(d%o)}return n})(),xn=new Uint32Array(16),mn=new Uint32Array(16),Aa=new Int32Array(16),Nr=!1;function Ds(n,e,r){let t=n[0]|0,o=n[1]|0,a=n[2]|0,i=n[3]|0,s=n[4]|0,f=n[5]|0,l=n[6]|0,d=n[7]|0,h=n[8]|0,c=n[9]|0,u=n[10]|0,B=n[11]|0,y=n[12]|0,m=n[13]|0,_=n[14]|0,L=n[15]|0;for(let re=0;re<80;re++){let $=re&15;if(re>=16){let te=e[$+1&15],P=r[$+1&15],Z=e[$+14&15],Y=r[$+14&15],he=te>>>1^P<<31^te>>>8^P<<24^te>>>7,le=te<<31^P>>>1^te<<24^P>>>8^te<<25^P>>>7,k=Z>>>19^Y<<13^Z<<3^Y>>>29^Z>>>6,b=Z<<13^Y>>>19^Z>>>29^Y<<3^Z<<26^Y>>>6,p=r[$+9&15]+r[$]+(le>>>0)+(b>>>0);e[$]=e[$+9&15]+e[$]+he+k+(p/2**32|0),r[$]=p}let ie=h>>>14^c<<18^h>>>18^c<<14^h<<23^c>>>9,v=h<<18^c>>>14^h<<14^c>>>18^h>>>9^c<<23,R=(L>>>0)+Hs[2*re+1]+r[$]+((m^c&(B^m))>>>0)+(v>>>0),w=_+Hs[2*re]+e[$]+(y^h&(u^y))+ie,A=t>>>28^o<<4^t<<30^o>>>2^t<<25^o>>>7,I=t<<4^o>>>28^t>>>2^o<<30^t>>>7^o<<25,j=t&a^s&(t^a),K=o&i^f&(o^i);_=y,L=m,y=u,m=B,u=h,B=c;let X=(d>>>0)+R;h=l+w+(X/2**32|0)|0,c=X|0,l=s,d=f,s=a,f=i,a=t,i=o;let Q=R+(I>>>0)+(K>>>0);t=w+A+j+(Q/2**32|0)|0,o=Q|0}let F=(n[1]>>>0)+(o>>>0);n[0]+=t+(F/2**32|0),n[1]=F,F=(n[3]>>>0)+(i>>>0),n[2]+=a+(F/2**32|0),n[3]=F,F=(n[5]>>>0)+(f>>>0),n[4]+=s+(F/2**32|0),n[5]=F,F=(n[7]>>>0)+(d>>>0),n[6]+=l+(F/2**32|0),n[7]=F,F=(n[9]>>>0)+(c>>>0),n[8]+=h+(F/2**32|0),n[9]=F,F=(n[11]>>>0)+(B>>>0),n[10]+=u+(F/2**32|0),n[11]=F,F=(n[13]>>>0)+(m>>>0),n[12]+=y+(F/2**32|0),n[13]=F,F=(n[15]>>>0)+(L>>>0),n[14]+=_+(F/2**32|0),n[15]=F}function js(n,e,r){if(r+4<=e)return n[r]<<24|n[r+1]<<16|n[r+2]<<8|n[r+3];let t=0;for(let o=0;o<4&&r+o<=e;o++)t|=(r+o<e?n[r+o]:128)<<24-8*o;return t}function Oa(n,e,r,t,o,a,i){o.set(r);let s=e<112?128:256;for(let l=0;l<s;l+=128){for(let d=0;d<16;d++)a[d]=js(n,e,l+d*8),i[d]=js(n,e,l+d*8+4);l+128===s&&(i[15]=e*8),Ds(o,a,i)}let f=new Uint8Array(t);for(let l=0;l<t;l+=4)Ms(f,l,o[l>>>2]);return f}function ka(n,e,r,t){let o=!Nr,a=o?Aa:new Int32Array(16),i=o?xn:new Uint32Array(16),s=o?mn:new Uint32Array(16);o&&(Nr=!0);try{return Oa(n,e,r,t,a,i,s)}finally{$e(a,i,s),o&&(Nr=!1)}}function _a(n,e){let r=n.outputLen;return Mt(n,239,(t,o)=>ka(t,o,e,r))}var Hr=class extends ft{constructor(r,t){super(128,r,16,!1);O(this,"S");this.S=new Int32Array(t)}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=8)xn[o]=r.getUint32(t),mn[o]=r.getUint32(t+4);Ds(this.S,xn,mn)}roundClean(){$e(xn,mn)}destroy(){this.destroyed=!0,$e(this.buffer,this.S)}},jr=class extends Hr{constructor(){super(64,Sr)}};var Dt=Ba(Ft(()=>new Ur,Tr(1)),Rr);var Mr=_a(Ft(()=>new jr,Tr(3)),Sr);function vn(n,e,r=()=>{}){if(!Array.isArray(n))throw new TypeError(`"${e}" expected array, got type=${typeof n}`);for(let t=0;t<n.length;t++)r(n[t],`${e}[${t}]`);return n}var be=(n,e,r)=>xe(n,e,r),Ye=Be;function Ks(n,e=""){if(typeof n!="string"){let r=e&&`"${e}" `;throw new TypeError(r+"expected string, got type="+typeof n)}return n}function ze(n,e="object"){if(n===null||typeof n!="object"||Array.isArray(n)||ArrayBuffer.isView(n)||Object.prototype.toString.call(n)!=="[object Object]")throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof n}`);return n}var Ps=(n,e)=>Object.prototype.hasOwnProperty.call(n,e);function de(n,e){let r=n;if(Ps(r,e))return n[e];if(e in r){for(let t=Object.getPrototypeOf(r);t!==null;t=Object.getPrototypeOf(t))if(Ps(t,e)){if(t===Object.prototype)return;throw new TypeError(`param "${String(e)}" is invalid: expected own property`)}}}function lt(n,e){if(typeof n!="function")throw new TypeError(`"${e}" is invalid: expected function, got ${typeof n}`);return n}var Fr=yn,Me=(...n)=>at(...n),Bn=n=>_r(n),xt=hn,An=n=>Cs(n),En=BigInt(0),qs=BigInt(1),Ta=n=>n?`"${n}" `:"";function Ae(n,e=""){if(typeof n!="boolean")throw new TypeError(Ta(e)+"expected boolean, got type="+typeof n);return n}function On(n){if(typeof n=="bigint"){if(!Ze(n))throw new RangeError("positive bigint expected, got "+n)}else Ye(n);return n}function Pt(n,e=""){if(typeof n!="number"){let r=e&&`"${e}" `;throw new TypeError(r+"expected number, got type="+typeof n)}if(!Number.isSafeInteger(n)){let r=e&&`"${e}" `;throw new RangeError(r+"expected safe integer, got "+n)}}function qt(n){let e=On(n).toString(16);return e.length&1?"0"+e:e}function Vs(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);return n===""?En:BigInt("0x"+n)}function Ue(n){return Vs(yn(n))}function Dr(n){return Vs(yn(Ia(xe(n)).reverse()))}function kn(n,e){if(Be(e),e===0)throw new Error("zero output length is invalid");n=On(n);let r=e*2,t=n.toString(16);if(t.length>r)throw new RangeError("number is too large");return _r(t.padStart(r,"0"))}function Pr(n,e){return kn(n,e).reverse()}function Ia(n){return Uint8Array.from(be(n))}function Ze(n){return typeof n=="bigint"&&En<=n}function qr(n,e,r){return Ze(n)&&Ze(e)&&Ze(r)&&e<=n&&n<r}function Kr(n,e,r,t){if(!qr(e,r,t))throw new RangeError("expected valid "+n+": "+r+" <= n < "+t+", got "+e)}function mt(n){if(n<En)throw new Error("expected non-negative bigint, got "+n);return n===En?0:n.toString(2).length}var Kt=n=>(Ye(n,"n"),(qs<<BigInt(n))-qs);function $s(n,e,r){if(Be(n,"hashLen"),Be(e,"qByteLen"),typeof r!="function")throw new TypeError("hmacFn must be a function");let t=m=>new Uint8Array(m),o=Uint8Array.of(),a=Uint8Array.of(0),i=Uint8Array.of(1),s=1e3,f=t(n),l=t(n),d=0,h=()=>{f.fill(1),l.fill(0),d=0},c=(...m)=>r(l,Me(f,...m)),u=(m=o)=>{l=c(a,m),f=c(),m.length!==0&&(l=c(i,m),f=c())},B=()=>{if(d++>=s)throw new Error("drbg: tried max amount of iterations");let m=0,_=[];for(;m<e;){f=c();let L=f.slice();_.push(L),m+=f.length}return Me(..._)};return(m,_)=>{h(),u(m);let L;for(;(L=_(B()))===void 0;)u();return h(),L}}function Ne(n,e={},r={},t="object"){ze(n,t),ze(e,"fields"),ze(r,"optFields");function o(i,s,f){let l=t==="object"?`param "${String(i)}"`:`"${t}.${String(i)}"`,d;if(!f&&s==="function")d=n[i];else try{d=de(n,i)}catch{throw new TypeError(`${l} is invalid: expected own property`)}if(f&&d===void 0)return;let h=typeof d;if(h!==s||d===null)throw new TypeError(`${l} is invalid: expected ${s}, got ${h}`)}let a=(i,s)=>Object.entries(i).forEach(([f,l])=>o(f,l,s));a(e,!1),a(r,!0)}var ge=BigInt(0),ce=BigInt(1),Xe=BigInt(2),Xs=BigInt(3),Vr=BigInt(4),Gs=BigInt(5),Ra=BigInt(7),Js=BigInt(8),Sa=BigInt(9),La=BigInt(15),Qs=BigInt(16),Na=BigInt("0x10000000000000000");function Ie(n,e){if(e<=ge)throw new Error("mod: expected positive modulus, got "+e);let r=n%e;return r>=ge?r:e+r}function Ws(n,e,r){if(r<=ce)throw new Error("pow: expected modulus > 1, got "+r);if(typeof e!="bigint")throw new TypeError("invalid exponent: expected bigint, got "+typeof e);if(e<ge)throw new Error("invalid exponent, negatives unsupported");if(e===ge)return ce;if(e===ce)return n;let t=n%r;if(t<ge&&(t+=r),e<Na){let s=ce;for(;e>ge;)e&ce&&(s=s*t%r),t=t*t%r,e>>=ce;return s}let o=[];for(;e>ge;)o.push(Number(e&La)),e>>=Vr;let a=new Array(16);a[0]=ce,a[1]=t;for(let s=2;s<16;s++)a[s]=a[s-1]*t%r;let i=a[o[o.length-1]];for(let s=o.length-2;s>=0;s--){i=i*i%r,i=i*i%r,i=i*i%r,i=i*i%r;let f=o[s];f!==0&&(i=i*a[f]%r)}return i}function Re(n,e,r){if(r<=ce)throw new Error("pow2: expected modulus > 1, got "+r);if(e<ge)throw new Error("pow2: expected non-negative exponent, got "+e);let t=n;for(;e-- >ge;)t*=t,t%=r;return t}function zs(n,e){if(n===ge)throw new Error("invert: expected non-zero number");if(e<=ce)throw new Error("invert: expected modulus > 1, got "+e);let r=Ie(n,e),t=e,o=ge,a=ce;for(;r!==ge;){let s=t/r,f=t-r*s,l=o-a*s;t=r,r=f,o=a,a=l}if(t!==ce)throw new Error("invert: does not exist");return Ie(o,e)}function ei(n,e){if(e<=ce)throw new Error("invertCt: expected prime modulus > 1, got "+e);let r=Ie(n,e);if(r===ge)throw new Error("invertCt: expected non-zero number");let t=Ws(r,e-Xe,e);if(Ie(r*t,e)!==ce)throw new Error("invertCt: does not exist");return t}function $r(n,e,r){let t=n;if(!t.eql(t.sqr(e),r))throw new Error("Cannot find square root")}function zr(n,e){if((n&ce)===ge)throw new Error(e+": expected odd modulus, got "+n)}function ti(n,e){let r=n,t=(r.ORDER+ce)/Vr,o=r.pow(e,t);return $r(r,o,e),o}function Ca(n,e){let r=n,t=(r.ORDER-Gs)/Js,o=r.mul(e,Xe),a=r.pow(o,t),i=r.mul(e,a),s=r.mul(r.mul(i,Xe),a),f=r.mul(i,r.sub(s,r.ONE));return $r(r,f,e),f}function Ua(n){let e=vt(n),r=ni(n),t=r(e,e.neg(e.ONE)),o=r(e,t),a=r(e,e.neg(t)),i=(n+Ra)/Qs;return((s,f)=>{let l=s,d=l.pow(f,i),h=l.mul(d,t),c=l.mul(d,o),u=l.mul(d,a),B=l.eql(l.sqr(h),f),y=l.eql(l.sqr(c),f);d=l.cmov(d,h,B),h=l.cmov(u,c,y);let m=l.eql(l.sqr(h),f),_=l.cmov(d,h,m);return $r(l,_,f),_})}function ni(n){if(n<Xs)throw new Error("sqrt is not defined for small field");zr(n,"tonelliShanks");let e=n-ce,r=0;for(;e%Xe===ge;)e/=Xe,r++;let t=Xe,o=vt(n);for(;Zs(o,t)===1;)if(t++>1e3)throw new Error("Cannot find square root: probably non-prime P");if(r===1)return ti;let a=o.pow(t,e),i=(e+ce)/Xe;return function(f,l){let d=f;if(d.is0(l))return l;if(Zs(d,l)!==1)throw new Error("Cannot find square root");let h=r,c=d.mul(d.ONE,a),u=d.pow(l,e),B=d.pow(l,i);for(;!d.eql(u,d.ONE);){if(d.is0(u))throw new Error("Cannot find square root: probably non-prime P");let y=1,m=d.sqr(u);for(;!d.eql(m,d.ONE);)if(y++,m=d.sqr(m),y===h)throw new Error("Cannot find square root");let _=ce<<BigInt(h-y-1),L=d.pow(c,_);h=y,c=d.sqr(L),u=d.mul(u,c),B=d.mul(B,L)}return B}}function Ha(n){return zr(n,"Fp.sqrt"),n%Vr===Xs?ti:n%Js===Gs?Ca:n%Qs===Sa?Ua(n):ni(n)}var ja=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function Et(n){if(ze(n,"field"),typeof n.ORDER!="bigint")throw new TypeError('param "ORDER" is invalid: expected bigint, got '+typeof n.ORDER);Pt(n.BYTES,"BYTES"),Pt(n.BITS,"BITS");for(let e of ja)lt(n[e],"field."+e);if(n.BYTES<1||n.BITS<1)throw new Error("invalid field: expected BYTES/BITS > 0");if(n.ORDER<=ce)throw new Error("invalid field: expected ORDER > 1, got "+n.ORDER);return n}function Zr(n,e,r=!1){Et(n),vn(e,"nums"),Ae(r,"passZero");let t=n,o=new Array(e.length).fill(r?t.ZERO:void 0),a=e.reduce((s,f,l)=>t.is0(f)?s:(o[l]=s,t.mul(s,f)),t.ONE),i=t.inv(a);return e.reduceRight((s,f,l)=>t.is0(f)?s:(o[l]=t.mul(s,o[l]),t.mul(s,f)),i),o}function Zs(n,e){Et(n);let r=n;zr(r.ORDER,"FpLegendre");let t=(r.ORDER-ce)/Xe,o=r.pow(e,t),a=r.eql(o,r.ONE),i=r.eql(o,r.ZERO),s=r.eql(o,r.neg(r.ONE));if(!a&&!i&&!s)throw new Error("invalid Legendre symbol result");return a?1:i?0:-1}function Ma(n,e){if(e!==void 0&&Ye(e),n<=ge)throw new Error("invalid n length: expected positive n, got "+n);if(e!==void 0&&e<1)throw new Error("invalid n length: expected positive bit length, got "+e);let r=mt(n);if(e!==void 0&&e<r)throw new Error(`invalid n length: expected nBitLength (${e}) >= bitLen(n) (${r})`);let t=e!==void 0?e:r,o=Math.ceil(t/8);return{nBitLength:t,nByteLength:o}}var Ys=new WeakMap,_n=class{constructor(e,r={}){O(this,"ORDER");O(this,"BITS");O(this,"BYTES");O(this,"isLE");O(this,"ZERO",ge);O(this,"ONE",ce);O(this,"_lengths");O(this,"_mod");if(e<=ce)throw new Error("invalid field: expected ORDER > 1, got "+e);let t;this.isLE=!1,Ne(r,{},{BITS:"number",sqrt:"function",isLE:"boolean",allowedLengths:"object",modFromBytes:"boolean"});let o=de(r,"BITS"),a=de(r,"sqrt"),i=de(r,"isLE"),s=de(r,"allowedLengths"),f=de(r,"modFromBytes");typeof o=="number"&&(t=o),typeof a=="function"&&Object.defineProperty(this,"sqrt",{value:a,enumerable:!0}),typeof i=="boolean"&&(this.isLE=i),s&&(this._lengths=Object.freeze(s.slice())),typeof f=="boolean"&&(this._mod=f);let{nBitLength:l,nByteLength:d}=Ma(e,t);if(d>2048)throw new Error("invalid field: expected ORDER of <= 2048 bytes");this.ORDER=e,this.BITS=l,this.BYTES=d,Object.freeze(this)}create(e){return Ie(e,this.ORDER)}isValid(e){if(typeof e!="bigint")throw new TypeError("invalid field element: expected bigint, got "+typeof e);return ge<=e&&e<this.ORDER}is0(e){return e===ge}isValidNot0(e){return!this.is0(e)&&this.isValid(e)}isOdd(e){return(e&ce)===ce}neg(e){return Ie(-e,this.ORDER)}eql(e,r){return e===r}sqr(e){return Ie(e*e,this.ORDER)}add(e,r){return Ie(e+r,this.ORDER)}sub(e,r){return Ie(e-r,this.ORDER)}mul(e,r){return Ie(e*r,this.ORDER)}pow(e,r){return Ws(e,r,this.ORDER)}div(e,r){return Ie(e*zs(r,this.ORDER),this.ORDER)}sqrN(e){return e*e}addN(e,r){return e+r}subN(e,r){return e-r}mulN(e,r){return e*r}inv(e){return zs(e,this.ORDER)}sqrt(e){let r=Ys.get(this);return r||Ys.set(this,r=Ha(this.ORDER)),r(this,e)}toBytes(e){return this.isLE?Pr(e,this.BYTES):kn(e,this.BYTES)}fromBytes(e,r=!1){be(e),Ae(r,"skipValidation");let{_lengths:t,BYTES:o,isLE:a,ORDER:i,_mod:s}=this;if(t){if(e.length<1||!t.includes(e.length)||e.length>o)throw new Error("Field.fromBytes: expected "+t+" bytes, got "+e.length);let l=new Uint8Array(o);l.set(e,a?0:l.length-e.length),e=l}if(e.length!==o)throw new Error("Field.fromBytes: expected "+o+" bytes, got "+e.length);let f=a?Dr(e):Ue(e);if(s&&(f=Ie(f,i)),!r&&!this.isValid(f))throw new Error("invalid field element: outside of range 0..ORDER");return f}invertBatch(e){return Zr(this,e,!0)}cmov(e,r,t){return Ae(t,"condition"),t?r:e}};function vt(n,e={}){return Object.freeze(_n.prototype),new _n(n,e)}function ri(n){if(typeof n!="bigint")throw new Error("field order must be bigint");if(n<=ce)throw new Error("field order must be greater than 1");let e=mt(n-ce);return Math.ceil(e/8)}function Tn(n){let e=ri(n);return e+Math.ceil(e/2)}function In(n,e,r=!1){be(n),Ae(r,"isLE");let t=n.length,o=ri(e),a=Math.max(Tn(e),16);if(t<a||t>1024)throw new Error("expected "+a+"-1024 bytes of input, got "+t);let i=r?Dr(n):Ue(n),s=Ie(i,e-ce)+ce;return r?Pr(s,o):kn(s,o)}var Gr=BigInt(0),Vt=BigInt(1),Fa=BigInt(4),Yr=16,oi=128,Da=5,si=2**31;function Bt(n){let e=n;if(typeof e!="function")throw new TypeError('"Point" expected constructor, got type='+typeof n);lt(e.fromAffine,"Point.fromAffine"),lt(e.fromBytes,"Point.fromBytes"),lt(e.fromHex,"Point.fromHex"),ze(e.BASE,"Point.BASE"),ze(e.ZERO,"Point.ZERO"),Et(e.Fp),Et(e.Fn)}function ci(n,e){Bt(n),ai(e,n);let r=Zr(n.Fp,e.map(t=>t.Z));return e.map((t,o)=>n.fromAffine(t.toAffine(r[o])))}function Pa(n,e,r=1){if(Ye(n,"windowSize"),n<r||n>e)throw new RangeError("invalid window size, expected ["+r+".."+e+"], got W="+n)}function qa(n,e){let r=n*(4*e+128);if(r>si)throw new RangeError("invalid window size: table would need ~"+Math.ceil(r/2**20)+" MiB, max "+si/2**20+" MiB")}function Jr(n,e){if(n!==void 0){lt(n,"randomBytes");try{let r=n(e);if(!xt(r)||r.length!==e)return}catch{return}return n}}function ai(n,e){vn(n,"points"),n.forEach((r,t)=>{if(!(r instanceof e))throw new Error("invalid point at index "+t)})}function Ka(n,e,r){if(!Array.isArray(n))throw new Error("array of scalars expected");n.forEach((t,o)=>{if(!(r===void 0?e.isValid(t):Ze(t)&&t<r))throw new Error("invalid scalar at index "+o)})}var fi=new WeakMap;function Xr(n){return fi.get(n)||1}function Va(n,e){let r=n.double(),t=[n];for(let o=1;o<e;o++)t.push(t[o-1].add(r));return t}function $a(n,e){let r=2**e,t=r/2,o=BigInt(r-1),a=[];for(;n>Gr;){let i=0;n&Vt&&(i=Number(n&o),i>=t&&(i-=r),n-=BigInt(i)),a.push(i),n>>=Vt}return a}function za(n,e,r){let t=2**e,o=t/2,a=BigInt(t-1),i=BigInt(e),s=[];for(let f=0;f<r;f++){let l=Number(n&a);n>>=i,l>o&&(l-=t,n+=Vt),s.push(l)}if(n!==Gr)throw new Error("invalid wnaf");return s}function Za(n,e,r){let t=0;for(let a of r)t=Math.max(t,a.length);let o=n;for(let a=t-1;a>=0;a--){a!==t-1&&(o=o.double());for(let i=0;i<r.length;i++){let s=r[i][a];if(s){let f=e[i][Math.abs(s)-1>>1];o=o.add(s<0?f.negate():f)}}}return o}var Rn=class{constructor(e,r){O(this,"Point");O(this,"BASE");O(this,"ZERO");O(this,"randomBytes");O(this,"wnafPrecomputes",new WeakMap);O(this,"baseCanBeBlinded");O(this,"bits");Bt(e),this.randomBytes=Jr(r,Yr),this.Point=e,this.BASE=e.BASE,this.ZERO=e.ZERO,this.bits=e.Fn.BITS}buildWnafTable(e,r,t){let o=Math.ceil(t/r)+1,a=2**(r-1),i=[],s=e;for(let f=0;f<o;f++){let l=s;for(let d=0;d<a;d++)i.push(l),l=l.add(s);s=i[i.length-1].double()}return{W:r,bits:t,windows:o,comp:i}}wnafCachedCT(e,r){let{W:t,windows:o,comp:a}=e,i=2**(t-1),s=za(r,t,o),f=this.ZERO,l=this.BASE;for(let d=0;d<o;d++){let h=s[d],c=d*i,u=Math.abs(h)-1,B=a[c];for(let m=1;m<i;m++)B=m===u?a[c+m]:B;let y=B.negate();h===0?l=l.add(a[c]):f=f.add(h<0?y:B)}return{p:f,f:l}}getWnafPrecomputes(e,r,t,o){let a=this.wnafPrecomputes.get(r),i=a?.find(s=>s.W===e&&s.bits===t);return i||(i=this.buildWnafTable(r,e,t),typeof o=="function"&&(i={...i,comp:o(i.comp)}),a||(a=[],this.wnafPrecomputes.set(r,a)),a.push(i)),i}assertPoint(e){if(!(e instanceof this.Point))throw new TypeError('"point" expected Point instance, got type='+typeof e)}validateMulInput(e,r){if(this.assertPoint(e),!qr(r,Vt,this.Point.Fn.ORDER))throw new Error("invalid scalar")}runCT(e,r,t,o){let a=Xr(e);return a===1?this.fixedWindowCT(e,r,t):this.wnafCachedCT(this.getWnafPrecomputes(a,e,t,o),r)}mulCT(e,r,t){return this.validateMulInput(e,r),this.runCT(e,r,this.bits,t)}mulCTBlinded(e,r,t){if(this.validateMulInput(e,r),this.randomBytes===void 0)throw new Error("randomBytes is required for scalar blinding");let o=this.Point.Fn.BITS+oi,a=this.randomBytes(Yr);if(!xt(a)||a.length!==Yr)throw new Error("randomBytes returned invalid byte array");a[0]=a[0]&63|128;let i=r+Ue(a)*this.Point.Fn.ORDER;return this.runCT(e,i,o,t)}fixedWindowCT(e,r,t){let o=Da,a=1<<o,i=Kt(o),s=new Array(a);s[0]=this.ZERO;for(let d=1;d<a;d++)s[d]=s[d-1].add(e);let f=Math.ceil(t/o),l=this.ZERO;for(let d=f-1;d>=0;d--){if(d!==f-1)for(let u=0;u<o;u++)l=l.double();let h=Number(r>>BigInt(d*o)&i),c=s[0];for(let u=1;u<a;u++)c=u===h?s[u]:c;l=l.add(c)}return{p:l,f:l}}shouldBlind(e,r){return this.randomBytes===void 0?!1:r===Vt?!0:e!==this.BASE?!1:(this.baseCanBeBlinded===void 0&&(this.baseCanBeBlinded=this.mulUnsafe(this.BASE,this.Point.Fn.ORDER).is0()),this.baseCanBeBlinded)}mulSecret(e,r,t,o){return this.shouldBlind(e,t)?this.mulCTBlinded(e,r,o):this.mulCT(e,r,o)}mulUnsafe(e,r,t){if(this.assertPoint(e),!Ze(r))throw new Error("invalid scalar");let o=Xr(e);if(o===1||r>=this.Point.Fn.ORDER)return Sn(this.Point,[e],[r],!0);let a=this.getWnafPrecomputes(o,e,this.bits,t);return this.wnafCachedCT(a,r).p}setWindowSize(e,r){this.assertPoint(e),Pa(r,this.bits);let t=Math.ceil((this.bits+oi)/r)+1;qa(t*2**(r-1),this.Point.Fp.BYTES),fi.set(e,r),this.wnafPrecomputes.delete(e)}hasWindowSize(e){return Xr(e)!==1}};function Sn(n,e,r,t=!1){if(Bt(n),ai(e,n),Ae(t,"allowOversized"),Ka(r,n.Fn,t?n.Fn.ORDER**Fa:void 0),e.length!==r.length)throw new Error("arrays of points and scalars must have equal length");let o=e.map(i=>Va(i,4)),a=r.map(i=>$a(i,4));return Za(n.ZERO,o,a)}function ii(n,e,r){if(e){if(e.ORDER!==n)throw new Error("Field.ORDER must match order: Fp == p, Fn == n");return Et(e),e}else return vt(n,{isLE:r})}function li(n,e,r={},t){if(n!=="weierstrass"&&n!=="edwards")throw new Error('expected curve type "weierstrass" or "edwards"');if(t===void 0&&(t=n==="edwards"),!e||typeof e!="object")throw new Error(`expected valid ${n} CURVE object`);Ne(r);let o=n==="weierstrass"?"b":"d",a={};for(let f of["p","n","h","Gx","Gy","a",o]){let l=de(e,f);l!==void 0&&(a[f]=l)}for(let f of["p","n","h"]){let l=a[f];if(!(Ze(l)&&l!==Gr))throw new Error(`CURVE.${f} must be positive bigint`)}let i=ii(a.p,de(r,"Fp"),t),s=ii(a.n,de(r,"Fn"),t);for(let f of["Gx","Gy","a",o])if(!i.isValid(a[f]))throw new Error(`CURVE.${f} must be valid field element of CURVE.Fp`);return e=Object.freeze({...e,...a}),{CURVE:e,Fp:i,Fn:s}}function di(n,e){return function(t){let o=n(t);return{secretKey:o,publicKey:e(o)}}}var Ln=class{constructor(e,r){O(this,"oHash");O(this,"iHash");O(this,"blockLen");O(this,"outputLen");O(this,"canXOF",!1);O(this,"finished",!1);O(this,"destroyed",!1);if(bn(e),xe(r,void 0,"key"),this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("expected Hash instance");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let t=this.blockLen,o=new Uint8Array(t),a,i;try{if(r.length>t){let s=e.create();try{a=new Uint8Array(pn(s.outputLen)),s.update(r).digestInto(a)}finally{s.destroy()}}o.set(a??r);for(let s=0;s<o.length;s++)o[s]^=54;this.iHash.update(o),this.oHash=i=e.create();for(let s=0;s<o.length;s++)o[s]^=106;i.update(o)}catch(s){throw this.iHash.destroy(),i?.destroy(),s}finally{$e(o),a&&$e(a)}}update(e){return it(this),this.iHash.update(e),this}digestInto(e){it(this),gn(e,this),this.finished=!0;let r=e.subarray(0,this.outputLen);this.iHash.digestInto(r),this.oHash.update(r),this.oHash.digestInto(r),this.destroy()}digest(){return it(this),Ns(this)}_cloneInto(e){let r=e;e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:t,iHash:o,finished:a,destroyed:i,blockLen:s,outputLen:f,canXOF:l}=this;return e=e,e.finished=a,e.destroyed=i,e.blockLen=s,e.outputLen=f,e.canXOF=l,e.oHash=t._cloneInto(r?.oHash),e.iHash=o._cloneInto(r?.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},$t=(()=>{let n=((e,r,t)=>Ls(new Ln(e,r),t));return n.create=(e,r)=>new Ln(e,r),n})();var Ya=BigInt(0),Qr=class extends Error{constructor(e=""){super(e)}},Fe={Err:Qr,_tlv:{encode:(n,e)=>{let{Err:r}=Fe;if(Pt(n,"tag"),n<0||n>255)throw new r("tlv.encode: wrong tag");if(Ks(e,"data"),e.length&1)throw new r("tlv.encode: unpadded data");let t=e.length/2,o=qt(t);if(o.length/2&128)throw new r("tlv.encode: long form length too big");let a=t>127?qt(o.length/2|128):"";return qt(n)+a+o+e},decode(n,e){let{Err:r}=Fe;e=be(e,void 0,"DER data");let t=0;if(n<0||n>255)throw new r("tlv.decode: wrong tag");if(e.length<2||e[t++]!==n)throw new r("tlv.decode: wrong tlv");let o=e[t++],a=!!(o&128),i=0;if(!a)i=o;else{let f=o&127;if(!f)throw new r("tlv.decode(long): indefinite length not supported");if(f>4)throw new r("tlv.decode(long): byte length is too big");let l=e.subarray(t,t+f);if(l.length!==f)throw new r("tlv.decode: length bytes not complete");if(l[0]===0)throw new r("tlv.decode(long): zero leftmost byte");for(let d of l)i=i<<8|d;if(t+=f,i<128)throw new r("tlv.decode(long): not minimal encoding")}let s=e.subarray(t,t+i);if(s.length!==i)throw new r("tlv.decode: wrong value length");return{v:s,l:e.subarray(t+i)}}},_int:{encode(n){let{Err:e}=Fe;if(On(n),n<Ya)throw new e("integer: negative integers are not allowed");let r=qt(n);if(Number.parseInt(r[0],16)&8&&(r="00"+r),r.length&1)throw new e("unexpected DER parsing assertion: unpadded hex");return r},decode(n){let{Err:e}=Fe;if(n.length<1)throw new e("invalid signature integer: empty");if(n[0]&128)throw new e("invalid signature integer: negative");if(n.length>1&&n[0]===0&&!(n[1]&128))throw new e("invalid signature integer: unnecessary leading zero");return Ue(n)}},toSig(n,e){let{Err:r,_int:t,_tlv:o}=Fe;if(e!==void 0&&(Ye(e,"maxScalarBytes"),e<1))throw new r("invalid signature: maxScalarBytes must be positive");let a=be(n,void 0,"signature"),{v:i,l:s}=o.decode(48,a);if(s.length)throw new r("invalid signature: left bytes after parsing");let{v:f,l}=o.decode(2,i),{v:d,l:h}=o.decode(2,l);if(h.length)throw new r("invalid signature: left bytes after parsing");if(e!==void 0&&(f.length>e||d.length>e))throw new r("invalid signature: integer too large");return{r:t.decode(f),s:t.decode(d)}},hexFromSig(n){let{_tlv:e,_int:r}=Fe;Ne(n,{r:"bigint",s:"bigint"},{},"sig");let t=e.encode(2,r.encode(n.r)),o=e.encode(2,r.encode(n.s)),a=t+o;return e.encode(48,a)}},Nn=(Object.freeze(Fe._tlv),Object.freeze(Fe._int),Object.freeze(Fe));var ui=(n,e)=>(n+(n>=0?e:-e)/hi)/e;function Xa(n,e,r){Kr("scalar",n,De,r);let[[t,o],[a,i]]=e,s=ui(i*n,r),f=ui(-o*n,r),l=n-s*t-f*a,d=-s*o-f*i,h=l<De,c=d<De;h&&(l=-l),c&&(d=-d);let u=Kt(Math.ceil(mt(r)/2))+dt;if(l<De||l>=u||d<De||d>=u)throw new Error("splitScalar (endomorphism): failed for k");return{k1neg:h,k1:l,k2neg:c,k2:d}}function eo(n){if(typeof n!="string")throw new TypeError("Signature format must be a string, got type="+typeof n);if(!["compact","recovered","der"].includes(n))throw new RangeError('Signature format must be "compact", "recovered", or "der"');return n}function Wr(n,e){Ne(n);let r={};for(let t of Object.keys(e)){let o=de(n,t);r[t]=o===void 0?e[t]:o}return Ae(r.lowS,"lowS"),Ae(r.prehash,"prehash"),r.format!==void 0&&eo(r.format),r}var De=BigInt(0),dt=BigInt(1),hi=BigInt(2),Cn=BigInt(3),Ga=BigInt(4);function pi(n,e={}){let r=li("weierstrass",n,e),t=r.Fp,o=r.Fn,a=r.CURVE,{h:i,n:s}=a;Ne(e,{},{allowInfinityPoint:"boolean",clearCofactor:"function",isTorsionFree:"function",fromBytes:"function",toBytes:"function",endo:"object",randomBytes:"function"});let f=de(e,"endo"),l=de(e,"allowInfinityPoint"),d=de(e,"clearCofactor"),h=de(e,"isTorsionFree"),c=de(e,"fromBytes"),u=de(e,"toBytes"),B=de(e,"randomBytes")??An,y;if(f){let b=de(f,"beta"),p=de(f,"basises");if(!t.is0(a.a)||typeof b!="bigint"||!Array.isArray(p))throw new Error('invalid endo: expected "beta": bigint and "basises": array');y={beta:b,basises:p.map(g=>[...g])}}let m=gi(t,o);function _(){if(!t.isOdd)throw new Error("compression is not supported: Field does not have .isOdd()")}function L(b,p,g){if(p.is0()){if(!l)throw new RangeError("bad point: ZERO");return Uint8Array.of(0)}let{x,y:T}=p.toAffine(),N=t.toBytes(x);if(Ae(g,"isCompressed"),g){_();let S=!t.isOdd(T);return Me(bi(S),N)}else return Me(Uint8Array.of(4),N,t.toBytes(T))}function F(b){be(b,void 0,"Point");let{publicKey:p,publicKeyUncompressed:g}=m,x=b.length,T=b[0],N=b.subarray(1);if(l&&x===1&&T===0)return{x:t.ZERO,y:t.ZERO};if(x===p&&(T===2||T===3)){let S=t.fromBytes(N);if(!t.isValid(S))throw new RangeError("bad point: is not on curve, wrong x");let C=A(S),H;try{H=t.sqrt(C)}catch(M){let G=M instanceof Error?": "+M.message:"";throw new RangeError("bad point: is not on curve, sqrt error"+G)}if(t.is0(H))throw new RangeError("bad point: y=0");_();let V=t.isOdd(H);return(T&1)===1!==V&&(H=t.neg(H)),{x:S,y:H}}else if(x===g&&T===4){let S=t.BYTES,C=t.fromBytes(N.subarray(0,S)),H=t.fromBytes(N.subarray(S,S*2));if(!I(C,H))throw new RangeError("bad point: is not on curve");if(t.is0(H))throw new RangeError("bad point: y=0");return{x:C,y:H}}else throw new RangeError(`bad point: got length ${x}, expected compressed=${p} or uncompressed=${g}`)}let re=u===void 0?L:u,$=c===void 0?F:c,ie=t.mul(a.b,Cn),v=t.is0(a.a)?b=>t.ZERO:b=>t.mul(a.a,b),R=t.eql(a.a,t.neg(t.mul(t.ONE,Cn))),w=a.b;function A(b){let p=t.sqr(b),g=t.mul(p,b);return t.add(t.add(g,t.mul(b,a.a)),a.b)}function I(b,p){let g=t.sqr(p),x=A(b);return t.eql(g,x)}if(!I(a.Gx,a.Gy))throw new Error("bad curve params: generator point");let j=t.mul(t.pow(a.a,Cn),Ga),K=t.mul(t.sqr(a.b),BigInt(27));if(t.is0(t.add(j,K)))throw new Error("bad curve params: a or b");function X(b,p,g=!1){if(!t.isValid(p)||g&&t.is0(p))throw new RangeError(`bad point coordinate ${b}`);return typeof p=="object"&&p!==null?t.create(p):p}function Q(b){if(!(b instanceof Y))throw new Error("Weierstrass Point expected")}function te(b){if(!y||!y.basises)throw new Error("no endo");return Xa(b,y.basises,o.ORDER)}function P(b,p,g,x){if(!o.isValid(x))throw new RangeError("invalid scalar: out of range");if(y){let{k1neg:T,k1:N,k2neg:S,k2:C}=te(x),H=new Y(t.mul(g.X,y.beta),g.Y,g.Z);b.push(T?g.negate():g,S?H.negate():H),p.push(N,C)}else b.push(g),p.push(x)}let Z=new WeakSet,k=class k{constructor(p,g,x){O(this,"X");O(this,"Y");O(this,"Z");this.X=X("x",p),this.Y=X("y",g,!0),this.Z=X("z",x),Object.freeze(this)}static CURVE(){return a}static fromAffine(p){let{x:g,y:x}=p||{};if(!p||!t.isValid(g)||!t.isValid(x))throw new Error("invalid affine point");if(p instanceof k)throw new Error("projective point not allowed");return t.is0(g)&&t.is0(x)?k.ZERO:new k(g,x,t.ONE)}static fromBytes(p){let g=k.fromAffine($(be(p,void 0,"point")));return g.assertValidity(),g}static fromHex(p){return k.fromBytes(Bn(p))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}precompute(p=6,g=!0){return Ae(g,"isLazy"),le.setWindowSize(this,p),g||this.multiply(Cn),this}assertValidity(){let p=this;if(p.is0()){if(l&&t.is0(p.X)&&t.is0(p.Z))return;throw new RangeError("bad point: ZERO")}if(Z.has(p))return;let{X:g,Y:x,Z:T}=p,N=t.sqr(T),S=t.mul(t.sqr(x),T),C=t.mul(t.sqr(g),g),H=t.add(t.add(C,v(t.mul(g,N))),t.mul(a.b,t.mul(N,T)));if(!t.eql(S,H))throw new RangeError("bad point: equation left != right");if(!p.isTorsionFree())throw new RangeError("bad point: not in prime-order subgroup");Z.add(p)}hasEvenY(){let{y:p}=this.toAffine();if(!t.isOdd)throw new Error("Field doesn't support isOdd");return!t.isOdd(p)}equals(p){Q(p);let{X:g,Y:x,Z:T}=this,{X:N,Y:S,Z:C}=p,H=t.eql(t.mul(g,C),t.mul(N,T)),V=t.eql(t.mul(x,C),t.mul(S,T));return H&&V}negate(){return new k(this.X,t.neg(this.Y),this.Z)}double(){let{X:p,Y:g,Z:x}=this;if(R){let M=t.sqr(p),G=t.sqr(g),z=t.sqr(x),W=t.mul(p,g);W=t.addN(W,W);let U=t.mul(p,x);U=t.addN(U,U);let D=t.mul(w,z);D=t.subN(D,U);let J=t.addN(D,D);return D=t.addN(J,D),J=t.subN(G,D),D=t.addN(G,D),D=t.mul(J,D),J=t.mul(J,W),W=t.addN(z,z),z=t.addN(z,W),U=t.mul(w,U),U=t.subN(U,z),U=t.subN(U,M),W=t.addN(U,U),U=t.addN(U,W),W=t.addN(M,M),M=t.addN(W,M),M=t.subN(M,z),M=t.mul(M,U),D=t.add(D,M),M=t.mul(g,x),M=t.addN(M,M),U=t.mul(M,U),J=t.sub(J,U),U=t.mul(M,G),U=t.add(U,U),U=t.add(U,U),new k(J,D,U)}let T=t.ZERO,N=t.ZERO,S=t.ZERO,C=t.mul(p,p),H=t.mul(g,g),V=t.mul(x,x),q=t.mul(p,g);return q=t.add(q,q),S=t.mul(p,x),S=t.add(S,S),T=v(S),N=t.mul(ie,V),N=t.add(T,N),T=t.sub(H,N),N=t.add(H,N),N=t.mul(T,N),T=t.mul(q,T),S=t.mul(ie,S),V=v(V),q=t.sub(C,V),q=v(q),q=t.add(q,S),S=t.add(C,C),C=t.add(S,C),C=t.add(C,V),C=t.mul(C,q),N=t.add(N,C),V=t.mul(g,x),V=t.add(V,V),C=t.mul(V,q),T=t.sub(T,C),S=t.mul(V,H),S=t.add(S,S),S=t.add(S,S),new k(T,N,S)}add(p){Q(p);let{X:g,Y:x,Z:T}=this,{X:N,Y:S,Z:C}=p;if(R){let J=t.mul(g,N),oe=t.mul(x,S),se=t.mul(T,C),me=t.addN(g,x),fe=t.addN(N,S);me=t.mul(me,fe),fe=t.addN(J,oe),me=t.subN(me,fe),fe=t.addN(x,T);let ee=t.addN(S,C);fe=t.mul(fe,ee),ee=t.addN(oe,se),fe=t.subN(fe,ee),ee=t.addN(g,T);let ne=t.addN(N,C);ee=t.mul(ee,ne),ne=t.addN(J,se),ne=t.subN(ee,ne);let pe=t.mul(w,se);return ee=t.subN(ne,pe),pe=t.addN(ee,ee),ee=t.addN(ee,pe),pe=t.subN(oe,ee),ee=t.addN(oe,ee),ne=t.mul(w,ne),oe=t.addN(se,se),se=t.addN(oe,se),ne=t.subN(ne,se),ne=t.subN(ne,J),oe=t.addN(ne,ne),ne=t.addN(oe,ne),oe=t.addN(J,J),J=t.addN(oe,J),J=t.subN(J,se),oe=t.mul(fe,ne),se=t.mul(J,ne),ne=t.mul(ee,pe),ne=t.add(ne,se),ee=t.mul(me,ee),ee=t.sub(ee,oe),pe=t.mul(fe,pe),oe=t.mul(me,J),pe=t.add(pe,oe),new k(ee,ne,pe)}let H=t.ZERO,V=t.ZERO,q=t.ZERO,M=t.mul(g,N),G=t.mul(x,S),z=t.mul(T,C),W=t.add(g,x),U=t.add(N,S);W=t.mul(W,U),U=t.add(M,G),W=t.sub(W,U),U=t.add(g,T);let D=t.add(N,C);return U=t.mul(U,D),D=t.add(M,z),U=t.sub(U,D),D=t.add(x,T),H=t.add(S,C),D=t.mul(D,H),H=t.add(G,z),D=t.sub(D,H),q=v(U),H=t.mul(ie,z),q=t.add(H,q),H=t.sub(G,q),q=t.add(G,q),V=t.mul(H,q),G=t.add(M,M),G=t.add(G,M),z=v(z),U=t.mul(ie,U),G=t.add(G,z),z=t.sub(M,z),z=v(z),U=t.add(U,z),M=t.mul(G,U),V=t.add(V,M),M=t.mul(D,U),H=t.mul(W,H),H=t.sub(H,M),M=t.mul(W,G),q=t.mul(D,q),q=t.add(q,M),new k(H,V,q)}subtract(p){return Q(p),this.add(p.negate())}is0(){return this.equals(k.ZERO)}multiply(p){if(!o.isValidNot0(p))throw new RangeError("invalid scalar: out of range");let{p:g,f:x}=le.mulSecret(this,p,i,he);return he([g,x])[0]}multiplyUnsafe(p){let g=this,x=p;if(!o.isValid(x))throw new RangeError("invalid scalar: out of range");if(x===De||g.is0())return k.ZERO;if(x===dt)return g;if(le.hasWindowSize(this))return le.mulUnsafe(g,x,he);let T=[],N=[];return P(T,N,g,x),Sn(k,T,N)}mulAddUnsafe(p,g,x){Q(g);let T=[],N=[];return P(T,N,this,p),P(T,N,g,x),Sn(k,T,N)}toAffine(p){let g=this,x=p;if(x!=null&&!t.isValid(x))throw new RangeError('"invertedZ" expected valid field element');let{X:T,Y:N,Z:S}=g;if(t.eql(S,t.ONE))return{x:T,y:N};let C=g.is0();x==null&&(x=C?t.ONE:t.inv(S));let H=t.mul(T,x),V=t.mul(N,x),q=t.mul(S,x);if(C)return{x:t.ZERO,y:t.ZERO};if(!t.eql(q,t.ONE))throw new Error("invZ was invalid");return{x:H,y:V}}isTorsionFree(){return i===dt?!0:h?h(k,this):le.mulUnsafe(this,s).is0()}clearCofactor(){return i===dt?this:d?d(k,this):i<o.ORDER?this.multiplyUnsafe(i):le.mulUnsafe(this,i,he)}isSmallOrder(){return i===dt?this.is0():this.clearCofactor().is0()}toBytes(p=!0){return Ae(p,"isCompressed"),this.assertValidity(),re(k,this,p)}toHex(p=!0){return Fr(this.toBytes(p))}toString(){return`<Point ${this.is0()?"ZERO":this.toHex()}>`}};O(k,"BASE",new k(a.Gx,a.Gy,t.ONE)),O(k,"ZERO",new k(t.ZERO,t.ONE,t.ZERO)),O(k,"Fp",t),O(k,"Fn",o);let Y=k,he=b=>ci(Y,b),le=new Rn(Y,B);return le.bits>=6&&Y.BASE.precompute(6),Object.freeze(Y.prototype),Object.freeze(Y),Y}function bi(n){return Uint8Array.of(n?2:3)}function gi(n,e){return{secretKey:e.BYTES,publicKey:1+n.BYTES,publicKeyUncompressed:1+2*n.BYTES,publicKeyHasPrefix:!0,signature:2*e.BYTES}}function Ja(n,e={}){Bt(n),Ne(e,{},{randomBytes:"function"});let{Fn:r}=n,t=de(e,"randomBytes")??An,o=Object.assign(gi(n.Fp,r),{seed:Math.max(Tn(r.ORDER),16)});function a(u){try{let B=r.fromBytes(u);return r.isValidNot0(B)}catch{return!1}}function i(u,B){let{publicKey:y,publicKeyUncompressed:m}=o;B!==void 0&&Ae(B,"isCompressed");try{let _=u.length;return B===!0&&_!==y||B===!1&&_!==m?!1:!n.fromBytes(u).is0()}catch{return!1}}function s(u){return u=u===void 0?t(o.seed):u,In(be(u,o.seed,"seed"),r.ORDER)}function f(u,B=!0){return n.BASE.multiply(r.fromBytes(u)).toBytes(B)}function l(u){let{secretKey:B,publicKey:y,publicKeyUncompressed:m}=o,_=r._lengths;if(!xt(u))return;let L=be(u,void 0,"key").length,F=L===y||L===m,re=L===B||!!_?.includes(L);if(!(F&&re))return F}function d(u,B,y=!0){if(l(u)===!0)throw new Error("first arg must be private key");if(l(B)===!1)throw new Error("second arg must be public key");let m=r.fromBytes(u),_=n.fromBytes(B);if(_.is0())throw new Error("invalid public key: point at infinity");return _.multiply(m).toBytes(y)}let h={isValidSecretKey:a,isValidPublicKey:i,randomSecretKey:s},c=di(s,f);return Object.freeze(h),Object.freeze(o),Object.freeze({getPublicKey:f,getSharedSecret:d,keygen:c,Point:n,utils:h,lengths:o})}function yi(n,e,r={}){Bt(n);let t=e;bn(t),Ne(r,{},{hmac:"function",lowS:"boolean",randomBytes:"function",bits2int:"function",bits2int_modN:"function"});let o=Object.create(null);for(let k of["hmac","lowS","randomBytes","bits2int","bits2int_modN"]){let b=de(r,k);b!==void 0&&(o[k]=b)}let a=o.randomBytes===void 0?An:o.randomBytes,i=o.hmac===void 0?(k,b)=>$t(t,k,b):o.hmac,{Fp:s,Fn:f}=n,{ORDER:l,BITS:d}=f,h=Tn(l),c=Jr(a,h),{keygen:u,getPublicKey:B,getSharedSecret:y,utils:m,lengths:_}=Ja(n,o),L={prehash:!0,lowS:typeof o.lowS=="boolean"?o.lowS:!0,format:"compact",extraEntropy:!1},F=l*hi+dt<s.ORDER;function re(k){let b=l>>dt;return k>b}function $(k,b){if(!f.isValidNot0(b))throw new Error(`invalid signature ${k}: out of range 1..Point.Fn.ORDER`);return b}function ie(){if(!s.isOdd)throw new Error("Field doesn't support isOdd")}function v(k,b,p){return ie(),(k===p?0:2)|Number(s.isOdd(b))}function R(){if(F)throw new Error('"recovered" sig type is not supported for cofactor >2 curves')}function w(k,b){eo(b);let p=_.signature,g=b==="compact"?p:b==="recovered"?p+1:void 0;return be(k,g)}class A{constructor(b,p,g){O(this,"r");O(this,"s");O(this,"recovery");if(this.r=$("r",b),this.s=$("s",p),g!=null){if(R(),![0,1,2,3].includes(g))throw new Error("invalid recovery id");this.recovery=g}Object.freeze(this)}static fromBytes(b,p=L.format){w(b,p);let g;if(p==="der"){if(b.length>2*f.BYTES+16)throw new Nn.Err("invalid signature: DER signature too long");let{r:S,s:C}=Nn.toSig(be(b),f.BYTES+1);return new A(S,C)}p==="recovered"&&(g=b[0],p="compact",b=b.subarray(1));let x=_.signature/2,T=b.subarray(0,x),N=b.subarray(x,x*2);return new A(f.fromBytes(T),f.fromBytes(N),g)}static fromHex(b,p){return this.fromBytes(Bn(b),p)}assertRecovery(){let{recovery:b}=this;if(b==null)throw new Error("invalid recovery id: must be present");return b}addRecoveryBit(b){return new A(this.r,this.s,b)}recoverPublicKey(b){let{r:p,s:g}=this,x=this.assertRecovery(),T=x===2||x===3?p+l:p;if(!s.isValid(T))throw new Error("invalid recovery id: sig.r+curve.n != R.x");let N=s.toBytes(T),S=n.fromBytes(Me(bi((x&1)===0),N)),C=f.inv(T),H=j(be(b,void 0,"msgHash")),V=f.create(-H*C),q=f.create(g*C),M=n.BASE.mulAddUnsafe(V,S,q);if(M.is0())throw new Error("invalid recovery: point at infinify");return M.assertValidity(),M}hasHighS(){return re(this.s)}toBytes(b=L.format){if(eo(b),b==="der")return Bn(Nn.hexFromSig(this));let{r:p,s:g}=this,x=f.toBytes(p),T=f.toBytes(g);return b==="recovered"?(R(),Me(Uint8Array.of(this.assertRecovery()),x,T)):Me(x,T)}toHex(b){return Fr(this.toBytes(b))}}Object.freeze(A.prototype),Object.freeze(A);let I=o.bits2int===void 0?function(b){if(b.length>8192)throw new Error("input is too large");let p=Ue(b),g=b.length*8-d;return g>0?p>>BigInt(g):p}:o.bits2int,j=o.bits2int_modN===void 0?function(b){return f.create(I(b))}:o.bits2int_modN,K=Kt(d);function X(k){return Kr("num < 2^"+d,k,De,K),f.toBytes(k)}function Q(k,b){return be(k,void 0,"message"),b?be(t(k),void 0,"prehashed message"):k}function te(k,b,p){let{lowS:g,prehash:x,extraEntropy:T,format:N}=Wr(p,L);k=Q(k,x);let S=j(k),C=f.fromBytes(b);if(!f.isValidNot0(C))throw new Error("invalid private key");let H=[X(C),X(S)];if(T!==!1){let G=T===!0?a(_.secretKey):T;H.push(be(G,void 0,"extraEntropy"))}let V=Me(...H),q=S;function M(G){let z=I(G);if(!f.isValidNot0(z))return;let W=n.BASE.multiply(z).toAffine(),U=f.create(W.x);if(U===De)return;let D;if(c!==void 0){let se=Ue(In(c(h),l)),me=f.inv(f.mul(se,z)),fe=f.mul(se,q),ee=f.mul(se,C);D=f.create(me*f.create(fe+ee*U))}else{let se=ei(z,l);D=f.create(se*f.create(q+U*C))}if(D===De)return;let J=v(W.x,W.y,U),oe=D;return g&&re(D)&&(oe=f.neg(D),J^=1),new A(U,oe,F?void 0:J)}return{seed:V,k2sig:M,format:N}}function P(k,b,p={}){let{seed:g,k2sig:x,format:T}=te(k,b,p);return $s(t.outputLen,f.BYTES,i)(g,x).toBytes(T)}let Z;function Y(){if(Z!==void 0)return Z;let k=[],b=[[n.BASE,!0],[n.BASE,!1],[n.ZERO,!0]];for(let[p,g]of b)try{let x=p.toBytes(g).length;k.includes(x)||k.push(x)}catch{}return Z=k}function he(k,b,p,g={}){let{lowS:x,prehash:T,format:N}=Wr(g,L);p=be(p,void 0,"publicKey");let S=Y();if(!S.includes(p.length))throw new RangeError(`"publicKey" expected Uint8Array of length ${S.join(" or ")}, got length=${p.length}`);if(b=Q(b,T),!xt(k)){let C=k instanceof A?", use sig.toBytes()":"";throw new TypeError("verify expects Uint8Array signature"+C)}w(k,N);try{let C=A.fromBytes(k,N),H=n.fromBytes(p);if(H.is0()||x&&C.hasHighS())return!1;let{r:V,s:q}=C,M=j(b),G=f.inv(q),z=f.create(M*G),W=f.create(V*G),U=n.BASE.mulAddUnsafe(z,H,W);if(U.is0())return!1;let D=U.toAffine();return!(f.create(D.x)!==V||N==="recovered"&&C.recovery!==v(D.x,D.y,V))}catch{return!1}}function le(k,b,p={}){let{prehash:g}=Wr(p,L);return b=Q(b,g),A.fromBytes(k,"recovered").recoverPublicKey(b).toBytes()}return Object.freeze({keygen:u,getPublicKey:B,getSharedSecret:y,utils:m,lengths:_,Point:n,sign:P,verify:he,recoverPublicKey:le,Signature:A,hash:t})}var no={p:BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"),n:BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),h:BigInt(1),a:BigInt(0),b:BigInt(7),Gx:BigInt("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"),Gy:BigInt("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")},Qa={beta:BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),basises:[[BigInt("0x3086d221a7d46bcde86c90e49284eb15"),-BigInt("0xe4437ed6010e88286f547fa90abfe4c3")],[BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8"),BigInt("0x3086d221a7d46bcde86c90e49284eb15")]]};var wi=BigInt(2);function Wa(n){let e=no.p,r=BigInt(3),t=BigInt(6),o=BigInt(11),a=BigInt(22),i=BigInt(23),s=BigInt(44),f=BigInt(88),l=n*n*n%e,d=l*l*n%e,h=Re(d,r,e)*d%e,c=Re(h,r,e)*d%e,u=Re(c,wi,e)*l%e,B=Re(u,o,e)*u%e,y=Re(B,a,e)*B%e,m=Re(y,s,e)*y%e,_=Re(m,f,e)*m%e,L=Re(_,s,e)*y%e,F=Re(L,r,e)*d%e,re=Re(F,i,e)*B%e,$=Re(re,t,e)*l%e,ie=Re($,wi,e);if(!to.eql(to.sqr(ie),n))throw new Error("Cannot find square root");return ie}var to=vt(no.p,{sqrt:Wa}),e0=pi(no,{Fp:to,endo:Qa}),At=yi(e0,Dt);var ro=new Int32Array(new ArrayBuffer(64)),xi=new Int32Array(32),mi=new Int32Array(new ArrayBuffer(20)),Ei=Int32Array.from([1732584193,4023233417,2562383102,271733878,3285377520]);function t0(n,e,r){n[e]=r,n[e+1]=r>>>8,n[e+2]=r>>>16,n[e+3]=r>>>24}function oo(n,e){let r=n[0],t=r,o=n[1],a=o,i=n[2],s=i,f=n[3],l=f,d=n[4],h=d,c,u;c=(r+e[0]|0)+(o^(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[5]|0)+(a^(s|~l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[1]|0)+(o^(i^f))|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[14]|0)+(a^(s|~l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[2]|0)+(o^(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[7]|0)+(a^(s|~l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[3]|0)+(o^(i^f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[0]|0)+(a^(s|~l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[4]|0)+(o^(i^f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[9]|0)+(a^(s|~l))|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[5]|0)+(o^(i^f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[2]|0)+(a^(s|~l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[6]|0)+(o^(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[11]|0)+(a^(s|~l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[7]|0)+(o^(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[4]|0)+(a^(s|~l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[8]|0)+(o^(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[13]|0)+(a^(s|~l))|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[9]|0)+(o^(i^f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[6]|0)+(a^(s|~l))|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[10]|0)+(o^(i^f))|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[15]|0)+(a^(s|~l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[11]|0)+(o^(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[8]|0)+(a^(s|~l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[12]|0)+(o^(i^f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[1]|0)+(a^(s|~l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[13]|0)+(o^(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[10]|0)+(a^(s|~l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[14]|0)+(o^(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[3]|0)+(a^(s|~l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[15]|0)+(o^(i^f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[12]|0)+(a^(s|~l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[7]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[6]|0)+(a&l|s&~l)|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[4]|0)+(f^o&(i^f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[11]|0)+(a&l|s&~l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[13]|0)+(f^o&(i^f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[3]|0)+(a&l|s&~l)|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[1]|0)+(f^o&(i^f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[7]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[10]|0)+(f^o&(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[0]|0)+(a&l|s&~l)|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[6]|0)+(f^o&(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[13]|0)+(a&l|s&~l)|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[15]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[5]|0)+(a&l|s&~l)|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[3]|0)+(f^o&(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[10]|0)+(a&l|s&~l)|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[12]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[14]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[0]|0)+(f^o&(i^f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[15]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[9]|0)+(f^o&(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[8]|0)+(a&l|s&~l)|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[5]|0)+(f^o&(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[12]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[2]|0)+(f^o&(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[4]|0)+(a&l|s&~l)|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[14]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[9]|0)+(a&l|s&~l)|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[11]|0)+(f^o&(i^f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[1]|0)+(a&l|s&~l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[8]|0)+(f^o&(i^f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[2]|0)+(a&l|s&~l)|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[3]|0)+((o|~i)^f)|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[15]|0)+((a|~s)^l)|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[10]|0)+((o|~i)^f)|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[5]|0)+((a|~s)^l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[14]|0)+((o|~i)^f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[1]|0)+((a|~s)^l)|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[4]|0)+((o|~i)^f)|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[3]|0)+((a|~s)^l)|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[9]|0)+((o|~i)^f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[7]|0)+((a|~s)^l)|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[15]|0)+((o|~i)^f)|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[14]|0)+((a|~s)^l)|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[8]|0)+((o|~i)^f)|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[6]|0)+((a|~s)^l)|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[1]|0)+((o|~i)^f)|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[9]|0)+((a|~s)^l)|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[2]|0)+((o|~i)^f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[11]|0)+((a|~s)^l)|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[7]|0)+((o|~i)^f)|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[8]|0)+((a|~s)^l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[0]|0)+((o|~i)^f)|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[12]|0)+((a|~s)^l)|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[6]|0)+((o|~i)^f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[2]|0)+((a|~s)^l)|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[13]|0)+((o|~i)^f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[10]|0)+((a|~s)^l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[11]|0)+((o|~i)^f)|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[0]|0)+((a|~s)^l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[5]|0)+((o|~i)^f)|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[4]|0)+((a|~s)^l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[12]|0)+((o|~i)^f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[13]|0)+((a|~s)^l)|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[1]|0)+(o&f|i&~f)|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[8]|0)+(l^a&(s^l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[9]|0)+(o&f|i&~f)|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[6]|0)+(l^a&(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[11]|0)+(o&f|i&~f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[4]|0)+(l^a&(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[10]|0)+(o&f|i&~f)|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[1]|0)+(l^a&(s^l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[0]|0)+(o&f|i&~f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[3]|0)+(l^a&(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[8]|0)+(o&f|i&~f)|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[11]|0)+(l^a&(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[12]|0)+(o&f|i&~f)|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[15]|0)+(l^a&(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[4]|0)+(o&f|i&~f)|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[0]|0)+(l^a&(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[13]|0)+(o&f|i&~f)|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[5]|0)+(l^a&(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[3]|0)+(o&f|i&~f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[12]|0)+(l^a&(s^l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[7]|0)+(o&f|i&~f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[2]|0)+(l^a&(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[15]|0)+(o&f|i&~f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[13]|0)+(l^a&(s^l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[14]|0)+(o&f|i&~f)|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[9]|0)+(l^a&(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[5]|0)+(o&f|i&~f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[7]|0)+(l^a&(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[6]|0)+(o&f|i&~f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[10]|0)+(l^a&(s^l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[2]|0)+(o&f|i&~f)|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[14]|0)+(l^a&(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[4]|0)+(o^(i|~f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[12]|0)+(a^(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[0]|0)+(o^(i|~f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[15]|0)+(a^(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[5]|0)+(o^(i|~f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[10]|0)+(a^(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[9]|0)+(o^(i|~f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[4]|0)+(a^(s^l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[7]|0)+(o^(i|~f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[1]|0)+(a^(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[12]|0)+(o^(i|~f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[5]|0)+(a^(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[2]|0)+(o^(i|~f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[8]|0)+(a^(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[10]|0)+(o^(i|~f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[7]|0)+(a^(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[14]|0)+(o^(i|~f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[6]|0)+(a^(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[1]|0)+(o^(i|~f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[2]|0)+(a^(s^l))|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[3]|0)+(o^(i|~f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[13]|0)+(a^(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[8]|0)+(o^(i|~f))|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[14]|0)+(a^(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[11]|0)+(o^(i|~f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[0]|0)+(a^(s^l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[6]|0)+(o^(i|~f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[3]|0)+(a^(s^l))|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[15]|0)+(o^(i|~f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[9]|0)+(a^(s^l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[13]|0)+(o^(i|~f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[11]|0)+(a^(s^l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,u=(n[1]+i|0)+l|0,n[1]=(n[2]+f|0)+h|0,n[2]=(n[3]+d|0)+t|0,n[3]=(n[4]+r|0)+a|0,n[4]=(n[0]+o|0)+s|0,n[0]=u}function n0(n,e,r,t){let o=0;for(;o+4<=e;o+=4)r[o>>>2]=n[o]|n[o+1]<<8|n[o+2]<<16|n[o+3]<<24;let a=0,i=0;for(;o<e;o++,i+=8)a|=n[o]<<i;r[o>>>2]=a|128<<i;let s=e>55;if(r[s?30:14]=e*8,t.set(Ei),oo(t,r),s){for(let l=0;l<16;l++)r[l]=r[l+16];oo(t,r)}let f=new Uint8Array(20);for(let l=0;l<5;l++)t0(f,4*l,t[l]);return f}function r0(n,e){try{return n0(n,e,xi,mi)}finally{let r=e>55?32:16;for(let t=0;t<r;t++)xi[t]=0;for(let t=0;t<5;t++)mi[t]=0}}var so=class extends ft{constructor(){super(64,20,8,!0);O(this,"S",Ei.slice())}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)ro[o]=r.getInt32(t,!0);oo(this.S,ro)}roundClean(){for(let r=0;r<16;r++)ro[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<5;r++)this.S[r]=0}},o0=Ft(()=>new so);function s0(n){return Mt(n,119,r0)}var vi=s0(o0);var i0=n=>Object.freeze(n());function c0(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}function zt(n){if(!c0(n))throw new TypeError("Uint8Array expected")}function Oi(n){if(typeof n!="function")throw new TypeError("function expected");return!0}function ki(n,e){if(typeof e!="string")throw new TypeError(`${n}: string expected`);return!0}function a0(n,e="number"){if(typeof n!="number")throw new TypeError(`${e}: expected number, got ${typeof n}`);if(!Number.isSafeInteger(n))throw new RangeError(`${e}: expected safe integer, got ${n}`)}function f0(...n){let e=a=>a,r=(a,i)=>s=>a(i(s)),t=n.map(a=>a.encode).reduceRight(r,e),o=n.map(a=>a.decode).reduce(r,e);return{encode:t,decode:o}}function l0(...n){return f0(...n)}var Bi=(()=>{try{let n=new TextDecoder;return n.decode(Uint8Array.of(65,48,43,127))==="A0+"?n:void 0}catch{return}})(),io=8192;function d0(n){let e=n.length;if(Bi!==void 0&&e>=12)return Bi.decode(n);if(e<=io)return String.fromCharCode.apply(null,n);let r="";for(let t=0;t<e;t+=io)r+=String.fromCharCode.apply(null,n.subarray(t,t+io));return r}function u0(n,e){let r=n.length;if(r>128)throw new Error("alphabet: max 128 letters");let t=new Uint8Array(r),o=new Int8Array(128).fill(-1);for(let a=0;a<r;a++){let i=n.charCodeAt(a);if(n.codePointAt(a)!==i||i>127)throw new Error("alphabet: single-char ASCII letters only");t[a]=i,o[i]=a}if(e!==void 0)for(let a of Object.keys(e)){let i=a.charCodeAt(0),s=o[e[a].charCodeAt(0)];if(a.length!==1||i>127||s===void 0||s===-1)throw new Error(`alphabet: invalid alias ${a}`);o[i]=s}return{encode:a=>{let i=new Uint8Array(a.length);for(let s=0;s<a.length;s++){let f=a[s],l=t[f];if(l===void 0)throw new Error(`alphabet.encode: invalid digit ${f}`);i[s]=l}return d0(i)},decode:a=>{ki("decode",a);let i=a.length,s=new Uint8Array(i);for(let f=0;f<i;f++){let l=a.charCodeAt(f),d=l<128?o[l]:-1;if(d===-1)throw new Error(`Unknown letter "${a[f]}". Allowed: ${n}`);s[f]=d}return s}}}function h0(n,e){if(a0(n),n<=0)throw new RangeError(`checksum length must be positive: ${n}`);Oi(e);let r=e;return{encode(t){zt(t);let o=r(t).slice(0,n),a=new Uint8Array(t.length+n);return a.set(t),a.set(o,t.length),a},decode(t){zt(t);let o=t.slice(0,-n),a=t.slice(-n),i=r(o).slice(0,n);for(let s=0;s<n;s++)if(i[s]!==a[s])throw new Error("Invalid checksum");return o}}}var p0=656356768;var Ai=65536,b0=2048,g0=4096,y0=(n,e)=>({encode:r=>{zt(r);let t=r.length;if(t===0)return new Uint8Array(0);if(t>=Ai)throw new Error("invalid length");let o=0;for(;o<t-1&&r[o]===0;)o++;let a=Math.ceil(t/2),i=new Uint16Array(a),s=t&1;s&&(i[0]=r[0]);for(let B=s,y=s;B<t;B+=2,y++)i[y]=r[B]<<8|r[B+1];let f=[],l=0;for(;l<a;){let B=0;for(let y=l;y<a;y++){let m=B*65536+i[y],_=Math.floor(m/e);B=m-_*e,i[y]=_,_===0&&y===l&&l++}f.push(B)}let d=f.length-1,h=d*5;for(let B=f[d];h++,!(B<n);B=Math.floor(B/n));let c=new Uint8Array(o+h),u=c.length-1;for(let B=0;B<d;B++){let y=f[B];for(let m=0;m<5;m++)c[u--]=y%n,y=Math.floor(y/n)}for(let B=f[d];u>=o;B=Math.floor(B/n))c[u--]=B%n;return c},decode:r=>{zt(r);let t=r.length;if(t===0)return new Uint8Array(0);if(t>=Ai)throw new Error("invalid length");let o=0;for(;o<t-1&&r[o]===0;)o++;let a=new Uint16Array(Math.ceil(t*6/16)+1),i=0,s=0,f=t%5||5;for(;s<t;){let c=0,u=1;for(let y=s+f;s<y;s++){let m=r[s];if(m>=n)throw new Error(`invalid integer: ${m}`);c=c*n+m,u*=n}f=5;let B=c;for(let y=0;y<i;y++){let m=a[y]*u+B;B=Math.floor(m/65536),a[y]=m-B*65536}for(;B>0;B=Math.floor(B/65536))a[i++]=B%65536}let l=i===0?1:i*2-(a[i-1]<256?1:0),d=new Uint8Array(o+l),h=d.length-1;for(let c=0;c<i;c++){let u=a[c];d[h--]=u&255,h>=o&&(d[h--]=u>>8)}return d}}),w0=(n,e)=>{let r=u0(e);return{encode(t){if(zt(t),t.length>b0)throw new Error("invalid length");return r.encode(n.encode(t))},decode(t){if(ki("baseN.decode",t),t.length>g0)throw new Error("invalid length");return n.decode(r.decode(t))}}},x0=y0(58,p0);var m0=n=>w0(x0,n),E0=i0(()=>m0("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"));var Un=n=>{Oi(n);let e=n;return l0(h0(4,r=>e(e(r))),E0)};var Zt=At.Point,Ot=Zt.Fn,co=Un(Dt),v0=Uint8Array.from("Bitcoin seed".split(""),n=>n.charCodeAt(0)),ao={private:76066276,public:76067358},Hn=2147483648,fo=255,B0=n=>vi(Dt(n)),A0=n=>ct(n).getUint32(0,!1),Ge=(n,e="number")=>{if(typeof n!="number")throw new TypeError(`"${e}" expected number, got type=${typeof n}`);if(!Number.isSafeInteger(n)||n<0||n>2**32-1)throw new RangeError(`"${e}" expected integer in range 0..2**32-1, got ${n}`);let r=new Uint8Array(4);return ct(r).setUint32(0,n,!1),r},lo=(n,e="versions")=>{if(!(typeof n=="object"&&n!==null))throw new Error("versions must be an object");return Ge(n.private,`${e}.private`),Ge(n.public,`${e}.public`),n},jn=class n{constructor(e){O(this,"versions");O(this,"depth",0);O(this,"index",0);O(this,"parentFingerprint",0);O(this,"_chainCode",null);O(this,"_privateKey");O(this,"_publicKey");O(this,"_pubHash");if(!e||typeof e!="object")throw new Error("HDKey.constructor must not be called directly");let r=e.depth??0,t=e.index??0,o=e.parentFingerprint??0;if(!Number.isSafeInteger(r)||r<0||r>fo)throw new RangeError("HDKey: depth must be an integer in range 0..255");if(Ge(t,"index"),Ge(o,"parentFingerprint"),r===0&&(t!==0||o!==0))throw new Error("HDKey: zero depth with non-zero index/parent fingerprint");if(this.versions=e.versions?lo(e.versions):ao,this.depth=r,e.chainCode&&xe(e.chainCode,32),this._chainCode=e.chainCode?Uint8Array.from(e.chainCode):null,this.index=t,this.parentFingerprint=o,e.publicKey&&e.privateKey)throw new Error("HDKey: publicKey and privateKey at same time.");if(e.privateKey){if(!At.utils.isValidSecretKey(e.privateKey))throw new Error("Invalid private key");this._privateKey=Uint8Array.from(e.privateKey),this._publicKey=At.getPublicKey(this._privateKey,!0)}else if(e.publicKey)this._publicKey=Zt.fromBytes(e.publicKey).toBytes(!0);else throw new Error("HDKey: no public or private key provided");this._pubHash=B0(this._publicKey)}get fingerprint(){if(!this._pubHash)throw new Error("No publicKey set!");return A0(this._pubHash)}get identifier(){return this._pubHash?Uint8Array.from(this._pubHash):void 0}get pubKeyHash(){return this._pubHash?Uint8Array.from(this._pubHash):void 0}get privateKey(){return this._privateKey?Uint8Array.from(this._privateKey):null}get publicKey(){return this._publicKey?Uint8Array.from(this._publicKey):null}get chainCode(){return this._chainCode?Uint8Array.from(this._chainCode):null}get privateExtendedKey(){let e=this._privateKey;if(!e)throw new Error("No private key");return co.encode(this.serialize(this.versions.private,at(Uint8Array.of(0),e)))}get publicExtendedKey(){if(!this._publicKey)throw new Error("No public key");return co.encode(this.serialize(this.versions.public,this._publicKey))}static fromMasterSeed(e,r=ao){if(xe(e),r=lo(r),8*e.length<128||8*e.length>512)throw new RangeError("HDKey: seed length must be between 128 and 512 bits; 256 bits is advised, got "+e.length);let t=$t(Mr,v0,e),o=t.slice(0,32),a=t.slice(32);return new n({versions:r,chainCode:a,privateKey:o})}static fromExtendedKey(e,r=ao){r=lo(r);let t=co.decode(e);if(t.length!==78)throw new Error(`HDKey: invalid extended key length: expected 78 bytes, got ${t.length}`);let o=ct(t),a=o.getUint32(0,!1),i={versions:r,depth:t[4],parentFingerprint:o.getUint32(5,!1),index:o.getUint32(9,!1),chainCode:t.slice(13,45)},s=t.slice(45),f=s[0]===0;if(a!==r[f?"private":"public"])throw new Error("Version mismatch");return f?new n({...i,privateKey:s.slice(1)}):new n({...i,publicKey:s})}static fromJSON(e){return n.fromExtendedKey("xpriv"in e?e.xpriv:e.xpub)}derive(e){if(!/^[mM]'?/.test(e))throw new Error('Path must start with "m" or "M"');if(/^[mM]'?$/.test(e))return this;let r=e.replace(/^[mM]'?\//,"").split("/");if(r.length>fo-this.depth)throw new Error("HDKey: path exceeds the serializable depth 255");let t=this;for(let o of r){let a=/^(\d+)('?)$/.exec(o),i=a&&a[1];if(!a||a.length!==3||typeof i!="string")throw new Error("invalid child index: "+o);let s=+i;if(!Number.isSafeInteger(s)||s>=Hn)throw new Error("Invalid index");a[2]==="'"&&(s+=Hn),t=t.deriveChild(s)}return t}deriveChild(e){return this._deriveChild(e)}_deriveChild(e,r){if(!this._publicKey||!this._chainCode)throw new Error("No publicKey or chainCode set");let t=Ge(e,"index");if(e>=Hn){let d=this._privateKey;if(!d)throw new Error("Could not derive hardened child key");t=at(Uint8Array.of(0),d,t)}else t=at(this._publicKey,t);let o=r||$t(Mr,this._chainCode,t);xe(o,64);let a=o.slice(0,32),i=o.slice(32),s={versions:this.versions,chainCode:i,depth:this.depth+1,parentFingerprint:this.fingerprint,index:e};if(s.depth>fo)throw new Error("HDKey: depth exceeds the serializable value 255");let f=()=>{let d=this._privateKey?4294967295:Hn-1;if(e>=d)throw new Error(`HDKey: cannot retry child derivation at index ${e}`);return this.deriveChild(e+1)},l=Ot.fromBytes(a,!0);if(!Ot.isValid(l))return f();if(this._privateKey){let d=Ot.create(Ot.fromBytes(this._privateKey)+l);if(!Ot.isValidNot0(d))return f();s.privateKey=Ot.toBytes(d)}else{let d=Zt.fromBytes(this._publicKey),h=l===0n?d:d.add(Zt.BASE.multiply(l));if(h.equals(Zt.ZERO))return f();s.publicKey=h.toBytes(!0)}return new n(s)}sign(e){if(!this._privateKey)throw new Error("No privateKey set!");return xe(e,32),At.sign(e,this._privateKey,{prehash:!1})}verify(e,r){if(xe(e,32),xe(r,64),!this._publicKey)throw new Error("No publicKey set!");return At.verify(r,e,this._publicKey,{prehash:!1})}wipePrivateData(){return this._privateKey&&(this._privateKey.fill(0),this._privateKey=void 0),this}toJSON(){return this.toPrivateJSON()}toPrivateJSON(){return{xpriv:this.privateExtendedKey,xpub:this.publicExtendedKey}}serialize(e,r){if(!this._chainCode)throw new Error("No chainCode set");return xe(r,33),at(Ge(e,"version"),new Uint8Array([this.depth]),Ge(this.parentFingerprint,"parentFingerprint"),Ge(this.index,"index"),this._chainCode,r)}};var O0=n=>n/2**32|0,k0=n=>n>>>0;function _i(n,e,r,t){let o=O0(r),a=k0(r);n.setUint32(e,t?a:o,t),n.setUint32(e+4,t?o:a,t)}function Mn(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}var Yt=n=>n?`"${n}" `:"";function Oe(n,e=""){if(typeof n!="number")throw new TypeError(Yt(e)+"expected number, got "+typeof n);if(!Number.isSafeInteger(n)||n<0)throw new RangeError(Yt(e)+"expected integer >= 0, got "+n);return n}function Fn(n,e="outputLen"){if(Oe(n,e),n>=2**29)throw new RangeError(Yt(e)+"expected fewer than 2^29 bytes");return n}function Ii(n,e=""){if(typeof n!="boolean")throw new TypeError(Yt(e)+"expected boolean, got type="+typeof n);return n}function He(n,e,r=""){if(Mn(n)&&(e===void 0||n.length===e))return n;e!==void 0&&Oe(e,"length");let t=Mn(n),o=e!==void 0?` of length ${e}`:"",a=t?`length=${n.length}`:`type=${typeof n}`,i=Yt(r)+"expected Uint8Array"+o+", got "+a;throw t?new RangeError(i):new TypeError(i)}function Dn(n){if(typeof n!="function"||typeof n.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(Object.prototype.hasOwnProperty.call(n,"tupleMode")&&n.tupleMode)throw new TypeError("expected a byte-stream hash");if(Oe(n.outputLen),Oe(n.blockLen),n.outputLen<1||n.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}function ut(n,e=!0){if(e!==!0&&e!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof e);if(n.destroyed)throw new Error("hash was destroyed");if(e&&n.finished)throw new Error("digest() was already called")}function Pn(n,e){He(n,void 0,"output");let r=e.outputLen;if(!(n.length>=r))throw new RangeError('"output" expected length >= '+r)}function Xt(...n){for(let e=0;e<n.length;e++)n[e].fill(0)}function uo(n){return new DataView(n.buffer,n.byteOffset,n.byteLength)}var Ri=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",_0=Array.from({length:256},(n,e)=>e.toString(16).padStart(2,"0"));function qn(n){if(He(n),Ri)return n.toHex();let e=[],r="";for(let t of n)e.push(_0[t]),e.length===4096&&(r+=e.join(""),e.length=0);return r+e.join("")}function Ti(n){return n>=48&&n<=57?n-48:n>=65&&n<=70?n-55:n>=97&&n<=102?n-87:void 0}function ho(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);if(Ri)try{return Uint8Array.fromHex(n)}catch(o){throw o instanceof SyntaxError?new RangeError(o.message):o}let e=n.length,r=e/2;if(e%2)throw new RangeError("hex string expected, got unpadded hex of length "+e);let t=new Uint8Array(r);for(let o=0,a=0;o<r;o++,a+=2){let i=Ti(n.charCodeAt(a)),s=Ti(n.charCodeAt(a+1));if(i===void 0||s===void 0){let f=n[a]+n[a+1];throw new RangeError('hex string expected, got non-hex character "'+f+'" at index '+a)}t[o]=i*16+s}return t}function Si(...n){let e=0;for(let t=0;t<n.length;t++){let o=n[t];He(o),e+=o.length}let r=new Uint8Array(e);for(let t=0,o=0;t<n.length;t++){let a=n[t];r.set(a,o),o+=a.length}return r}function Li(n,e){try{return Fn(n.outputLen),n.update(e).digest()}catch(r){throw n.destroy(),r}}function Ni(n){let e;try{return e=new Uint8Array(Fn(n.outputLen)),n.digestInto(e),e}catch(r){throw e&&Xt(e),n.destroy(),r}}function Kn(n,e,r,t=!1){let o=Uint8Array.prototype,a=Object.getPrototypeOf,i=ArrayBuffer.isView,s=Object.prototype.hasOwnProperty,f=Object.getOwnPropertyDescriptor(a(o),Symbol.toStringTag).get;return Object.freeze(Object.assign((d,h)=>t&&h!==void 0||!i(d)||a(d)!==o||f.call(d)!=="Uint8Array"||s.call(d,"length")||s.call(d,"buffer")||s.call(d,"byteOffset")||s.call(d,"byteLength")||d.length>e?n(d,h):r(d,d.length),n))}function T0(n,e,r){let t=e(void 0);return n.outputLen=t.outputLen,n.blockLen=t.blockLen,n.canXOF=t.canXOF,n.create=o=>e(o),r&&Object.assign(n,r),Object.freeze(n)}function Vn(n,e){return T0((t,o)=>{let a=n(o);try{return a.update(t).digest()}catch(i){throw a.destroy(),i}},n,e)}function Ci(n=32){Oe(n,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(n>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${n}`);return e.getRandomValues(new Uint8Array(n))}var Ui=n=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,n])});var kt=class{constructor(e,r,t,o){O(this,"blockLen");O(this,"outputLen");O(this,"canXOF",!1);O(this,"padOffset");O(this,"isLE");O(this,"buffer");O(this,"view");O(this,"finished",!1);O(this,"length",0);O(this,"pos",0);O(this,"destroyed",!1);Oe(e,"blockLen"),Oe(r,"outputLen"),Oe(t,"padOffset"),Ii(o,"isLE"),this.blockLen=e,this.outputLen=r,this.padOffset=t,this.isLE=o,this.buffer=new Uint8Array(e),this.view=uo(this.buffer)}update(e){ut(this),He(e);let{view:r,buffer:t,blockLen:o}=this,a=e.length,i=!1;for(let s=0;s<a;){let f=Math.min(o-this.pos,a-s);if(f===o){if(a-s<2*o&&e.byteLength-s>=o){t.set(a===o?e:e.subarray(s,s+o)),this.process(r,0),t.fill(0),s+=o,i=!0;continue}let l=uo(e);for(;o<=a-s;s+=o)this.process(l,s);i=!0;continue}t.set(s===0&&f===a?e:e.subarray(s,s+f),this.pos),this.pos+=f,s+=f,this.pos===o&&(this.process(r,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){ut(this),Pn(e,this),this.finished=!0;let{buffer:r,view:t,blockLen:o,isLE:a}=this,{pos:i}=this;r[i++]=128,r.fill(0,i),this.padOffset>o-i&&(this.process(t,0),r.fill(0)),_i(t,o-8,this.length*8,a),this.process(t,0),this.roundClean();let s=this.outputLen,f=s/4,l=this.get();if(s%4||f>l.length)throw new Error("invalid outputLen");for(let d=0,h=0;d<f;d++,h+=4){let c=l[d];a?(e[h]=c,e[h+1]=c>>>8,e[h+2]=c>>>16,e[h+3]=c>>>24):(e[h]=c>>>24,e[h+1]=c>>>16,e[h+2]=c>>>8,e[h+3]=c)}}digest(){let{buffer:e,outputLen:r}=this;this.digestInto(e);let t=e.slice(0,r);return this.destroy(),t}_cloneIntoMeta(e){let{buffer:r,length:t,finished:o,destroyed:a,pos:i}=this;return e.destroyed=a,e.finished=o,e.length=t,e.pos=i,i&&e.buffer.set(r),e}clone(){return this._cloneInto()}};function po(n,e,r){let t=0;for(let o=2,a=0;a<n.length;o++){let i=2;for(;o%i;)i++;if(i===o){let s=e(o)%1*4294967296|0;n[a++]=s,t=(t<<5)-t+s|0}}if(t!==r)throw new Error("invalid SHA2 constants");return n}var bo=po(new Uint32Array(8),Math.sqrt,-1516613119);var Hi=po(new Int32Array(64),Math.cbrt,-366505483),$n=new Int32Array(new ArrayBuffer(64)),go=!1;function I0(n,e,r){n[e]=r>>>24,n[e+1]=r>>>16,n[e+2]=r>>>8,n[e+3]=r}var R0=new Int32Array(8);function ji(n,e){let r=n[0],t=n[1],o=n[2],a=n[3],i=n[4],s=n[5],f=n[6],l=n[7],d=0,h=0;for(let c=0;c<64;c+=2){let u=c&15,B=e[u];if(c>=16){let _=e[u+1&15],L=e[u+14&15];B=(B+((_>>>7|_<<25)^(_>>>18|_<<14)^_>>>3)|0)+(e[u+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[u]=B}d=((l+Hi[c]|0)+B|0)+(f^i&(s^f))|0,d=d+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,l=f,f=s,s=i,i=a+d|0,a=o,o=t,t=r,r=d+h|0;let y=c+1&15,m=e[y];if(c>=16){let _=e[y+1&15],L=e[y+14&15];m=(m+((_>>>7|_<<25)^(_>>>18|_<<14)^_>>>3)|0)+(e[y+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[y]=m}d=((l+Hi[c+1]|0)+m|0)+(f^i&(s^f))|0,d=d+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,l=f,f=s,s=i,i=a+d|0,a=o,o=t,t=r,r=d+h|0}n[0]=r+n[0]|0,n[1]=t+n[1]|0,n[2]=o+n[2]|0,n[3]=a+n[3]|0,n[4]=i+n[4]|0,n[5]=s+n[5]|0,n[6]=f+n[6]|0,n[7]=l+n[7]|0}function S0(n,e,r,t,o,a){a.set(r);for(let s=0;;s+=64){let f=Math.min(64,Math.max(0,e-s)),l=0;for(;l+4<=f;l+=4){let u=s+l;o[l>>>2]=n[u]<<24|n[u+1]<<16|n[u+2]<<8|n[u+3]}for(let u=l>>>2;u<16;u++)o[u]=0;let d=0,h=24;for(;l<f;l++,h-=8)d|=n[s+l]<<h;e>=s&&f<64&&(o[l>>>2]=d|128<<h);let c=e-s<56;if(c&&(o[15]=e*8),ji(a,o),c)break}let i=new Uint8Array(t);for(let s=0;s<t;s+=4)I0(i,s,a[s>>>2]);return i}function L0(n,e,r,t){let o=!go,a=o?$n:new Int32Array(16),i=o?R0:new Int32Array(8);o&&(go=!0);try{return S0(n,e,r,t,a,i)}finally{for(let s=0;s<16;s++)a[s]=0;for(let s=0;s<8;s++)i[s]=0;o&&(go=!1)}}function N0(n,e){let r=n.outputLen;return Kn(n,119,(t,o)=>L0(t,o,e,r))}var yo=class extends kt{constructor(r,t){super(64,r,8,!1);O(this,"S");let o=new Int32Array(8);o.set(t),this.S=o}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)$n[o]=r.getInt32(t,!1);ji(this.S,$n)}roundClean(){for(let r=0;r<16;r++)$n[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<8;r++)this.S[r]=0}},wo=class extends yo{constructor(){super(32,bo)}};var Gt=N0(Vn(()=>new wo,Ui(1)),bo);function Zn(n,e,r=()=>{}){if(!Array.isArray(n))throw new TypeError(`"${e}" expected array, got type=${typeof n}`);for(let t=0;t<n.length;t++)r(n[t],`${e}[${t}]`);return n}var ye=(n,e,r)=>He(n,e,r),We=Oe;function Di(n,e=""){if(typeof n!="string"){let r=e&&`"${e}" `;throw new TypeError(r+"expected string, got type="+typeof n)}return n}function Je(n,e="object"){if(n===null||typeof n!="object"||Array.isArray(n)||ArrayBuffer.isView(n)||Object.prototype.toString.call(n)!=="[object Object]")throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof n}`);return n}var Mi=(n,e)=>Object.prototype.hasOwnProperty.call(n,e);function ue(n,e){let r=n;if(Mi(r,e))return n[e];if(e in r){for(let t=Object.getPrototypeOf(r);t!==null;t=Object.getPrototypeOf(t))if(Mi(t,e)){if(t===Object.prototype)return;throw new TypeError(`param "${String(e)}" is invalid: expected own property`)}}}function ht(n,e){if(typeof n!="function")throw new TypeError(`"${e}" is invalid: expected function, got ${typeof n}`);return n}var xo=qn,Pe=(...n)=>Si(...n),Yn=n=>ho(n),_t=Mn,Xn=n=>Ci(n),zn=BigInt(0),Fi=BigInt(1),C0=n=>n?`"${n}" `:"";function ke(n,e=""){if(typeof n!="boolean")throw new TypeError(C0(e)+"expected boolean, got type="+typeof n);return n}function Gn(n){if(typeof n=="bigint"){if(!Qe(n))throw new RangeError("positive bigint expected, got "+n)}else We(n);return n}function Jt(n,e=""){if(typeof n!="number"){let r=e&&`"${e}" `;throw new TypeError(r+"expected number, got type="+typeof n)}if(!Number.isSafeInteger(n)){let r=e&&`"${e}" `;throw new RangeError(r+"expected safe integer, got "+n)}}function Qt(n){let e=Gn(n).toString(16);return e.length&1?"0"+e:e}function Pi(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);return n===""?zn:BigInt("0x"+n)}function je(n){return Pi(qn(n))}function mo(n){return Pi(qn(U0(He(n)).reverse()))}function Jn(n,e){if(Oe(e),e===0)throw new Error("zero output length is invalid");n=Gn(n);let r=e*2,t=n.toString(16);if(t.length>r)throw new RangeError("number is too large");return ho(t.padStart(r,"0"))}function Eo(n,e){return Jn(n,e).reverse()}function U0(n){return Uint8Array.from(ye(n))}function Qe(n){return typeof n=="bigint"&&zn<=n}function vo(n,e,r){return Qe(n)&&Qe(e)&&Qe(r)&&e<=n&&n<r}function Bo(n,e,r,t){if(!vo(e,r,t))throw new RangeError("expected valid "+n+": "+r+" <= n < "+t+", got "+e)}function Tt(n){if(n<zn)throw new Error("expected non-negative bigint, got "+n);return n===zn?0:n.toString(2).length}var Wt=n=>(We(n,"n"),(Fi<<BigInt(n))-Fi);function qi(n,e,r){if(Oe(n,"hashLen"),Oe(e,"qByteLen"),typeof r!="function")throw new TypeError("hmacFn must be a function");let t=m=>new Uint8Array(m),o=Uint8Array.of(),a=Uint8Array.of(0),i=Uint8Array.of(1),s=1e3,f=t(n),l=t(n),d=0,h=()=>{f.fill(1),l.fill(0),d=0},c=(...m)=>r(l,Pe(f,...m)),u=(m=o)=>{l=c(a,m),f=c(),m.length!==0&&(l=c(i,m),f=c())},B=()=>{if(d++>=s)throw new Error("drbg: tried max amount of iterations");let m=0,_=[];for(;m<e;){f=c();let L=f.slice();_.push(L),m+=f.length}return Pe(..._)};return(m,_)=>{h(),u(m);let L;for(;(L=_(B()))===void 0;)u();return h(),L}}function Ce(n,e={},r={},t="object"){Je(n,t),Je(e,"fields"),Je(r,"optFields");function o(i,s,f){let l=t==="object"?`param "${String(i)}"`:`"${t}.${String(i)}"`,d;if(!f&&s==="function")d=n[i];else try{d=ue(n,i)}catch{throw new TypeError(`${l} is invalid: expected own property`)}if(f&&d===void 0)return;let h=typeof d;if(h!==s||d===null)throw new TypeError(`${l} is invalid: expected ${s}, got ${h}`)}let a=(i,s)=>Object.entries(i).forEach(([f,l])=>o(f,l,s));a(e,!1),a(r,!0)}var we=BigInt(0),ae=BigInt(1),et=BigInt(2),zi=BigInt(3),Ao=BigInt(4),Zi=BigInt(5),H0=BigInt(7),Yi=BigInt(8),j0=BigInt(9),M0=BigInt(15),Xi=BigInt(16),F0=BigInt("0x10000000000000000");function Se(n,e){if(e<=we)throw new Error("mod: expected positive modulus, got "+e);let r=n%e;return r>=we?r:e+r}function Gi(n,e,r){if(r<=ae)throw new Error("pow: expected modulus > 1, got "+r);if(typeof e!="bigint")throw new TypeError("invalid exponent: expected bigint, got "+typeof e);if(e<we)throw new Error("invalid exponent, negatives unsupported");if(e===we)return ae;if(e===ae)return n;let t=n%r;if(t<we&&(t+=r),e<F0){let s=ae;for(;e>we;)e&ae&&(s=s*t%r),t=t*t%r,e>>=ae;return s}let o=[];for(;e>we;)o.push(Number(e&M0)),e>>=Ao;let a=new Array(16);a[0]=ae,a[1]=t;for(let s=2;s<16;s++)a[s]=a[s-1]*t%r;let i=a[o[o.length-1]];for(let s=o.length-2;s>=0;s--){i=i*i%r,i=i*i%r,i=i*i%r,i=i*i%r;let f=o[s];f!==0&&(i=i*a[f]%r)}return i}function Le(n,e,r){if(r<=ae)throw new Error("pow2: expected modulus > 1, got "+r);if(e<we)throw new Error("pow2: expected non-negative exponent, got "+e);let t=n;for(;e-- >we;)t*=t,t%=r;return t}function Ki(n,e){if(n===we)throw new Error("invert: expected non-zero number");if(e<=ae)throw new Error("invert: expected modulus > 1, got "+e);let r=Se(n,e),t=e,o=we,a=ae;for(;r!==we;){let s=t/r,f=t-r*s,l=o-a*s;t=r,r=f,o=a,a=l}if(t!==ae)throw new Error("invert: does not exist");return Se(o,e)}function Ji(n,e){if(e<=ae)throw new Error("invertCt: expected prime modulus > 1, got "+e);let r=Se(n,e);if(r===we)throw new Error("invertCt: expected non-zero number");let t=Gi(r,e-et,e);if(Se(r*t,e)!==ae)throw new Error("invertCt: does not exist");return t}function Oo(n,e,r){let t=n;if(!t.eql(t.sqr(e),r))throw new Error("Cannot find square root")}function ko(n,e){if((n&ae)===we)throw new Error(e+": expected odd modulus, got "+n)}function Qi(n,e){let r=n,t=(r.ORDER+ae)/Ao,o=r.pow(e,t);return Oo(r,o,e),o}function D0(n,e){let r=n,t=(r.ORDER-Zi)/Yi,o=r.mul(e,et),a=r.pow(o,t),i=r.mul(e,a),s=r.mul(r.mul(i,et),a),f=r.mul(i,r.sub(s,r.ONE));return Oo(r,f,e),f}function P0(n){let e=Rt(n),r=Wi(n),t=r(e,e.neg(e.ONE)),o=r(e,t),a=r(e,e.neg(t)),i=(n+H0)/Xi;return((s,f)=>{let l=s,d=l.pow(f,i),h=l.mul(d,t),c=l.mul(d,o),u=l.mul(d,a),B=l.eql(l.sqr(h),f),y=l.eql(l.sqr(c),f);d=l.cmov(d,h,B),h=l.cmov(u,c,y);let m=l.eql(l.sqr(h),f),_=l.cmov(d,h,m);return Oo(l,_,f),_})}function Wi(n){if(n<zi)throw new Error("sqrt is not defined for small field");ko(n,"tonelliShanks");let e=n-ae,r=0;for(;e%et===we;)e/=et,r++;let t=et,o=Rt(n);for(;Vi(o,t)===1;)if(t++>1e3)throw new Error("Cannot find square root: probably non-prime P");if(r===1)return Qi;let a=o.pow(t,e),i=(e+ae)/et;return function(f,l){let d=f;if(d.is0(l))return l;if(Vi(d,l)!==1)throw new Error("Cannot find square root");let h=r,c=d.mul(d.ONE,a),u=d.pow(l,e),B=d.pow(l,i);for(;!d.eql(u,d.ONE);){if(d.is0(u))throw new Error("Cannot find square root: probably non-prime P");let y=1,m=d.sqr(u);for(;!d.eql(m,d.ONE);)if(y++,m=d.sqr(m),y===h)throw new Error("Cannot find square root");let _=ae<<BigInt(h-y-1),L=d.pow(c,_);h=y,c=d.sqr(L),u=d.mul(u,c),B=d.mul(B,L)}return B}}function q0(n){return ko(n,"Fp.sqrt"),n%Ao===zi?Qi:n%Yi===Zi?D0:n%Xi===j0?P0(n):Wi(n)}var K0=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function It(n){if(Je(n,"field"),typeof n.ORDER!="bigint")throw new TypeError('param "ORDER" is invalid: expected bigint, got '+typeof n.ORDER);Jt(n.BYTES,"BYTES"),Jt(n.BITS,"BITS");for(let e of K0)ht(n[e],"field."+e);if(n.BYTES<1||n.BITS<1)throw new Error("invalid field: expected BYTES/BITS > 0");if(n.ORDER<=ae)throw new Error("invalid field: expected ORDER > 1, got "+n.ORDER);return n}function _o(n,e,r=!1){It(n),Zn(e,"nums"),ke(r,"passZero");let t=n,o=new Array(e.length).fill(r?t.ZERO:void 0),a=e.reduce((s,f,l)=>t.is0(f)?s:(o[l]=s,t.mul(s,f)),t.ONE),i=t.inv(a);return e.reduceRight((s,f,l)=>t.is0(f)?s:(o[l]=t.mul(s,o[l]),t.mul(s,f)),i),o}function Vi(n,e){It(n);let r=n;ko(r.ORDER,"FpLegendre");let t=(r.ORDER-ae)/et,o=r.pow(e,t),a=r.eql(o,r.ONE),i=r.eql(o,r.ZERO),s=r.eql(o,r.neg(r.ONE));if(!a&&!i&&!s)throw new Error("invalid Legendre symbol result");return a?1:i?0:-1}function V0(n,e){if(e!==void 0&&We(e),n<=we)throw new Error("invalid n length: expected positive n, got "+n);if(e!==void 0&&e<1)throw new Error("invalid n length: expected positive bit length, got "+e);let r=Tt(n);if(e!==void 0&&e<r)throw new Error(`invalid n length: expected nBitLength (${e}) >= bitLen(n) (${r})`);let t=e!==void 0?e:r,o=Math.ceil(t/8);return{nBitLength:t,nByteLength:o}}var $i=new WeakMap,Qn=class{constructor(e,r={}){O(this,"ORDER");O(this,"BITS");O(this,"BYTES");O(this,"isLE");O(this,"ZERO",we);O(this,"ONE",ae);O(this,"_lengths");O(this,"_mod");if(e<=ae)throw new Error("invalid field: expected ORDER > 1, got "+e);let t;this.isLE=!1,Ce(r,{},{BITS:"number",sqrt:"function",isLE:"boolean",allowedLengths:"object",modFromBytes:"boolean"});let o=ue(r,"BITS"),a=ue(r,"sqrt"),i=ue(r,"isLE"),s=ue(r,"allowedLengths"),f=ue(r,"modFromBytes");typeof o=="number"&&(t=o),typeof a=="function"&&Object.defineProperty(this,"sqrt",{value:a,enumerable:!0}),typeof i=="boolean"&&(this.isLE=i),s&&(this._lengths=Object.freeze(s.slice())),typeof f=="boolean"&&(this._mod=f);let{nBitLength:l,nByteLength:d}=V0(e,t);if(d>2048)throw new Error("invalid field: expected ORDER of <= 2048 bytes");this.ORDER=e,this.BITS=l,this.BYTES=d,Object.freeze(this)}create(e){return Se(e,this.ORDER)}isValid(e){if(typeof e!="bigint")throw new TypeError("invalid field element: expected bigint, got "+typeof e);return we<=e&&e<this.ORDER}is0(e){return e===we}isValidNot0(e){return!this.is0(e)&&this.isValid(e)}isOdd(e){return(e&ae)===ae}neg(e){return Se(-e,this.ORDER)}eql(e,r){return e===r}sqr(e){return Se(e*e,this.ORDER)}add(e,r){return Se(e+r,this.ORDER)}sub(e,r){return Se(e-r,this.ORDER)}mul(e,r){return Se(e*r,this.ORDER)}pow(e,r){return Gi(e,r,this.ORDER)}div(e,r){return Se(e*Ki(r,this.ORDER),this.ORDER)}sqrN(e){return e*e}addN(e,r){return e+r}subN(e,r){return e-r}mulN(e,r){return e*r}inv(e){return Ki(e,this.ORDER)}sqrt(e){let r=$i.get(this);return r||$i.set(this,r=q0(this.ORDER)),r(this,e)}toBytes(e){return this.isLE?Eo(e,this.BYTES):Jn(e,this.BYTES)}fromBytes(e,r=!1){ye(e),ke(r,"skipValidation");let{_lengths:t,BYTES:o,isLE:a,ORDER:i,_mod:s}=this;if(t){if(e.length<1||!t.includes(e.length)||e.length>o)throw new Error("Field.fromBytes: expected "+t+" bytes, got "+e.length);let l=new Uint8Array(o);l.set(e,a?0:l.length-e.length),e=l}if(e.length!==o)throw new Error("Field.fromBytes: expected "+o+" bytes, got "+e.length);let f=a?mo(e):je(e);if(s&&(f=Se(f,i)),!r&&!this.isValid(f))throw new Error("invalid field element: outside of range 0..ORDER");return f}invertBatch(e){return _o(this,e,!0)}cmov(e,r,t){return ke(t,"condition"),t?r:e}};function Rt(n,e={}){return Object.freeze(Qn.prototype),new Qn(n,e)}function ec(n){if(typeof n!="bigint")throw new Error("field order must be bigint");if(n<=ae)throw new Error("field order must be greater than 1");let e=Tt(n-ae);return Math.ceil(e/8)}function Wn(n){let e=ec(n);return e+Math.ceil(e/2)}function er(n,e,r=!1){ye(n),ke(r,"isLE");let t=n.length,o=ec(e),a=Math.max(Wn(e),16);if(t<a||t>1024)throw new Error("expected "+a+"-1024 bytes of input, got "+t);let i=r?mo(n):je(n),s=Se(i,e-ae)+ae;return r?Eo(s,o):Jn(s,o)}var Ro=BigInt(0),en=BigInt(1),$0=BigInt(4),To=16,tc=128,z0=5,nc=2**31;function St(n){let e=n;if(typeof e!="function")throw new TypeError('"Point" expected constructor, got type='+typeof n);ht(e.fromAffine,"Point.fromAffine"),ht(e.fromBytes,"Point.fromBytes"),ht(e.fromHex,"Point.fromHex"),Je(e.BASE,"Point.BASE"),Je(e.ZERO,"Point.ZERO"),It(e.Fp),It(e.Fn)}function oc(n,e){St(n),sc(e,n);let r=_o(n.Fp,e.map(t=>t.Z));return e.map((t,o)=>n.fromAffine(t.toAffine(r[o])))}function Z0(n,e,r=1){if(We(n,"windowSize"),n<r||n>e)throw new RangeError("invalid window size, expected ["+r+".."+e+"], got W="+n)}function Y0(n,e){let r=n*(4*e+128);if(r>nc)throw new RangeError("invalid window size: table would need ~"+Math.ceil(r/2**20)+" MiB, max "+nc/2**20+" MiB")}function So(n,e){if(n!==void 0){ht(n,"randomBytes");try{let r=n(e);if(!_t(r)||r.length!==e)return}catch{return}return n}}function sc(n,e){Zn(n,"points"),n.forEach((r,t)=>{if(!(r instanceof e))throw new Error("invalid point at index "+t)})}function X0(n,e,r){if(!Array.isArray(n))throw new Error("array of scalars expected");n.forEach((t,o)=>{if(!(r===void 0?e.isValid(t):Qe(t)&&t<r))throw new Error("invalid scalar at index "+o)})}var ic=new WeakMap;function Io(n){return ic.get(n)||1}function G0(n,e){let r=n.double(),t=[n];for(let o=1;o<e;o++)t.push(t[o-1].add(r));return t}function J0(n,e){let r=2**e,t=r/2,o=BigInt(r-1),a=[];for(;n>Ro;){let i=0;n&en&&(i=Number(n&o),i>=t&&(i-=r),n-=BigInt(i)),a.push(i),n>>=en}return a}function Q0(n,e,r){let t=2**e,o=t/2,a=BigInt(t-1),i=BigInt(e),s=[];for(let f=0;f<r;f++){let l=Number(n&a);n>>=i,l>o&&(l-=t,n+=en),s.push(l)}if(n!==Ro)throw new Error("invalid wnaf");return s}function W0(n,e,r){let t=0;for(let a of r)t=Math.max(t,a.length);let o=n;for(let a=t-1;a>=0;a--){a!==t-1&&(o=o.double());for(let i=0;i<r.length;i++){let s=r[i][a];if(s){let f=e[i][Math.abs(s)-1>>1];o=o.add(s<0?f.negate():f)}}}return o}var tr=class{constructor(e,r){O(this,"Point");O(this,"BASE");O(this,"ZERO");O(this,"randomBytes");O(this,"wnafPrecomputes",new WeakMap);O(this,"baseCanBeBlinded");O(this,"bits");St(e),this.randomBytes=So(r,To),this.Point=e,this.BASE=e.BASE,this.ZERO=e.ZERO,this.bits=e.Fn.BITS}buildWnafTable(e,r,t){let o=Math.ceil(t/r)+1,a=2**(r-1),i=[],s=e;for(let f=0;f<o;f++){let l=s;for(let d=0;d<a;d++)i.push(l),l=l.add(s);s=i[i.length-1].double()}return{W:r,bits:t,windows:o,comp:i}}wnafCachedCT(e,r){let{W:t,windows:o,comp:a}=e,i=2**(t-1),s=Q0(r,t,o),f=this.ZERO,l=this.BASE;for(let d=0;d<o;d++){let h=s[d],c=d*i,u=Math.abs(h)-1,B=a[c];for(let m=1;m<i;m++)B=m===u?a[c+m]:B;let y=B.negate();h===0?l=l.add(a[c]):f=f.add(h<0?y:B)}return{p:f,f:l}}getWnafPrecomputes(e,r,t,o){let a=this.wnafPrecomputes.get(r),i=a?.find(s=>s.W===e&&s.bits===t);return i||(i=this.buildWnafTable(r,e,t),typeof o=="function"&&(i={...i,comp:o(i.comp)}),a||(a=[],this.wnafPrecomputes.set(r,a)),a.push(i)),i}assertPoint(e){if(!(e instanceof this.Point))throw new TypeError('"point" expected Point instance, got type='+typeof e)}validateMulInput(e,r){if(this.assertPoint(e),!vo(r,en,this.Point.Fn.ORDER))throw new Error("invalid scalar")}runCT(e,r,t,o){let a=Io(e);return a===1?this.fixedWindowCT(e,r,t):this.wnafCachedCT(this.getWnafPrecomputes(a,e,t,o),r)}mulCT(e,r,t){return this.validateMulInput(e,r),this.runCT(e,r,this.bits,t)}mulCTBlinded(e,r,t){if(this.validateMulInput(e,r),this.randomBytes===void 0)throw new Error("randomBytes is required for scalar blinding");let o=this.Point.Fn.BITS+tc,a=this.randomBytes(To);if(!_t(a)||a.length!==To)throw new Error("randomBytes returned invalid byte array");a[0]=a[0]&63|128;let i=r+je(a)*this.Point.Fn.ORDER;return this.runCT(e,i,o,t)}fixedWindowCT(e,r,t){let o=z0,a=1<<o,i=Wt(o),s=new Array(a);s[0]=this.ZERO;for(let d=1;d<a;d++)s[d]=s[d-1].add(e);let f=Math.ceil(t/o),l=this.ZERO;for(let d=f-1;d>=0;d--){if(d!==f-1)for(let u=0;u<o;u++)l=l.double();let h=Number(r>>BigInt(d*o)&i),c=s[0];for(let u=1;u<a;u++)c=u===h?s[u]:c;l=l.add(c)}return{p:l,f:l}}shouldBlind(e,r){return this.randomBytes===void 0?!1:r===en?!0:e!==this.BASE?!1:(this.baseCanBeBlinded===void 0&&(this.baseCanBeBlinded=this.mulUnsafe(this.BASE,this.Point.Fn.ORDER).is0()),this.baseCanBeBlinded)}mulSecret(e,r,t,o){return this.shouldBlind(e,t)?this.mulCTBlinded(e,r,o):this.mulCT(e,r,o)}mulUnsafe(e,r,t){if(this.assertPoint(e),!Qe(r))throw new Error("invalid scalar");let o=Io(e);if(o===1||r>=this.Point.Fn.ORDER)return nr(this.Point,[e],[r],!0);let a=this.getWnafPrecomputes(o,e,this.bits,t);return this.wnafCachedCT(a,r).p}setWindowSize(e,r){this.assertPoint(e),Z0(r,this.bits);let t=Math.ceil((this.bits+tc)/r)+1;Y0(t*2**(r-1),this.Point.Fp.BYTES),ic.set(e,r),this.wnafPrecomputes.delete(e)}hasWindowSize(e){return Io(e)!==1}};function nr(n,e,r,t=!1){if(St(n),sc(e,n),ke(t,"allowOversized"),X0(r,n.Fn,t?n.Fn.ORDER**$0:void 0),e.length!==r.length)throw new Error("arrays of points and scalars must have equal length");let o=e.map(i=>G0(i,4)),a=r.map(i=>J0(i,4));return W0(n.ZERO,o,a)}function rc(n,e,r){if(e){if(e.ORDER!==n)throw new Error("Field.ORDER must match order: Fp == p, Fn == n");return It(e),e}else return Rt(n,{isLE:r})}function cc(n,e,r={},t){if(n!=="weierstrass"&&n!=="edwards")throw new Error('expected curve type "weierstrass" or "edwards"');if(t===void 0&&(t=n==="edwards"),!e||typeof e!="object")throw new Error(`expected valid ${n} CURVE object`);Ce(r);let o=n==="weierstrass"?"b":"d",a={};for(let f of["p","n","h","Gx","Gy","a",o]){let l=ue(e,f);l!==void 0&&(a[f]=l)}for(let f of["p","n","h"]){let l=a[f];if(!(Qe(l)&&l!==Ro))throw new Error(`CURVE.${f} must be positive bigint`)}let i=rc(a.p,ue(r,"Fp"),t),s=rc(a.n,ue(r,"Fn"),t);for(let f of["Gx","Gy","a",o])if(!i.isValid(a[f]))throw new Error(`CURVE.${f} must be valid field element of CURVE.Fp`);return e=Object.freeze({...e,...a}),{CURVE:e,Fp:i,Fn:s}}function ac(n,e){return function(t){let o=n(t);return{secretKey:o,publicKey:e(o)}}}var rr=class{constructor(e,r){O(this,"oHash");O(this,"iHash");O(this,"blockLen");O(this,"outputLen");O(this,"canXOF",!1);O(this,"finished",!1);O(this,"destroyed",!1);if(Dn(e),He(r,void 0,"key"),this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("expected Hash instance");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let t=this.blockLen,o=new Uint8Array(t),a,i;try{if(r.length>t){let s=e.create();try{a=new Uint8Array(Fn(s.outputLen)),s.update(r).digestInto(a)}finally{s.destroy()}}o.set(a??r);for(let s=0;s<o.length;s++)o[s]^=54;this.iHash.update(o),this.oHash=i=e.create();for(let s=0;s<o.length;s++)o[s]^=106;i.update(o)}catch(s){throw this.iHash.destroy(),i?.destroy(),s}finally{Xt(o),a&&Xt(a)}}update(e){return ut(this),this.iHash.update(e),this}digestInto(e){ut(this),Pn(e,this),this.finished=!0;let r=e.subarray(0,this.outputLen);this.iHash.digestInto(r),this.oHash.update(r),this.oHash.digestInto(r),this.destroy()}digest(){return ut(this),Ni(this)}_cloneInto(e){let r=e;e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:t,iHash:o,finished:a,destroyed:i,blockLen:s,outputLen:f,canXOF:l}=this;return e=e,e.finished=a,e.destroyed=i,e.blockLen=s,e.outputLen=f,e.canXOF=l,e.oHash=t._cloneInto(r?.oHash),e.iHash=o._cloneInto(r?.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},fc=(()=>{let n=((e,r,t)=>Li(new rr(e,r),t));return n.create=(e,r)=>new rr(e,r),n})();var ef=BigInt(0),Lo=class extends Error{constructor(e=""){super(e)}},qe={Err:Lo,_tlv:{encode:(n,e)=>{let{Err:r}=qe;if(Jt(n,"tag"),n<0||n>255)throw new r("tlv.encode: wrong tag");if(Di(e,"data"),e.length&1)throw new r("tlv.encode: unpadded data");let t=e.length/2,o=Qt(t);if(o.length/2&128)throw new r("tlv.encode: long form length too big");let a=t>127?Qt(o.length/2|128):"";return Qt(n)+a+o+e},decode(n,e){let{Err:r}=qe;e=ye(e,void 0,"DER data");let t=0;if(n<0||n>255)throw new r("tlv.decode: wrong tag");if(e.length<2||e[t++]!==n)throw new r("tlv.decode: wrong tlv");let o=e[t++],a=!!(o&128),i=0;if(!a)i=o;else{let f=o&127;if(!f)throw new r("tlv.decode(long): indefinite length not supported");if(f>4)throw new r("tlv.decode(long): byte length is too big");let l=e.subarray(t,t+f);if(l.length!==f)throw new r("tlv.decode: length bytes not complete");if(l[0]===0)throw new r("tlv.decode(long): zero leftmost byte");for(let d of l)i=i<<8|d;if(t+=f,i<128)throw new r("tlv.decode(long): not minimal encoding")}let s=e.subarray(t,t+i);if(s.length!==i)throw new r("tlv.decode: wrong value length");return{v:s,l:e.subarray(t+i)}}},_int:{encode(n){let{Err:e}=qe;if(Gn(n),n<ef)throw new e("integer: negative integers are not allowed");let r=Qt(n);if(Number.parseInt(r[0],16)&8&&(r="00"+r),r.length&1)throw new e("unexpected DER parsing assertion: unpadded hex");return r},decode(n){let{Err:e}=qe;if(n.length<1)throw new e("invalid signature integer: empty");if(n[0]&128)throw new e("invalid signature integer: negative");if(n.length>1&&n[0]===0&&!(n[1]&128))throw new e("invalid signature integer: unnecessary leading zero");return je(n)}},toSig(n,e){let{Err:r,_int:t,_tlv:o}=qe;if(e!==void 0&&(We(e,"maxScalarBytes"),e<1))throw new r("invalid signature: maxScalarBytes must be positive");let a=ye(n,void 0,"signature"),{v:i,l:s}=o.decode(48,a);if(s.length)throw new r("invalid signature: left bytes after parsing");let{v:f,l}=o.decode(2,i),{v:d,l:h}=o.decode(2,l);if(h.length)throw new r("invalid signature: left bytes after parsing");if(e!==void 0&&(f.length>e||d.length>e))throw new r("invalid signature: integer too large");return{r:t.decode(f),s:t.decode(d)}},hexFromSig(n){let{_tlv:e,_int:r}=qe;Ce(n,{r:"bigint",s:"bigint"},{},"sig");let t=e.encode(2,r.encode(n.r)),o=e.encode(2,r.encode(n.s)),a=t+o;return e.encode(48,a)}},or=(Object.freeze(qe._tlv),Object.freeze(qe._int),Object.freeze(qe));var lc=(n,e)=>(n+(n>=0?e:-e)/dc)/e;function tf(n,e,r){Bo("scalar",n,Ke,r);let[[t,o],[a,i]]=e,s=lc(i*n,r),f=lc(-o*n,r),l=n-s*t-f*a,d=-s*o-f*i,h=l<Ke,c=d<Ke;h&&(l=-l),c&&(d=-d);let u=Wt(Math.ceil(Tt(r)/2))+pt;if(l<Ke||l>=u||d<Ke||d>=u)throw new Error("splitScalar (endomorphism): failed for k");return{k1neg:h,k1:l,k2neg:c,k2:d}}function Co(n){if(typeof n!="string")throw new TypeError("Signature format must be a string, got type="+typeof n);if(!["compact","recovered","der"].includes(n))throw new RangeError('Signature format must be "compact", "recovered", or "der"');return n}function No(n,e){Ce(n);let r={};for(let t of Object.keys(e)){let o=ue(n,t);r[t]=o===void 0?e[t]:o}return ke(r.lowS,"lowS"),ke(r.prehash,"prehash"),r.format!==void 0&&Co(r.format),r}var Ke=BigInt(0),pt=BigInt(1),dc=BigInt(2),sr=BigInt(3),nf=BigInt(4);function uc(n,e={}){let r=cc("weierstrass",n,e),t=r.Fp,o=r.Fn,a=r.CURVE,{h:i,n:s}=a;Ce(e,{},{allowInfinityPoint:"boolean",clearCofactor:"function",isTorsionFree:"function",fromBytes:"function",toBytes:"function",endo:"object",randomBytes:"function"});let f=ue(e,"endo"),l=ue(e,"allowInfinityPoint"),d=ue(e,"clearCofactor"),h=ue(e,"isTorsionFree"),c=ue(e,"fromBytes"),u=ue(e,"toBytes"),B=ue(e,"randomBytes")??Xn,y;if(f){let b=ue(f,"beta"),p=ue(f,"basises");if(!t.is0(a.a)||typeof b!="bigint"||!Array.isArray(p))throw new Error('invalid endo: expected "beta": bigint and "basises": array');y={beta:b,basises:p.map(g=>[...g])}}let m=pc(t,o);function _(){if(!t.isOdd)throw new Error("compression is not supported: Field does not have .isOdd()")}function L(b,p,g){if(p.is0()){if(!l)throw new RangeError("bad point: ZERO");return Uint8Array.of(0)}let{x,y:T}=p.toAffine(),N=t.toBytes(x);if(ke(g,"isCompressed"),g){_();let S=!t.isOdd(T);return Pe(hc(S),N)}else return Pe(Uint8Array.of(4),N,t.toBytes(T))}function F(b){ye(b,void 0,"Point");let{publicKey:p,publicKeyUncompressed:g}=m,x=b.length,T=b[0],N=b.subarray(1);if(l&&x===1&&T===0)return{x:t.ZERO,y:t.ZERO};if(x===p&&(T===2||T===3)){let S=t.fromBytes(N);if(!t.isValid(S))throw new RangeError("bad point: is not on curve, wrong x");let C=A(S),H;try{H=t.sqrt(C)}catch(M){let G=M instanceof Error?": "+M.message:"";throw new RangeError("bad point: is not on curve, sqrt error"+G)}if(t.is0(H))throw new RangeError("bad point: y=0");_();let V=t.isOdd(H);return(T&1)===1!==V&&(H=t.neg(H)),{x:S,y:H}}else if(x===g&&T===4){let S=t.BYTES,C=t.fromBytes(N.subarray(0,S)),H=t.fromBytes(N.subarray(S,S*2));if(!I(C,H))throw new RangeError("bad point: is not on curve");if(t.is0(H))throw new RangeError("bad point: y=0");return{x:C,y:H}}else throw new RangeError(`bad point: got length ${x}, expected compressed=${p} or uncompressed=${g}`)}let re=u===void 0?L:u,$=c===void 0?F:c,ie=t.mul(a.b,sr),v=t.is0(a.a)?b=>t.ZERO:b=>t.mul(a.a,b),R=t.eql(a.a,t.neg(t.mul(t.ONE,sr))),w=a.b;function A(b){let p=t.sqr(b),g=t.mul(p,b);return t.add(t.add(g,t.mul(b,a.a)),a.b)}function I(b,p){let g=t.sqr(p),x=A(b);return t.eql(g,x)}if(!I(a.Gx,a.Gy))throw new Error("bad curve params: generator point");let j=t.mul(t.pow(a.a,sr),nf),K=t.mul(t.sqr(a.b),BigInt(27));if(t.is0(t.add(j,K)))throw new Error("bad curve params: a or b");function X(b,p,g=!1){if(!t.isValid(p)||g&&t.is0(p))throw new RangeError(`bad point coordinate ${b}`);return typeof p=="object"&&p!==null?t.create(p):p}function Q(b){if(!(b instanceof Y))throw new Error("Weierstrass Point expected")}function te(b){if(!y||!y.basises)throw new Error("no endo");return tf(b,y.basises,o.ORDER)}function P(b,p,g,x){if(!o.isValid(x))throw new RangeError("invalid scalar: out of range");if(y){let{k1neg:T,k1:N,k2neg:S,k2:C}=te(x),H=new Y(t.mul(g.X,y.beta),g.Y,g.Z);b.push(T?g.negate():g,S?H.negate():H),p.push(N,C)}else b.push(g),p.push(x)}let Z=new WeakSet,k=class k{constructor(p,g,x){O(this,"X");O(this,"Y");O(this,"Z");this.X=X("x",p),this.Y=X("y",g,!0),this.Z=X("z",x),Object.freeze(this)}static CURVE(){return a}static fromAffine(p){let{x:g,y:x}=p||{};if(!p||!t.isValid(g)||!t.isValid(x))throw new Error("invalid affine point");if(p instanceof k)throw new Error("projective point not allowed");return t.is0(g)&&t.is0(x)?k.ZERO:new k(g,x,t.ONE)}static fromBytes(p){let g=k.fromAffine($(ye(p,void 0,"point")));return g.assertValidity(),g}static fromHex(p){return k.fromBytes(Yn(p))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}precompute(p=6,g=!0){return ke(g,"isLazy"),le.setWindowSize(this,p),g||this.multiply(sr),this}assertValidity(){let p=this;if(p.is0()){if(l&&t.is0(p.X)&&t.is0(p.Z))return;throw new RangeError("bad point: ZERO")}if(Z.has(p))return;let{X:g,Y:x,Z:T}=p,N=t.sqr(T),S=t.mul(t.sqr(x),T),C=t.mul(t.sqr(g),g),H=t.add(t.add(C,v(t.mul(g,N))),t.mul(a.b,t.mul(N,T)));if(!t.eql(S,H))throw new RangeError("bad point: equation left != right");if(!p.isTorsionFree())throw new RangeError("bad point: not in prime-order subgroup");Z.add(p)}hasEvenY(){let{y:p}=this.toAffine();if(!t.isOdd)throw new Error("Field doesn't support isOdd");return!t.isOdd(p)}equals(p){Q(p);let{X:g,Y:x,Z:T}=this,{X:N,Y:S,Z:C}=p,H=t.eql(t.mul(g,C),t.mul(N,T)),V=t.eql(t.mul(x,C),t.mul(S,T));return H&&V}negate(){return new k(this.X,t.neg(this.Y),this.Z)}double(){let{X:p,Y:g,Z:x}=this;if(R){let M=t.sqr(p),G=t.sqr(g),z=t.sqr(x),W=t.mul(p,g);W=t.addN(W,W);let U=t.mul(p,x);U=t.addN(U,U);let D=t.mul(w,z);D=t.subN(D,U);let J=t.addN(D,D);return D=t.addN(J,D),J=t.subN(G,D),D=t.addN(G,D),D=t.mul(J,D),J=t.mul(J,W),W=t.addN(z,z),z=t.addN(z,W),U=t.mul(w,U),U=t.subN(U,z),U=t.subN(U,M),W=t.addN(U,U),U=t.addN(U,W),W=t.addN(M,M),M=t.addN(W,M),M=t.subN(M,z),M=t.mul(M,U),D=t.add(D,M),M=t.mul(g,x),M=t.addN(M,M),U=t.mul(M,U),J=t.sub(J,U),U=t.mul(M,G),U=t.add(U,U),U=t.add(U,U),new k(J,D,U)}let T=t.ZERO,N=t.ZERO,S=t.ZERO,C=t.mul(p,p),H=t.mul(g,g),V=t.mul(x,x),q=t.mul(p,g);return q=t.add(q,q),S=t.mul(p,x),S=t.add(S,S),T=v(S),N=t.mul(ie,V),N=t.add(T,N),T=t.sub(H,N),N=t.add(H,N),N=t.mul(T,N),T=t.mul(q,T),S=t.mul(ie,S),V=v(V),q=t.sub(C,V),q=v(q),q=t.add(q,S),S=t.add(C,C),C=t.add(S,C),C=t.add(C,V),C=t.mul(C,q),N=t.add(N,C),V=t.mul(g,x),V=t.add(V,V),C=t.mul(V,q),T=t.sub(T,C),S=t.mul(V,H),S=t.add(S,S),S=t.add(S,S),new k(T,N,S)}add(p){Q(p);let{X:g,Y:x,Z:T}=this,{X:N,Y:S,Z:C}=p;if(R){let J=t.mul(g,N),oe=t.mul(x,S),se=t.mul(T,C),me=t.addN(g,x),fe=t.addN(N,S);me=t.mul(me,fe),fe=t.addN(J,oe),me=t.subN(me,fe),fe=t.addN(x,T);let ee=t.addN(S,C);fe=t.mul(fe,ee),ee=t.addN(oe,se),fe=t.subN(fe,ee),ee=t.addN(g,T);let ne=t.addN(N,C);ee=t.mul(ee,ne),ne=t.addN(J,se),ne=t.subN(ee,ne);let pe=t.mul(w,se);return ee=t.subN(ne,pe),pe=t.addN(ee,ee),ee=t.addN(ee,pe),pe=t.subN(oe,ee),ee=t.addN(oe,ee),ne=t.mul(w,ne),oe=t.addN(se,se),se=t.addN(oe,se),ne=t.subN(ne,se),ne=t.subN(ne,J),oe=t.addN(ne,ne),ne=t.addN(oe,ne),oe=t.addN(J,J),J=t.addN(oe,J),J=t.subN(J,se),oe=t.mul(fe,ne),se=t.mul(J,ne),ne=t.mul(ee,pe),ne=t.add(ne,se),ee=t.mul(me,ee),ee=t.sub(ee,oe),pe=t.mul(fe,pe),oe=t.mul(me,J),pe=t.add(pe,oe),new k(ee,ne,pe)}let H=t.ZERO,V=t.ZERO,q=t.ZERO,M=t.mul(g,N),G=t.mul(x,S),z=t.mul(T,C),W=t.add(g,x),U=t.add(N,S);W=t.mul(W,U),U=t.add(M,G),W=t.sub(W,U),U=t.add(g,T);let D=t.add(N,C);return U=t.mul(U,D),D=t.add(M,z),U=t.sub(U,D),D=t.add(x,T),H=t.add(S,C),D=t.mul(D,H),H=t.add(G,z),D=t.sub(D,H),q=v(U),H=t.mul(ie,z),q=t.add(H,q),H=t.sub(G,q),q=t.add(G,q),V=t.mul(H,q),G=t.add(M,M),G=t.add(G,M),z=v(z),U=t.mul(ie,U),G=t.add(G,z),z=t.sub(M,z),z=v(z),U=t.add(U,z),M=t.mul(G,U),V=t.add(V,M),M=t.mul(D,U),H=t.mul(W,H),H=t.sub(H,M),M=t.mul(W,G),q=t.mul(D,q),q=t.add(q,M),new k(H,V,q)}subtract(p){return Q(p),this.add(p.negate())}is0(){return this.equals(k.ZERO)}multiply(p){if(!o.isValidNot0(p))throw new RangeError("invalid scalar: out of range");let{p:g,f:x}=le.mulSecret(this,p,i,he);return he([g,x])[0]}multiplyUnsafe(p){let g=this,x=p;if(!o.isValid(x))throw new RangeError("invalid scalar: out of range");if(x===Ke||g.is0())return k.ZERO;if(x===pt)return g;if(le.hasWindowSize(this))return le.mulUnsafe(g,x,he);let T=[],N=[];return P(T,N,g,x),nr(k,T,N)}mulAddUnsafe(p,g,x){Q(g);let T=[],N=[];return P(T,N,this,p),P(T,N,g,x),nr(k,T,N)}toAffine(p){let g=this,x=p;if(x!=null&&!t.isValid(x))throw new RangeError('"invertedZ" expected valid field element');let{X:T,Y:N,Z:S}=g;if(t.eql(S,t.ONE))return{x:T,y:N};let C=g.is0();x==null&&(x=C?t.ONE:t.inv(S));let H=t.mul(T,x),V=t.mul(N,x),q=t.mul(S,x);if(C)return{x:t.ZERO,y:t.ZERO};if(!t.eql(q,t.ONE))throw new Error("invZ was invalid");return{x:H,y:V}}isTorsionFree(){return i===pt?!0:h?h(k,this):le.mulUnsafe(this,s).is0()}clearCofactor(){return i===pt?this:d?d(k,this):i<o.ORDER?this.multiplyUnsafe(i):le.mulUnsafe(this,i,he)}isSmallOrder(){return i===pt?this.is0():this.clearCofactor().is0()}toBytes(p=!0){return ke(p,"isCompressed"),this.assertValidity(),re(k,this,p)}toHex(p=!0){return xo(this.toBytes(p))}toString(){return`<Point ${this.is0()?"ZERO":this.toHex()}>`}};O(k,"BASE",new k(a.Gx,a.Gy,t.ONE)),O(k,"ZERO",new k(t.ZERO,t.ONE,t.ZERO)),O(k,"Fp",t),O(k,"Fn",o);let Y=k,he=b=>oc(Y,b),le=new tr(Y,B);return le.bits>=6&&Y.BASE.precompute(6),Object.freeze(Y.prototype),Object.freeze(Y),Y}function hc(n){return Uint8Array.of(n?2:3)}function pc(n,e){return{secretKey:e.BYTES,publicKey:1+n.BYTES,publicKeyUncompressed:1+2*n.BYTES,publicKeyHasPrefix:!0,signature:2*e.BYTES}}function rf(n,e={}){St(n),Ce(e,{},{randomBytes:"function"});let{Fn:r}=n,t=ue(e,"randomBytes")??Xn,o=Object.assign(pc(n.Fp,r),{seed:Math.max(Wn(r.ORDER),16)});function a(u){try{let B=r.fromBytes(u);return r.isValidNot0(B)}catch{return!1}}function i(u,B){let{publicKey:y,publicKeyUncompressed:m}=o;B!==void 0&&ke(B,"isCompressed");try{let _=u.length;return B===!0&&_!==y||B===!1&&_!==m?!1:!n.fromBytes(u).is0()}catch{return!1}}function s(u){return u=u===void 0?t(o.seed):u,er(ye(u,o.seed,"seed"),r.ORDER)}function f(u,B=!0){return n.BASE.multiply(r.fromBytes(u)).toBytes(B)}function l(u){let{secretKey:B,publicKey:y,publicKeyUncompressed:m}=o,_=r._lengths;if(!_t(u))return;let L=ye(u,void 0,"key").length,F=L===y||L===m,re=L===B||!!_?.includes(L);if(!(F&&re))return F}function d(u,B,y=!0){if(l(u)===!0)throw new Error("first arg must be private key");if(l(B)===!1)throw new Error("second arg must be public key");let m=r.fromBytes(u),_=n.fromBytes(B);if(_.is0())throw new Error("invalid public key: point at infinity");return _.multiply(m).toBytes(y)}let h={isValidSecretKey:a,isValidPublicKey:i,randomSecretKey:s},c=ac(s,f);return Object.freeze(h),Object.freeze(o),Object.freeze({getPublicKey:f,getSharedSecret:d,keygen:c,Point:n,utils:h,lengths:o})}function bc(n,e,r={}){St(n);let t=e;Dn(t),Ce(r,{},{hmac:"function",lowS:"boolean",randomBytes:"function",bits2int:"function",bits2int_modN:"function"});let o=Object.create(null);for(let k of["hmac","lowS","randomBytes","bits2int","bits2int_modN"]){let b=ue(r,k);b!==void 0&&(o[k]=b)}let a=o.randomBytes===void 0?Xn:o.randomBytes,i=o.hmac===void 0?(k,b)=>fc(t,k,b):o.hmac,{Fp:s,Fn:f}=n,{ORDER:l,BITS:d}=f,h=Wn(l),c=So(a,h),{keygen:u,getPublicKey:B,getSharedSecret:y,utils:m,lengths:_}=rf(n,o),L={prehash:!0,lowS:typeof o.lowS=="boolean"?o.lowS:!0,format:"compact",extraEntropy:!1},F=l*dc+pt<s.ORDER;function re(k){let b=l>>pt;return k>b}function $(k,b){if(!f.isValidNot0(b))throw new Error(`invalid signature ${k}: out of range 1..Point.Fn.ORDER`);return b}function ie(){if(!s.isOdd)throw new Error("Field doesn't support isOdd")}function v(k,b,p){return ie(),(k===p?0:2)|Number(s.isOdd(b))}function R(){if(F)throw new Error('"recovered" sig type is not supported for cofactor >2 curves')}function w(k,b){Co(b);let p=_.signature,g=b==="compact"?p:b==="recovered"?p+1:void 0;return ye(k,g)}class A{constructor(b,p,g){O(this,"r");O(this,"s");O(this,"recovery");if(this.r=$("r",b),this.s=$("s",p),g!=null){if(R(),![0,1,2,3].includes(g))throw new Error("invalid recovery id");this.recovery=g}Object.freeze(this)}static fromBytes(b,p=L.format){w(b,p);let g;if(p==="der"){if(b.length>2*f.BYTES+16)throw new or.Err("invalid signature: DER signature too long");let{r:S,s:C}=or.toSig(ye(b),f.BYTES+1);return new A(S,C)}p==="recovered"&&(g=b[0],p="compact",b=b.subarray(1));let x=_.signature/2,T=b.subarray(0,x),N=b.subarray(x,x*2);return new A(f.fromBytes(T),f.fromBytes(N),g)}static fromHex(b,p){return this.fromBytes(Yn(b),p)}assertRecovery(){let{recovery:b}=this;if(b==null)throw new Error("invalid recovery id: must be present");return b}addRecoveryBit(b){return new A(this.r,this.s,b)}recoverPublicKey(b){let{r:p,s:g}=this,x=this.assertRecovery(),T=x===2||x===3?p+l:p;if(!s.isValid(T))throw new Error("invalid recovery id: sig.r+curve.n != R.x");let N=s.toBytes(T),S=n.fromBytes(Pe(hc((x&1)===0),N)),C=f.inv(T),H=j(ye(b,void 0,"msgHash")),V=f.create(-H*C),q=f.create(g*C),M=n.BASE.mulAddUnsafe(V,S,q);if(M.is0())throw new Error("invalid recovery: point at infinify");return M.assertValidity(),M}hasHighS(){return re(this.s)}toBytes(b=L.format){if(Co(b),b==="der")return Yn(or.hexFromSig(this));let{r:p,s:g}=this,x=f.toBytes(p),T=f.toBytes(g);return b==="recovered"?(R(),Pe(Uint8Array.of(this.assertRecovery()),x,T)):Pe(x,T)}toHex(b){return xo(this.toBytes(b))}}Object.freeze(A.prototype),Object.freeze(A);let I=o.bits2int===void 0?function(b){if(b.length>8192)throw new Error("input is too large");let p=je(b),g=b.length*8-d;return g>0?p>>BigInt(g):p}:o.bits2int,j=o.bits2int_modN===void 0?function(b){return f.create(I(b))}:o.bits2int_modN,K=Wt(d);function X(k){return Bo("num < 2^"+d,k,Ke,K),f.toBytes(k)}function Q(k,b){return ye(k,void 0,"message"),b?ye(t(k),void 0,"prehashed message"):k}function te(k,b,p){let{lowS:g,prehash:x,extraEntropy:T,format:N}=No(p,L);k=Q(k,x);let S=j(k),C=f.fromBytes(b);if(!f.isValidNot0(C))throw new Error("invalid private key");let H=[X(C),X(S)];if(T!==!1){let G=T===!0?a(_.secretKey):T;H.push(ye(G,void 0,"extraEntropy"))}let V=Pe(...H),q=S;function M(G){let z=I(G);if(!f.isValidNot0(z))return;let W=n.BASE.multiply(z).toAffine(),U=f.create(W.x);if(U===Ke)return;let D;if(c!==void 0){let se=je(er(c(h),l)),me=f.inv(f.mul(se,z)),fe=f.mul(se,q),ee=f.mul(se,C);D=f.create(me*f.create(fe+ee*U))}else{let se=Ji(z,l);D=f.create(se*f.create(q+U*C))}if(D===Ke)return;let J=v(W.x,W.y,U),oe=D;return g&&re(D)&&(oe=f.neg(D),J^=1),new A(U,oe,F?void 0:J)}return{seed:V,k2sig:M,format:N}}function P(k,b,p={}){let{seed:g,k2sig:x,format:T}=te(k,b,p);return qi(t.outputLen,f.BYTES,i)(g,x).toBytes(T)}let Z;function Y(){if(Z!==void 0)return Z;let k=[],b=[[n.BASE,!0],[n.BASE,!1],[n.ZERO,!0]];for(let[p,g]of b)try{let x=p.toBytes(g).length;k.includes(x)||k.push(x)}catch{}return Z=k}function he(k,b,p,g={}){let{lowS:x,prehash:T,format:N}=No(g,L);p=ye(p,void 0,"publicKey");let S=Y();if(!S.includes(p.length))throw new RangeError(`"publicKey" expected Uint8Array of length ${S.join(" or ")}, got length=${p.length}`);if(b=Q(b,T),!_t(k)){let C=k instanceof A?", use sig.toBytes()":"";throw new TypeError("verify expects Uint8Array signature"+C)}w(k,N);try{let C=A.fromBytes(k,N),H=n.fromBytes(p);if(H.is0()||x&&C.hasHighS())return!1;let{r:V,s:q}=C,M=j(b),G=f.inv(q),z=f.create(M*G),W=f.create(V*G),U=n.BASE.mulAddUnsafe(z,H,W);if(U.is0())return!1;let D=U.toAffine();return!(f.create(D.x)!==V||N==="recovered"&&C.recovery!==v(D.x,D.y,V))}catch{return!1}}function le(k,b,p={}){let{prehash:g}=No(p,L);return b=Q(b,g),A.fromBytes(k,"recovered").recoverPublicKey(b).toBytes()}return Object.freeze({keygen:u,getPublicKey:B,getSharedSecret:y,utils:m,lengths:_,Point:n,sign:P,verify:he,recoverPublicKey:le,Signature:A,hash:t})}var Ho={p:BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"),n:BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),h:BigInt(1),a:BigInt(0),b:BigInt(7),Gx:BigInt("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"),Gy:BigInt("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")},of={beta:BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),basises:[[BigInt("0x3086d221a7d46bcde86c90e49284eb15"),-BigInt("0xe4437ed6010e88286f547fa90abfe4c3")],[BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8"),BigInt("0x3086d221a7d46bcde86c90e49284eb15")]]};var gc=BigInt(2);function sf(n){let e=Ho.p,r=BigInt(3),t=BigInt(6),o=BigInt(11),a=BigInt(22),i=BigInt(23),s=BigInt(44),f=BigInt(88),l=n*n*n%e,d=l*l*n%e,h=Le(d,r,e)*d%e,c=Le(h,r,e)*d%e,u=Le(c,gc,e)*l%e,B=Le(u,o,e)*u%e,y=Le(B,a,e)*B%e,m=Le(y,s,e)*y%e,_=Le(m,f,e)*m%e,L=Le(_,s,e)*y%e,F=Le(L,r,e)*d%e,re=Le(F,i,e)*B%e,$=Le(re,t,e)*l%e,ie=Le($,gc,e);if(!Uo.eql(Uo.sqr(ie),n))throw new Error("Cannot find square root");return ie}var Uo=Rt(Ho.p,{sqrt:sf}),cf=uc(Ho,{Fp:Uo,endo:of}),yc=bc(cf,Gt);var jo=new Int32Array(new ArrayBuffer(64)),wc=new Int32Array(32),xc=new Int32Array(new ArrayBuffer(20)),mc=Int32Array.from([1732584193,4023233417,2562383102,271733878,3285377520]);function af(n,e,r){n[e]=r,n[e+1]=r>>>8,n[e+2]=r>>>16,n[e+3]=r>>>24}function Mo(n,e){let r=n[0],t=r,o=n[1],a=o,i=n[2],s=i,f=n[3],l=f,d=n[4],h=d,c,u;c=(r+e[0]|0)+(o^(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[5]|0)+(a^(s|~l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[1]|0)+(o^(i^f))|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[14]|0)+(a^(s|~l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[2]|0)+(o^(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[7]|0)+(a^(s|~l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[3]|0)+(o^(i^f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[0]|0)+(a^(s|~l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[4]|0)+(o^(i^f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[9]|0)+(a^(s|~l))|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[5]|0)+(o^(i^f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[2]|0)+(a^(s|~l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[6]|0)+(o^(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[11]|0)+(a^(s|~l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[7]|0)+(o^(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[4]|0)+(a^(s|~l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[8]|0)+(o^(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[13]|0)+(a^(s|~l))|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[9]|0)+(o^(i^f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[6]|0)+(a^(s|~l))|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[10]|0)+(o^(i^f))|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[15]|0)+(a^(s|~l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[11]|0)+(o^(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[8]|0)+(a^(s|~l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[12]|0)+(o^(i^f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[1]|0)+(a^(s|~l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[13]|0)+(o^(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[10]|0)+(a^(s|~l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[14]|0)+(o^(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[3]|0)+(a^(s|~l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=(r+e[15]|0)+(o^(i^f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1352829926|0)+e[12]|0)+(a^(s|~l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[7]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[6]|0)+(a&l|s&~l)|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[4]|0)+(f^o&(i^f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[11]|0)+(a&l|s&~l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[13]|0)+(f^o&(i^f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[3]|0)+(a&l|s&~l)|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[1]|0)+(f^o&(i^f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[7]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[10]|0)+(f^o&(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[0]|0)+(a&l|s&~l)|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[6]|0)+(f^o&(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[13]|0)+(a&l|s&~l)|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[15]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[5]|0)+(a&l|s&~l)|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[3]|0)+(f^o&(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[10]|0)+(a&l|s&~l)|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[12]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[14]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[0]|0)+(f^o&(i^f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[15]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[9]|0)+(f^o&(i^f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[8]|0)+(a&l|s&~l)|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[5]|0)+(f^o&(i^f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[12]|0)+(a&l|s&~l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[2]|0)+(f^o&(i^f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[4]|0)+(a&l|s&~l)|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[14]|0)+(f^o&(i^f))|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[9]|0)+(a&l|s&~l)|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[11]|0)+(f^o&(i^f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[1]|0)+(a&l|s&~l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1518500249|0)+e[8]|0)+(f^o&(i^f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1548603684|0)+e[2]|0)+(a&l|s&~l)|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[3]|0)+((o|~i)^f)|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[15]|0)+((a|~s)^l)|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[10]|0)+((o|~i)^f)|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[5]|0)+((a|~s)^l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[14]|0)+((o|~i)^f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[1]|0)+((a|~s)^l)|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[4]|0)+((o|~i)^f)|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[3]|0)+((a|~s)^l)|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[9]|0)+((o|~i)^f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[7]|0)+((a|~s)^l)|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[15]|0)+((o|~i)^f)|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[14]|0)+((a|~s)^l)|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[8]|0)+((o|~i)^f)|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[6]|0)+((a|~s)^l)|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[1]|0)+((o|~i)^f)|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[9]|0)+((a|~s)^l)|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[2]|0)+((o|~i)^f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[11]|0)+((a|~s)^l)|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[7]|0)+((o|~i)^f)|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[8]|0)+((a|~s)^l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[0]|0)+((o|~i)^f)|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[12]|0)+((a|~s)^l)|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[6]|0)+((o|~i)^f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[2]|0)+((a|~s)^l)|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[13]|0)+((o|~i)^f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[10]|0)+((a|~s)^l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[11]|0)+((o|~i)^f)|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[0]|0)+((a|~s)^l)|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[5]|0)+((o|~i)^f)|0,u=(c<<7|c>>>25)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[4]|0)+((a|~s)^l)|0,u=(c<<7|c>>>25)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+1859775393|0)+e[12]|0)+((o|~i)^f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+1836072691|0)+e[13]|0)+((a|~s)^l)|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[1]|0)+(o&f|i&~f)|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[8]|0)+(l^a&(s^l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[9]|0)+(o&f|i&~f)|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[6]|0)+(l^a&(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[11]|0)+(o&f|i&~f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[4]|0)+(l^a&(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[10]|0)+(o&f|i&~f)|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[1]|0)+(l^a&(s^l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[0]|0)+(o&f|i&~f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[3]|0)+(l^a&(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[8]|0)+(o&f|i&~f)|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[11]|0)+(l^a&(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[12]|0)+(o&f|i&~f)|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[15]|0)+(l^a&(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[4]|0)+(o&f|i&~f)|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[0]|0)+(l^a&(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[13]|0)+(o&f|i&~f)|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[5]|0)+(l^a&(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[3]|0)+(o&f|i&~f)|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[12]|0)+(l^a&(s^l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[7]|0)+(o&f|i&~f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[2]|0)+(l^a&(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[15]|0)+(o&f|i&~f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[13]|0)+(l^a&(s^l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[14]|0)+(o&f|i&~f)|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[9]|0)+(l^a&(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[5]|0)+(o&f|i&~f)|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[7]|0)+(l^a&(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[6]|0)+(o&f|i&~f)|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[10]|0)+(l^a&(s^l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1894007588|0)+e[2]|0)+(o&f|i&~f)|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=((t+2053994217|0)+e[14]|0)+(l^a&(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[4]|0)+(o^(i|~f))|0,u=(c<<9|c>>>23)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[12]|0)+(a^(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[0]|0)+(o^(i|~f))|0,u=(c<<15|c>>>17)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[15]|0)+(a^(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[5]|0)+(o^(i|~f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[10]|0)+(a^(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[9]|0)+(o^(i|~f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[4]|0)+(a^(s^l))|0,u=(c<<9|c>>>23)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[7]|0)+(o^(i|~f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[1]|0)+(a^(s^l))|0,u=(c<<12|c>>>20)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[12]|0)+(o^(i|~f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[5]|0)+(a^(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[2]|0)+(o^(i|~f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[8]|0)+(a^(s^l))|0,u=(c<<14|c>>>18)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[10]|0)+(o^(i|~f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[7]|0)+(a^(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[14]|0)+(o^(i|~f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[6]|0)+(a^(s^l))|0,u=(c<<8|c>>>24)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[1]|0)+(o^(i|~f))|0,u=(c<<12|c>>>20)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[2]|0)+(a^(s^l))|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[3]|0)+(o^(i|~f))|0,u=(c<<13|c>>>19)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[13]|0)+(a^(s^l))|0,u=(c<<6|c>>>26)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[8]|0)+(o^(i|~f))|0,u=(c<<14|c>>>18)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[14]|0)+(a^(s^l))|0,u=(c<<5|c>>>27)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[11]|0)+(o^(i|~f))|0,u=(c<<11|c>>>21)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[0]|0)+(a^(s^l))|0,u=(c<<15|c>>>17)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[6]|0)+(o^(i|~f))|0,u=(c<<8|c>>>24)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[3]|0)+(a^(s^l))|0,u=(c<<13|c>>>19)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[15]|0)+(o^(i|~f))|0,u=(c<<5|c>>>27)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[9]|0)+(a^(s^l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,c=((r+-1454113458|0)+e[13]|0)+(o^(i|~f))|0,u=(c<<6|c>>>26)+d|0,r=d,d=f,f=i<<10|i>>>22,i=o,o=u,c=(t+e[11]|0)+(a^(s^l))|0,u=(c<<11|c>>>21)+h|0,t=h,h=l,l=s<<10|s>>>22,s=a,a=u,u=(n[1]+i|0)+l|0,n[1]=(n[2]+f|0)+h|0,n[2]=(n[3]+d|0)+t|0,n[3]=(n[4]+r|0)+a|0,n[4]=(n[0]+o|0)+s|0,n[0]=u}function ff(n,e,r,t){let o=0;for(;o+4<=e;o+=4)r[o>>>2]=n[o]|n[o+1]<<8|n[o+2]<<16|n[o+3]<<24;let a=0,i=0;for(;o<e;o++,i+=8)a|=n[o]<<i;r[o>>>2]=a|128<<i;let s=e>55;if(r[s?30:14]=e*8,t.set(mc),Mo(t,r),s){for(let l=0;l<16;l++)r[l]=r[l+16];Mo(t,r)}let f=new Uint8Array(20);for(let l=0;l<5;l++)af(f,4*l,t[l]);return f}function lf(n,e){try{return ff(n,e,wc,xc)}finally{let r=e>55?32:16;for(let t=0;t<r;t++)wc[t]=0;for(let t=0;t<5;t++)xc[t]=0}}var Fo=class extends kt{constructor(){super(64,20,8,!0);O(this,"S",mc.slice())}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)jo[o]=r.getInt32(t,!0);Mo(this.S,jo)}roundClean(){for(let r=0;r<16;r++)jo[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<5;r++)this.S[r]=0}},df=Vn(()=>new Fo);function uf(n){return Kn(n,119,lf)}var Ec=uf(df);var Vo=Un(Gt),Ko=41,hf=100,pf=169,Do=2147483648,$o=n=>String(n||"").normalize("NFKD").trim().toLowerCase().split(/\s+/).join(" "),Bc=()=>Bs(kr,128),ir=n=>ks(n,kr),bf=n=>Ec(Gt(n)),gf=n=>Array.from(n,e=>e.toString(16).padStart(2,"0")).join(""),Ac=n=>{let e=new Uint8Array(21);return e[0]=Ko,e.set(bf(n),1),Vo.encode(e)};function zo(n){try{let e=Vo.decode(String(n).trim());return e.length!==21||e[0]!==Ko&&e[0]!==hf?null:{kind:e[0]===Ko?"key":"script",hash:gf(e.slice(1))}}catch{return null}}function Zo(n,e="",r=0){let t=jn.fromMasterSeed(_s(n,e)).deriveChild(Do+88).deriveChild(Do).deriveChild(Do+r);return{priv:t.privateKey,address:Ac(t.publicKey)}}function cr(n){let e=Vo.decode(String(n).trim());if(e[0]!==pf||!(e.length===33||e.length===34&&e[33]===1))throw new Error("Not an HTMLCOIN private key");let r=e.slice(1,33);return{priv:r,address:Ac(yc.getPublicKey(r,e.length===34))}}var Oc=new TextEncoder,yf=new TextDecoder,vc=6e5,Po=n=>btoa(String.fromCharCode(...n)),qo=n=>Uint8Array.from(atob(n),e=>e.charCodeAt(0));async function kc(n,e,r){let t=await crypto.subtle.importKey("raw",Oc.encode(n.normalize("NFKC")),"PBKDF2",!1,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:e,iterations:r},t,{name:"AES-GCM",length:256},!1,["encrypt","decrypt"])}async function _c(n,e){let r=crypto.getRandomValues(new Uint8Array(16)),t=crypto.getRandomValues(new Uint8Array(12)),o=await crypto.subtle.encrypt({name:"AES-GCM",iv:t},await kc(e,r,vc),Oc.encode(JSON.stringify(n)));return{v:1,iter:vc,salt:Po(r),iv:Po(t),ct:Po(new Uint8Array(o))}}async function Yo(n,e){try{return JSON.parse(yf.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:qo(n.iv)},await kc(e,qo(n.salt),n.iter),qo(n.ct))))}catch{throw new Error("Wrong password")}}var Lt=function(n,e){let o=n,a=tn[e],i=null,s=0,f=null,l=[],d={},h=function(v,R){s=o*4+17,i=(function(w){let A=new Array(w);for(let I=0;I<w;I+=1){A[I]=new Array(w);for(let j=0;j<w;j+=1)A[I][j]=null}return A})(s),c(0,0),c(s-7,0),c(0,s-7),y(),B(),_(v,R),o>=7&&m(v),f==null&&(f=re(o,a,l)),L(f,R)},c=function(v,R){for(let w=-1;w<=7;w+=1)if(!(v+w<=-1||s<=v+w))for(let A=-1;A<=7;A+=1)R+A<=-1||s<=R+A||(0<=w&&w<=6&&(A==0||A==6)||0<=A&&A<=6&&(w==0||w==6)||2<=w&&w<=4&&2<=A&&A<=4?i[v+w][R+A]=!0:i[v+w][R+A]=!1)},u=function(){let v=0,R=0;for(let w=0;w<8;w+=1){h(!0,w);let A=nt.getLostPoint(d);(w==0||v>A)&&(v=A,R=w)}return R},B=function(){for(let v=8;v<s-8;v+=1)i[v][6]==null&&(i[v][6]=v%2==0);for(let v=8;v<s-8;v+=1)i[6][v]==null&&(i[6][v]=v%2==0)},y=function(){let v=nt.getPatternPosition(o);for(let R=0;R<v.length;R+=1)for(let w=0;w<v.length;w+=1){let A=v[R],I=v[w];if(i[A][I]==null)for(let j=-2;j<=2;j+=1)for(let K=-2;K<=2;K+=1)j==-2||j==2||K==-2||K==2||j==0&&K==0?i[A+j][I+K]=!0:i[A+j][I+K]=!1}},m=function(v){let R=nt.getBCHTypeNumber(o);for(let w=0;w<18;w+=1){let A=!v&&(R>>w&1)==1;i[Math.floor(w/3)][w%3+s-8-3]=A}for(let w=0;w<18;w+=1){let A=!v&&(R>>w&1)==1;i[w%3+s-8-3][Math.floor(w/3)]=A}},_=function(v,R){let w=a<<3|R,A=nt.getBCHTypeInfo(w);for(let I=0;I<15;I+=1){let j=!v&&(A>>I&1)==1;I<6?i[I][8]=j:I<8?i[I+1][8]=j:i[s-15+I][8]=j}for(let I=0;I<15;I+=1){let j=!v&&(A>>I&1)==1;I<8?i[8][s-I-1]=j:I<9?i[8][15-I-1+1]=j:i[8][15-I-1]=j}i[s-8][8]=!v},L=function(v,R){let w=-1,A=s-1,I=7,j=0,K=nt.getMaskFunction(R);for(let X=s-1;X>0;X-=2)for(X==6&&(X-=1);;){for(let Q=0;Q<2;Q+=1)if(i[A][X-Q]==null){let te=!1;j<v.length&&(te=(v[j]>>>I&1)==1),K(A,X-Q)&&(te=!te),i[A][X-Q]=te,I-=1,I==-1&&(j+=1,I=7)}if(A+=w,A<0||s<=A){A-=w,w=-w;break}}},F=function(v,R){let w=0,A=0,I=0,j=new Array(R.length),K=new Array(R.length);for(let P=0;P<R.length;P+=1){let Z=R[P].dataCount,Y=R[P].totalCount-Z;A=Math.max(A,Z),I=Math.max(I,Y),j[P]=new Array(Z);for(let b=0;b<j[P].length;b+=1)j[P][b]=255&v.getBuffer()[b+w];w+=Z;let he=nt.getErrorCorrectPolynomial(Y),k=nn(j[P],he.getLength()-1).mod(he);K[P]=new Array(he.getLength()-1);for(let b=0;b<K[P].length;b+=1){let p=b+k.getLength()-K[P].length;K[P][b]=p>=0?k.getAt(p):0}}let X=0;for(let P=0;P<R.length;P+=1)X+=R[P].totalCount;let Q=new Array(X),te=0;for(let P=0;P<A;P+=1)for(let Z=0;Z<R.length;Z+=1)P<j[Z].length&&(Q[te]=j[Z][P],te+=1);for(let P=0;P<I;P+=1)for(let Z=0;Z<R.length;Z+=1)P<K[Z].length&&(Q[te]=K[Z][P],te+=1);return Q},re=function(v,R,w){let A=Tc.getRSBlocks(v,R),I=Ic();for(let K=0;K<w.length;K+=1){let X=w[K];I.put(X.getMode(),4),I.put(X.getLength(),nt.getLengthInBits(X.getMode(),v)),X.write(I)}let j=0;for(let K=0;K<A.length;K+=1)j+=A[K].dataCount;if(I.getLengthInBits()>j*8)throw"code length overflow. ("+I.getLengthInBits()+">"+j*8+")";for(I.getLengthInBits()+4<=j*8&&I.put(0,4);I.getLengthInBits()%8!=0;)I.putBit(!1);for(;!(I.getLengthInBits()>=j*8||(I.put(236,8),I.getLengthInBits()>=j*8));)I.put(17,8);return F(I,A)};d.addData=function(v,R){R=R||"Byte";let w=null;switch(R){case"Numeric":w=xf(v);break;case"Alphanumeric":w=mf(v);break;case"Byte":w=Ef(v);break;case"Kanji":w=vf(v);break;default:throw"mode:"+R}l.push(w),f=null},d.isDark=function(v,R){if(v<0||s<=v||R<0||s<=R)throw v+","+R;return i[v][R]},d.getModuleCount=function(){return s},d.make=function(){if(o<1){let v=1;for(;v<40;v++){let R=Tc.getRSBlocks(v,a),w=Ic();for(let I=0;I<l.length;I++){let j=l[I];w.put(j.getMode(),4),w.put(j.getLength(),nt.getLengthInBits(j.getMode(),v)),j.write(w)}let A=0;for(let I=0;I<R.length;I++)A+=R[I].dataCount;if(w.getLengthInBits()<=A*8)break}o=v}h(!1,u())},d.createTableTag=function(v,R){v=v||2,R=typeof R>"u"?v*4:R;let w="";w+='<table style="',w+=" border-width: 0px; border-style: none;",w+=" border-collapse: collapse;",w+=" padding: 0px; margin: "+R+"px;",w+='">',w+="<tbody>";for(let A=0;A<d.getModuleCount();A+=1){w+="<tr>";for(let I=0;I<d.getModuleCount();I+=1)w+='<td style="',w+=" border-width: 0px; border-style: none;",w+=" border-collapse: collapse;",w+=" padding: 0px; margin: 0px;",w+=" width: "+v+"px;",w+=" height: "+v+"px;",w+=" background-color: ",w+=d.isDark(A,I)?"#000000":"#ffffff",w+=";",w+='"/>';w+="</tr>"}return w+="</tbody>",w+="</table>",w},d.createSvgTag=function(v,R,w,A){let I={};typeof arguments[0]=="object"&&(I=arguments[0],v=I.cellSize,R=I.margin,w=I.alt,A=I.title),v=v||2,R=typeof R>"u"?v*4:R,w=typeof w=="string"?{text:w}:w||{},w.text=w.text||null,w.id=w.text?w.id||"qrcode-description":null,A=typeof A=="string"?{text:A}:A||{},A.text=A.text||null,A.id=A.text?A.id||"qrcode-title":null;let j=d.getModuleCount()*v+R*2,K,X,Q,te,P="",Z;for(Z="l"+v+",0 0,"+v+" -"+v+",0 0,-"+v+"z ",P+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',P+=I.scalable?"":' width="'+j+'px" height="'+j+'px"',P+=' viewBox="0 0 '+j+" "+j+'" ',P+=' preserveAspectRatio="xMinYMin meet"',P+=A.text||w.text?' role="img" aria-labelledby="'+$([A.id,w.id].join(" ").trim())+'"':"",P+=">",P+=A.text?'<title id="'+$(A.id)+'">'+$(A.text)+"</title>":"",P+=w.text?'<description id="'+$(w.id)+'">'+$(w.text)+"</description>":"",P+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',P+='<path d="',Q=0;Q<d.getModuleCount();Q+=1)for(te=Q*v+R,K=0;K<d.getModuleCount();K+=1)d.isDark(Q,K)&&(X=K*v+R,P+="M"+X+","+te+Z);return P+='" stroke="transparent" fill="black"/>',P+="</svg>",P},d.createDataURL=function(v,R){v=v||2,R=typeof R>"u"?v*4:R;let w=d.getModuleCount()*v+R*2,A=R,I=w-R;return kf(w,w,function(j,K){if(A<=j&&j<I&&A<=K&&K<I){let X=Math.floor((j-A)/v),Q=Math.floor((K-A)/v);return d.isDark(Q,X)?0:1}else return 1})},d.createImgTag=function(v,R,w){v=v||2,R=typeof R>"u"?v*4:R;let A=d.getModuleCount()*v+R*2,I="";return I+="<img",I+=' src="',I+=d.createDataURL(v,R),I+='"',I+=' width="',I+=A,I+='"',I+=' height="',I+=A,I+='"',w&&(I+=' alt="',I+=$(w),I+='"'),I+="/>",I};let $=function(v){let R="";for(let w=0;w<v.length;w+=1){let A=v.charAt(w);switch(A){case"<":R+="&lt;";break;case">":R+="&gt;";break;case"&":R+="&amp;";break;case'"':R+="&quot;";break;default:R+=A;break}}return R},ie=function(v){v=typeof v>"u"?2:v;let w=d.getModuleCount()*1+v*2,A=v,I=w-v,j,K,X,Q,te,P={"██":"█","█ ":"▀"," █":"▄","  ":" "},Z={"██":"▀","█ ":"▀"," █":" ","  ":" "},Y="";for(j=0;j<w;j+=2){for(X=Math.floor((j-A)/1),Q=Math.floor((j+1-A)/1),K=0;K<w;K+=1)te="█",A<=K&&K<I&&A<=j&&j<I&&d.isDark(X,Math.floor((K-A)/1))&&(te=" "),A<=K&&K<I&&A<=j+1&&j+1<I&&d.isDark(Q,Math.floor((K-A)/1))?te+=" ":te+="█",Y+=v<1&&j+1>=I?Z[te]:P[te];Y+=`
-`}return w%2&&v>0?Y.substring(0,Y.length-w-1)+Array(w+1).join("▀"):Y.substring(0,Y.length-1)};return d.createASCII=function(v,R){if(v=v||1,v<2)return ie(R);v-=1,R=typeof R>"u"?v*2:R;let w=d.getModuleCount()*v+R*2,A=R,I=w-R,j,K,X,Q,te=Array(v+1).join("██"),P=Array(v+1).join("  "),Z="",Y="";for(j=0;j<w;j+=1){for(X=Math.floor((j-A)/v),Y="",K=0;K<w;K+=1)Q=1,A<=K&&K<I&&A<=j&&j<I&&d.isDark(X,Math.floor((K-A)/v))&&(Q=0),Y+=Q?te:P;for(X=0;X<v;X+=1)Z+=Y+`
-`}return Z.substring(0,Z.length-1)},d.renderTo2dContext=function(v,R){R=R||2;let w=d.getModuleCount();for(let A=0;A<w;A++)for(let I=0;I<w;I++)v.fillStyle=d.isDark(A,I)?"black":"white",v.fillRect(I*R,A*R,R,R)},d};Lt.stringToBytes=function(n){let e=[];for(let r=0;r<n.length;r+=1){let t=n.charCodeAt(r);e.push(t&255)}return e};Lt.createStringToBytes=function(n,e){let r=(function(){let o=Af(n),a=function(){let f=o.read();if(f==-1)throw"eof";return f},i=0,s={};for(;;){let f=o.read();if(f==-1)break;let l=a(),d=a(),h=a(),c=String.fromCharCode(f<<8|l),u=d<<8|h;s[c]=u,i+=1}if(i!=e)throw i+" != "+e;return s})(),t=63;return function(o){let a=[];for(let i=0;i<o.length;i+=1){let s=o.charCodeAt(i);if(s<128)a.push(s);else{let f=r[o.charAt(i)];typeof f=="number"?(f&255)==f?a.push(f):(a.push(f>>>8),a.push(f&255)):a.push(t)}}return a}};var Ee={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},tn={L:1,M:0,Q:3,H:2},tt={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},nt=(function(){let n=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,r=7973,t=21522,o={},a=function(i){let s=0;for(;i!=0;)s+=1,i>>>=1;return s};return o.getBCHTypeInfo=function(i){let s=i<<10;for(;a(s)-a(e)>=0;)s^=e<<a(s)-a(e);return(i<<10|s)^t},o.getBCHTypeNumber=function(i){let s=i<<12;for(;a(s)-a(r)>=0;)s^=r<<a(s)-a(r);return i<<12|s},o.getPatternPosition=function(i){return n[i-1]},o.getMaskFunction=function(i){switch(i){case tt.PATTERN000:return function(s,f){return(s+f)%2==0};case tt.PATTERN001:return function(s,f){return s%2==0};case tt.PATTERN010:return function(s,f){return f%3==0};case tt.PATTERN011:return function(s,f){return(s+f)%3==0};case tt.PATTERN100:return function(s,f){return(Math.floor(s/2)+Math.floor(f/3))%2==0};case tt.PATTERN101:return function(s,f){return s*f%2+s*f%3==0};case tt.PATTERN110:return function(s,f){return(s*f%2+s*f%3)%2==0};case tt.PATTERN111:return function(s,f){return(s*f%3+(s+f)%2)%2==0};default:throw"bad maskPattern:"+i}},o.getErrorCorrectPolynomial=function(i){let s=nn([1],0);for(let f=0;f<i;f+=1)s=s.multiply(nn([1,rt.gexp(f)],0));return s},o.getLengthInBits=function(i,s){if(1<=s&&s<10)switch(i){case Ee.MODE_NUMBER:return 10;case Ee.MODE_ALPHA_NUM:return 9;case Ee.MODE_8BIT_BYTE:return 8;case Ee.MODE_KANJI:return 8;default:throw"mode:"+i}else if(s<27)switch(i){case Ee.MODE_NUMBER:return 12;case Ee.MODE_ALPHA_NUM:return 11;case Ee.MODE_8BIT_BYTE:return 16;case Ee.MODE_KANJI:return 10;default:throw"mode:"+i}else if(s<41)switch(i){case Ee.MODE_NUMBER:return 14;case Ee.MODE_ALPHA_NUM:return 13;case Ee.MODE_8BIT_BYTE:return 16;case Ee.MODE_KANJI:return 12;default:throw"mode:"+i}else throw"type:"+s},o.getLostPoint=function(i){let s=i.getModuleCount(),f=0;for(let h=0;h<s;h+=1)for(let c=0;c<s;c+=1){let u=0,B=i.isDark(h,c);for(let y=-1;y<=1;y+=1)if(!(h+y<0||s<=h+y))for(let m=-1;m<=1;m+=1)c+m<0||s<=c+m||y==0&&m==0||B==i.isDark(h+y,c+m)&&(u+=1);u>5&&(f+=3+u-5)}for(let h=0;h<s-1;h+=1)for(let c=0;c<s-1;c+=1){let u=0;i.isDark(h,c)&&(u+=1),i.isDark(h+1,c)&&(u+=1),i.isDark(h,c+1)&&(u+=1),i.isDark(h+1,c+1)&&(u+=1),(u==0||u==4)&&(f+=3)}for(let h=0;h<s;h+=1)for(let c=0;c<s-6;c+=1)i.isDark(h,c)&&!i.isDark(h,c+1)&&i.isDark(h,c+2)&&i.isDark(h,c+3)&&i.isDark(h,c+4)&&!i.isDark(h,c+5)&&i.isDark(h,c+6)&&(f+=40);for(let h=0;h<s;h+=1)for(let c=0;c<s-6;c+=1)i.isDark(c,h)&&!i.isDark(c+1,h)&&i.isDark(c+2,h)&&i.isDark(c+3,h)&&i.isDark(c+4,h)&&!i.isDark(c+5,h)&&i.isDark(c+6,h)&&(f+=40);let l=0;for(let h=0;h<s;h+=1)for(let c=0;c<s;c+=1)i.isDark(c,h)&&(l+=1);let d=Math.abs(100*l/s/s-50)/5;return f+=d*10,f},o})(),rt=(function(){let n=new Array(256),e=new Array(256);for(let t=0;t<8;t+=1)n[t]=1<<t;for(let t=8;t<256;t+=1)n[t]=n[t-4]^n[t-5]^n[t-6]^n[t-8];for(let t=0;t<255;t+=1)e[n[t]]=t;let r={};return r.glog=function(t){if(t<1)throw"glog("+t+")";return e[t]},r.gexp=function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return n[t]},r})(),nn=function(n,e){if(typeof n.length>"u")throw n.length+"/"+e;let r=(function(){let o=0;for(;o<n.length&&n[o]==0;)o+=1;let a=new Array(n.length-o+e);for(let i=0;i<n.length-o;i+=1)a[i]=n[i+o];return a})(),t={};return t.getAt=function(o){return r[o]},t.getLength=function(){return r.length},t.multiply=function(o){let a=new Array(t.getLength()+o.getLength()-1);for(let i=0;i<t.getLength();i+=1)for(let s=0;s<o.getLength();s+=1)a[i+s]^=rt.gexp(rt.glog(t.getAt(i))+rt.glog(o.getAt(s)));return nn(a,0)},t.mod=function(o){if(t.getLength()-o.getLength()<0)return t;let a=rt.glog(t.getAt(0))-rt.glog(o.getAt(0)),i=new Array(t.getLength());for(let s=0;s<t.getLength();s+=1)i[s]=t.getAt(s);for(let s=0;s<o.getLength();s+=1)i[s]^=rt.gexp(rt.glog(o.getAt(s))+a);return nn(i,0).mod(o)},t},Tc=(function(){let n=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],e=function(o,a){let i={};return i.totalCount=o,i.dataCount=a,i},r={},t=function(o,a){switch(a){case tn.L:return n[(o-1)*4+0];case tn.M:return n[(o-1)*4+1];case tn.Q:return n[(o-1)*4+2];case tn.H:return n[(o-1)*4+3];default:return}};return r.getRSBlocks=function(o,a){let i=t(o,a);if(typeof i>"u")throw"bad rs block @ typeNumber:"+o+"/errorCorrectionLevel:"+a;let s=i.length/3,f=[];for(let l=0;l<s;l+=1){let d=i[l*3+0],h=i[l*3+1],c=i[l*3+2];for(let u=0;u<d;u+=1)f.push(e(h,c))}return f},r})(),Ic=function(){let n=[],e=0,r={};return r.getBuffer=function(){return n},r.getAt=function(t){let o=Math.floor(t/8);return(n[o]>>>7-t%8&1)==1},r.put=function(t,o){for(let a=0;a<o;a+=1)r.putBit((t>>>o-a-1&1)==1)},r.getLengthInBits=function(){return e},r.putBit=function(t){let o=Math.floor(e/8);n.length<=o&&n.push(0),t&&(n[o]|=128>>>e%8),e+=1},r},xf=function(n){let e=Ee.MODE_NUMBER,r=n,t={};t.getMode=function(){return e},t.getLength=function(i){return r.length},t.write=function(i){let s=r,f=0;for(;f+2<s.length;)i.put(o(s.substring(f,f+3)),10),f+=3;f<s.length&&(s.length-f==1?i.put(o(s.substring(f,f+1)),4):s.length-f==2&&i.put(o(s.substring(f,f+2)),7))};let o=function(i){let s=0;for(let f=0;f<i.length;f+=1)s=s*10+a(i.charAt(f));return s},a=function(i){if("0"<=i&&i<="9")return i.charCodeAt(0)-48;throw"illegal char :"+i};return t},mf=function(n){let e=Ee.MODE_ALPHA_NUM,r=n,t={};t.getMode=function(){return e},t.getLength=function(a){return r.length},t.write=function(a){let i=r,s=0;for(;s+1<i.length;)a.put(o(i.charAt(s))*45+o(i.charAt(s+1)),11),s+=2;s<i.length&&a.put(o(i.charAt(s)),6)};let o=function(a){if("0"<=a&&a<="9")return a.charCodeAt(0)-48;if("A"<=a&&a<="Z")return a.charCodeAt(0)-65+10;switch(a){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+a}};return t},Ef=function(n){let e=Ee.MODE_8BIT_BYTE,r=n,t=Lt.stringToBytes(n),o={};return o.getMode=function(){return e},o.getLength=function(a){return t.length},o.write=function(a){for(let i=0;i<t.length;i+=1)a.put(t[i],8)},o},vf=function(n){let e=Ee.MODE_KANJI,r=n,t=Lt.stringToBytes;(function(i,s){let f=t(i);if(f.length!=2||(f[0]<<8|f[1])!=s)throw"sjis not supported."})("友",38726);let o=t(n),a={};return a.getMode=function(){return e},a.getLength=function(i){return~~(o.length/2)},a.write=function(i){let s=o,f=0;for(;f+1<s.length;){let l=(255&s[f])<<8|255&s[f+1];if(33088<=l&&l<=40956)l-=33088;else if(57408<=l&&l<=60351)l-=49472;else throw"illegal char at "+(f+1)+"/"+l;l=(l>>>8&255)*192+(l&255),i.put(l,13),f+=2}if(f<s.length)throw"illegal char at "+(f+1)},a},Rc=function(){let n=[],e={};return e.writeByte=function(r){n.push(r&255)},e.writeShort=function(r){e.writeByte(r),e.writeByte(r>>>8)},e.writeBytes=function(r,t,o){t=t||0,o=o||r.length;for(let a=0;a<o;a+=1)e.writeByte(r[a+t])},e.writeString=function(r){for(let t=0;t<r.length;t+=1)e.writeByte(r.charCodeAt(t))},e.toByteArray=function(){return n},e.toString=function(){let r="";r+="[";for(let t=0;t<n.length;t+=1)t>0&&(r+=","),r+=n[t];return r+="]",r},e},Bf=function(){let n=0,e=0,r=0,t="",o={},a=function(s){t+=String.fromCharCode(i(s&63))},i=function(s){if(s<0)throw"n:"+s;if(s<26)return 65+s;if(s<52)return 97+(s-26);if(s<62)return 48+(s-52);if(s==62)return 43;if(s==63)return 47;throw"n:"+s};return o.writeByte=function(s){for(n=n<<8|s&255,e+=8,r+=1;e>=6;)a(n>>>e-6),e-=6},o.flush=function(){if(e>0&&(a(n<<6-e),n=0,e=0),r%3!=0){let s=3-r%3;for(let f=0;f<s;f+=1)t+="="}},o.toString=function(){return t},o},Af=function(n){let e=n,r=0,t=0,o=0,a={};a.read=function(){for(;o<8;){if(r>=e.length){if(o==0)return-1;throw"unexpected end of file./"+o}let f=e.charAt(r);if(r+=1,f=="=")return o=0,-1;if(f.match(/^\s$/))continue;t=t<<6|i(f.charCodeAt(0)),o+=6}let s=t>>>o-8&255;return o-=8,s};let i=function(s){if(65<=s&&s<=90)return s-65;if(97<=s&&s<=122)return s-97+26;if(48<=s&&s<=57)return s-48+52;if(s==43)return 62;if(s==47)return 63;throw"c:"+s};return a},Of=function(n,e){let r=n,t=e,o=new Array(n*e),a={};a.setPixel=function(l,d,h){o[d*r+l]=h},a.write=function(l){l.writeString("GIF87a"),l.writeShort(r),l.writeShort(t),l.writeByte(128),l.writeByte(0),l.writeByte(0),l.writeByte(0),l.writeByte(0),l.writeByte(0),l.writeByte(255),l.writeByte(255),l.writeByte(255),l.writeString(","),l.writeShort(0),l.writeShort(0),l.writeShort(r),l.writeShort(t),l.writeByte(0);let d=2,h=s(d);l.writeByte(d);let c=0;for(;h.length-c>255;)l.writeByte(255),l.writeBytes(h,c,255),c+=255;l.writeByte(h.length-c),l.writeBytes(h,c,h.length-c),l.writeByte(0),l.writeString(";")};let i=function(l){let d=l,h=0,c=0,u={};return u.write=function(B,y){if(B>>>y)throw"length over";for(;h+y>=8;)d.writeByte(255&(B<<h|c)),y-=8-h,B>>>=8-h,c=0,h=0;c=B<<h|c,h=h+y},u.flush=function(){h>0&&d.writeByte(c)},u},s=function(l){let d=1<<l,h=(1<<l)+1,c=l+1,u=f();for(let L=0;L<d;L+=1)u.add(String.fromCharCode(L));u.add(String.fromCharCode(d)),u.add(String.fromCharCode(h));let B=Rc(),y=i(B);y.write(d,c);let m=0,_=String.fromCharCode(o[m]);for(m+=1;m<o.length;){let L=String.fromCharCode(o[m]);m+=1,u.contains(_+L)?_=_+L:(y.write(u.indexOf(_),c),u.size()<4095&&(u.size()==1<<c&&(c+=1),u.add(_+L)),_=L)}return y.write(u.indexOf(_),c),y.write(h,c),y.flush(),B.toByteArray()},f=function(){let l={},d=0,h={};return h.add=function(c){if(h.contains(c))throw"dup key:"+c;l[c]=d,d+=1},h.size=function(){return d},h.indexOf=function(c){return l[c]},h.contains=function(c){return typeof l[c]<"u"},h};return a},kf=function(n,e,r){let t=Of(n,e);for(let s=0;s<e;s+=1)for(let f=0;f<n;f+=1)t.setPixel(f,s,r(f,s));let o=Rc();t.write(o);let a=Bf(),i=o.toByteArray();for(let s=0;s<i.length;s+=1)a.writeByte(i[s]);return a.flush(),"data:image/gif;base64,"+a},Sc=Lt,nu=Lt.stringToBytes;var rn="hcTickets",Xo="hcNewsSeen",Go=(n,e)=>{try{return JSON.parse(localStorage.getItem(n))??e}catch{return e}},on=(n,e)=>{try{localStorage.setItem(n,JSON.stringify(e))}catch{}},Nt=async(n,e,r={})=>{let t=await fetch("/api/desk/"+n,e?{method:"POST",headers:{"Content-Type":"application/json",...r},body:JSON.stringify(e)}:{headers:r}),o=await t.json();if(!t.ok){let a=new Error(o.error||"Something went wrong");throw a.status=t.status,a}return o},Lc=n=>new Date(n*1e3).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});function _f(n){let e=n.toLowerCase().split(/[^a-z]+/).filter(Boolean);for(let r of[12,15,18,21,24])for(let t=0;t+r<=e.length;t++)if(ir(e.slice(t,t+r).join(" ")))return!0;return n.split(/[^A-Za-z0-9]+/).some(r=>{if(/^(0x)?[0-9a-f]{64}$/i.test(r)||r.length<50||r.length>53)return!1;try{return cr(r),!0}catch{return!1}})}function Nc({h:n,show:e,errBox:r,busy:t}){let o=[],a={},i=()=>Go(rn,[]),s=y=>y.messages.filter(m=>m.team).length,f=()=>({news:o.filter(y=>y.id>Go(Xo,0)).length,support:i().filter(y=>a[y.code]&&s(a[y.code])>(y.seen||0)).length});function l(){let y=f();for(let m of["news","support"]){let _=document.getElementById("b-"+m);_.textContent=y[m]||"",_.hidden=!y[m],y[m]&&_.setAttribute("aria-label",y[m]+" new")}document.title=(y.news+y.support?"("+(y.news+y.support)+") ":"")+"HTMLCOIN Hub"}async function d(){try{o=(await Nt("news")).news}catch{}for(let y of i().slice(0,10))try{a[y.code]=await Nt("ticket",null,{"X-Ticket":y.code})}catch(m){m.status===404&&(a[y.code]=null)}l()}let h=y=>{if(_f(y))throw new Error("Your message contains a wallet phrase or private key. Remove it. Support never needs it.")};function c(){let y=Go(Xo,0),m=n("div",{},n("p",{},"Loading…"));e(n("h2",{},"News from the team"),m),d().then(()=>{m.replaceChildren(...o.length?o.map(_=>n("article",{class:"c"},_.id>y&&n("span",{class:"tag new"},"NEW"),n("b",{class:"t"},_.title),n("div",{class:"m"},Lc(_.at)),n("p",{class:"txt"},_.body))):[n("div",{class:"c"},n("p",{},"No news yet. Updates about the restart will appear here."))]),o.length&&on(Xo,o[0].id),l()})}function u(){let y=n("select",{id:"tp"},["Wallet","Node and mining","Tokens","Other"].map(w=>n("option",{},w))),m=n("input",{id:"sj",maxlength:120}),_=n("textarea",{id:"ms",maxlength:4e3}),L=r(),F=n("button",{},"Send ticket");F.onclick=()=>t(F,L,async()=>{if(!m.value.trim()||!_.value.trim())throw new Error("Write a subject and a message.");h(m.value+" "+_.value);let w=await Nt("open",{topic:y.value,subject:m.value,text:_.value});on(rn,[{code:w.code,subject:m.value.trim(),seen:0},...i()]),B(w.code,!0)});let re=n("div"),$=n("input",{id:"tc",autocomplete:"off",spellcheck:"false",autocapitalize:"characters"}),ie=r(),v=n("button",{class:"b"},"Open ticket");v.onclick=()=>t(v,ie,async()=>{let w=$.value.toUpperCase().replace(/[^A-Z2-7]/g,""),A=await Nt("ticket",null,{"X-Ticket":w});i().some(I=>I.code===w)||on(rn,[{code:w,subject:A.subject,seen:0},...i()]),B(w)});let R=()=>re.replaceChildren(...i().length?[n("h2",{},"Your tickets"),...i().map(w=>{let A=a[w.code],I=A&&s(A)>(w.seen||0);return n("button",{class:"b pick",onclick:()=>B(w.code)},n("b",{},w.subject),n("span",{},A===null?"Removed by the team":A?I?"New reply":A.open?A.waiting?"Waiting for the team":"Answered":"Closed":""))})]:[]);R(),d().then(R),e(re,n("h2",{},"Ask the team"),n("div",{class:"c"},n("p",{},n("b",{},"Never send your 12 words, private key or password.")," The team will never ask for them."),n("label",{for:"tp"},"Topic"),y,n("label",{for:"sj"},"Subject"),m,n("label",{for:"ms"},"Message"),_,L,n("div",{class:"row"},F)),n("h2",{},"Open a ticket from another device"),n("div",{class:"c"},n("label",{for:"tc"},"Ticket code"),$,ie,n("div",{class:"row"},v)))}async function B(y,m){let _=r(),L;try{L=await Nt("ticket",null,{"X-Ticket":y})}catch($){return _.textContent=$.message,e(n("h2",{},"Ticket"),n("div",{class:"c"},_,n("div",{class:"row"},n("button",{class:"b",onclick:u},"Back"),n("button",{class:"b",onclick:()=>{on(rn,i().filter(ie=>ie.code!==y)),u()}},"Forget on this device"))))}a[y]=L,on(rn,i().map($=>$.code===y?{...$,seen:s(L)}:$)),l();let F=n("textarea",{id:"rp",maxlength:4e3}),re=n("button",{},"Send reply");re.onclick=()=>t(re,_,async()=>{if(!F.value.trim())throw new Error("Write a message.");h(F.value),await Nt("reply",{text:F.value},{"X-Ticket":y}),B(y)}),e(n("h2",{},L.subject),m&&n("div",{class:"c warn"},n("b",{},"Ticket sent"),n("p",{},"It is saved on this device. To read the answer on another device, keep this code. Anyone with the code can read the ticket.")),n("div",{class:"c"},n("div",{class:"m"},"Ticket "+L.id+", "+L.topic+", "+(L.open?"open":"closed")),n("div",{class:"addr"},y.match(/.{1,5}/g).join(" "))),Tf(n,L),n("div",{class:"c"},n("label",{for:"rp"},"Your reply"),F,_,n("div",{class:"row"},re,n("button",{class:"b",onclick:u},"Back"))))}return{news:c,support:u,poll:d}}var Tf=(n,e)=>n("div",{class:"thread"},e.messages.map(r=>n("div",{class:"msg"+(r.team?" team":"")},n("b",{},r.team?"HTMLCOIN team":"Visitor"),n("span",{class:"m"},Lc(r.at)),n("p",{class:"txt"},r.body))));var Wo="htmlcoinWallet1",If=document.getElementById("main"),E=(n,e,...r)=>{let t=document.createElement(n);for(let[o,a]of Object.entries(e||{}))o.startsWith("on")?t.addEventListener(o.slice(2),a):o==="class"?t.className=a:a===!0?t.setAttribute(o,""):a!==!1&&a!=null&&t.setAttribute(o,a);return t.append(...r.flat(9).filter(o=>o!=null&&o!==!1)),t},_e=(...n)=>If.replaceChildren(...n.flat(9).filter(Boolean)),Cc=n=>Number(n).toLocaleString("en-US");function ar(n,e){n=String(n);let r=n[0]==="-";r&&(n=n.slice(1)),n=n.padStart(e+1,"0");let t=n.slice(0,n.length-e),o=e?n.slice(-e).replace(/0+$/,""):"";return(r?"-":"")+t.replace(/\B(?=(\d{3})+$)/g,",")+(o?"."+o:"")}var Qo=n=>new Date(n*1e3).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),Fc=()=>{try{let n=JSON.parse(localStorage.getItem(Wo));return n&&n.address&&n.box?n:null}catch{return null}},fr=async n=>{let e=await fetch(n),r=await e.json();if(!e.ok)throw new Error(r.error||"Something went wrong");return r},sn=null,Jo="home",Ct=null,bt=async(n,e,r)=>{e.textContent="",n.disabled=!0;try{await r()}catch(t){e.textContent=t.message}n.disabled=!1},gt=()=>E("p",{class:"err",role:"alert"}),Uc={syncing:["Copying the chain","SYNCING"],paused:["Chain is paused","PAUSED"],live:["Chain is running","LIVE"],offline:["Node is offline","OFFLINE"]};function Dc(){let n=sn;if(!n)return E("div",{class:"c"},"Loading network status…");let[e,r]=Uc[n.state]||Uc.offline,t=n.height?Math.min(100,n.height/n.target*100):0,o=E("i");return o.style.width=t+"%",E("div",{class:"c"},E("span",{class:"tag"+(n.state==="live"?" live":"")},r),E("b",{class:"t"},e),n.height?[E("div",{class:"big"},Cc(n.height)),E("div",{class:"m"},"of "+Cc(n.target)+" blocks"),E("div",{class:"bar",role:"img","aria-label":t.toFixed(1)+" percent copied"},o),E("div",{class:"m"},t.toFixed(1)+"% copied. Latest block here: "+Qo(n.tipTime)+". Connected nodes: "+n.peers+".")]:E("p",{class:"m"},"We cannot reach the node right now."),n.state==="paused"&&E("p",{class:"m"},"No new blocks are arriving, so payments cannot be confirmed yet."))}function Rf(){let n=E("input",{id:"look",autocomplete:"off",spellcheck:"false",placeholder:"H…"}),e=gt(),r=E("div"),t=E("button",{},"Check balance");t.onclick=()=>bt(t,e,async()=>{r.replaceChildren();let o=n.value.trim();if(!zo(o))throw new Error("This is not an HTMLCOIN address.");r.replaceChildren(await Pc(o))}),_e(E("h2",{},"Network"),E("div",{id:"net"},Dc()),E("h2",{},"Open"),E("div",{class:"grid"},Hc("#wallet","Wallet",Fc()?"Open your wallet and see your assets.":"Create a wallet, or open your old one with its 12 words.","TEST","new"),Hc("#spin","Lucky Spin","Try the wheel for free. No coins are used.","DEMO","new")),E("h2",{},"Check any address"),E("div",{class:"c"},E("label",{for:"look"},"HTMLCOIN address"),n,E("div",{class:"row"},t),e,r))}var Hc=(n,e,r,t,o)=>E("a",{class:"c",href:n},E("span",{class:"tag "+o},t),E("b",{class:"t"},e),E("div",{class:"m"},r)),jc=n=>n.state==="syncing"?"Not final. Our node has copied blocks up to "+(n.tipTime?Qo(n.tipTime):"an early date")+", so newer coins are not counted yet.":n.state==="paused"?"Balance on "+Qo(n.tipTime)+", the latest block we have.":n.state==="offline"?"The node is offline, so this may be old.":"";async function Pc(n){let e=await fr("/api/address/"+n),r=zo(n),t=E("div");return r.kind==="key"&&fr("/api/tokens/"+r.hash).then(o=>t.replaceChildren(...o.tokens.filter(a=>a.balance!=="0").map(a=>E("div",{class:"tok"},E("span",{},a.name),E("b",{},ar(a.balance,a.decimals)+" "+a.symbol))))).catch(()=>t.replaceChildren(E("p",{class:"m"},"Token balances could not be loaded."))),E("div",{},E("div",{class:"big"},ar(e.balance,8)+" HTML"),e.immature!=="0"&&E("div",{class:"m"},"Still maturing from staking or mining: "+ar(e.immature,8)+" HTML"),jc(e)&&E("p",{class:"m"},jc(e)),t)}function ot(){Ct=null;let n=Fc();if(!window.isSecureContext||!crypto.subtle)return _e(E("div",{class:"c warn"},E("b",{},"Open this page with https"),E("p",{},"The wallet needs a secure connection before it can create keys.")));if(n)return Kc(n);_e(E("h2",{},"Your HTMLCOIN wallet"),E("div",{class:"c"},E("p",{},"The wallet is made on this device. Your phrase and keys are never sent to us."),E("div",{class:"row"},E("button",{onclick:qc},"Create new wallet"),E("button",{class:"b",onclick:()=>lr()},"I already have a wallet"))),E("div",{class:"c warn"},E("b",{},"Test version"),E("p",{},"You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.")))}function qc(){Ct=Bc();let n=Ct.split(" ");_e(E("h2",{},"Write down these 12 words"),E("div",{class:"c"},E("p",{},"Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back."),E("ol",{class:"words"},n.map((e,r)=>E("li",{},E("span",{},String(r+1)),e))),E("div",{class:"row"},E("button",{onclick:Sf},"I wrote them down"),E("button",{class:"b",onclick:ot},"Cancel"))))}function Sf(){let n=Ct.split(" "),e=crypto.getRandomValues(new Uint32Array(12)),r=[...n.keys()].sort((i,s)=>e[i]-e[s]).slice(0,3).sort((i,s)=>i-s),t=gt(),o=r.map(i=>E("input",{id:"w"+i,autocomplete:"off",autocapitalize:"none",spellcheck:"false"})),a=()=>{if(r.every((i,s)=>$o(o[s].value)===n[i])){let i=Ct;es({type:"words",words:i,pass:"",index:0},Zo(i).address)}else t.textContent="One of the words does not match your paper. Check and try again."};_e(E("h2",{},"Check your words"),E("div",{class:"c"},r.map((i,s)=>[E("label",{for:"w"+i},"Word number "+(i+1)),o[s]]),t,E("div",{class:"row"},E("button",{onclick:a},"Continue"),E("button",{class:"b",onclick:qc},"Start again"))))}function es(n,e){let r=E("input",{id:"p1",type:"password",autocomplete:"new-password"}),t=E("input",{id:"p2",type:"password",autocomplete:"new-password"}),o=gt(),a=E("button",{},"Save wallet");a.onclick=()=>bt(a,o,async()=>{if(r.value.length<10)throw new Error("Use at least 10 characters.");if(r.value!==t.value)throw new Error("The two passwords are different.");let i={address:e,box:await _c(n,r.value)};localStorage.setItem(Wo,JSON.stringify(i)),Ct=null,Kc(i)}),_e(E("h2",{},"Lock this device"),E("div",{class:"c"},E("p",{},"This password protects the wallet on this device only. Your 12 words or private key can still open the wallet anywhere."),E("label",{for:"p1"},"New password"),r,E("label",{for:"p2"},"Same password again"),t,o,E("div",{class:"row"},a,E("button",{class:"b",onclick:ot},"Cancel"))))}function lr(n){let e=gt(),r=E("button",{},"Continue");if(n){let a=E("input",{id:"k",type:"password",autocomplete:"off"});return r.onclick=()=>bt(r,e,async()=>{let i;try{i=cr(a.value)}catch{throw new Error("This is not an HTMLCOIN private key.")}es({type:"wif",wif:a.value.trim()},i.address)}),_e(E("h2",{},"Open with a private key"),E("div",{class:"c"},E("label",{for:"k"},"Private key (WIF)"),a,e,E("div",{class:"row"},r,E("button",{class:"b",onclick:()=>lr()},"Use 12 words"))))}let t=E("textarea",{id:"ph",autocomplete:"off",autocapitalize:"none",spellcheck:"false"}),o=E("input",{id:"op",type:"password",autocomplete:"off"});r.onclick=()=>bt(r,e,async()=>{let a=$o(t.value);if(!ir(a))throw new Error("These words are not a valid phrase. Check the spelling and the order.");await new Promise(i=>setTimeout(i,20)),Lf(a,o.value)}),_e(E("h2",{},"Open your old wallet"),E("div",{class:"c"},E("label",{for:"ph"},"Your 12 words"),t,E("label",{for:"op"},"Old web wallet password"),o,E("p",{class:"m"},"Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens."),e,E("div",{class:"row"},r,E("button",{class:"b",onclick:()=>lr(!0)},"Use a private key"),E("button",{class:"b",onclick:ot},"Cancel"))))}function Lf(n,e){let r=E("div");for(let t=0;t<10;t++){let{address:o}=Zo(n,e,t),a=E("b",{},"…");r.append(E("button",{class:"b pick",onclick:()=>es({type:"words",words:n,pass:e,index:t},o)},E("span",{},o),a)),fr("/api/address/"+o).then(i=>{a.textContent=ar(i.balance,8)}).catch(()=>{a.textContent="?"})}_e(E("h2",{},"Choose your address"),E("div",{class:"c"},E("p",{},"The web wallet used the first address. The mobile wallet could use any of these ten."),sn&&sn.state==="syncing"&&E("p",{class:"m"},"Balances are not final until the chain copy is finished."),r,E("div",{class:"row"},E("button",{class:"b",onclick:()=>lr()},"Back"))))}function Nf(n){let e=Sc(0,"M");e.addData(n),e.make();let r=e.getModuleCount(),t=8,o=4,a=E("canvas",{class:"qr",role:"img","aria-label":"QR code of your address"});a.width=a.height=(r+o*2)*t;let i=a.getContext("2d");i.fillStyle="#fff",i.fillRect(0,0,a.width,a.height),i.fillStyle="#000";for(let s=0;s<r;s++)for(let f=0;f<r;f++)e.isDark(s,f)&&i.fillRect((f+o)*t,(s+o)*t,t,t);return a}function Kc(n){let e=E("div",{},"Loading balance…"),r=gt(),t=E("button",{class:"b"},"Refresh"),o=()=>bt(t,r,async()=>e.replaceChildren(await Pc(n.address)));t.onclick=o;let a=E("button",{onclick:async()=>{try{await navigator.clipboard.writeText(n.address),a.textContent="Copied"}catch{a.textContent="Select and copy it by hand"}setTimeout(()=>{a.textContent="Copy address"},1800)}},"Copy address");_e(E("h2",{},"Your assets"),E("div",{class:"c"},e,r,E("div",{class:"row"},t,E("button",{disabled:!0},"Send"))),E("p",{class:"m"},"Sending opens after the chain is running again."),E("h2",{},"Receive"),E("div",{class:"c"},Nf(n.address),E("div",{class:"addr"},n.address),a),E("h2",{},"Backup and safety"),E("div",{class:"c"},E("div",{class:"row"},E("button",{class:"b",onclick:()=>Cf(n)},"Show my backup"),E("button",{class:"b",onclick:()=>Uf(n)},"Remove from this device")))),o()}function Vc(n,e,r,t,o){let a=E("input",{id:"pw",type:"password",autocomplete:"current-password"}),i=gt(),s=E("button",{},r);s.onclick=()=>bt(s,i,()=>t(a.value)),_e(E("h2",{},n),E("div",{class:"c warn"},E("p",{},e),o,E("label",{for:"pw"},"Password"),a,i,E("div",{class:"row"},s,E("button",{class:"b",onclick:ot},"Back"))))}var Cf=n=>Vc("Show my backup","Make sure nobody can see your screen. Never type these words on another website or send them to anyone.","Show",async e=>{let r=await Yo(n.box,e),t=setTimeout(()=>{document.getElementById("bk")&&ot()},6e4);_e(E("h2",{},"Your backup"),E("div",{class:"c",id:"bk"},r.type==="wif"?E("div",{class:"addr"},r.wif):E("ol",{class:"words"},r.words.split(" ").map((o,a)=>E("li",{},E("span",{},String(a+1)),o))),r.pass&&E("p",{},"You also need the old web wallet password that you typed when you opened this wallet."),r.index>0&&E("p",{},"Address number "+(r.index+1)+" in the list."),E("p",{class:"m"},"This closes by itself after one minute."),E("div",{class:"row"},E("button",{onclick:()=>{clearTimeout(t),ot()}},"Hide"))))}),Uf=n=>{let e=E("input",{type:"checkbox",id:"ck"});Vc("Remove from this device","The wallet is deleted from this browser. You can open it again only with your 12 words or private key.","Remove",async r=>{if(!e.checked)throw new Error("Please confirm that you have your backup.");await Yo(n.box,r),localStorage.removeItem(Wo),ot()},E("label",{class:"ck",for:"ck"},e,"I have my backup on paper"))};function Hf(){let e=E("canvas",{width:680,height:680,role:"img","aria-label":"Wheel with ten demo players"}),r=e.getContext("2d"),t=340,o=["#ffd034","#3d4fae","#cfe9f5","#7b3f9e","#0793b8"],a=["#231a00","#fff","#1c2350","#fff","#fff"];for(let l=0;l<10;l++){let d=l*2*Math.PI/10-Math.PI/2,h=d+2*Math.PI/10;r.beginPath(),r.moveTo(t,t),r.arc(t,t,t-8,d,h),r.fillStyle=o[l%5],r.fill(),r.strokeStyle="#fff",r.lineWidth=5,r.stroke(),r.save(),r.translate(t,t),r.rotate((d+h)/2),r.fillStyle=a[l%5],r.font="700 32px system-ui,sans-serif",r.textAlign="right",r.textBaseline="middle",r.fillText(l?"Player "+(l+1):"You",t-36,0),r.restore()}r.beginPath(),r.arc(t,t,46,0,7),r.fillStyle="#fff",r.fill();let i=0,s=E("p",{role:"status"},"Ten demo players, one winner."),f=E("button",{},"Spin for free");f.onclick=()=>{f.disabled=!0,s.textContent="Spinning…";let l=new Uint32Array(1);do crypto.getRandomValues(l);while(l[0]>=4294967290);let d=l[0]%10,h=360-(d+.5)*36;i+=360*5+(h-i%360+360)%360,e.style.transform="rotate("+i+"deg)",setTimeout(()=>{s.textContent=d?"Player "+(d+1)+" wins this demo round.":"You win this demo round!",f.disabled=!1},matchMedia("(prefers-reduced-motion:reduce)").matches?50:4600)},_e(E("h2",{},"Lucky Spin demo"),E("div",{class:"c"},E("div",{class:"wheel"},e),s,f),E("p",{class:"m"},"This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open."))}var dr=Nc({h:E,show:_e,errBox:gt,busy:bt}),Mc={home:Rf,wallet:ot,spin:Hf,news:dr.news,support:dr.support};function $c(){Jo=Mc[location.hash.slice(1)]?location.hash.slice(1):"home";for(let n of document.querySelectorAll("#nav a")){let e=n.hash.slice(1)===Jo;n.classList.toggle("on",e),e?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current")}Mc[Jo](),scrollTo(0,0)}async function zc(){try{sn=await fr("/api/status")}catch{sn={state:"offline"}}let n=document.getElementById("net");n&&n.replaceChildren(Dc())}addEventListener("hashchange",$c);$c();zc();setInterval(zc,2e4);dr.poll();setInterval(dr.poll,6e4);})();
+`));var Xc=n=>n/2**32|0,Jc=n=>n>>>0;function Pa(n,e,r,t){let o=Xc(r),c=Jc(r);n.setUint32(e,t?c:o,t),n.setUint32(e+4,t?o:c,t)}function yn(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}var Pt=n=>n?`"${n}" `:"";function Be(n,e=""){if(typeof n!="number")throw new TypeError(Pt(e)+"expected number, got "+typeof n);if(!Number.isSafeInteger(n)||n<0)throw new RangeError(Pt(e)+"expected integer >= 0, got "+n);return n}function wn(n,e="outputLen"){if(Be(n,e),n>=2**29)throw new RangeError(Pt(e)+"expected fewer than 2^29 bytes");return n}function qa(n,e=""){if(typeof n!="boolean")throw new TypeError(Pt(e)+"expected boolean, got type="+typeof n);return n}function xe(n,e,r=""){if(yn(n)&&(e===void 0||n.length===e))return n;e!==void 0&&Be(e,"length");let t=yn(n),o=e!==void 0?` of length ${e}`:"",c=t?`length=${n.length}`:`type=${typeof n}`,i=Pt(r)+"expected Uint8Array"+o+", got "+c;throw t?new RangeError(i):new TypeError(i)}function xn(n){if(typeof n!="function"||typeof n.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(Object.prototype.hasOwnProperty.call(n,"tupleMode")&&n.tupleMode)throw new TypeError("expected a byte-stream hash");if(Be(n.outputLen),Be(n.blockLen),n.outputLen<1||n.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}function ct(n,e=!0){if(e!==!0&&e!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof e);if(n.destroyed)throw new Error("hash was destroyed");if(e&&n.finished)throw new Error("digest() was already called")}function kn(n,e){xe(n,void 0,"output");let r=e.outputLen;if(!(n.length>=r))throw new RangeError('"output" expected length >= '+r)}function $e(...n){for(let e=0;e<n.length;e++)n[e].fill(0)}function lt(n){return new DataView(n.buffer,n.byteOffset,n.byteLength)}var Ka=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",Qc=Array.from({length:256},(n,e)=>e.toString(16).padStart(2,"0"));function vn(n){if(xe(n),Ka)return n.toHex();let e=[],r="";for(let t of n)e.push(Qc[t]),e.length===4096&&(r+=e.join(""),e.length=0);return r+e.join("")}function Fa(n){return n>=48&&n<=57?n-48:n>=65&&n<=70?n-55:n>=97&&n<=102?n-87:void 0}function _r(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);if(Ka)try{return Uint8Array.fromHex(n)}catch(o){throw o instanceof SyntaxError?new RangeError(o.message):o}let e=n.length,r=e/2;if(e%2)throw new RangeError("hex string expected, got unpadded hex of length "+e);let t=new Uint8Array(r);for(let o=0,c=0;o<r;o++,c+=2){let i=Fa(n.charCodeAt(c)),a=Fa(n.charCodeAt(c+1));if(i===void 0||a===void 0){let l=n[c]+n[c+1];throw new RangeError('hex string expected, got non-hex character "'+l+'" at index '+c)}t[o]=i*16+a}return t}function dt(...n){let e=0;for(let t=0;t<n.length;t++){let o=n[t];xe(o),e+=o.length}let r=new Uint8Array(e);for(let t=0,o=0;t<n.length;t++){let c=n[t];r.set(c,o),o+=c.length}return r}function Va(n,e){try{return wn(n.outputLen),n.update(e).digest()}catch(r){throw n.destroy(),r}}function Ya(n){let e;try{return e=new Uint8Array(wn(n.outputLen)),n.digestInto(e),e}catch(r){throw e&&$e(e),n.destroy(),r}}function Ft(n,e,r,t=!1){let o=Uint8Array.prototype,c=Object.getPrototypeOf,i=ArrayBuffer.isView,a=Object.prototype.hasOwnProperty,l=Object.getOwnPropertyDescriptor(c(o),Symbol.toStringTag).get;return Object.freeze(Object.assign((u,h)=>t&&h!==void 0||!i(u)||c(u)!==o||l.call(u)!=="Uint8Array"||a.call(u,"length")||a.call(u,"buffer")||a.call(u,"byteOffset")||a.call(u,"byteLength")||u.length>e?n(u,h):r(u,u.length),n))}function Wc(n,e,r){let t=e(void 0);return n.outputLen=t.outputLen,n.blockLen=t.blockLen,n.canXOF=t.canXOF,n.create=o=>e(o),r&&Object.assign(n,r),Object.freeze(n)}function qt(n,e){return Wc((t,o)=>{let c=n(o);try{return c.update(t).digest()}catch(i){throw c.destroy(),i}},n,e)}function $a(n=32){Be(n,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(n>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${n}`);return e.getRandomValues(new Uint8Array(n))}var jr=n=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,n])});var ut=class{constructor(e,r,t,o){T(this,"blockLen");T(this,"outputLen");T(this,"canXOF",!1);T(this,"padOffset");T(this,"isLE");T(this,"buffer");T(this,"view");T(this,"finished",!1);T(this,"length",0);T(this,"pos",0);T(this,"destroyed",!1);Be(e,"blockLen"),Be(r,"outputLen"),Be(t,"padOffset"),qa(o,"isLE"),this.blockLen=e,this.outputLen=r,this.padOffset=t,this.isLE=o,this.buffer=new Uint8Array(e),this.view=lt(this.buffer)}update(e){ct(this),xe(e);let{view:r,buffer:t,blockLen:o}=this,c=e.length,i=!1;for(let a=0;a<c;){let l=Math.min(o-this.pos,c-a);if(l===o){if(c-a<2*o&&e.byteLength-a>=o){t.set(c===o?e:e.subarray(a,a+o)),this.process(r,0),t.fill(0),a+=o,i=!0;continue}let d=lt(e);for(;o<=c-a;a+=o)this.process(d,a);i=!0;continue}t.set(a===0&&l===c?e:e.subarray(a,a+l),this.pos),this.pos+=l,a+=l,this.pos===o&&(this.process(r,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){ct(this),kn(e,this),this.finished=!0;let{buffer:r,view:t,blockLen:o,isLE:c}=this,{pos:i}=this;r[i++]=128,r.fill(0,i),this.padOffset>o-i&&(this.process(t,0),r.fill(0)),Pa(t,o-8,this.length*8,c),this.process(t,0),this.roundClean();let a=this.outputLen,l=a/4,d=this.get();if(a%4||l>d.length)throw new Error("invalid outputLen");for(let u=0,h=0;u<l;u++,h+=4){let s=d[u];c?(e[h]=s,e[h+1]=s>>>8,e[h+2]=s>>>16,e[h+3]=s>>>24):(e[h]=s>>>24,e[h+1]=s>>>16,e[h+2]=s>>>8,e[h+3]=s)}}digest(){let{buffer:e,outputLen:r}=this;this.digestInto(e);let t=e.slice(0,r);return this.destroy(),t}_cloneIntoMeta(e){let{buffer:r,length:t,finished:o,destroyed:c,pos:i}=this;return e.destroyed=c,e.finished=o,e.length=t,e.pos=i,i&&e.buffer.set(r),e}clone(){return this._cloneInto()}};function Dr(n,e,r){let t=0;for(let o=2,c=0;c<n.length;o++){let i=2;for(;o%i;)i++;if(i===o){let a=e(o)%1*4294967296|0;n[c++]=a,t=(t<<5)-t+a|0}}if(t!==r)throw new Error("invalid SHA2 constants");return n}var zr=Dr(new Uint32Array(8),Math.sqrt,-1516613119);var Ur=Uint32Array.from([1779033703,4089235720,3144134277,2227873595,1013904242,4271175723,2773480762,1595750129,1359893119,2917565137,2600822924,725511199,528734635,4215389547,1541459225,327033209]);var Za=Dr(new Int32Array(64),Math.cbrt,-366505483),En=new Int32Array(new ArrayBuffer(64)),Pr=!1;function Ja(n,e,r){n[e]=r>>>24,n[e+1]=r>>>16,n[e+2]=r>>>8,n[e+3]=r}var el=new Int32Array(8);function Qa(n,e){let r=n[0],t=n[1],o=n[2],c=n[3],i=n[4],a=n[5],l=n[6],d=n[7],u=0,h=0;for(let s=0;s<64;s+=2){let f=s&15,E=e[f];if(s>=16){let O=e[f+1&15],L=e[f+14&15];E=(E+((O>>>7|O<<25)^(O>>>18|O<<14)^O>>>3)|0)+(e[f+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[f]=E}u=((d+Za[s]|0)+E|0)+(l^i&(a^l))|0,u=u+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,d=l,l=a,a=i,i=c+u|0,c=o,o=t,t=r,r=u+h|0;let b=s+1&15,x=e[b];if(s>=16){let O=e[b+1&15],L=e[b+14&15];x=(x+((O>>>7|O<<25)^(O>>>18|O<<14)^O>>>3)|0)+(e[b+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[b]=x}u=((d+Za[s+1]|0)+x|0)+(l^i&(a^l))|0,u=u+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,d=l,l=a,a=i,i=c+u|0,c=o,o=t,t=r,r=u+h|0}n[0]=r+n[0]|0,n[1]=t+n[1]|0,n[2]=o+n[2]|0,n[3]=c+n[3]|0,n[4]=i+n[4]|0,n[5]=a+n[5]|0,n[6]=l+n[6]|0,n[7]=d+n[7]|0}function tl(n,e,r,t,o,c){c.set(r);for(let a=0;;a+=64){let l=Math.min(64,Math.max(0,e-a)),d=0;for(;d+4<=l;d+=4){let f=a+d;o[d>>>2]=n[f]<<24|n[f+1]<<16|n[f+2]<<8|n[f+3]}for(let f=d>>>2;f<16;f++)o[f]=0;let u=0,h=24;for(;d<l;d++,h-=8)u|=n[a+d]<<h;e>=a&&l<64&&(o[d>>>2]=u|128<<h);let s=e-a<56;if(s&&(o[15]=e*8),Qa(c,o),s)break}let i=new Uint8Array(t);for(let a=0;a<t;a+=4)Ja(i,a,c[a>>>2]);return i}function nl(n,e,r,t){let o=!Pr,c=o?En:new Int32Array(16),i=o?el:new Int32Array(8);o&&(Pr=!0);try{return tl(n,e,r,t,c,i)}finally{for(let a=0;a<16;a++)c[a]=0;for(let a=0;a<8;a++)i[a]=0;o&&(Pr=!1)}}function rl(n,e){let r=n.outputLen;return Ft(n,119,(t,o)=>nl(t,o,e,r))}var qr=class extends ut{constructor(r,t){super(64,r,8,!1);T(this,"S");let o=new Int32Array(8);o.set(t),this.S=o}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)En[o]=r.getInt32(t,!1);Qa(this.S,En)}roundClean(){for(let r=0;r<16;r++)En[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<8;r++)this.S[r]=0}},Kr=class extends qr{constructor(){super(32,zr)}};var Ga=(()=>{let n=new Uint32Array(160),e=BigInt,r=e(2),t=e(3),o=e(2**32);for(let c=2,i=0;i<160;c++){let a=2;for(;c%a;)a++;if(a<c)continue;let l=e(c)<<e(192),d=e(Math.ceil(Math.cbrt(c)*2**40))<<e(24),u;do u=d,d=(r*u+l/(u*u))/t;while(d<u);n[i++]=Number(u/o),n[i++]=Number(u%o)}return n})(),Bn=new Uint32Array(16),Tn=new Uint32Array(16),ol=new Int32Array(16),Fr=!1;function Wa(n,e,r){let t=n[0]|0,o=n[1]|0,c=n[2]|0,i=n[3]|0,a=n[4]|0,l=n[5]|0,d=n[6]|0,u=n[7]|0,h=n[8]|0,s=n[9]|0,f=n[10]|0,E=n[11]|0,b=n[12]|0,x=n[13]|0,O=n[14]|0,L=n[15]|0;for(let re=0;re<80;re++){let V=re&15;if(re>=16){let te=e[V+1&15],P=r[V+1&15],$=e[V+14&15],Z=r[V+14&15],pe=te>>>1^P<<31^te>>>8^P<<24^te>>>7,ue=te<<31^P>>>1^te<<24^P>>>8^te<<25^P>>>7,A=$>>>19^Z<<13^$<<3^Z>>>29^$>>>6,g=$<<13^Z>>>19^$>>>29^Z<<3^$<<26^Z>>>6,p=r[V+9&15]+r[V]+(ue>>>0)+(g>>>0);e[V]=e[V+9&15]+e[V]+pe+A+(p/2**32|0),r[V]=p}let ie=h>>>14^s<<18^h>>>18^s<<14^h<<23^s>>>9,v=h<<18^s>>>14^h<<14^s>>>18^h>>>9^s<<23,N=(L>>>0)+Ga[2*re+1]+r[V]+((x^s&(E^x))>>>0)+(v>>>0),y=O+Ga[2*re]+e[V]+(b^h&(f^b))+ie,B=t>>>28^o<<4^t<<30^o>>>2^t<<25^o>>>7,I=t<<4^o>>>28^t>>>2^o<<30^t>>>7^o<<25,j=t&c^a&(t^c),q=o&i^l&(o^i);O=b,L=x,b=f,x=E,f=h,E=s;let G=(u>>>0)+N;h=d+y+(G/2**32|0)|0,s=G|0,d=a,u=l,a=c,l=i,c=t,i=o;let Q=N+(I>>>0)+(q>>>0);t=y+B+j+(Q/2**32|0)|0,o=Q|0}let z=(n[1]>>>0)+(o>>>0);n[0]+=t+(z/2**32|0),n[1]=z,z=(n[3]>>>0)+(i>>>0),n[2]+=c+(z/2**32|0),n[3]=z,z=(n[5]>>>0)+(l>>>0),n[4]+=a+(z/2**32|0),n[5]=z,z=(n[7]>>>0)+(u>>>0),n[6]+=d+(z/2**32|0),n[7]=z,z=(n[9]>>>0)+(s>>>0),n[8]+=h+(z/2**32|0),n[9]=z,z=(n[11]>>>0)+(E>>>0),n[10]+=f+(z/2**32|0),n[11]=z,z=(n[13]>>>0)+(x>>>0),n[12]+=b+(z/2**32|0),n[13]=z,z=(n[15]>>>0)+(L>>>0),n[14]+=O+(z/2**32|0),n[15]=z}function Xa(n,e,r){if(r+4<=e)return n[r]<<24|n[r+1]<<16|n[r+2]<<8|n[r+3];let t=0;for(let o=0;o<4&&r+o<=e;o++)t|=(r+o<e?n[r+o]:128)<<24-8*o;return t}function al(n,e,r,t,o,c,i){o.set(r);let a=e<112?128:256;for(let d=0;d<a;d+=128){for(let u=0;u<16;u++)c[u]=Xa(n,e,d+u*8),i[u]=Xa(n,e,d+u*8+4);d+128===a&&(i[15]=e*8),Wa(o,c,i)}let l=new Uint8Array(t);for(let d=0;d<t;d+=4)Ja(l,d,o[d>>>2]);return l}function il(n,e,r,t){let o=!Fr,c=o?ol:new Int32Array(16),i=o?Bn:new Uint32Array(16),a=o?Tn:new Uint32Array(16);o&&(Fr=!0);try{return al(n,e,r,t,c,i,a)}finally{$e(c,i,a),o&&(Fr=!1)}}function sl(n,e){let r=n.outputLen;return Ft(n,239,(t,o)=>il(t,o,e,r))}var Vr=class extends ut{constructor(r,t){super(128,r,16,!1);T(this,"S");this.S=new Int32Array(t)}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=8)Bn[o]=r.getUint32(t),Tn[o]=r.getUint32(t+4);Wa(this.S,Bn,Tn)}roundClean(){$e(Bn,Tn)}destroy(){this.destroyed=!0,$e(this.buffer,this.S)}},Yr=class extends Vr{constructor(){super(64,Ur)}};var Kt=rl(qt(()=>new Kr,jr(1)),zr);var $r=sl(qt(()=>new Yr,jr(3)),Ur);function On(n,e,r=()=>{}){if(!Array.isArray(n))throw new TypeError(`"${e}" expected array, got type=${typeof n}`);for(let t=0;t<n.length;t++)r(n[t],`${e}[${t}]`);return n}var me=(n,e,r)=>xe(n,e,r),Xe=Be;function ni(n,e=""){if(typeof n!="string"){let r=e&&`"${e}" `;throw new TypeError(r+"expected string, got type="+typeof n)}return n}function Ze(n,e="object"){if(n===null||typeof n!="object"||Array.isArray(n)||ArrayBuffer.isView(n)||Object.prototype.toString.call(n)!=="[object Object]")throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof n}`);return n}var ei=(n,e)=>Object.prototype.hasOwnProperty.call(n,e);function fe(n,e){let r=n;if(ei(r,e))return n[e];if(e in r){for(let t=Object.getPrototypeOf(r);t!==null;t=Object.getPrototypeOf(t))if(ei(t,e)){if(t===Object.prototype)return;throw new TypeError(`param "${String(e)}" is invalid: expected own property`)}}}function ft(n,e){if(typeof n!="function")throw new TypeError(`"${e}" is invalid: expected function, got ${typeof n}`);return n}var Zr=vn,ze=(...n)=>dt(...n),Cn=n=>_r(n),Et=yn,In=n=>$a(n),An=BigInt(0),ti=BigInt(1),cl=n=>n?`"${n}" `:"";function Te(n,e=""){if(typeof n!="boolean")throw new TypeError(cl(e)+"expected boolean, got type="+typeof n);return n}function Nn(n){if(typeof n=="bigint"){if(!Ge(n))throw new RangeError("positive bigint expected, got "+n)}else Xe(n);return n}function Vt(n,e=""){if(typeof n!="number"){let r=e&&`"${e}" `;throw new TypeError(r+"expected number, got type="+typeof n)}if(!Number.isSafeInteger(n)){let r=e&&`"${e}" `;throw new RangeError(r+"expected safe integer, got "+n)}}function Yt(n){let e=Nn(n).toString(16);return e.length&1?"0"+e:e}function ri(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);return n===""?An:BigInt("0x"+n)}function _e(n){return ri(vn(n))}function Gr(n){return ri(vn(ll(xe(n)).reverse()))}function Ln(n,e){if(Be(e),e===0)throw new Error("zero output length is invalid");n=Nn(n);let r=e*2,t=n.toString(16);if(t.length>r)throw new RangeError("number is too large");return _r(t.padStart(r,"0"))}function Xr(n,e){return Ln(n,e).reverse()}function ll(n){return Uint8Array.from(me(n))}function Ge(n){return typeof n=="bigint"&&An<=n}function Jr(n,e,r){return Ge(n)&&Ge(e)&&Ge(r)&&e<=n&&n<r}function Qr(n,e,r,t){if(!Jr(e,r,t))throw new RangeError("expected valid "+n+": "+r+" <= n < "+t+", got "+e)}function Bt(n){if(n<An)throw new Error("expected non-negative bigint, got "+n);return n===An?0:n.toString(2).length}var $t=n=>(Xe(n,"n"),(ti<<BigInt(n))-ti);function oi(n,e,r){if(Be(n,"hashLen"),Be(e,"qByteLen"),typeof r!="function")throw new TypeError("hmacFn must be a function");let t=x=>new Uint8Array(x),o=Uint8Array.of(),c=Uint8Array.of(0),i=Uint8Array.of(1),a=1e3,l=t(n),d=t(n),u=0,h=()=>{l.fill(1),d.fill(0),u=0},s=(...x)=>r(d,ze(l,...x)),f=(x=o)=>{d=s(c,x),l=s(),x.length!==0&&(d=s(i,x),l=s())},E=()=>{if(u++>=a)throw new Error("drbg: tried max amount of iterations");let x=0,O=[];for(;x<e;){l=s();let L=l.slice();O.push(L),x+=l.length}return ze(...O)};return(x,O)=>{h(),f(x);let L;for(;(L=O(E()))===void 0;)f();return h(),L}}function Re(n,e={},r={},t="object"){Ze(n,t),Ze(e,"fields"),Ze(r,"optFields");function o(i,a,l){let d=t==="object"?`param "${String(i)}"`:`"${t}.${String(i)}"`,u;if(!l&&a==="function")u=n[i];else try{u=fe(n,i)}catch{throw new TypeError(`${d} is invalid: expected own property`)}if(l&&u===void 0)return;let h=typeof u;if(h!==a||u===null)throw new TypeError(`${d} is invalid: expected ${a}, got ${h}`)}let c=(i,a)=>Object.entries(i).forEach(([l,d])=>o(l,d,a));c(e,!1),c(r,!0)}var be=BigInt(0),se=BigInt(1),Je=BigInt(2),ci=BigInt(3),Wr=BigInt(4),li=BigInt(5),dl=BigInt(7),di=BigInt(8),ul=BigInt(9),fl=BigInt(15),ui=BigInt(16),hl=BigInt("0x10000000000000000");function Ne(n,e){if(e<=be)throw new Error("mod: expected positive modulus, got "+e);let r=n%e;return r>=be?r:e+r}function fi(n,e,r){if(r<=se)throw new Error("pow: expected modulus > 1, got "+r);if(typeof e!="bigint")throw new TypeError("invalid exponent: expected bigint, got "+typeof e);if(e<be)throw new Error("invalid exponent, negatives unsupported");if(e===be)return se;if(e===se)return n;let t=n%r;if(t<be&&(t+=r),e<hl){let a=se;for(;e>be;)e&se&&(a=a*t%r),t=t*t%r,e>>=se;return a}let o=[];for(;e>be;)o.push(Number(e&fl)),e>>=Wr;let c=new Array(16);c[0]=se,c[1]=t;for(let a=2;a<16;a++)c[a]=c[a-1]*t%r;let i=c[o[o.length-1]];for(let a=o.length-2;a>=0;a--){i=i*i%r,i=i*i%r,i=i*i%r,i=i*i%r;let l=o[a];l!==0&&(i=i*c[l]%r)}return i}function Le(n,e,r){if(r<=se)throw new Error("pow2: expected modulus > 1, got "+r);if(e<be)throw new Error("pow2: expected non-negative exponent, got "+e);let t=n;for(;e-- >be;)t*=t,t%=r;return t}function ai(n,e){if(n===be)throw new Error("invert: expected non-zero number");if(e<=se)throw new Error("invert: expected modulus > 1, got "+e);let r=Ne(n,e),t=e,o=be,c=se;for(;r!==be;){let a=t/r,l=t-r*a,d=o-c*a;t=r,r=l,o=c,c=d}if(t!==se)throw new Error("invert: does not exist");return Ne(o,e)}function hi(n,e){if(e<=se)throw new Error("invertCt: expected prime modulus > 1, got "+e);let r=Ne(n,e);if(r===be)throw new Error("invertCt: expected non-zero number");let t=fi(r,e-Je,e);if(Ne(r*t,e)!==se)throw new Error("invertCt: does not exist");return t}function eo(n,e,r){let t=n;if(!t.eql(t.sqr(e),r))throw new Error("Cannot find square root")}function to(n,e){if((n&se)===be)throw new Error(e+": expected odd modulus, got "+n)}function pi(n,e){let r=n,t=(r.ORDER+se)/Wr,o=r.pow(e,t);return eo(r,o,e),o}function pl(n,e){let r=n,t=(r.ORDER-li)/di,o=r.mul(e,Je),c=r.pow(o,t),i=r.mul(e,c),a=r.mul(r.mul(i,Je),c),l=r.mul(i,r.sub(a,r.ONE));return eo(r,l,e),l}function gl(n){let e=At(n),r=gi(n),t=r(e,e.neg(e.ONE)),o=r(e,t),c=r(e,e.neg(t)),i=(n+dl)/ui;return((a,l)=>{let d=a,u=d.pow(l,i),h=d.mul(u,t),s=d.mul(u,o),f=d.mul(u,c),E=d.eql(d.sqr(h),l),b=d.eql(d.sqr(s),l);u=d.cmov(u,h,E),h=d.cmov(f,s,b);let x=d.eql(d.sqr(h),l),O=d.cmov(u,h,x);return eo(d,O,l),O})}function gi(n){if(n<ci)throw new Error("sqrt is not defined for small field");to(n,"tonelliShanks");let e=n-se,r=0;for(;e%Je===be;)e/=Je,r++;let t=Je,o=At(n);for(;ii(o,t)===1;)if(t++>1e3)throw new Error("Cannot find square root: probably non-prime P");if(r===1)return pi;let c=o.pow(t,e),i=(e+se)/Je;return function(l,d){let u=l;if(u.is0(d))return d;if(ii(u,d)!==1)throw new Error("Cannot find square root");let h=r,s=u.mul(u.ONE,c),f=u.pow(d,e),E=u.pow(d,i);for(;!u.eql(f,u.ONE);){if(u.is0(f))throw new Error("Cannot find square root: probably non-prime P");let b=1,x=u.sqr(f);for(;!u.eql(x,u.ONE);)if(b++,x=u.sqr(x),b===h)throw new Error("Cannot find square root");let O=se<<BigInt(h-b-1),L=u.pow(s,O);h=b,s=u.sqr(L),f=u.mul(f,s),E=u.mul(E,L)}return E}}function ml(n){return to(n,"Fp.sqrt"),n%Wr===ci?pi:n%di===li?pl:n%ui===ul?gl(n):gi(n)}var bl=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function Tt(n){if(Ze(n,"field"),typeof n.ORDER!="bigint")throw new TypeError('param "ORDER" is invalid: expected bigint, got '+typeof n.ORDER);Vt(n.BYTES,"BYTES"),Vt(n.BITS,"BITS");for(let e of bl)ft(n[e],"field."+e);if(n.BYTES<1||n.BITS<1)throw new Error("invalid field: expected BYTES/BITS > 0");if(n.ORDER<=se)throw new Error("invalid field: expected ORDER > 1, got "+n.ORDER);return n}function no(n,e,r=!1){Tt(n),On(e,"nums"),Te(r,"passZero");let t=n,o=new Array(e.length).fill(r?t.ZERO:void 0),c=e.reduce((a,l,d)=>t.is0(l)?a:(o[d]=a,t.mul(a,l)),t.ONE),i=t.inv(c);return e.reduceRight((a,l,d)=>t.is0(l)?a:(o[d]=t.mul(a,o[d]),t.mul(a,l)),i),o}function ii(n,e){Tt(n);let r=n;to(r.ORDER,"FpLegendre");let t=(r.ORDER-se)/Je,o=r.pow(e,t),c=r.eql(o,r.ONE),i=r.eql(o,r.ZERO),a=r.eql(o,r.neg(r.ONE));if(!c&&!i&&!a)throw new Error("invalid Legendre symbol result");return c?1:i?0:-1}function yl(n,e){if(e!==void 0&&Xe(e),n<=be)throw new Error("invalid n length: expected positive n, got "+n);if(e!==void 0&&e<1)throw new Error("invalid n length: expected positive bit length, got "+e);let r=Bt(n);if(e!==void 0&&e<r)throw new Error(`invalid n length: expected nBitLength (${e}) >= bitLen(n) (${r})`);let t=e!==void 0?e:r,o=Math.ceil(t/8);return{nBitLength:t,nByteLength:o}}var si=new WeakMap,Hn=class{constructor(e,r={}){T(this,"ORDER");T(this,"BITS");T(this,"BYTES");T(this,"isLE");T(this,"ZERO",be);T(this,"ONE",se);T(this,"_lengths");T(this,"_mod");if(e<=se)throw new Error("invalid field: expected ORDER > 1, got "+e);let t;this.isLE=!1,Re(r,{},{BITS:"number",sqrt:"function",isLE:"boolean",allowedLengths:"object",modFromBytes:"boolean"});let o=fe(r,"BITS"),c=fe(r,"sqrt"),i=fe(r,"isLE"),a=fe(r,"allowedLengths"),l=fe(r,"modFromBytes");typeof o=="number"&&(t=o),typeof c=="function"&&Object.defineProperty(this,"sqrt",{value:c,enumerable:!0}),typeof i=="boolean"&&(this.isLE=i),a&&(this._lengths=Object.freeze(a.slice())),typeof l=="boolean"&&(this._mod=l);let{nBitLength:d,nByteLength:u}=yl(e,t);if(u>2048)throw new Error("invalid field: expected ORDER of <= 2048 bytes");this.ORDER=e,this.BITS=d,this.BYTES=u,Object.freeze(this)}create(e){return Ne(e,this.ORDER)}isValid(e){if(typeof e!="bigint")throw new TypeError("invalid field element: expected bigint, got "+typeof e);return be<=e&&e<this.ORDER}is0(e){return e===be}isValidNot0(e){return!this.is0(e)&&this.isValid(e)}isOdd(e){return(e&se)===se}neg(e){return Ne(-e,this.ORDER)}eql(e,r){return e===r}sqr(e){return Ne(e*e,this.ORDER)}add(e,r){return Ne(e+r,this.ORDER)}sub(e,r){return Ne(e-r,this.ORDER)}mul(e,r){return Ne(e*r,this.ORDER)}pow(e,r){return fi(e,r,this.ORDER)}div(e,r){return Ne(e*ai(r,this.ORDER),this.ORDER)}sqrN(e){return e*e}addN(e,r){return e+r}subN(e,r){return e-r}mulN(e,r){return e*r}inv(e){return ai(e,this.ORDER)}sqrt(e){let r=si.get(this);return r||si.set(this,r=ml(this.ORDER)),r(this,e)}toBytes(e){return this.isLE?Xr(e,this.BYTES):Ln(e,this.BYTES)}fromBytes(e,r=!1){me(e),Te(r,"skipValidation");let{_lengths:t,BYTES:o,isLE:c,ORDER:i,_mod:a}=this;if(t){if(e.length<1||!t.includes(e.length)||e.length>o)throw new Error("Field.fromBytes: expected "+t+" bytes, got "+e.length);let d=new Uint8Array(o);d.set(e,c?0:d.length-e.length),e=d}if(e.length!==o)throw new Error("Field.fromBytes: expected "+o+" bytes, got "+e.length);let l=c?Gr(e):_e(e);if(a&&(l=Ne(l,i)),!r&&!this.isValid(l))throw new Error("invalid field element: outside of range 0..ORDER");return l}invertBatch(e){return no(this,e,!0)}cmov(e,r,t){return Te(t,"condition"),t?r:e}};function At(n,e={}){return Object.freeze(Hn.prototype),new Hn(n,e)}function mi(n){if(typeof n!="bigint")throw new Error("field order must be bigint");if(n<=se)throw new Error("field order must be greater than 1");let e=Bt(n-se);return Math.ceil(e/8)}function Mn(n){let e=mi(n);return e+Math.ceil(e/2)}function Rn(n,e,r=!1){me(n),Te(r,"isLE");let t=n.length,o=mi(e),c=Math.max(Mn(e),16);if(t<c||t>1024)throw new Error("expected "+c+"-1024 bytes of input, got "+t);let i=r?Gr(n):_e(n),a=Ne(i,e-se)+se;return r?Xr(a,o):Ln(a,o)}var ao=BigInt(0),Zt=BigInt(1),wl=BigInt(4),ro=16,bi=128,xl=5,yi=2**31;function Ot(n){let e=n;if(typeof e!="function")throw new TypeError('"Point" expected constructor, got type='+typeof n);ft(e.fromAffine,"Point.fromAffine"),ft(e.fromBytes,"Point.fromBytes"),ft(e.fromHex,"Point.fromHex"),Ze(e.BASE,"Point.BASE"),Ze(e.ZERO,"Point.ZERO"),Tt(e.Fp),Tt(e.Fn)}function xi(n,e){Ot(n),ki(e,n);let r=no(n.Fp,e.map(t=>t.Z));return e.map((t,o)=>n.fromAffine(t.toAffine(r[o])))}function kl(n,e,r=1){if(Xe(n,"windowSize"),n<r||n>e)throw new RangeError("invalid window size, expected ["+r+".."+e+"], got W="+n)}function vl(n,e){let r=n*(4*e+128);if(r>yi)throw new RangeError("invalid window size: table would need ~"+Math.ceil(r/2**20)+" MiB, max "+yi/2**20+" MiB")}function io(n,e){if(n!==void 0){ft(n,"randomBytes");try{let r=n(e);if(!Et(r)||r.length!==e)return}catch{return}return n}}function ki(n,e){On(n,"points"),n.forEach((r,t)=>{if(!(r instanceof e))throw new Error("invalid point at index "+t)})}function El(n,e,r){if(!Array.isArray(n))throw new Error("array of scalars expected");n.forEach((t,o)=>{if(!(r===void 0?e.isValid(t):Ge(t)&&t<r))throw new Error("invalid scalar at index "+o)})}var vi=new WeakMap;function oo(n){return vi.get(n)||1}function Bl(n,e){let r=n.double(),t=[n];for(let o=1;o<e;o++)t.push(t[o-1].add(r));return t}function Tl(n,e){let r=2**e,t=r/2,o=BigInt(r-1),c=[];for(;n>ao;){let i=0;n&Zt&&(i=Number(n&o),i>=t&&(i-=r),n-=BigInt(i)),c.push(i),n>>=Zt}return c}function Al(n,e,r){let t=2**e,o=t/2,c=BigInt(t-1),i=BigInt(e),a=[];for(let l=0;l<r;l++){let d=Number(n&c);n>>=i,d>o&&(d-=t,n+=Zt),a.push(d)}if(n!==ao)throw new Error("invalid wnaf");return a}function Ol(n,e,r){let t=0;for(let c of r)t=Math.max(t,c.length);let o=n;for(let c=t-1;c>=0;c--){c!==t-1&&(o=o.double());for(let i=0;i<r.length;i++){let a=r[i][c];if(a){let l=e[i][Math.abs(a)-1>>1];o=o.add(a<0?l.negate():l)}}}return o}var Sn=class{constructor(e,r){T(this,"Point");T(this,"BASE");T(this,"ZERO");T(this,"randomBytes");T(this,"wnafPrecomputes",new WeakMap);T(this,"baseCanBeBlinded");T(this,"bits");Ot(e),this.randomBytes=io(r,ro),this.Point=e,this.BASE=e.BASE,this.ZERO=e.ZERO,this.bits=e.Fn.BITS}buildWnafTable(e,r,t){let o=Math.ceil(t/r)+1,c=2**(r-1),i=[],a=e;for(let l=0;l<o;l++){let d=a;for(let u=0;u<c;u++)i.push(d),d=d.add(a);a=i[i.length-1].double()}return{W:r,bits:t,windows:o,comp:i}}wnafCachedCT(e,r){let{W:t,windows:o,comp:c}=e,i=2**(t-1),a=Al(r,t,o),l=this.ZERO,d=this.BASE;for(let u=0;u<o;u++){let h=a[u],s=u*i,f=Math.abs(h)-1,E=c[s];for(let x=1;x<i;x++)E=x===f?c[s+x]:E;let b=E.negate();h===0?d=d.add(c[s]):l=l.add(h<0?b:E)}return{p:l,f:d}}getWnafPrecomputes(e,r,t,o){let c=this.wnafPrecomputes.get(r),i=c?.find(a=>a.W===e&&a.bits===t);return i||(i=this.buildWnafTable(r,e,t),typeof o=="function"&&(i={...i,comp:o(i.comp)}),c||(c=[],this.wnafPrecomputes.set(r,c)),c.push(i)),i}assertPoint(e){if(!(e instanceof this.Point))throw new TypeError('"point" expected Point instance, got type='+typeof e)}validateMulInput(e,r){if(this.assertPoint(e),!Jr(r,Zt,this.Point.Fn.ORDER))throw new Error("invalid scalar")}runCT(e,r,t,o){let c=oo(e);return c===1?this.fixedWindowCT(e,r,t):this.wnafCachedCT(this.getWnafPrecomputes(c,e,t,o),r)}mulCT(e,r,t){return this.validateMulInput(e,r),this.runCT(e,r,this.bits,t)}mulCTBlinded(e,r,t){if(this.validateMulInput(e,r),this.randomBytes===void 0)throw new Error("randomBytes is required for scalar blinding");let o=this.Point.Fn.BITS+bi,c=this.randomBytes(ro);if(!Et(c)||c.length!==ro)throw new Error("randomBytes returned invalid byte array");c[0]=c[0]&63|128;let i=r+_e(c)*this.Point.Fn.ORDER;return this.runCT(e,i,o,t)}fixedWindowCT(e,r,t){let o=xl,c=1<<o,i=$t(o),a=new Array(c);a[0]=this.ZERO;for(let u=1;u<c;u++)a[u]=a[u-1].add(e);let l=Math.ceil(t/o),d=this.ZERO;for(let u=l-1;u>=0;u--){if(u!==l-1)for(let f=0;f<o;f++)d=d.double();let h=Number(r>>BigInt(u*o)&i),s=a[0];for(let f=1;f<c;f++)s=f===h?a[f]:s;d=d.add(s)}return{p:d,f:d}}shouldBlind(e,r){return this.randomBytes===void 0?!1:r===Zt?!0:e!==this.BASE?!1:(this.baseCanBeBlinded===void 0&&(this.baseCanBeBlinded=this.mulUnsafe(this.BASE,this.Point.Fn.ORDER).is0()),this.baseCanBeBlinded)}mulSecret(e,r,t,o){return this.shouldBlind(e,t)?this.mulCTBlinded(e,r,o):this.mulCT(e,r,o)}mulUnsafe(e,r,t){if(this.assertPoint(e),!Ge(r))throw new Error("invalid scalar");let o=oo(e);if(o===1||r>=this.Point.Fn.ORDER)return _n(this.Point,[e],[r],!0);let c=this.getWnafPrecomputes(o,e,this.bits,t);return this.wnafCachedCT(c,r).p}setWindowSize(e,r){this.assertPoint(e),kl(r,this.bits);let t=Math.ceil((this.bits+bi)/r)+1;vl(t*2**(r-1),this.Point.Fp.BYTES),vi.set(e,r),this.wnafPrecomputes.delete(e)}hasWindowSize(e){return oo(e)!==1}};function _n(n,e,r,t=!1){if(Ot(n),ki(e,n),Te(t,"allowOversized"),El(r,n.Fn,t?n.Fn.ORDER**wl:void 0),e.length!==r.length)throw new Error("arrays of points and scalars must have equal length");let o=e.map(i=>Bl(i,4)),c=r.map(i=>Tl(i,4));return Ol(n.ZERO,o,c)}function wi(n,e,r){if(e){if(e.ORDER!==n)throw new Error("Field.ORDER must match order: Fp == p, Fn == n");return Tt(e),e}else return At(n,{isLE:r})}function Ei(n,e,r={},t){if(n!=="weierstrass"&&n!=="edwards")throw new Error('expected curve type "weierstrass" or "edwards"');if(t===void 0&&(t=n==="edwards"),!e||typeof e!="object")throw new Error(`expected valid ${n} CURVE object`);Re(r);let o=n==="weierstrass"?"b":"d",c={};for(let l of["p","n","h","Gx","Gy","a",o]){let d=fe(e,l);d!==void 0&&(c[l]=d)}for(let l of["p","n","h"]){let d=c[l];if(!(Ge(d)&&d!==ao))throw new Error(`CURVE.${l} must be positive bigint`)}let i=wi(c.p,fe(r,"Fp"),t),a=wi(c.n,fe(r,"Fn"),t);for(let l of["Gx","Gy","a",o])if(!i.isValid(c[l]))throw new Error(`CURVE.${l} must be valid field element of CURVE.Fp`);return e=Object.freeze({...e,...c}),{CURVE:e,Fp:i,Fn:a}}function Bi(n,e){return function(t){let o=n(t);return{secretKey:o,publicKey:e(o)}}}var jn=class{constructor(e,r){T(this,"oHash");T(this,"iHash");T(this,"blockLen");T(this,"outputLen");T(this,"canXOF",!1);T(this,"finished",!1);T(this,"destroyed",!1);if(xn(e),xe(r,void 0,"key"),this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("expected Hash instance");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let t=this.blockLen,o=new Uint8Array(t),c,i;try{if(r.length>t){let a=e.create();try{c=new Uint8Array(wn(a.outputLen)),a.update(r).digestInto(c)}finally{a.destroy()}}o.set(c??r);for(let a=0;a<o.length;a++)o[a]^=54;this.iHash.update(o),this.oHash=i=e.create();for(let a=0;a<o.length;a++)o[a]^=106;i.update(o)}catch(a){throw this.iHash.destroy(),i?.destroy(),a}finally{$e(o),c&&$e(c)}}update(e){return ct(this),this.iHash.update(e),this}digestInto(e){ct(this),kn(e,this),this.finished=!0;let r=e.subarray(0,this.outputLen);this.iHash.digestInto(r),this.oHash.update(r),this.oHash.digestInto(r),this.destroy()}digest(){return ct(this),Ya(this)}_cloneInto(e){let r=e;e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:t,iHash:o,finished:c,destroyed:i,blockLen:a,outputLen:l,canXOF:d}=this;return e=e,e.finished=c,e.destroyed=i,e.blockLen=a,e.outputLen=l,e.canXOF=d,e.oHash=t._cloneInto(r?.oHash),e.iHash=o._cloneInto(r?.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},Gt=(()=>{let n=((e,r,t)=>Va(new jn(e,r),t));return n.create=(e,r)=>new jn(e,r),n})();var Cl=BigInt(0),so=class extends Error{constructor(e=""){super(e)}},Ue={Err:so,_tlv:{encode:(n,e)=>{let{Err:r}=Ue;if(Vt(n,"tag"),n<0||n>255)throw new r("tlv.encode: wrong tag");if(ni(e,"data"),e.length&1)throw new r("tlv.encode: unpadded data");let t=e.length/2,o=Yt(t);if(o.length/2&128)throw new r("tlv.encode: long form length too big");let c=t>127?Yt(o.length/2|128):"";return Yt(n)+c+o+e},decode(n,e){let{Err:r}=Ue;e=me(e,void 0,"DER data");let t=0;if(n<0||n>255)throw new r("tlv.decode: wrong tag");if(e.length<2||e[t++]!==n)throw new r("tlv.decode: wrong tlv");let o=e[t++],c=!!(o&128),i=0;if(!c)i=o;else{let l=o&127;if(!l)throw new r("tlv.decode(long): indefinite length not supported");if(l>4)throw new r("tlv.decode(long): byte length is too big");let d=e.subarray(t,t+l);if(d.length!==l)throw new r("tlv.decode: length bytes not complete");if(d[0]===0)throw new r("tlv.decode(long): zero leftmost byte");for(let u of d)i=i<<8|u;if(t+=l,i<128)throw new r("tlv.decode(long): not minimal encoding")}let a=e.subarray(t,t+i);if(a.length!==i)throw new r("tlv.decode: wrong value length");return{v:a,l:e.subarray(t+i)}}},_int:{encode(n){let{Err:e}=Ue;if(Nn(n),n<Cl)throw new e("integer: negative integers are not allowed");let r=Yt(n);if(Number.parseInt(r[0],16)&8&&(r="00"+r),r.length&1)throw new e("unexpected DER parsing assertion: unpadded hex");return r},decode(n){let{Err:e}=Ue;if(n.length<1)throw new e("invalid signature integer: empty");if(n[0]&128)throw new e("invalid signature integer: negative");if(n.length>1&&n[0]===0&&!(n[1]&128))throw new e("invalid signature integer: unnecessary leading zero");return _e(n)}},toSig(n,e){let{Err:r,_int:t,_tlv:o}=Ue;if(e!==void 0&&(Xe(e,"maxScalarBytes"),e<1))throw new r("invalid signature: maxScalarBytes must be positive");let c=me(n,void 0,"signature"),{v:i,l:a}=o.decode(48,c);if(a.length)throw new r("invalid signature: left bytes after parsing");let{v:l,l:d}=o.decode(2,i),{v:u,l:h}=o.decode(2,d);if(h.length)throw new r("invalid signature: left bytes after parsing");if(e!==void 0&&(l.length>e||u.length>e))throw new r("invalid signature: integer too large");return{r:t.decode(l),s:t.decode(u)}},hexFromSig(n){let{_tlv:e,_int:r}=Ue;Re(n,{r:"bigint",s:"bigint"},{},"sig");let t=e.encode(2,r.encode(n.r)),o=e.encode(2,r.encode(n.s)),c=t+o;return e.encode(48,c)}},Dn=(Object.freeze(Ue._tlv),Object.freeze(Ue._int),Object.freeze(Ue));var Ti=(n,e)=>(n+(n>=0?e:-e)/Ai)/e;function Il(n,e,r){Qr("scalar",n,Pe,r);let[[t,o],[c,i]]=e,a=Ti(i*n,r),l=Ti(-o*n,r),d=n-a*t-l*c,u=-a*o-l*i,h=d<Pe,s=u<Pe;h&&(d=-d),s&&(u=-u);let f=$t(Math.ceil(Bt(r)/2))+ht;if(d<Pe||d>=f||u<Pe||u>=f)throw new Error("splitScalar (endomorphism): failed for k");return{k1neg:h,k1:d,k2neg:s,k2:u}}function lo(n){if(typeof n!="string")throw new TypeError("Signature format must be a string, got type="+typeof n);if(!["compact","recovered","der"].includes(n))throw new RangeError('Signature format must be "compact", "recovered", or "der"');return n}function co(n,e){Re(n);let r={};for(let t of Object.keys(e)){let o=fe(n,t);r[t]=o===void 0?e[t]:o}return Te(r.lowS,"lowS"),Te(r.prehash,"prehash"),r.format!==void 0&&lo(r.format),r}var Pe=BigInt(0),ht=BigInt(1),Ai=BigInt(2),zn=BigInt(3),Nl=BigInt(4);function Oi(n,e={}){let r=Ei("weierstrass",n,e),t=r.Fp,o=r.Fn,c=r.CURVE,{h:i,n:a}=c;Re(e,{},{allowInfinityPoint:"boolean",clearCofactor:"function",isTorsionFree:"function",fromBytes:"function",toBytes:"function",endo:"object",randomBytes:"function"});let l=fe(e,"endo"),d=fe(e,"allowInfinityPoint"),u=fe(e,"clearCofactor"),h=fe(e,"isTorsionFree"),s=fe(e,"fromBytes"),f=fe(e,"toBytes"),E=fe(e,"randomBytes")??In,b;if(l){let g=fe(l,"beta"),p=fe(l,"basises");if(!t.is0(c.a)||typeof g!="bigint"||!Array.isArray(p))throw new Error('invalid endo: expected "beta": bigint and "basises": array');b={beta:g,basises:p.map(m=>[...m])}}let x=Ii(t,o);function O(){if(!t.isOdd)throw new Error("compression is not supported: Field does not have .isOdd()")}function L(g,p,m){if(p.is0()){if(!d)throw new RangeError("bad point: ZERO");return Uint8Array.of(0)}let{x:w,y:C}=p.toAffine(),M=t.toBytes(w);if(Te(m,"isCompressed"),m){O();let H=!t.isOdd(C);return ze(Ci(H),M)}else return ze(Uint8Array.of(4),M,t.toBytes(C))}function z(g){me(g,void 0,"Point");let{publicKey:p,publicKeyUncompressed:m}=x,w=g.length,C=g[0],M=g.subarray(1);if(d&&w===1&&C===0)return{x:t.ZERO,y:t.ZERO};if(w===p&&(C===2||C===3)){let H=t.fromBytes(M);if(!t.isValid(H))throw new RangeError("bad point: is not on curve, wrong x");let R=B(H),_;try{_=t.sqrt(R)}catch(D){let X=D instanceof Error?": "+D.message:"";throw new RangeError("bad point: is not on curve, sqrt error"+X)}if(t.is0(_))throw new RangeError("bad point: y=0");O();let K=t.isOdd(_);return(C&1)===1!==K&&(_=t.neg(_)),{x:H,y:_}}else if(w===m&&C===4){let H=t.BYTES,R=t.fromBytes(M.subarray(0,H)),_=t.fromBytes(M.subarray(H,H*2));if(!I(R,_))throw new RangeError("bad point: is not on curve");if(t.is0(_))throw new RangeError("bad point: y=0");return{x:R,y:_}}else throw new RangeError(`bad point: got length ${w}, expected compressed=${p} or uncompressed=${m}`)}let re=f===void 0?L:f,V=s===void 0?z:s,ie=t.mul(c.b,zn),v=t.is0(c.a)?g=>t.ZERO:g=>t.mul(c.a,g),N=t.eql(c.a,t.neg(t.mul(t.ONE,zn))),y=c.b;function B(g){let p=t.sqr(g),m=t.mul(p,g);return t.add(t.add(m,t.mul(g,c.a)),c.b)}function I(g,p){let m=t.sqr(p),w=B(g);return t.eql(m,w)}if(!I(c.Gx,c.Gy))throw new Error("bad curve params: generator point");let j=t.mul(t.pow(c.a,zn),Nl),q=t.mul(t.sqr(c.b),BigInt(27));if(t.is0(t.add(j,q)))throw new Error("bad curve params: a or b");function G(g,p,m=!1){if(!t.isValid(p)||m&&t.is0(p))throw new RangeError(`bad point coordinate ${g}`);return typeof p=="object"&&p!==null?t.create(p):p}function Q(g){if(!(g instanceof Z))throw new Error("Weierstrass Point expected")}function te(g){if(!b||!b.basises)throw new Error("no endo");return Il(g,b.basises,o.ORDER)}function P(g,p,m,w){if(!o.isValid(w))throw new RangeError("invalid scalar: out of range");if(b){let{k1neg:C,k1:M,k2neg:H,k2:R}=te(w),_=new Z(t.mul(m.X,b.beta),m.Y,m.Z);g.push(C?m.negate():m,H?_.negate():_),p.push(M,R)}else g.push(m),p.push(w)}let $=new WeakSet,A=class A{constructor(p,m,w){T(this,"X");T(this,"Y");T(this,"Z");this.X=G("x",p),this.Y=G("y",m,!0),this.Z=G("z",w),Object.freeze(this)}static CURVE(){return c}static fromAffine(p){let{x:m,y:w}=p||{};if(!p||!t.isValid(m)||!t.isValid(w))throw new Error("invalid affine point");if(p instanceof A)throw new Error("projective point not allowed");return t.is0(m)&&t.is0(w)?A.ZERO:new A(m,w,t.ONE)}static fromBytes(p){let m=A.fromAffine(V(me(p,void 0,"point")));return m.assertValidity(),m}static fromHex(p){return A.fromBytes(Cn(p))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}precompute(p=6,m=!0){return Te(m,"isLazy"),ue.setWindowSize(this,p),m||this.multiply(zn),this}assertValidity(){let p=this;if(p.is0()){if(d&&t.is0(p.X)&&t.is0(p.Z))return;throw new RangeError("bad point: ZERO")}if($.has(p))return;let{X:m,Y:w,Z:C}=p,M=t.sqr(C),H=t.mul(t.sqr(w),C),R=t.mul(t.sqr(m),m),_=t.add(t.add(R,v(t.mul(m,M))),t.mul(c.b,t.mul(M,C)));if(!t.eql(H,_))throw new RangeError("bad point: equation left != right");if(!p.isTorsionFree())throw new RangeError("bad point: not in prime-order subgroup");$.add(p)}hasEvenY(){let{y:p}=this.toAffine();if(!t.isOdd)throw new Error("Field doesn't support isOdd");return!t.isOdd(p)}equals(p){Q(p);let{X:m,Y:w,Z:C}=this,{X:M,Y:H,Z:R}=p,_=t.eql(t.mul(m,R),t.mul(M,C)),K=t.eql(t.mul(w,R),t.mul(H,C));return _&&K}negate(){return new A(this.X,t.neg(this.Y),this.Z)}double(){let{X:p,Y:m,Z:w}=this;if(N){let D=t.sqr(p),X=t.sqr(m),Y=t.sqr(w),W=t.mul(p,m);W=t.addN(W,W);let S=t.mul(p,w);S=t.addN(S,S);let U=t.mul(y,Y);U=t.subN(U,S);let J=t.addN(U,U);return U=t.addN(J,U),J=t.subN(X,U),U=t.addN(X,U),U=t.mul(J,U),J=t.mul(J,W),W=t.addN(Y,Y),Y=t.addN(Y,W),S=t.mul(y,S),S=t.subN(S,Y),S=t.subN(S,D),W=t.addN(S,S),S=t.addN(S,W),W=t.addN(D,D),D=t.addN(W,D),D=t.subN(D,Y),D=t.mul(D,S),U=t.add(U,D),D=t.mul(m,w),D=t.addN(D,D),S=t.mul(D,S),J=t.sub(J,S),S=t.mul(D,X),S=t.add(S,S),S=t.add(S,S),new A(J,U,S)}let C=t.ZERO,M=t.ZERO,H=t.ZERO,R=t.mul(p,p),_=t.mul(m,m),K=t.mul(w,w),F=t.mul(p,m);return F=t.add(F,F),H=t.mul(p,w),H=t.add(H,H),C=v(H),M=t.mul(ie,K),M=t.add(C,M),C=t.sub(_,M),M=t.add(_,M),M=t.mul(C,M),C=t.mul(F,C),H=t.mul(ie,H),K=v(K),F=t.sub(R,K),F=v(F),F=t.add(F,H),H=t.add(R,R),R=t.add(H,R),R=t.add(R,K),R=t.mul(R,F),M=t.add(M,R),K=t.mul(m,w),K=t.add(K,K),R=t.mul(K,F),C=t.sub(C,R),H=t.mul(K,_),H=t.add(H,H),H=t.add(H,H),new A(C,M,H)}add(p){Q(p);let{X:m,Y:w,Z:C}=this,{X:M,Y:H,Z:R}=p;if(N){let J=t.mul(m,M),oe=t.mul(w,H),ae=t.mul(C,R),ke=t.addN(m,w),le=t.addN(M,H);ke=t.mul(ke,le),le=t.addN(J,oe),ke=t.subN(ke,le),le=t.addN(w,C);let ee=t.addN(H,R);le=t.mul(le,ee),ee=t.addN(oe,ae),le=t.subN(le,ee),ee=t.addN(m,C);let ne=t.addN(M,R);ee=t.mul(ee,ne),ne=t.addN(J,ae),ne=t.subN(ee,ne);let ge=t.mul(y,ae);return ee=t.subN(ne,ge),ge=t.addN(ee,ee),ee=t.addN(ee,ge),ge=t.subN(oe,ee),ee=t.addN(oe,ee),ne=t.mul(y,ne),oe=t.addN(ae,ae),ae=t.addN(oe,ae),ne=t.subN(ne,ae),ne=t.subN(ne,J),oe=t.addN(ne,ne),ne=t.addN(oe,ne),oe=t.addN(J,J),J=t.addN(oe,J),J=t.subN(J,ae),oe=t.mul(le,ne),ae=t.mul(J,ne),ne=t.mul(ee,ge),ne=t.add(ne,ae),ee=t.mul(ke,ee),ee=t.sub(ee,oe),ge=t.mul(le,ge),oe=t.mul(ke,J),ge=t.add(ge,oe),new A(ee,ne,ge)}let _=t.ZERO,K=t.ZERO,F=t.ZERO,D=t.mul(m,M),X=t.mul(w,H),Y=t.mul(C,R),W=t.add(m,w),S=t.add(M,H);W=t.mul(W,S),S=t.add(D,X),W=t.sub(W,S),S=t.add(m,C);let U=t.add(M,R);return S=t.mul(S,U),U=t.add(D,Y),S=t.sub(S,U),U=t.add(w,C),_=t.add(H,R),U=t.mul(U,_),_=t.add(X,Y),U=t.sub(U,_),F=v(S),_=t.mul(ie,Y),F=t.add(_,F),_=t.sub(X,F),F=t.add(X,F),K=t.mul(_,F),X=t.add(D,D),X=t.add(X,D),Y=v(Y),S=t.mul(ie,S),X=t.add(X,Y),Y=t.sub(D,Y),Y=v(Y),S=t.add(S,Y),D=t.mul(X,S),K=t.add(K,D),D=t.mul(U,S),_=t.mul(W,_),_=t.sub(_,D),D=t.mul(W,X),F=t.mul(U,F),F=t.add(F,D),new A(_,K,F)}subtract(p){return Q(p),this.add(p.negate())}is0(){return this.equals(A.ZERO)}multiply(p){if(!o.isValidNot0(p))throw new RangeError("invalid scalar: out of range");let{p:m,f:w}=ue.mulSecret(this,p,i,pe);return pe([m,w])[0]}multiplyUnsafe(p){let m=this,w=p;if(!o.isValid(w))throw new RangeError("invalid scalar: out of range");if(w===Pe||m.is0())return A.ZERO;if(w===ht)return m;if(ue.hasWindowSize(this))return ue.mulUnsafe(m,w,pe);let C=[],M=[];return P(C,M,m,w),_n(A,C,M)}mulAddUnsafe(p,m,w){Q(m);let C=[],M=[];return P(C,M,this,p),P(C,M,m,w),_n(A,C,M)}toAffine(p){let m=this,w=p;if(w!=null&&!t.isValid(w))throw new RangeError('"invertedZ" expected valid field element');let{X:C,Y:M,Z:H}=m;if(t.eql(H,t.ONE))return{x:C,y:M};let R=m.is0();w==null&&(w=R?t.ONE:t.inv(H));let _=t.mul(C,w),K=t.mul(M,w),F=t.mul(H,w);if(R)return{x:t.ZERO,y:t.ZERO};if(!t.eql(F,t.ONE))throw new Error("invZ was invalid");return{x:_,y:K}}isTorsionFree(){return i===ht?!0:h?h(A,this):ue.mulUnsafe(this,a).is0()}clearCofactor(){return i===ht?this:u?u(A,this):i<o.ORDER?this.multiplyUnsafe(i):ue.mulUnsafe(this,i,pe)}isSmallOrder(){return i===ht?this.is0():this.clearCofactor().is0()}toBytes(p=!0){return Te(p,"isCompressed"),this.assertValidity(),re(A,this,p)}toHex(p=!0){return Zr(this.toBytes(p))}toString(){return`<Point ${this.is0()?"ZERO":this.toHex()}>`}};T(A,"BASE",new A(c.Gx,c.Gy,t.ONE)),T(A,"ZERO",new A(t.ZERO,t.ONE,t.ZERO)),T(A,"Fp",t),T(A,"Fn",o);let Z=A,pe=g=>xi(Z,g),ue=new Sn(Z,E);return ue.bits>=6&&Z.BASE.precompute(6),Object.freeze(Z.prototype),Object.freeze(Z),Z}function Ci(n){return Uint8Array.of(n?2:3)}function Ii(n,e){return{secretKey:e.BYTES,publicKey:1+n.BYTES,publicKeyUncompressed:1+2*n.BYTES,publicKeyHasPrefix:!0,signature:2*e.BYTES}}function Ll(n,e={}){Ot(n),Re(e,{},{randomBytes:"function"});let{Fn:r}=n,t=fe(e,"randomBytes")??In,o=Object.assign(Ii(n.Fp,r),{seed:Math.max(Mn(r.ORDER),16)});function c(f){try{let E=r.fromBytes(f);return r.isValidNot0(E)}catch{return!1}}function i(f,E){let{publicKey:b,publicKeyUncompressed:x}=o;E!==void 0&&Te(E,"isCompressed");try{let O=f.length;return E===!0&&O!==b||E===!1&&O!==x?!1:!n.fromBytes(f).is0()}catch{return!1}}function a(f){return f=f===void 0?t(o.seed):f,Rn(me(f,o.seed,"seed"),r.ORDER)}function l(f,E=!0){return n.BASE.multiply(r.fromBytes(f)).toBytes(E)}function d(f){let{secretKey:E,publicKey:b,publicKeyUncompressed:x}=o,O=r._lengths;if(!Et(f))return;let L=me(f,void 0,"key").length,z=L===b||L===x,re=L===E||!!O?.includes(L);if(!(z&&re))return z}function u(f,E,b=!0){if(d(f)===!0)throw new Error("first arg must be private key");if(d(E)===!1)throw new Error("second arg must be public key");let x=r.fromBytes(f),O=n.fromBytes(E);if(O.is0())throw new Error("invalid public key: point at infinity");return O.multiply(x).toBytes(b)}let h={isValidSecretKey:c,isValidPublicKey:i,randomSecretKey:a},s=Bi(a,l);return Object.freeze(h),Object.freeze(o),Object.freeze({getPublicKey:l,getSharedSecret:u,keygen:s,Point:n,utils:h,lengths:o})}function Ni(n,e,r={}){Ot(n);let t=e;xn(t),Re(r,{},{hmac:"function",lowS:"boolean",randomBytes:"function",bits2int:"function",bits2int_modN:"function"});let o=Object.create(null);for(let A of["hmac","lowS","randomBytes","bits2int","bits2int_modN"]){let g=fe(r,A);g!==void 0&&(o[A]=g)}let c=o.randomBytes===void 0?In:o.randomBytes,i=o.hmac===void 0?(A,g)=>Gt(t,A,g):o.hmac,{Fp:a,Fn:l}=n,{ORDER:d,BITS:u}=l,h=Mn(d),s=io(c,h),{keygen:f,getPublicKey:E,getSharedSecret:b,utils:x,lengths:O}=Ll(n,o),L={prehash:!0,lowS:typeof o.lowS=="boolean"?o.lowS:!0,format:"compact",extraEntropy:!1},z=d*Ai+ht<a.ORDER;function re(A){let g=d>>ht;return A>g}function V(A,g){if(!l.isValidNot0(g))throw new Error(`invalid signature ${A}: out of range 1..Point.Fn.ORDER`);return g}function ie(){if(!a.isOdd)throw new Error("Field doesn't support isOdd")}function v(A,g,p){return ie(),(A===p?0:2)|Number(a.isOdd(g))}function N(){if(z)throw new Error('"recovered" sig type is not supported for cofactor >2 curves')}function y(A,g){lo(g);let p=O.signature,m=g==="compact"?p:g==="recovered"?p+1:void 0;return me(A,m)}class B{constructor(g,p,m){T(this,"r");T(this,"s");T(this,"recovery");if(this.r=V("r",g),this.s=V("s",p),m!=null){if(N(),![0,1,2,3].includes(m))throw new Error("invalid recovery id");this.recovery=m}Object.freeze(this)}static fromBytes(g,p=L.format){y(g,p);let m;if(p==="der"){if(g.length>2*l.BYTES+16)throw new Dn.Err("invalid signature: DER signature too long");let{r:H,s:R}=Dn.toSig(me(g),l.BYTES+1);return new B(H,R)}p==="recovered"&&(m=g[0],p="compact",g=g.subarray(1));let w=O.signature/2,C=g.subarray(0,w),M=g.subarray(w,w*2);return new B(l.fromBytes(C),l.fromBytes(M),m)}static fromHex(g,p){return this.fromBytes(Cn(g),p)}assertRecovery(){let{recovery:g}=this;if(g==null)throw new Error("invalid recovery id: must be present");return g}addRecoveryBit(g){return new B(this.r,this.s,g)}recoverPublicKey(g){let{r:p,s:m}=this,w=this.assertRecovery(),C=w===2||w===3?p+d:p;if(!a.isValid(C))throw new Error("invalid recovery id: sig.r+curve.n != R.x");let M=a.toBytes(C),H=n.fromBytes(ze(Ci((w&1)===0),M)),R=l.inv(C),_=j(me(g,void 0,"msgHash")),K=l.create(-_*R),F=l.create(m*R),D=n.BASE.mulAddUnsafe(K,H,F);if(D.is0())throw new Error("invalid recovery: point at infinify");return D.assertValidity(),D}hasHighS(){return re(this.s)}toBytes(g=L.format){if(lo(g),g==="der")return Cn(Dn.hexFromSig(this));let{r:p,s:m}=this,w=l.toBytes(p),C=l.toBytes(m);return g==="recovered"?(N(),ze(Uint8Array.of(this.assertRecovery()),w,C)):ze(w,C)}toHex(g){return Zr(this.toBytes(g))}}Object.freeze(B.prototype),Object.freeze(B);let I=o.bits2int===void 0?function(g){if(g.length>8192)throw new Error("input is too large");let p=_e(g),m=g.length*8-u;return m>0?p>>BigInt(m):p}:o.bits2int,j=o.bits2int_modN===void 0?function(g){return l.create(I(g))}:o.bits2int_modN,q=$t(u);function G(A){return Qr("num < 2^"+u,A,Pe,q),l.toBytes(A)}function Q(A,g){return me(A,void 0,"message"),g?me(t(A),void 0,"prehashed message"):A}function te(A,g,p){let{lowS:m,prehash:w,extraEntropy:C,format:M}=co(p,L);A=Q(A,w);let H=j(A),R=l.fromBytes(g);if(!l.isValidNot0(R))throw new Error("invalid private key");let _=[G(R),G(H)];if(C!==!1){let X=C===!0?c(O.secretKey):C;_.push(me(X,void 0,"extraEntropy"))}let K=ze(..._),F=H;function D(X){let Y=I(X);if(!l.isValidNot0(Y))return;let W=n.BASE.multiply(Y).toAffine(),S=l.create(W.x);if(S===Pe)return;let U;if(s!==void 0){let ae=_e(Rn(s(h),d)),ke=l.inv(l.mul(ae,Y)),le=l.mul(ae,F),ee=l.mul(ae,R);U=l.create(ke*l.create(le+ee*S))}else{let ae=hi(Y,d);U=l.create(ae*l.create(F+S*R))}if(U===Pe)return;let J=v(W.x,W.y,S),oe=U;return m&&re(U)&&(oe=l.neg(U),J^=1),new B(S,oe,z?void 0:J)}return{seed:K,k2sig:D,format:M}}function P(A,g,p={}){let{seed:m,k2sig:w,format:C}=te(A,g,p);return oi(t.outputLen,l.BYTES,i)(m,w).toBytes(C)}let $;function Z(){if($!==void 0)return $;let A=[],g=[[n.BASE,!0],[n.BASE,!1],[n.ZERO,!0]];for(let[p,m]of g)try{let w=p.toBytes(m).length;A.includes(w)||A.push(w)}catch{}return $=A}function pe(A,g,p,m={}){let{lowS:w,prehash:C,format:M}=co(m,L);p=me(p,void 0,"publicKey");let H=Z();if(!H.includes(p.length))throw new RangeError(`"publicKey" expected Uint8Array of length ${H.join(" or ")}, got length=${p.length}`);if(g=Q(g,C),!Et(A)){let R=A instanceof B?", use sig.toBytes()":"";throw new TypeError("verify expects Uint8Array signature"+R)}y(A,M);try{let R=B.fromBytes(A,M),_=n.fromBytes(p);if(_.is0()||w&&R.hasHighS())return!1;let{r:K,s:F}=R,D=j(g),X=l.inv(F),Y=l.create(D*X),W=l.create(K*X),S=n.BASE.mulAddUnsafe(Y,_,W);if(S.is0())return!1;let U=S.toAffine();return!(l.create(U.x)!==K||M==="recovered"&&R.recovery!==v(U.x,U.y,K))}catch{return!1}}function ue(A,g,p={}){let{prehash:m}=co(p,L);return g=Q(g,m),B.fromBytes(A,"recovered").recoverPublicKey(g).toBytes()}return Object.freeze({keygen:f,getPublicKey:E,getSharedSecret:b,utils:x,lengths:O,Point:n,sign:P,verify:pe,recoverPublicKey:ue,Signature:B,hash:t})}var fo={p:BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"),n:BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),h:BigInt(1),a:BigInt(0),b:BigInt(7),Gx:BigInt("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"),Gy:BigInt("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")},Hl={beta:BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),basises:[[BigInt("0x3086d221a7d46bcde86c90e49284eb15"),-BigInt("0xe4437ed6010e88286f547fa90abfe4c3")],[BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8"),BigInt("0x3086d221a7d46bcde86c90e49284eb15")]]};var Li=BigInt(2);function Ml(n){let e=fo.p,r=BigInt(3),t=BigInt(6),o=BigInt(11),c=BigInt(22),i=BigInt(23),a=BigInt(44),l=BigInt(88),d=n*n*n%e,u=d*d*n%e,h=Le(u,r,e)*u%e,s=Le(h,r,e)*u%e,f=Le(s,Li,e)*d%e,E=Le(f,o,e)*f%e,b=Le(E,c,e)*E%e,x=Le(b,a,e)*b%e,O=Le(x,l,e)*x%e,L=Le(O,a,e)*b%e,z=Le(L,r,e)*u%e,re=Le(z,i,e)*E%e,V=Le(re,t,e)*d%e,ie=Le(V,Li,e);if(!uo.eql(uo.sqr(ie),n))throw new Error("Cannot find square root");return ie}var uo=At(fo.p,{sqrt:Ml}),Rl=Oi(fo,{Fp:uo,endo:Hl}),Ct=Ni(Rl,Kt);var ho=new Int32Array(new ArrayBuffer(64)),Hi=new Int32Array(32),Mi=new Int32Array(new ArrayBuffer(20)),Ri=Int32Array.from([1732584193,4023233417,2562383102,271733878,3285377520]);function Sl(n,e,r){n[e]=r,n[e+1]=r>>>8,n[e+2]=r>>>16,n[e+3]=r>>>24}function po(n,e){let r=n[0],t=r,o=n[1],c=o,i=n[2],a=i,l=n[3],d=l,u=n[4],h=u,s,f;s=(r+e[0]|0)+(o^(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[5]|0)+(c^(a|~d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[1]|0)+(o^(i^l))|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[14]|0)+(c^(a|~d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[2]|0)+(o^(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[7]|0)+(c^(a|~d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[3]|0)+(o^(i^l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[0]|0)+(c^(a|~d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[4]|0)+(o^(i^l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[9]|0)+(c^(a|~d))|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[5]|0)+(o^(i^l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[2]|0)+(c^(a|~d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[6]|0)+(o^(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[11]|0)+(c^(a|~d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[7]|0)+(o^(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[4]|0)+(c^(a|~d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[8]|0)+(o^(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[13]|0)+(c^(a|~d))|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[9]|0)+(o^(i^l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[6]|0)+(c^(a|~d))|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[10]|0)+(o^(i^l))|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[15]|0)+(c^(a|~d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[11]|0)+(o^(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[8]|0)+(c^(a|~d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[12]|0)+(o^(i^l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[1]|0)+(c^(a|~d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[13]|0)+(o^(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[10]|0)+(c^(a|~d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[14]|0)+(o^(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[3]|0)+(c^(a|~d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[15]|0)+(o^(i^l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[12]|0)+(c^(a|~d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[7]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[6]|0)+(c&d|a&~d)|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[4]|0)+(l^o&(i^l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[11]|0)+(c&d|a&~d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[13]|0)+(l^o&(i^l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[3]|0)+(c&d|a&~d)|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[1]|0)+(l^o&(i^l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[7]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[10]|0)+(l^o&(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[0]|0)+(c&d|a&~d)|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[6]|0)+(l^o&(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[13]|0)+(c&d|a&~d)|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[15]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[5]|0)+(c&d|a&~d)|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[3]|0)+(l^o&(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[10]|0)+(c&d|a&~d)|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[12]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[14]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[0]|0)+(l^o&(i^l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[15]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[9]|0)+(l^o&(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[8]|0)+(c&d|a&~d)|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[5]|0)+(l^o&(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[12]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[2]|0)+(l^o&(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[4]|0)+(c&d|a&~d)|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[14]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[9]|0)+(c&d|a&~d)|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[11]|0)+(l^o&(i^l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[1]|0)+(c&d|a&~d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[8]|0)+(l^o&(i^l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[2]|0)+(c&d|a&~d)|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[3]|0)+((o|~i)^l)|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[15]|0)+((c|~a)^d)|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[10]|0)+((o|~i)^l)|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[5]|0)+((c|~a)^d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[14]|0)+((o|~i)^l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[1]|0)+((c|~a)^d)|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[4]|0)+((o|~i)^l)|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[3]|0)+((c|~a)^d)|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[9]|0)+((o|~i)^l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[7]|0)+((c|~a)^d)|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[15]|0)+((o|~i)^l)|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[14]|0)+((c|~a)^d)|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[8]|0)+((o|~i)^l)|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[6]|0)+((c|~a)^d)|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[1]|0)+((o|~i)^l)|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[9]|0)+((c|~a)^d)|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[2]|0)+((o|~i)^l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[11]|0)+((c|~a)^d)|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[7]|0)+((o|~i)^l)|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[8]|0)+((c|~a)^d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[0]|0)+((o|~i)^l)|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[12]|0)+((c|~a)^d)|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[6]|0)+((o|~i)^l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[2]|0)+((c|~a)^d)|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[13]|0)+((o|~i)^l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[10]|0)+((c|~a)^d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[11]|0)+((o|~i)^l)|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[0]|0)+((c|~a)^d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[5]|0)+((o|~i)^l)|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[4]|0)+((c|~a)^d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[12]|0)+((o|~i)^l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[13]|0)+((c|~a)^d)|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[1]|0)+(o&l|i&~l)|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[8]|0)+(d^c&(a^d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[9]|0)+(o&l|i&~l)|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[6]|0)+(d^c&(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[11]|0)+(o&l|i&~l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[4]|0)+(d^c&(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[10]|0)+(o&l|i&~l)|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[1]|0)+(d^c&(a^d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[0]|0)+(o&l|i&~l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[3]|0)+(d^c&(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[8]|0)+(o&l|i&~l)|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[11]|0)+(d^c&(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[12]|0)+(o&l|i&~l)|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[15]|0)+(d^c&(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[4]|0)+(o&l|i&~l)|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[0]|0)+(d^c&(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[13]|0)+(o&l|i&~l)|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[5]|0)+(d^c&(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[3]|0)+(o&l|i&~l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[12]|0)+(d^c&(a^d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[7]|0)+(o&l|i&~l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[2]|0)+(d^c&(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[15]|0)+(o&l|i&~l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[13]|0)+(d^c&(a^d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[14]|0)+(o&l|i&~l)|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[9]|0)+(d^c&(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[5]|0)+(o&l|i&~l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[7]|0)+(d^c&(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[6]|0)+(o&l|i&~l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[10]|0)+(d^c&(a^d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[2]|0)+(o&l|i&~l)|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[14]|0)+(d^c&(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[4]|0)+(o^(i|~l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[12]|0)+(c^(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[0]|0)+(o^(i|~l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[15]|0)+(c^(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[5]|0)+(o^(i|~l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[10]|0)+(c^(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[9]|0)+(o^(i|~l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[4]|0)+(c^(a^d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[7]|0)+(o^(i|~l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[1]|0)+(c^(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[12]|0)+(o^(i|~l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[5]|0)+(c^(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[2]|0)+(o^(i|~l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[8]|0)+(c^(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[10]|0)+(o^(i|~l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[7]|0)+(c^(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[14]|0)+(o^(i|~l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[6]|0)+(c^(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[1]|0)+(o^(i|~l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[2]|0)+(c^(a^d))|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[3]|0)+(o^(i|~l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[13]|0)+(c^(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[8]|0)+(o^(i|~l))|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[14]|0)+(c^(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[11]|0)+(o^(i|~l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[0]|0)+(c^(a^d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[6]|0)+(o^(i|~l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[3]|0)+(c^(a^d))|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[15]|0)+(o^(i|~l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[9]|0)+(c^(a^d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[13]|0)+(o^(i|~l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[11]|0)+(c^(a^d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,f=(n[1]+i|0)+d|0,n[1]=(n[2]+l|0)+h|0,n[2]=(n[3]+u|0)+t|0,n[3]=(n[4]+r|0)+c|0,n[4]=(n[0]+o|0)+a|0,n[0]=f}function _l(n,e,r,t){let o=0;for(;o+4<=e;o+=4)r[o>>>2]=n[o]|n[o+1]<<8|n[o+2]<<16|n[o+3]<<24;let c=0,i=0;for(;o<e;o++,i+=8)c|=n[o]<<i;r[o>>>2]=c|128<<i;let a=e>55;if(r[a?30:14]=e*8,t.set(Ri),po(t,r),a){for(let d=0;d<16;d++)r[d]=r[d+16];po(t,r)}let l=new Uint8Array(20);for(let d=0;d<5;d++)Sl(l,4*d,t[d]);return l}function jl(n,e){try{return _l(n,e,Hi,Mi)}finally{let r=e>55?32:16;for(let t=0;t<r;t++)Hi[t]=0;for(let t=0;t<5;t++)Mi[t]=0}}var go=class extends ut{constructor(){super(64,20,8,!0);T(this,"S",Ri.slice())}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)ho[o]=r.getInt32(t,!0);po(this.S,ho)}roundClean(){for(let r=0;r<16;r++)ho[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<5;r++)this.S[r]=0}},Dl=qt(()=>new go);function zl(n){return Ft(n,119,jl)}var Si=zl(Dl);var Ul=n=>Object.freeze(n());function Pl(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}function Xt(n){if(!Pl(n))throw new TypeError("Uint8Array expected")}function Di(n){if(typeof n!="function")throw new TypeError("function expected");return!0}function zi(n,e){if(typeof e!="string")throw new TypeError(`${n}: string expected`);return!0}function Fl(n,e="number"){if(typeof n!="number")throw new TypeError(`${e}: expected number, got ${typeof n}`);if(!Number.isSafeInteger(n))throw new RangeError(`${e}: expected safe integer, got ${n}`)}function ql(...n){let e=c=>c,r=(c,i)=>a=>c(i(a)),t=n.map(c=>c.encode).reduceRight(r,e),o=n.map(c=>c.decode).reduce(r,e);return{encode:t,decode:o}}function Kl(...n){return ql(...n)}var _i=(()=>{try{let n=new TextDecoder;return n.decode(Uint8Array.of(65,48,43,127))==="A0+"?n:void 0}catch{return}})(),mo=8192;function Vl(n){let e=n.length;if(_i!==void 0&&e>=12)return _i.decode(n);if(e<=mo)return String.fromCharCode.apply(null,n);let r="";for(let t=0;t<e;t+=mo)r+=String.fromCharCode.apply(null,n.subarray(t,t+mo));return r}function Yl(n,e){let r=n.length;if(r>128)throw new Error("alphabet: max 128 letters");let t=new Uint8Array(r),o=new Int8Array(128).fill(-1);for(let c=0;c<r;c++){let i=n.charCodeAt(c);if(n.codePointAt(c)!==i||i>127)throw new Error("alphabet: single-char ASCII letters only");t[c]=i,o[i]=c}if(e!==void 0)for(let c of Object.keys(e)){let i=c.charCodeAt(0),a=o[e[c].charCodeAt(0)];if(c.length!==1||i>127||a===void 0||a===-1)throw new Error(`alphabet: invalid alias ${c}`);o[i]=a}return{encode:c=>{let i=new Uint8Array(c.length);for(let a=0;a<c.length;a++){let l=c[a],d=t[l];if(d===void 0)throw new Error(`alphabet.encode: invalid digit ${l}`);i[a]=d}return Vl(i)},decode:c=>{zi("decode",c);let i=c.length,a=new Uint8Array(i);for(let l=0;l<i;l++){let d=c.charCodeAt(l),u=d<128?o[d]:-1;if(u===-1)throw new Error(`Unknown letter "${c[l]}". Allowed: ${n}`);a[l]=u}return a}}}function $l(n,e){if(Fl(n),n<=0)throw new RangeError(`checksum length must be positive: ${n}`);Di(e);let r=e;return{encode(t){Xt(t);let o=r(t).slice(0,n),c=new Uint8Array(t.length+n);return c.set(t),c.set(o,t.length),c},decode(t){Xt(t);let o=t.slice(0,-n),c=t.slice(-n),i=r(o).slice(0,n);for(let a=0;a<n;a++)if(i[a]!==c[a])throw new Error("Invalid checksum");return o}}}var Zl=656356768;var ji=65536,Gl=2048,Xl=4096,Jl=(n,e)=>({encode:r=>{Xt(r);let t=r.length;if(t===0)return new Uint8Array(0);if(t>=ji)throw new Error("invalid length");let o=0;for(;o<t-1&&r[o]===0;)o++;let c=Math.ceil(t/2),i=new Uint16Array(c),a=t&1;a&&(i[0]=r[0]);for(let E=a,b=a;E<t;E+=2,b++)i[b]=r[E]<<8|r[E+1];let l=[],d=0;for(;d<c;){let E=0;for(let b=d;b<c;b++){let x=E*65536+i[b],O=Math.floor(x/e);E=x-O*e,i[b]=O,O===0&&b===d&&d++}l.push(E)}let u=l.length-1,h=u*5;for(let E=l[u];h++,!(E<n);E=Math.floor(E/n));let s=new Uint8Array(o+h),f=s.length-1;for(let E=0;E<u;E++){let b=l[E];for(let x=0;x<5;x++)s[f--]=b%n,b=Math.floor(b/n)}for(let E=l[u];f>=o;E=Math.floor(E/n))s[f--]=E%n;return s},decode:r=>{Xt(r);let t=r.length;if(t===0)return new Uint8Array(0);if(t>=ji)throw new Error("invalid length");let o=0;for(;o<t-1&&r[o]===0;)o++;let c=new Uint16Array(Math.ceil(t*6/16)+1),i=0,a=0,l=t%5||5;for(;a<t;){let s=0,f=1;for(let b=a+l;a<b;a++){let x=r[a];if(x>=n)throw new Error(`invalid integer: ${x}`);s=s*n+x,f*=n}l=5;let E=s;for(let b=0;b<i;b++){let x=c[b]*f+E;E=Math.floor(x/65536),c[b]=x-E*65536}for(;E>0;E=Math.floor(E/65536))c[i++]=E%65536}let d=i===0?1:i*2-(c[i-1]<256?1:0),u=new Uint8Array(o+d),h=u.length-1;for(let s=0;s<i;s++){let f=c[s];u[h--]=f&255,h>=o&&(u[h--]=f>>8)}return u}}),Ql=(n,e)=>{let r=Yl(e);return{encode(t){if(Xt(t),t.length>Gl)throw new Error("invalid length");return r.encode(n.encode(t))},decode(t){if(zi("baseN.decode",t),t.length>Xl)throw new Error("invalid length");return n.decode(r.decode(t))}}},Wl=Jl(58,Zl);var ed=n=>Ql(Wl,n),td=Ul(()=>ed("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"));var Un=n=>{Di(n);let e=n;return Kl($l(4,r=>e(e(r))),td)};var Jt=Ct.Point,It=Jt.Fn,bo=Un(Kt),nd=Uint8Array.from("Bitcoin seed".split(""),n=>n.charCodeAt(0)),yo={private:76066276,public:76067358},Pn=2147483648,wo=255,rd=n=>Si(Kt(n)),od=n=>lt(n).getUint32(0,!1),Qe=(n,e="number")=>{if(typeof n!="number")throw new TypeError(`"${e}" expected number, got type=${typeof n}`);if(!Number.isSafeInteger(n)||n<0||n>2**32-1)throw new RangeError(`"${e}" expected integer in range 0..2**32-1, got ${n}`);let r=new Uint8Array(4);return lt(r).setUint32(0,n,!1),r},xo=(n,e="versions")=>{if(!(typeof n=="object"&&n!==null))throw new Error("versions must be an object");return Qe(n.private,`${e}.private`),Qe(n.public,`${e}.public`),n},Fn=class n{constructor(e){T(this,"versions");T(this,"depth",0);T(this,"index",0);T(this,"parentFingerprint",0);T(this,"_chainCode",null);T(this,"_privateKey");T(this,"_publicKey");T(this,"_pubHash");if(!e||typeof e!="object")throw new Error("HDKey.constructor must not be called directly");let r=e.depth??0,t=e.index??0,o=e.parentFingerprint??0;if(!Number.isSafeInteger(r)||r<0||r>wo)throw new RangeError("HDKey: depth must be an integer in range 0..255");if(Qe(t,"index"),Qe(o,"parentFingerprint"),r===0&&(t!==0||o!==0))throw new Error("HDKey: zero depth with non-zero index/parent fingerprint");if(this.versions=e.versions?xo(e.versions):yo,this.depth=r,e.chainCode&&xe(e.chainCode,32),this._chainCode=e.chainCode?Uint8Array.from(e.chainCode):null,this.index=t,this.parentFingerprint=o,e.publicKey&&e.privateKey)throw new Error("HDKey: publicKey and privateKey at same time.");if(e.privateKey){if(!Ct.utils.isValidSecretKey(e.privateKey))throw new Error("Invalid private key");this._privateKey=Uint8Array.from(e.privateKey),this._publicKey=Ct.getPublicKey(this._privateKey,!0)}else if(e.publicKey)this._publicKey=Jt.fromBytes(e.publicKey).toBytes(!0);else throw new Error("HDKey: no public or private key provided");this._pubHash=rd(this._publicKey)}get fingerprint(){if(!this._pubHash)throw new Error("No publicKey set!");return od(this._pubHash)}get identifier(){return this._pubHash?Uint8Array.from(this._pubHash):void 0}get pubKeyHash(){return this._pubHash?Uint8Array.from(this._pubHash):void 0}get privateKey(){return this._privateKey?Uint8Array.from(this._privateKey):null}get publicKey(){return this._publicKey?Uint8Array.from(this._publicKey):null}get chainCode(){return this._chainCode?Uint8Array.from(this._chainCode):null}get privateExtendedKey(){let e=this._privateKey;if(!e)throw new Error("No private key");return bo.encode(this.serialize(this.versions.private,dt(Uint8Array.of(0),e)))}get publicExtendedKey(){if(!this._publicKey)throw new Error("No public key");return bo.encode(this.serialize(this.versions.public,this._publicKey))}static fromMasterSeed(e,r=yo){if(xe(e),r=xo(r),8*e.length<128||8*e.length>512)throw new RangeError("HDKey: seed length must be between 128 and 512 bits; 256 bits is advised, got "+e.length);let t=Gt($r,nd,e),o=t.slice(0,32),c=t.slice(32);return new n({versions:r,chainCode:c,privateKey:o})}static fromExtendedKey(e,r=yo){r=xo(r);let t=bo.decode(e);if(t.length!==78)throw new Error(`HDKey: invalid extended key length: expected 78 bytes, got ${t.length}`);let o=lt(t),c=o.getUint32(0,!1),i={versions:r,depth:t[4],parentFingerprint:o.getUint32(5,!1),index:o.getUint32(9,!1),chainCode:t.slice(13,45)},a=t.slice(45),l=a[0]===0;if(c!==r[l?"private":"public"])throw new Error("Version mismatch");return l?new n({...i,privateKey:a.slice(1)}):new n({...i,publicKey:a})}static fromJSON(e){return n.fromExtendedKey("xpriv"in e?e.xpriv:e.xpub)}derive(e){if(!/^[mM]'?/.test(e))throw new Error('Path must start with "m" or "M"');if(/^[mM]'?$/.test(e))return this;let r=e.replace(/^[mM]'?\//,"").split("/");if(r.length>wo-this.depth)throw new Error("HDKey: path exceeds the serializable depth 255");let t=this;for(let o of r){let c=/^(\d+)('?)$/.exec(o),i=c&&c[1];if(!c||c.length!==3||typeof i!="string")throw new Error("invalid child index: "+o);let a=+i;if(!Number.isSafeInteger(a)||a>=Pn)throw new Error("Invalid index");c[2]==="'"&&(a+=Pn),t=t.deriveChild(a)}return t}deriveChild(e){return this._deriveChild(e)}_deriveChild(e,r){if(!this._publicKey||!this._chainCode)throw new Error("No publicKey or chainCode set");let t=Qe(e,"index");if(e>=Pn){let u=this._privateKey;if(!u)throw new Error("Could not derive hardened child key");t=dt(Uint8Array.of(0),u,t)}else t=dt(this._publicKey,t);let o=r||Gt($r,this._chainCode,t);xe(o,64);let c=o.slice(0,32),i=o.slice(32),a={versions:this.versions,chainCode:i,depth:this.depth+1,parentFingerprint:this.fingerprint,index:e};if(a.depth>wo)throw new Error("HDKey: depth exceeds the serializable value 255");let l=()=>{let u=this._privateKey?4294967295:Pn-1;if(e>=u)throw new Error(`HDKey: cannot retry child derivation at index ${e}`);return this.deriveChild(e+1)},d=It.fromBytes(c,!0);if(!It.isValid(d))return l();if(this._privateKey){let u=It.create(It.fromBytes(this._privateKey)+d);if(!It.isValidNot0(u))return l();a.privateKey=It.toBytes(u)}else{let u=Jt.fromBytes(this._publicKey),h=d===0n?u:u.add(Jt.BASE.multiply(d));if(h.equals(Jt.ZERO))return l();a.publicKey=h.toBytes(!0)}return new n(a)}sign(e){if(!this._privateKey)throw new Error("No privateKey set!");return xe(e,32),Ct.sign(e,this._privateKey,{prehash:!1})}verify(e,r){if(xe(e,32),xe(r,64),!this._publicKey)throw new Error("No publicKey set!");return Ct.verify(r,e,this._publicKey,{prehash:!1})}wipePrivateData(){return this._privateKey&&(this._privateKey.fill(0),this._privateKey=void 0),this}toJSON(){return this.toPrivateJSON()}toPrivateJSON(){return{xpriv:this.privateExtendedKey,xpub:this.publicExtendedKey}}serialize(e,r){if(!this._chainCode)throw new Error("No chainCode set");return xe(r,33),dt(Qe(e,"version"),new Uint8Array([this.depth]),Qe(this.parentFingerprint,"parentFingerprint"),Qe(this.index,"index"),this._chainCode,r)}};var ad=n=>n/2**32|0,id=n=>n>>>0;function Ui(n,e,r,t){let o=ad(r),c=id(r);n.setUint32(e,t?c:o,t),n.setUint32(e+4,t?o:c,t)}function qn(n){return n instanceof Uint8Array||ArrayBuffer.isView(n)&&n.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in n&&n.BYTES_PER_ELEMENT===1}var Qt=n=>n?`"${n}" `:"";function Ae(n,e=""){if(typeof n!="number")throw new TypeError(Qt(e)+"expected number, got "+typeof n);if(!Number.isSafeInteger(n)||n<0)throw new RangeError(Qt(e)+"expected integer >= 0, got "+n);return n}function Kn(n,e="outputLen"){if(Ae(n,e),n>=2**29)throw new RangeError(Qt(e)+"expected fewer than 2^29 bytes");return n}function Fi(n,e=""){if(typeof n!="boolean")throw new TypeError(Qt(e)+"expected boolean, got type="+typeof n);return n}function je(n,e,r=""){if(qn(n)&&(e===void 0||n.length===e))return n;e!==void 0&&Ae(e,"length");let t=qn(n),o=e!==void 0?` of length ${e}`:"",c=t?`length=${n.length}`:`type=${typeof n}`,i=Qt(r)+"expected Uint8Array"+o+", got "+c;throw t?new RangeError(i):new TypeError(i)}function Vn(n){if(typeof n!="function"||typeof n.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(Object.prototype.hasOwnProperty.call(n,"tupleMode")&&n.tupleMode)throw new TypeError("expected a byte-stream hash");if(Ae(n.outputLen),Ae(n.blockLen),n.outputLen<1||n.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}function pt(n,e=!0){if(e!==!0&&e!==!1)throw new TypeError('"checkFinished" expected boolean, got type='+typeof e);if(n.destroyed)throw new Error("hash was destroyed");if(e&&n.finished)throw new Error("digest() was already called")}function Yn(n,e){je(n,void 0,"output");let r=e.outputLen;if(!(n.length>=r))throw new RangeError('"output" expected length >= '+r)}function Wt(...n){for(let e=0;e<n.length;e++)n[e].fill(0)}function ko(n){return new DataView(n.buffer,n.byteOffset,n.byteLength)}var qi=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",sd=Array.from({length:256},(n,e)=>e.toString(16).padStart(2,"0"));function $n(n){if(je(n),qi)return n.toHex();let e=[],r="";for(let t of n)e.push(sd[t]),e.length===4096&&(r+=e.join(""),e.length=0);return r+e.join("")}function Pi(n){return n>=48&&n<=57?n-48:n>=65&&n<=70?n-55:n>=97&&n<=102?n-87:void 0}function vo(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);if(qi)try{return Uint8Array.fromHex(n)}catch(o){throw o instanceof SyntaxError?new RangeError(o.message):o}let e=n.length,r=e/2;if(e%2)throw new RangeError("hex string expected, got unpadded hex of length "+e);let t=new Uint8Array(r);for(let o=0,c=0;o<r;o++,c+=2){let i=Pi(n.charCodeAt(c)),a=Pi(n.charCodeAt(c+1));if(i===void 0||a===void 0){let l=n[c]+n[c+1];throw new RangeError('hex string expected, got non-hex character "'+l+'" at index '+c)}t[o]=i*16+a}return t}function Ki(...n){let e=0;for(let t=0;t<n.length;t++){let o=n[t];je(o),e+=o.length}let r=new Uint8Array(e);for(let t=0,o=0;t<n.length;t++){let c=n[t];r.set(c,o),o+=c.length}return r}function Vi(n,e){try{return Kn(n.outputLen),n.update(e).digest()}catch(r){throw n.destroy(),r}}function Yi(n){let e;try{return e=new Uint8Array(Kn(n.outputLen)),n.digestInto(e),e}catch(r){throw e&&Wt(e),n.destroy(),r}}function Zn(n,e,r,t=!1){let o=Uint8Array.prototype,c=Object.getPrototypeOf,i=ArrayBuffer.isView,a=Object.prototype.hasOwnProperty,l=Object.getOwnPropertyDescriptor(c(o),Symbol.toStringTag).get;return Object.freeze(Object.assign((u,h)=>t&&h!==void 0||!i(u)||c(u)!==o||l.call(u)!=="Uint8Array"||a.call(u,"length")||a.call(u,"buffer")||a.call(u,"byteOffset")||a.call(u,"byteLength")||u.length>e?n(u,h):r(u,u.length),n))}function cd(n,e,r){let t=e(void 0);return n.outputLen=t.outputLen,n.blockLen=t.blockLen,n.canXOF=t.canXOF,n.create=o=>e(o),r&&Object.assign(n,r),Object.freeze(n)}function Gn(n,e){return cd((t,o)=>{let c=n(o);try{return c.update(t).digest()}catch(i){throw c.destroy(),i}},n,e)}function $i(n=32){Ae(n,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(n>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${n}`);return e.getRandomValues(new Uint8Array(n))}var Zi=n=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,n])});var Nt=class{constructor(e,r,t,o){T(this,"blockLen");T(this,"outputLen");T(this,"canXOF",!1);T(this,"padOffset");T(this,"isLE");T(this,"buffer");T(this,"view");T(this,"finished",!1);T(this,"length",0);T(this,"pos",0);T(this,"destroyed",!1);Ae(e,"blockLen"),Ae(r,"outputLen"),Ae(t,"padOffset"),Fi(o,"isLE"),this.blockLen=e,this.outputLen=r,this.padOffset=t,this.isLE=o,this.buffer=new Uint8Array(e),this.view=ko(this.buffer)}update(e){pt(this),je(e);let{view:r,buffer:t,blockLen:o}=this,c=e.length,i=!1;for(let a=0;a<c;){let l=Math.min(o-this.pos,c-a);if(l===o){if(c-a<2*o&&e.byteLength-a>=o){t.set(c===o?e:e.subarray(a,a+o)),this.process(r,0),t.fill(0),a+=o,i=!0;continue}let d=ko(e);for(;o<=c-a;a+=o)this.process(d,a);i=!0;continue}t.set(a===0&&l===c?e:e.subarray(a,a+l),this.pos),this.pos+=l,a+=l,this.pos===o&&(this.process(r,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){pt(this),Yn(e,this),this.finished=!0;let{buffer:r,view:t,blockLen:o,isLE:c}=this,{pos:i}=this;r[i++]=128,r.fill(0,i),this.padOffset>o-i&&(this.process(t,0),r.fill(0)),Ui(t,o-8,this.length*8,c),this.process(t,0),this.roundClean();let a=this.outputLen,l=a/4,d=this.get();if(a%4||l>d.length)throw new Error("invalid outputLen");for(let u=0,h=0;u<l;u++,h+=4){let s=d[u];c?(e[h]=s,e[h+1]=s>>>8,e[h+2]=s>>>16,e[h+3]=s>>>24):(e[h]=s>>>24,e[h+1]=s>>>16,e[h+2]=s>>>8,e[h+3]=s)}}digest(){let{buffer:e,outputLen:r}=this;this.digestInto(e);let t=e.slice(0,r);return this.destroy(),t}_cloneIntoMeta(e){let{buffer:r,length:t,finished:o,destroyed:c,pos:i}=this;return e.destroyed=c,e.finished=o,e.length=t,e.pos=i,i&&e.buffer.set(r),e}clone(){return this._cloneInto()}};function Eo(n,e,r){let t=0;for(let o=2,c=0;c<n.length;o++){let i=2;for(;o%i;)i++;if(i===o){let a=e(o)%1*4294967296|0;n[c++]=a,t=(t<<5)-t+a|0}}if(t!==r)throw new Error("invalid SHA2 constants");return n}var Bo=Eo(new Uint32Array(8),Math.sqrt,-1516613119);var Gi=Eo(new Int32Array(64),Math.cbrt,-366505483),Xn=new Int32Array(new ArrayBuffer(64)),To=!1;function ld(n,e,r){n[e]=r>>>24,n[e+1]=r>>>16,n[e+2]=r>>>8,n[e+3]=r}var dd=new Int32Array(8);function Xi(n,e){let r=n[0],t=n[1],o=n[2],c=n[3],i=n[4],a=n[5],l=n[6],d=n[7],u=0,h=0;for(let s=0;s<64;s+=2){let f=s&15,E=e[f];if(s>=16){let O=e[f+1&15],L=e[f+14&15];E=(E+((O>>>7|O<<25)^(O>>>18|O<<14)^O>>>3)|0)+(e[f+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[f]=E}u=((d+Gi[s]|0)+E|0)+(l^i&(a^l))|0,u=u+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,d=l,l=a,a=i,i=c+u|0,c=o,o=t,t=r,r=u+h|0;let b=s+1&15,x=e[b];if(s>=16){let O=e[b+1&15],L=e[b+14&15];x=(x+((O>>>7|O<<25)^(O>>>18|O<<14)^O>>>3)|0)+(e[b+9&15]+((L>>>17|L<<15)^(L>>>19|L<<13)^L>>>10)|0)|0,e[b]=x}u=((d+Gi[s+1]|0)+x|0)+(l^i&(a^l))|0,u=u+((i>>>6|i<<26)^(i>>>11|i<<21)^(i>>>25|i<<7))|0,h=((r>>>2|r<<30)^(r>>>13|r<<19)^(r>>>22|r<<10))+(r&t^o&(r^t))|0,d=l,l=a,a=i,i=c+u|0,c=o,o=t,t=r,r=u+h|0}n[0]=r+n[0]|0,n[1]=t+n[1]|0,n[2]=o+n[2]|0,n[3]=c+n[3]|0,n[4]=i+n[4]|0,n[5]=a+n[5]|0,n[6]=l+n[6]|0,n[7]=d+n[7]|0}function ud(n,e,r,t,o,c){c.set(r);for(let a=0;;a+=64){let l=Math.min(64,Math.max(0,e-a)),d=0;for(;d+4<=l;d+=4){let f=a+d;o[d>>>2]=n[f]<<24|n[f+1]<<16|n[f+2]<<8|n[f+3]}for(let f=d>>>2;f<16;f++)o[f]=0;let u=0,h=24;for(;d<l;d++,h-=8)u|=n[a+d]<<h;e>=a&&l<64&&(o[d>>>2]=u|128<<h);let s=e-a<56;if(s&&(o[15]=e*8),Xi(c,o),s)break}let i=new Uint8Array(t);for(let a=0;a<t;a+=4)ld(i,a,c[a>>>2]);return i}function fd(n,e,r,t){let o=!To,c=o?Xn:new Int32Array(16),i=o?dd:new Int32Array(8);o&&(To=!0);try{return ud(n,e,r,t,c,i)}finally{for(let a=0;a<16;a++)c[a]=0;for(let a=0;a<8;a++)i[a]=0;o&&(To=!1)}}function hd(n,e){let r=n.outputLen;return Zn(n,119,(t,o)=>fd(t,o,e,r))}var Ao=class extends Nt{constructor(r,t){super(64,r,8,!1);T(this,"S");let o=new Int32Array(8);o.set(t),this.S=o}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)Xn[o]=r.getInt32(t,!1);Xi(this.S,Xn)}roundClean(){for(let r=0;r<16;r++)Xn[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<8;r++)this.S[r]=0}},Oo=class extends Ao{constructor(){super(32,Bo)}};var en=hd(Gn(()=>new Oo,Zi(1)),Bo);function Qn(n,e,r=()=>{}){if(!Array.isArray(n))throw new TypeError(`"${e}" expected array, got type=${typeof n}`);for(let t=0;t<n.length;t++)r(n[t],`${e}[${t}]`);return n}var ye=(n,e,r)=>je(n,e,r),tt=Ae;function Wi(n,e=""){if(typeof n!="string"){let r=e&&`"${e}" `;throw new TypeError(r+"expected string, got type="+typeof n)}return n}function We(n,e="object"){if(n===null||typeof n!="object"||Array.isArray(n)||ArrayBuffer.isView(n)||Object.prototype.toString.call(n)!=="[object Object]")throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof n}`);return n}var Ji=(n,e)=>Object.prototype.hasOwnProperty.call(n,e);function he(n,e){let r=n;if(Ji(r,e))return n[e];if(e in r){for(let t=Object.getPrototypeOf(r);t!==null;t=Object.getPrototypeOf(t))if(Ji(t,e)){if(t===Object.prototype)return;throw new TypeError(`param "${String(e)}" is invalid: expected own property`)}}}function gt(n,e){if(typeof n!="function")throw new TypeError(`"${e}" is invalid: expected function, got ${typeof n}`);return n}var Co=$n,Fe=(...n)=>Ki(...n),Wn=n=>vo(n),Lt=qn,er=n=>$i(n),Jn=BigInt(0),Qi=BigInt(1),pd=n=>n?`"${n}" `:"";function Oe(n,e=""){if(typeof n!="boolean")throw new TypeError(pd(e)+"expected boolean, got type="+typeof n);return n}function tr(n){if(typeof n=="bigint"){if(!et(n))throw new RangeError("positive bigint expected, got "+n)}else tt(n);return n}function tn(n,e=""){if(typeof n!="number"){let r=e&&`"${e}" `;throw new TypeError(r+"expected number, got type="+typeof n)}if(!Number.isSafeInteger(n)){let r=e&&`"${e}" `;throw new RangeError(r+"expected safe integer, got "+n)}}function nn(n){let e=tr(n).toString(16);return e.length&1?"0"+e:e}function es(n){if(typeof n!="string")throw new TypeError("hex string expected, got "+typeof n);return n===""?Jn:BigInt("0x"+n)}function De(n){return es($n(n))}function Io(n){return es($n(gd(je(n)).reverse()))}function nr(n,e){if(Ae(e),e===0)throw new Error("zero output length is invalid");n=tr(n);let r=e*2,t=n.toString(16);if(t.length>r)throw new RangeError("number is too large");return vo(t.padStart(r,"0"))}function No(n,e){return nr(n,e).reverse()}function gd(n){return Uint8Array.from(ye(n))}function et(n){return typeof n=="bigint"&&Jn<=n}function Lo(n,e,r){return et(n)&&et(e)&&et(r)&&e<=n&&n<r}function Ho(n,e,r,t){if(!Lo(e,r,t))throw new RangeError("expected valid "+n+": "+r+" <= n < "+t+", got "+e)}function Ht(n){if(n<Jn)throw new Error("expected non-negative bigint, got "+n);return n===Jn?0:n.toString(2).length}var rn=n=>(tt(n,"n"),(Qi<<BigInt(n))-Qi);function ts(n,e,r){if(Ae(n,"hashLen"),Ae(e,"qByteLen"),typeof r!="function")throw new TypeError("hmacFn must be a function");let t=x=>new Uint8Array(x),o=Uint8Array.of(),c=Uint8Array.of(0),i=Uint8Array.of(1),a=1e3,l=t(n),d=t(n),u=0,h=()=>{l.fill(1),d.fill(0),u=0},s=(...x)=>r(d,Fe(l,...x)),f=(x=o)=>{d=s(c,x),l=s(),x.length!==0&&(d=s(i,x),l=s())},E=()=>{if(u++>=a)throw new Error("drbg: tried max amount of iterations");let x=0,O=[];for(;x<e;){l=s();let L=l.slice();O.push(L),x+=l.length}return Fe(...O)};return(x,O)=>{h(),f(x);let L;for(;(L=O(E()))===void 0;)f();return h(),L}}function Se(n,e={},r={},t="object"){We(n,t),We(e,"fields"),We(r,"optFields");function o(i,a,l){let d=t==="object"?`param "${String(i)}"`:`"${t}.${String(i)}"`,u;if(!l&&a==="function")u=n[i];else try{u=he(n,i)}catch{throw new TypeError(`${d} is invalid: expected own property`)}if(l&&u===void 0)return;let h=typeof u;if(h!==a||u===null)throw new TypeError(`${d} is invalid: expected ${a}, got ${h}`)}let c=(i,a)=>Object.entries(i).forEach(([l,d])=>o(l,d,a));c(e,!1),c(r,!0)}var we=BigInt(0),ce=BigInt(1),nt=BigInt(2),as=BigInt(3),Mo=BigInt(4),is=BigInt(5),md=BigInt(7),ss=BigInt(8),bd=BigInt(9),yd=BigInt(15),cs=BigInt(16),wd=BigInt("0x10000000000000000");function He(n,e){if(e<=we)throw new Error("mod: expected positive modulus, got "+e);let r=n%e;return r>=we?r:e+r}function ls(n,e,r){if(r<=ce)throw new Error("pow: expected modulus > 1, got "+r);if(typeof e!="bigint")throw new TypeError("invalid exponent: expected bigint, got "+typeof e);if(e<we)throw new Error("invalid exponent, negatives unsupported");if(e===we)return ce;if(e===ce)return n;let t=n%r;if(t<we&&(t+=r),e<wd){let a=ce;for(;e>we;)e&ce&&(a=a*t%r),t=t*t%r,e>>=ce;return a}let o=[];for(;e>we;)o.push(Number(e&yd)),e>>=Mo;let c=new Array(16);c[0]=ce,c[1]=t;for(let a=2;a<16;a++)c[a]=c[a-1]*t%r;let i=c[o[o.length-1]];for(let a=o.length-2;a>=0;a--){i=i*i%r,i=i*i%r,i=i*i%r,i=i*i%r;let l=o[a];l!==0&&(i=i*c[l]%r)}return i}function Me(n,e,r){if(r<=ce)throw new Error("pow2: expected modulus > 1, got "+r);if(e<we)throw new Error("pow2: expected non-negative exponent, got "+e);let t=n;for(;e-- >we;)t*=t,t%=r;return t}function ns(n,e){if(n===we)throw new Error("invert: expected non-zero number");if(e<=ce)throw new Error("invert: expected modulus > 1, got "+e);let r=He(n,e),t=e,o=we,c=ce;for(;r!==we;){let a=t/r,l=t-r*a,d=o-c*a;t=r,r=l,o=c,c=d}if(t!==ce)throw new Error("invert: does not exist");return He(o,e)}function ds(n,e){if(e<=ce)throw new Error("invertCt: expected prime modulus > 1, got "+e);let r=He(n,e);if(r===we)throw new Error("invertCt: expected non-zero number");let t=ls(r,e-nt,e);if(He(r*t,e)!==ce)throw new Error("invertCt: does not exist");return t}function Ro(n,e,r){let t=n;if(!t.eql(t.sqr(e),r))throw new Error("Cannot find square root")}function So(n,e){if((n&ce)===we)throw new Error(e+": expected odd modulus, got "+n)}function us(n,e){let r=n,t=(r.ORDER+ce)/Mo,o=r.pow(e,t);return Ro(r,o,e),o}function xd(n,e){let r=n,t=(r.ORDER-is)/ss,o=r.mul(e,nt),c=r.pow(o,t),i=r.mul(e,c),a=r.mul(r.mul(i,nt),c),l=r.mul(i,r.sub(a,r.ONE));return Ro(r,l,e),l}function kd(n){let e=Rt(n),r=fs(n),t=r(e,e.neg(e.ONE)),o=r(e,t),c=r(e,e.neg(t)),i=(n+md)/cs;return((a,l)=>{let d=a,u=d.pow(l,i),h=d.mul(u,t),s=d.mul(u,o),f=d.mul(u,c),E=d.eql(d.sqr(h),l),b=d.eql(d.sqr(s),l);u=d.cmov(u,h,E),h=d.cmov(f,s,b);let x=d.eql(d.sqr(h),l),O=d.cmov(u,h,x);return Ro(d,O,l),O})}function fs(n){if(n<as)throw new Error("sqrt is not defined for small field");So(n,"tonelliShanks");let e=n-ce,r=0;for(;e%nt===we;)e/=nt,r++;let t=nt,o=Rt(n);for(;rs(o,t)===1;)if(t++>1e3)throw new Error("Cannot find square root: probably non-prime P");if(r===1)return us;let c=o.pow(t,e),i=(e+ce)/nt;return function(l,d){let u=l;if(u.is0(d))return d;if(rs(u,d)!==1)throw new Error("Cannot find square root");let h=r,s=u.mul(u.ONE,c),f=u.pow(d,e),E=u.pow(d,i);for(;!u.eql(f,u.ONE);){if(u.is0(f))throw new Error("Cannot find square root: probably non-prime P");let b=1,x=u.sqr(f);for(;!u.eql(x,u.ONE);)if(b++,x=u.sqr(x),b===h)throw new Error("Cannot find square root");let O=ce<<BigInt(h-b-1),L=u.pow(s,O);h=b,s=u.sqr(L),f=u.mul(f,s),E=u.mul(E,L)}return E}}function vd(n){return So(n,"Fp.sqrt"),n%Mo===as?us:n%ss===is?xd:n%cs===bd?kd(n):fs(n)}var Ed=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function Mt(n){if(We(n,"field"),typeof n.ORDER!="bigint")throw new TypeError('param "ORDER" is invalid: expected bigint, got '+typeof n.ORDER);tn(n.BYTES,"BYTES"),tn(n.BITS,"BITS");for(let e of Ed)gt(n[e],"field."+e);if(n.BYTES<1||n.BITS<1)throw new Error("invalid field: expected BYTES/BITS > 0");if(n.ORDER<=ce)throw new Error("invalid field: expected ORDER > 1, got "+n.ORDER);return n}function _o(n,e,r=!1){Mt(n),Qn(e,"nums"),Oe(r,"passZero");let t=n,o=new Array(e.length).fill(r?t.ZERO:void 0),c=e.reduce((a,l,d)=>t.is0(l)?a:(o[d]=a,t.mul(a,l)),t.ONE),i=t.inv(c);return e.reduceRight((a,l,d)=>t.is0(l)?a:(o[d]=t.mul(a,o[d]),t.mul(a,l)),i),o}function rs(n,e){Mt(n);let r=n;So(r.ORDER,"FpLegendre");let t=(r.ORDER-ce)/nt,o=r.pow(e,t),c=r.eql(o,r.ONE),i=r.eql(o,r.ZERO),a=r.eql(o,r.neg(r.ONE));if(!c&&!i&&!a)throw new Error("invalid Legendre symbol result");return c?1:i?0:-1}function Bd(n,e){if(e!==void 0&&tt(e),n<=we)throw new Error("invalid n length: expected positive n, got "+n);if(e!==void 0&&e<1)throw new Error("invalid n length: expected positive bit length, got "+e);let r=Ht(n);if(e!==void 0&&e<r)throw new Error(`invalid n length: expected nBitLength (${e}) >= bitLen(n) (${r})`);let t=e!==void 0?e:r,o=Math.ceil(t/8);return{nBitLength:t,nByteLength:o}}var os=new WeakMap,rr=class{constructor(e,r={}){T(this,"ORDER");T(this,"BITS");T(this,"BYTES");T(this,"isLE");T(this,"ZERO",we);T(this,"ONE",ce);T(this,"_lengths");T(this,"_mod");if(e<=ce)throw new Error("invalid field: expected ORDER > 1, got "+e);let t;this.isLE=!1,Se(r,{},{BITS:"number",sqrt:"function",isLE:"boolean",allowedLengths:"object",modFromBytes:"boolean"});let o=he(r,"BITS"),c=he(r,"sqrt"),i=he(r,"isLE"),a=he(r,"allowedLengths"),l=he(r,"modFromBytes");typeof o=="number"&&(t=o),typeof c=="function"&&Object.defineProperty(this,"sqrt",{value:c,enumerable:!0}),typeof i=="boolean"&&(this.isLE=i),a&&(this._lengths=Object.freeze(a.slice())),typeof l=="boolean"&&(this._mod=l);let{nBitLength:d,nByteLength:u}=Bd(e,t);if(u>2048)throw new Error("invalid field: expected ORDER of <= 2048 bytes");this.ORDER=e,this.BITS=d,this.BYTES=u,Object.freeze(this)}create(e){return He(e,this.ORDER)}isValid(e){if(typeof e!="bigint")throw new TypeError("invalid field element: expected bigint, got "+typeof e);return we<=e&&e<this.ORDER}is0(e){return e===we}isValidNot0(e){return!this.is0(e)&&this.isValid(e)}isOdd(e){return(e&ce)===ce}neg(e){return He(-e,this.ORDER)}eql(e,r){return e===r}sqr(e){return He(e*e,this.ORDER)}add(e,r){return He(e+r,this.ORDER)}sub(e,r){return He(e-r,this.ORDER)}mul(e,r){return He(e*r,this.ORDER)}pow(e,r){return ls(e,r,this.ORDER)}div(e,r){return He(e*ns(r,this.ORDER),this.ORDER)}sqrN(e){return e*e}addN(e,r){return e+r}subN(e,r){return e-r}mulN(e,r){return e*r}inv(e){return ns(e,this.ORDER)}sqrt(e){let r=os.get(this);return r||os.set(this,r=vd(this.ORDER)),r(this,e)}toBytes(e){return this.isLE?No(e,this.BYTES):nr(e,this.BYTES)}fromBytes(e,r=!1){ye(e),Oe(r,"skipValidation");let{_lengths:t,BYTES:o,isLE:c,ORDER:i,_mod:a}=this;if(t){if(e.length<1||!t.includes(e.length)||e.length>o)throw new Error("Field.fromBytes: expected "+t+" bytes, got "+e.length);let d=new Uint8Array(o);d.set(e,c?0:d.length-e.length),e=d}if(e.length!==o)throw new Error("Field.fromBytes: expected "+o+" bytes, got "+e.length);let l=c?Io(e):De(e);if(a&&(l=He(l,i)),!r&&!this.isValid(l))throw new Error("invalid field element: outside of range 0..ORDER");return l}invertBatch(e){return _o(this,e,!0)}cmov(e,r,t){return Oe(t,"condition"),t?r:e}};function Rt(n,e={}){return Object.freeze(rr.prototype),new rr(n,e)}function hs(n){if(typeof n!="bigint")throw new Error("field order must be bigint");if(n<=ce)throw new Error("field order must be greater than 1");let e=Ht(n-ce);return Math.ceil(e/8)}function or(n){let e=hs(n);return e+Math.ceil(e/2)}function ar(n,e,r=!1){ye(n),Oe(r,"isLE");let t=n.length,o=hs(e),c=Math.max(or(e),16);if(t<c||t>1024)throw new Error("expected "+c+"-1024 bytes of input, got "+t);let i=r?Io(n):De(n),a=He(i,e-ce)+ce;return r?No(a,o):nr(a,o)}var zo=BigInt(0),on=BigInt(1),Td=BigInt(4),jo=16,ps=128,Ad=5,gs=2**31;function St(n){let e=n;if(typeof e!="function")throw new TypeError('"Point" expected constructor, got type='+typeof n);gt(e.fromAffine,"Point.fromAffine"),gt(e.fromBytes,"Point.fromBytes"),gt(e.fromHex,"Point.fromHex"),We(e.BASE,"Point.BASE"),We(e.ZERO,"Point.ZERO"),Mt(e.Fp),Mt(e.Fn)}function bs(n,e){St(n),ys(e,n);let r=_o(n.Fp,e.map(t=>t.Z));return e.map((t,o)=>n.fromAffine(t.toAffine(r[o])))}function Od(n,e,r=1){if(tt(n,"windowSize"),n<r||n>e)throw new RangeError("invalid window size, expected ["+r+".."+e+"], got W="+n)}function Cd(n,e){let r=n*(4*e+128);if(r>gs)throw new RangeError("invalid window size: table would need ~"+Math.ceil(r/2**20)+" MiB, max "+gs/2**20+" MiB")}function Uo(n,e){if(n!==void 0){gt(n,"randomBytes");try{let r=n(e);if(!Lt(r)||r.length!==e)return}catch{return}return n}}function ys(n,e){Qn(n,"points"),n.forEach((r,t)=>{if(!(r instanceof e))throw new Error("invalid point at index "+t)})}function Id(n,e,r){if(!Array.isArray(n))throw new Error("array of scalars expected");n.forEach((t,o)=>{if(!(r===void 0?e.isValid(t):et(t)&&t<r))throw new Error("invalid scalar at index "+o)})}var ws=new WeakMap;function Do(n){return ws.get(n)||1}function Nd(n,e){let r=n.double(),t=[n];for(let o=1;o<e;o++)t.push(t[o-1].add(r));return t}function Ld(n,e){let r=2**e,t=r/2,o=BigInt(r-1),c=[];for(;n>zo;){let i=0;n&on&&(i=Number(n&o),i>=t&&(i-=r),n-=BigInt(i)),c.push(i),n>>=on}return c}function Hd(n,e,r){let t=2**e,o=t/2,c=BigInt(t-1),i=BigInt(e),a=[];for(let l=0;l<r;l++){let d=Number(n&c);n>>=i,d>o&&(d-=t,n+=on),a.push(d)}if(n!==zo)throw new Error("invalid wnaf");return a}function Md(n,e,r){let t=0;for(let c of r)t=Math.max(t,c.length);let o=n;for(let c=t-1;c>=0;c--){c!==t-1&&(o=o.double());for(let i=0;i<r.length;i++){let a=r[i][c];if(a){let l=e[i][Math.abs(a)-1>>1];o=o.add(a<0?l.negate():l)}}}return o}var ir=class{constructor(e,r){T(this,"Point");T(this,"BASE");T(this,"ZERO");T(this,"randomBytes");T(this,"wnafPrecomputes",new WeakMap);T(this,"baseCanBeBlinded");T(this,"bits");St(e),this.randomBytes=Uo(r,jo),this.Point=e,this.BASE=e.BASE,this.ZERO=e.ZERO,this.bits=e.Fn.BITS}buildWnafTable(e,r,t){let o=Math.ceil(t/r)+1,c=2**(r-1),i=[],a=e;for(let l=0;l<o;l++){let d=a;for(let u=0;u<c;u++)i.push(d),d=d.add(a);a=i[i.length-1].double()}return{W:r,bits:t,windows:o,comp:i}}wnafCachedCT(e,r){let{W:t,windows:o,comp:c}=e,i=2**(t-1),a=Hd(r,t,o),l=this.ZERO,d=this.BASE;for(let u=0;u<o;u++){let h=a[u],s=u*i,f=Math.abs(h)-1,E=c[s];for(let x=1;x<i;x++)E=x===f?c[s+x]:E;let b=E.negate();h===0?d=d.add(c[s]):l=l.add(h<0?b:E)}return{p:l,f:d}}getWnafPrecomputes(e,r,t,o){let c=this.wnafPrecomputes.get(r),i=c?.find(a=>a.W===e&&a.bits===t);return i||(i=this.buildWnafTable(r,e,t),typeof o=="function"&&(i={...i,comp:o(i.comp)}),c||(c=[],this.wnafPrecomputes.set(r,c)),c.push(i)),i}assertPoint(e){if(!(e instanceof this.Point))throw new TypeError('"point" expected Point instance, got type='+typeof e)}validateMulInput(e,r){if(this.assertPoint(e),!Lo(r,on,this.Point.Fn.ORDER))throw new Error("invalid scalar")}runCT(e,r,t,o){let c=Do(e);return c===1?this.fixedWindowCT(e,r,t):this.wnafCachedCT(this.getWnafPrecomputes(c,e,t,o),r)}mulCT(e,r,t){return this.validateMulInput(e,r),this.runCT(e,r,this.bits,t)}mulCTBlinded(e,r,t){if(this.validateMulInput(e,r),this.randomBytes===void 0)throw new Error("randomBytes is required for scalar blinding");let o=this.Point.Fn.BITS+ps,c=this.randomBytes(jo);if(!Lt(c)||c.length!==jo)throw new Error("randomBytes returned invalid byte array");c[0]=c[0]&63|128;let i=r+De(c)*this.Point.Fn.ORDER;return this.runCT(e,i,o,t)}fixedWindowCT(e,r,t){let o=Ad,c=1<<o,i=rn(o),a=new Array(c);a[0]=this.ZERO;for(let u=1;u<c;u++)a[u]=a[u-1].add(e);let l=Math.ceil(t/o),d=this.ZERO;for(let u=l-1;u>=0;u--){if(u!==l-1)for(let f=0;f<o;f++)d=d.double();let h=Number(r>>BigInt(u*o)&i),s=a[0];for(let f=1;f<c;f++)s=f===h?a[f]:s;d=d.add(s)}return{p:d,f:d}}shouldBlind(e,r){return this.randomBytes===void 0?!1:r===on?!0:e!==this.BASE?!1:(this.baseCanBeBlinded===void 0&&(this.baseCanBeBlinded=this.mulUnsafe(this.BASE,this.Point.Fn.ORDER).is0()),this.baseCanBeBlinded)}mulSecret(e,r,t,o){return this.shouldBlind(e,t)?this.mulCTBlinded(e,r,o):this.mulCT(e,r,o)}mulUnsafe(e,r,t){if(this.assertPoint(e),!et(r))throw new Error("invalid scalar");let o=Do(e);if(o===1||r>=this.Point.Fn.ORDER)return sr(this.Point,[e],[r],!0);let c=this.getWnafPrecomputes(o,e,this.bits,t);return this.wnafCachedCT(c,r).p}setWindowSize(e,r){this.assertPoint(e),Od(r,this.bits);let t=Math.ceil((this.bits+ps)/r)+1;Cd(t*2**(r-1),this.Point.Fp.BYTES),ws.set(e,r),this.wnafPrecomputes.delete(e)}hasWindowSize(e){return Do(e)!==1}};function sr(n,e,r,t=!1){if(St(n),ys(e,n),Oe(t,"allowOversized"),Id(r,n.Fn,t?n.Fn.ORDER**Td:void 0),e.length!==r.length)throw new Error("arrays of points and scalars must have equal length");let o=e.map(i=>Nd(i,4)),c=r.map(i=>Ld(i,4));return Md(n.ZERO,o,c)}function ms(n,e,r){if(e){if(e.ORDER!==n)throw new Error("Field.ORDER must match order: Fp == p, Fn == n");return Mt(e),e}else return Rt(n,{isLE:r})}function xs(n,e,r={},t){if(n!=="weierstrass"&&n!=="edwards")throw new Error('expected curve type "weierstrass" or "edwards"');if(t===void 0&&(t=n==="edwards"),!e||typeof e!="object")throw new Error(`expected valid ${n} CURVE object`);Se(r);let o=n==="weierstrass"?"b":"d",c={};for(let l of["p","n","h","Gx","Gy","a",o]){let d=he(e,l);d!==void 0&&(c[l]=d)}for(let l of["p","n","h"]){let d=c[l];if(!(et(d)&&d!==zo))throw new Error(`CURVE.${l} must be positive bigint`)}let i=ms(c.p,he(r,"Fp"),t),a=ms(c.n,he(r,"Fn"),t);for(let l of["Gx","Gy","a",o])if(!i.isValid(c[l]))throw new Error(`CURVE.${l} must be valid field element of CURVE.Fp`);return e=Object.freeze({...e,...c}),{CURVE:e,Fp:i,Fn:a}}function ks(n,e){return function(t){let o=n(t);return{secretKey:o,publicKey:e(o)}}}var cr=class{constructor(e,r){T(this,"oHash");T(this,"iHash");T(this,"blockLen");T(this,"outputLen");T(this,"canXOF",!1);T(this,"finished",!1);T(this,"destroyed",!1);if(Vn(e),je(r,void 0,"key"),this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("expected Hash instance");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let t=this.blockLen,o=new Uint8Array(t),c,i;try{if(r.length>t){let a=e.create();try{c=new Uint8Array(Kn(a.outputLen)),a.update(r).digestInto(c)}finally{a.destroy()}}o.set(c??r);for(let a=0;a<o.length;a++)o[a]^=54;this.iHash.update(o),this.oHash=i=e.create();for(let a=0;a<o.length;a++)o[a]^=106;i.update(o)}catch(a){throw this.iHash.destroy(),i?.destroy(),a}finally{Wt(o),c&&Wt(c)}}update(e){return pt(this),this.iHash.update(e),this}digestInto(e){pt(this),Yn(e,this),this.finished=!0;let r=e.subarray(0,this.outputLen);this.iHash.digestInto(r),this.oHash.update(r),this.oHash.digestInto(r),this.destroy()}digest(){return pt(this),Yi(this)}_cloneInto(e){let r=e;e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:t,iHash:o,finished:c,destroyed:i,blockLen:a,outputLen:l,canXOF:d}=this;return e=e,e.finished=c,e.destroyed=i,e.blockLen=a,e.outputLen=l,e.canXOF=d,e.oHash=t._cloneInto(r?.oHash),e.iHash=o._cloneInto(r?.iHash),e}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},vs=(()=>{let n=((e,r,t)=>Vi(new cr(e,r),t));return n.create=(e,r)=>new cr(e,r),n})();var Rd=BigInt(0),Po=class extends Error{constructor(e=""){super(e)}},qe={Err:Po,_tlv:{encode:(n,e)=>{let{Err:r}=qe;if(tn(n,"tag"),n<0||n>255)throw new r("tlv.encode: wrong tag");if(Wi(e,"data"),e.length&1)throw new r("tlv.encode: unpadded data");let t=e.length/2,o=nn(t);if(o.length/2&128)throw new r("tlv.encode: long form length too big");let c=t>127?nn(o.length/2|128):"";return nn(n)+c+o+e},decode(n,e){let{Err:r}=qe;e=ye(e,void 0,"DER data");let t=0;if(n<0||n>255)throw new r("tlv.decode: wrong tag");if(e.length<2||e[t++]!==n)throw new r("tlv.decode: wrong tlv");let o=e[t++],c=!!(o&128),i=0;if(!c)i=o;else{let l=o&127;if(!l)throw new r("tlv.decode(long): indefinite length not supported");if(l>4)throw new r("tlv.decode(long): byte length is too big");let d=e.subarray(t,t+l);if(d.length!==l)throw new r("tlv.decode: length bytes not complete");if(d[0]===0)throw new r("tlv.decode(long): zero leftmost byte");for(let u of d)i=i<<8|u;if(t+=l,i<128)throw new r("tlv.decode(long): not minimal encoding")}let a=e.subarray(t,t+i);if(a.length!==i)throw new r("tlv.decode: wrong value length");return{v:a,l:e.subarray(t+i)}}},_int:{encode(n){let{Err:e}=qe;if(tr(n),n<Rd)throw new e("integer: negative integers are not allowed");let r=nn(n);if(Number.parseInt(r[0],16)&8&&(r="00"+r),r.length&1)throw new e("unexpected DER parsing assertion: unpadded hex");return r},decode(n){let{Err:e}=qe;if(n.length<1)throw new e("invalid signature integer: empty");if(n[0]&128)throw new e("invalid signature integer: negative");if(n.length>1&&n[0]===0&&!(n[1]&128))throw new e("invalid signature integer: unnecessary leading zero");return De(n)}},toSig(n,e){let{Err:r,_int:t,_tlv:o}=qe;if(e!==void 0&&(tt(e,"maxScalarBytes"),e<1))throw new r("invalid signature: maxScalarBytes must be positive");let c=ye(n,void 0,"signature"),{v:i,l:a}=o.decode(48,c);if(a.length)throw new r("invalid signature: left bytes after parsing");let{v:l,l:d}=o.decode(2,i),{v:u,l:h}=o.decode(2,d);if(h.length)throw new r("invalid signature: left bytes after parsing");if(e!==void 0&&(l.length>e||u.length>e))throw new r("invalid signature: integer too large");return{r:t.decode(l),s:t.decode(u)}},hexFromSig(n){let{_tlv:e,_int:r}=qe;Se(n,{r:"bigint",s:"bigint"},{},"sig");let t=e.encode(2,r.encode(n.r)),o=e.encode(2,r.encode(n.s)),c=t+o;return e.encode(48,c)}},lr=(Object.freeze(qe._tlv),Object.freeze(qe._int),Object.freeze(qe));var Es=(n,e)=>(n+(n>=0?e:-e)/Bs)/e;function Sd(n,e,r){Ho("scalar",n,Ke,r);let[[t,o],[c,i]]=e,a=Es(i*n,r),l=Es(-o*n,r),d=n-a*t-l*c,u=-a*o-l*i,h=d<Ke,s=u<Ke;h&&(d=-d),s&&(u=-u);let f=rn(Math.ceil(Ht(r)/2))+mt;if(d<Ke||d>=f||u<Ke||u>=f)throw new Error("splitScalar (endomorphism): failed for k");return{k1neg:h,k1:d,k2neg:s,k2:u}}function qo(n){if(typeof n!="string")throw new TypeError("Signature format must be a string, got type="+typeof n);if(!["compact","recovered","der"].includes(n))throw new RangeError('Signature format must be "compact", "recovered", or "der"');return n}function Fo(n,e){Se(n);let r={};for(let t of Object.keys(e)){let o=he(n,t);r[t]=o===void 0?e[t]:o}return Oe(r.lowS,"lowS"),Oe(r.prehash,"prehash"),r.format!==void 0&&qo(r.format),r}var Ke=BigInt(0),mt=BigInt(1),Bs=BigInt(2),dr=BigInt(3),_d=BigInt(4);function Ts(n,e={}){let r=xs("weierstrass",n,e),t=r.Fp,o=r.Fn,c=r.CURVE,{h:i,n:a}=c;Se(e,{},{allowInfinityPoint:"boolean",clearCofactor:"function",isTorsionFree:"function",fromBytes:"function",toBytes:"function",endo:"object",randomBytes:"function"});let l=he(e,"endo"),d=he(e,"allowInfinityPoint"),u=he(e,"clearCofactor"),h=he(e,"isTorsionFree"),s=he(e,"fromBytes"),f=he(e,"toBytes"),E=he(e,"randomBytes")??er,b;if(l){let g=he(l,"beta"),p=he(l,"basises");if(!t.is0(c.a)||typeof g!="bigint"||!Array.isArray(p))throw new Error('invalid endo: expected "beta": bigint and "basises": array');b={beta:g,basises:p.map(m=>[...m])}}let x=Os(t,o);function O(){if(!t.isOdd)throw new Error("compression is not supported: Field does not have .isOdd()")}function L(g,p,m){if(p.is0()){if(!d)throw new RangeError("bad point: ZERO");return Uint8Array.of(0)}let{x:w,y:C}=p.toAffine(),M=t.toBytes(w);if(Oe(m,"isCompressed"),m){O();let H=!t.isOdd(C);return Fe(As(H),M)}else return Fe(Uint8Array.of(4),M,t.toBytes(C))}function z(g){ye(g,void 0,"Point");let{publicKey:p,publicKeyUncompressed:m}=x,w=g.length,C=g[0],M=g.subarray(1);if(d&&w===1&&C===0)return{x:t.ZERO,y:t.ZERO};if(w===p&&(C===2||C===3)){let H=t.fromBytes(M);if(!t.isValid(H))throw new RangeError("bad point: is not on curve, wrong x");let R=B(H),_;try{_=t.sqrt(R)}catch(D){let X=D instanceof Error?": "+D.message:"";throw new RangeError("bad point: is not on curve, sqrt error"+X)}if(t.is0(_))throw new RangeError("bad point: y=0");O();let K=t.isOdd(_);return(C&1)===1!==K&&(_=t.neg(_)),{x:H,y:_}}else if(w===m&&C===4){let H=t.BYTES,R=t.fromBytes(M.subarray(0,H)),_=t.fromBytes(M.subarray(H,H*2));if(!I(R,_))throw new RangeError("bad point: is not on curve");if(t.is0(_))throw new RangeError("bad point: y=0");return{x:R,y:_}}else throw new RangeError(`bad point: got length ${w}, expected compressed=${p} or uncompressed=${m}`)}let re=f===void 0?L:f,V=s===void 0?z:s,ie=t.mul(c.b,dr),v=t.is0(c.a)?g=>t.ZERO:g=>t.mul(c.a,g),N=t.eql(c.a,t.neg(t.mul(t.ONE,dr))),y=c.b;function B(g){let p=t.sqr(g),m=t.mul(p,g);return t.add(t.add(m,t.mul(g,c.a)),c.b)}function I(g,p){let m=t.sqr(p),w=B(g);return t.eql(m,w)}if(!I(c.Gx,c.Gy))throw new Error("bad curve params: generator point");let j=t.mul(t.pow(c.a,dr),_d),q=t.mul(t.sqr(c.b),BigInt(27));if(t.is0(t.add(j,q)))throw new Error("bad curve params: a or b");function G(g,p,m=!1){if(!t.isValid(p)||m&&t.is0(p))throw new RangeError(`bad point coordinate ${g}`);return typeof p=="object"&&p!==null?t.create(p):p}function Q(g){if(!(g instanceof Z))throw new Error("Weierstrass Point expected")}function te(g){if(!b||!b.basises)throw new Error("no endo");return Sd(g,b.basises,o.ORDER)}function P(g,p,m,w){if(!o.isValid(w))throw new RangeError("invalid scalar: out of range");if(b){let{k1neg:C,k1:M,k2neg:H,k2:R}=te(w),_=new Z(t.mul(m.X,b.beta),m.Y,m.Z);g.push(C?m.negate():m,H?_.negate():_),p.push(M,R)}else g.push(m),p.push(w)}let $=new WeakSet,A=class A{constructor(p,m,w){T(this,"X");T(this,"Y");T(this,"Z");this.X=G("x",p),this.Y=G("y",m,!0),this.Z=G("z",w),Object.freeze(this)}static CURVE(){return c}static fromAffine(p){let{x:m,y:w}=p||{};if(!p||!t.isValid(m)||!t.isValid(w))throw new Error("invalid affine point");if(p instanceof A)throw new Error("projective point not allowed");return t.is0(m)&&t.is0(w)?A.ZERO:new A(m,w,t.ONE)}static fromBytes(p){let m=A.fromAffine(V(ye(p,void 0,"point")));return m.assertValidity(),m}static fromHex(p){return A.fromBytes(Wn(p))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}precompute(p=6,m=!0){return Oe(m,"isLazy"),ue.setWindowSize(this,p),m||this.multiply(dr),this}assertValidity(){let p=this;if(p.is0()){if(d&&t.is0(p.X)&&t.is0(p.Z))return;throw new RangeError("bad point: ZERO")}if($.has(p))return;let{X:m,Y:w,Z:C}=p,M=t.sqr(C),H=t.mul(t.sqr(w),C),R=t.mul(t.sqr(m),m),_=t.add(t.add(R,v(t.mul(m,M))),t.mul(c.b,t.mul(M,C)));if(!t.eql(H,_))throw new RangeError("bad point: equation left != right");if(!p.isTorsionFree())throw new RangeError("bad point: not in prime-order subgroup");$.add(p)}hasEvenY(){let{y:p}=this.toAffine();if(!t.isOdd)throw new Error("Field doesn't support isOdd");return!t.isOdd(p)}equals(p){Q(p);let{X:m,Y:w,Z:C}=this,{X:M,Y:H,Z:R}=p,_=t.eql(t.mul(m,R),t.mul(M,C)),K=t.eql(t.mul(w,R),t.mul(H,C));return _&&K}negate(){return new A(this.X,t.neg(this.Y),this.Z)}double(){let{X:p,Y:m,Z:w}=this;if(N){let D=t.sqr(p),X=t.sqr(m),Y=t.sqr(w),W=t.mul(p,m);W=t.addN(W,W);let S=t.mul(p,w);S=t.addN(S,S);let U=t.mul(y,Y);U=t.subN(U,S);let J=t.addN(U,U);return U=t.addN(J,U),J=t.subN(X,U),U=t.addN(X,U),U=t.mul(J,U),J=t.mul(J,W),W=t.addN(Y,Y),Y=t.addN(Y,W),S=t.mul(y,S),S=t.subN(S,Y),S=t.subN(S,D),W=t.addN(S,S),S=t.addN(S,W),W=t.addN(D,D),D=t.addN(W,D),D=t.subN(D,Y),D=t.mul(D,S),U=t.add(U,D),D=t.mul(m,w),D=t.addN(D,D),S=t.mul(D,S),J=t.sub(J,S),S=t.mul(D,X),S=t.add(S,S),S=t.add(S,S),new A(J,U,S)}let C=t.ZERO,M=t.ZERO,H=t.ZERO,R=t.mul(p,p),_=t.mul(m,m),K=t.mul(w,w),F=t.mul(p,m);return F=t.add(F,F),H=t.mul(p,w),H=t.add(H,H),C=v(H),M=t.mul(ie,K),M=t.add(C,M),C=t.sub(_,M),M=t.add(_,M),M=t.mul(C,M),C=t.mul(F,C),H=t.mul(ie,H),K=v(K),F=t.sub(R,K),F=v(F),F=t.add(F,H),H=t.add(R,R),R=t.add(H,R),R=t.add(R,K),R=t.mul(R,F),M=t.add(M,R),K=t.mul(m,w),K=t.add(K,K),R=t.mul(K,F),C=t.sub(C,R),H=t.mul(K,_),H=t.add(H,H),H=t.add(H,H),new A(C,M,H)}add(p){Q(p);let{X:m,Y:w,Z:C}=this,{X:M,Y:H,Z:R}=p;if(N){let J=t.mul(m,M),oe=t.mul(w,H),ae=t.mul(C,R),ke=t.addN(m,w),le=t.addN(M,H);ke=t.mul(ke,le),le=t.addN(J,oe),ke=t.subN(ke,le),le=t.addN(w,C);let ee=t.addN(H,R);le=t.mul(le,ee),ee=t.addN(oe,ae),le=t.subN(le,ee),ee=t.addN(m,C);let ne=t.addN(M,R);ee=t.mul(ee,ne),ne=t.addN(J,ae),ne=t.subN(ee,ne);let ge=t.mul(y,ae);return ee=t.subN(ne,ge),ge=t.addN(ee,ee),ee=t.addN(ee,ge),ge=t.subN(oe,ee),ee=t.addN(oe,ee),ne=t.mul(y,ne),oe=t.addN(ae,ae),ae=t.addN(oe,ae),ne=t.subN(ne,ae),ne=t.subN(ne,J),oe=t.addN(ne,ne),ne=t.addN(oe,ne),oe=t.addN(J,J),J=t.addN(oe,J),J=t.subN(J,ae),oe=t.mul(le,ne),ae=t.mul(J,ne),ne=t.mul(ee,ge),ne=t.add(ne,ae),ee=t.mul(ke,ee),ee=t.sub(ee,oe),ge=t.mul(le,ge),oe=t.mul(ke,J),ge=t.add(ge,oe),new A(ee,ne,ge)}let _=t.ZERO,K=t.ZERO,F=t.ZERO,D=t.mul(m,M),X=t.mul(w,H),Y=t.mul(C,R),W=t.add(m,w),S=t.add(M,H);W=t.mul(W,S),S=t.add(D,X),W=t.sub(W,S),S=t.add(m,C);let U=t.add(M,R);return S=t.mul(S,U),U=t.add(D,Y),S=t.sub(S,U),U=t.add(w,C),_=t.add(H,R),U=t.mul(U,_),_=t.add(X,Y),U=t.sub(U,_),F=v(S),_=t.mul(ie,Y),F=t.add(_,F),_=t.sub(X,F),F=t.add(X,F),K=t.mul(_,F),X=t.add(D,D),X=t.add(X,D),Y=v(Y),S=t.mul(ie,S),X=t.add(X,Y),Y=t.sub(D,Y),Y=v(Y),S=t.add(S,Y),D=t.mul(X,S),K=t.add(K,D),D=t.mul(U,S),_=t.mul(W,_),_=t.sub(_,D),D=t.mul(W,X),F=t.mul(U,F),F=t.add(F,D),new A(_,K,F)}subtract(p){return Q(p),this.add(p.negate())}is0(){return this.equals(A.ZERO)}multiply(p){if(!o.isValidNot0(p))throw new RangeError("invalid scalar: out of range");let{p:m,f:w}=ue.mulSecret(this,p,i,pe);return pe([m,w])[0]}multiplyUnsafe(p){let m=this,w=p;if(!o.isValid(w))throw new RangeError("invalid scalar: out of range");if(w===Ke||m.is0())return A.ZERO;if(w===mt)return m;if(ue.hasWindowSize(this))return ue.mulUnsafe(m,w,pe);let C=[],M=[];return P(C,M,m,w),sr(A,C,M)}mulAddUnsafe(p,m,w){Q(m);let C=[],M=[];return P(C,M,this,p),P(C,M,m,w),sr(A,C,M)}toAffine(p){let m=this,w=p;if(w!=null&&!t.isValid(w))throw new RangeError('"invertedZ" expected valid field element');let{X:C,Y:M,Z:H}=m;if(t.eql(H,t.ONE))return{x:C,y:M};let R=m.is0();w==null&&(w=R?t.ONE:t.inv(H));let _=t.mul(C,w),K=t.mul(M,w),F=t.mul(H,w);if(R)return{x:t.ZERO,y:t.ZERO};if(!t.eql(F,t.ONE))throw new Error("invZ was invalid");return{x:_,y:K}}isTorsionFree(){return i===mt?!0:h?h(A,this):ue.mulUnsafe(this,a).is0()}clearCofactor(){return i===mt?this:u?u(A,this):i<o.ORDER?this.multiplyUnsafe(i):ue.mulUnsafe(this,i,pe)}isSmallOrder(){return i===mt?this.is0():this.clearCofactor().is0()}toBytes(p=!0){return Oe(p,"isCompressed"),this.assertValidity(),re(A,this,p)}toHex(p=!0){return Co(this.toBytes(p))}toString(){return`<Point ${this.is0()?"ZERO":this.toHex()}>`}};T(A,"BASE",new A(c.Gx,c.Gy,t.ONE)),T(A,"ZERO",new A(t.ZERO,t.ONE,t.ZERO)),T(A,"Fp",t),T(A,"Fn",o);let Z=A,pe=g=>bs(Z,g),ue=new ir(Z,E);return ue.bits>=6&&Z.BASE.precompute(6),Object.freeze(Z.prototype),Object.freeze(Z),Z}function As(n){return Uint8Array.of(n?2:3)}function Os(n,e){return{secretKey:e.BYTES,publicKey:1+n.BYTES,publicKeyUncompressed:1+2*n.BYTES,publicKeyHasPrefix:!0,signature:2*e.BYTES}}function jd(n,e={}){St(n),Se(e,{},{randomBytes:"function"});let{Fn:r}=n,t=he(e,"randomBytes")??er,o=Object.assign(Os(n.Fp,r),{seed:Math.max(or(r.ORDER),16)});function c(f){try{let E=r.fromBytes(f);return r.isValidNot0(E)}catch{return!1}}function i(f,E){let{publicKey:b,publicKeyUncompressed:x}=o;E!==void 0&&Oe(E,"isCompressed");try{let O=f.length;return E===!0&&O!==b||E===!1&&O!==x?!1:!n.fromBytes(f).is0()}catch{return!1}}function a(f){return f=f===void 0?t(o.seed):f,ar(ye(f,o.seed,"seed"),r.ORDER)}function l(f,E=!0){return n.BASE.multiply(r.fromBytes(f)).toBytes(E)}function d(f){let{secretKey:E,publicKey:b,publicKeyUncompressed:x}=o,O=r._lengths;if(!Lt(f))return;let L=ye(f,void 0,"key").length,z=L===b||L===x,re=L===E||!!O?.includes(L);if(!(z&&re))return z}function u(f,E,b=!0){if(d(f)===!0)throw new Error("first arg must be private key");if(d(E)===!1)throw new Error("second arg must be public key");let x=r.fromBytes(f),O=n.fromBytes(E);if(O.is0())throw new Error("invalid public key: point at infinity");return O.multiply(x).toBytes(b)}let h={isValidSecretKey:c,isValidPublicKey:i,randomSecretKey:a},s=ks(a,l);return Object.freeze(h),Object.freeze(o),Object.freeze({getPublicKey:l,getSharedSecret:u,keygen:s,Point:n,utils:h,lengths:o})}function Cs(n,e,r={}){St(n);let t=e;Vn(t),Se(r,{},{hmac:"function",lowS:"boolean",randomBytes:"function",bits2int:"function",bits2int_modN:"function"});let o=Object.create(null);for(let A of["hmac","lowS","randomBytes","bits2int","bits2int_modN"]){let g=he(r,A);g!==void 0&&(o[A]=g)}let c=o.randomBytes===void 0?er:o.randomBytes,i=o.hmac===void 0?(A,g)=>vs(t,A,g):o.hmac,{Fp:a,Fn:l}=n,{ORDER:d,BITS:u}=l,h=or(d),s=Uo(c,h),{keygen:f,getPublicKey:E,getSharedSecret:b,utils:x,lengths:O}=jd(n,o),L={prehash:!0,lowS:typeof o.lowS=="boolean"?o.lowS:!0,format:"compact",extraEntropy:!1},z=d*Bs+mt<a.ORDER;function re(A){let g=d>>mt;return A>g}function V(A,g){if(!l.isValidNot0(g))throw new Error(`invalid signature ${A}: out of range 1..Point.Fn.ORDER`);return g}function ie(){if(!a.isOdd)throw new Error("Field doesn't support isOdd")}function v(A,g,p){return ie(),(A===p?0:2)|Number(a.isOdd(g))}function N(){if(z)throw new Error('"recovered" sig type is not supported for cofactor >2 curves')}function y(A,g){qo(g);let p=O.signature,m=g==="compact"?p:g==="recovered"?p+1:void 0;return ye(A,m)}class B{constructor(g,p,m){T(this,"r");T(this,"s");T(this,"recovery");if(this.r=V("r",g),this.s=V("s",p),m!=null){if(N(),![0,1,2,3].includes(m))throw new Error("invalid recovery id");this.recovery=m}Object.freeze(this)}static fromBytes(g,p=L.format){y(g,p);let m;if(p==="der"){if(g.length>2*l.BYTES+16)throw new lr.Err("invalid signature: DER signature too long");let{r:H,s:R}=lr.toSig(ye(g),l.BYTES+1);return new B(H,R)}p==="recovered"&&(m=g[0],p="compact",g=g.subarray(1));let w=O.signature/2,C=g.subarray(0,w),M=g.subarray(w,w*2);return new B(l.fromBytes(C),l.fromBytes(M),m)}static fromHex(g,p){return this.fromBytes(Wn(g),p)}assertRecovery(){let{recovery:g}=this;if(g==null)throw new Error("invalid recovery id: must be present");return g}addRecoveryBit(g){return new B(this.r,this.s,g)}recoverPublicKey(g){let{r:p,s:m}=this,w=this.assertRecovery(),C=w===2||w===3?p+d:p;if(!a.isValid(C))throw new Error("invalid recovery id: sig.r+curve.n != R.x");let M=a.toBytes(C),H=n.fromBytes(Fe(As((w&1)===0),M)),R=l.inv(C),_=j(ye(g,void 0,"msgHash")),K=l.create(-_*R),F=l.create(m*R),D=n.BASE.mulAddUnsafe(K,H,F);if(D.is0())throw new Error("invalid recovery: point at infinify");return D.assertValidity(),D}hasHighS(){return re(this.s)}toBytes(g=L.format){if(qo(g),g==="der")return Wn(lr.hexFromSig(this));let{r:p,s:m}=this,w=l.toBytes(p),C=l.toBytes(m);return g==="recovered"?(N(),Fe(Uint8Array.of(this.assertRecovery()),w,C)):Fe(w,C)}toHex(g){return Co(this.toBytes(g))}}Object.freeze(B.prototype),Object.freeze(B);let I=o.bits2int===void 0?function(g){if(g.length>8192)throw new Error("input is too large");let p=De(g),m=g.length*8-u;return m>0?p>>BigInt(m):p}:o.bits2int,j=o.bits2int_modN===void 0?function(g){return l.create(I(g))}:o.bits2int_modN,q=rn(u);function G(A){return Ho("num < 2^"+u,A,Ke,q),l.toBytes(A)}function Q(A,g){return ye(A,void 0,"message"),g?ye(t(A),void 0,"prehashed message"):A}function te(A,g,p){let{lowS:m,prehash:w,extraEntropy:C,format:M}=Fo(p,L);A=Q(A,w);let H=j(A),R=l.fromBytes(g);if(!l.isValidNot0(R))throw new Error("invalid private key");let _=[G(R),G(H)];if(C!==!1){let X=C===!0?c(O.secretKey):C;_.push(ye(X,void 0,"extraEntropy"))}let K=Fe(..._),F=H;function D(X){let Y=I(X);if(!l.isValidNot0(Y))return;let W=n.BASE.multiply(Y).toAffine(),S=l.create(W.x);if(S===Ke)return;let U;if(s!==void 0){let ae=De(ar(s(h),d)),ke=l.inv(l.mul(ae,Y)),le=l.mul(ae,F),ee=l.mul(ae,R);U=l.create(ke*l.create(le+ee*S))}else{let ae=ds(Y,d);U=l.create(ae*l.create(F+S*R))}if(U===Ke)return;let J=v(W.x,W.y,S),oe=U;return m&&re(U)&&(oe=l.neg(U),J^=1),new B(S,oe,z?void 0:J)}return{seed:K,k2sig:D,format:M}}function P(A,g,p={}){let{seed:m,k2sig:w,format:C}=te(A,g,p);return ts(t.outputLen,l.BYTES,i)(m,w).toBytes(C)}let $;function Z(){if($!==void 0)return $;let A=[],g=[[n.BASE,!0],[n.BASE,!1],[n.ZERO,!0]];for(let[p,m]of g)try{let w=p.toBytes(m).length;A.includes(w)||A.push(w)}catch{}return $=A}function pe(A,g,p,m={}){let{lowS:w,prehash:C,format:M}=Fo(m,L);p=ye(p,void 0,"publicKey");let H=Z();if(!H.includes(p.length))throw new RangeError(`"publicKey" expected Uint8Array of length ${H.join(" or ")}, got length=${p.length}`);if(g=Q(g,C),!Lt(A)){let R=A instanceof B?", use sig.toBytes()":"";throw new TypeError("verify expects Uint8Array signature"+R)}y(A,M);try{let R=B.fromBytes(A,M),_=n.fromBytes(p);if(_.is0()||w&&R.hasHighS())return!1;let{r:K,s:F}=R,D=j(g),X=l.inv(F),Y=l.create(D*X),W=l.create(K*X),S=n.BASE.mulAddUnsafe(Y,_,W);if(S.is0())return!1;let U=S.toAffine();return!(l.create(U.x)!==K||M==="recovered"&&R.recovery!==v(U.x,U.y,K))}catch{return!1}}function ue(A,g,p={}){let{prehash:m}=Fo(p,L);return g=Q(g,m),B.fromBytes(A,"recovered").recoverPublicKey(g).toBytes()}return Object.freeze({keygen:f,getPublicKey:E,getSharedSecret:b,utils:x,lengths:O,Point:n,sign:P,verify:pe,recoverPublicKey:ue,Signature:B,hash:t})}var Vo={p:BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"),n:BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),h:BigInt(1),a:BigInt(0),b:BigInt(7),Gx:BigInt("0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"),Gy:BigInt("0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8")},Dd={beta:BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),basises:[[BigInt("0x3086d221a7d46bcde86c90e49284eb15"),-BigInt("0xe4437ed6010e88286f547fa90abfe4c3")],[BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8"),BigInt("0x3086d221a7d46bcde86c90e49284eb15")]]};var Is=BigInt(2);function zd(n){let e=Vo.p,r=BigInt(3),t=BigInt(6),o=BigInt(11),c=BigInt(22),i=BigInt(23),a=BigInt(44),l=BigInt(88),d=n*n*n%e,u=d*d*n%e,h=Me(u,r,e)*u%e,s=Me(h,r,e)*u%e,f=Me(s,Is,e)*d%e,E=Me(f,o,e)*f%e,b=Me(E,c,e)*E%e,x=Me(b,a,e)*b%e,O=Me(x,l,e)*x%e,L=Me(O,a,e)*b%e,z=Me(L,r,e)*u%e,re=Me(z,i,e)*E%e,V=Me(re,t,e)*d%e,ie=Me(V,Is,e);if(!Ko.eql(Ko.sqr(ie),n))throw new Error("Cannot find square root");return ie}var Ko=Rt(Vo.p,{sqrt:zd}),Ud=Ts(Vo,{Fp:Ko,endo:Dd}),Ns=Cs(Ud,en);var Yo=new Int32Array(new ArrayBuffer(64)),Ls=new Int32Array(32),Hs=new Int32Array(new ArrayBuffer(20)),Ms=Int32Array.from([1732584193,4023233417,2562383102,271733878,3285377520]);function Pd(n,e,r){n[e]=r,n[e+1]=r>>>8,n[e+2]=r>>>16,n[e+3]=r>>>24}function $o(n,e){let r=n[0],t=r,o=n[1],c=o,i=n[2],a=i,l=n[3],d=l,u=n[4],h=u,s,f;s=(r+e[0]|0)+(o^(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[5]|0)+(c^(a|~d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[1]|0)+(o^(i^l))|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[14]|0)+(c^(a|~d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[2]|0)+(o^(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[7]|0)+(c^(a|~d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[3]|0)+(o^(i^l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[0]|0)+(c^(a|~d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[4]|0)+(o^(i^l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[9]|0)+(c^(a|~d))|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[5]|0)+(o^(i^l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[2]|0)+(c^(a|~d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[6]|0)+(o^(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[11]|0)+(c^(a|~d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[7]|0)+(o^(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[4]|0)+(c^(a|~d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[8]|0)+(o^(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[13]|0)+(c^(a|~d))|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[9]|0)+(o^(i^l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[6]|0)+(c^(a|~d))|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[10]|0)+(o^(i^l))|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[15]|0)+(c^(a|~d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[11]|0)+(o^(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[8]|0)+(c^(a|~d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[12]|0)+(o^(i^l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[1]|0)+(c^(a|~d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[13]|0)+(o^(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[10]|0)+(c^(a|~d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[14]|0)+(o^(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[3]|0)+(c^(a|~d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=(r+e[15]|0)+(o^(i^l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1352829926|0)+e[12]|0)+(c^(a|~d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[7]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[6]|0)+(c&d|a&~d)|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[4]|0)+(l^o&(i^l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[11]|0)+(c&d|a&~d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[13]|0)+(l^o&(i^l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[3]|0)+(c&d|a&~d)|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[1]|0)+(l^o&(i^l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[7]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[10]|0)+(l^o&(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[0]|0)+(c&d|a&~d)|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[6]|0)+(l^o&(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[13]|0)+(c&d|a&~d)|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[15]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[5]|0)+(c&d|a&~d)|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[3]|0)+(l^o&(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[10]|0)+(c&d|a&~d)|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[12]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[14]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[0]|0)+(l^o&(i^l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[15]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[9]|0)+(l^o&(i^l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[8]|0)+(c&d|a&~d)|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[5]|0)+(l^o&(i^l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[12]|0)+(c&d|a&~d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[2]|0)+(l^o&(i^l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[4]|0)+(c&d|a&~d)|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[14]|0)+(l^o&(i^l))|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[9]|0)+(c&d|a&~d)|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[11]|0)+(l^o&(i^l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[1]|0)+(c&d|a&~d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1518500249|0)+e[8]|0)+(l^o&(i^l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1548603684|0)+e[2]|0)+(c&d|a&~d)|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[3]|0)+((o|~i)^l)|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[15]|0)+((c|~a)^d)|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[10]|0)+((o|~i)^l)|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[5]|0)+((c|~a)^d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[14]|0)+((o|~i)^l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[1]|0)+((c|~a)^d)|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[4]|0)+((o|~i)^l)|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[3]|0)+((c|~a)^d)|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[9]|0)+((o|~i)^l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[7]|0)+((c|~a)^d)|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[15]|0)+((o|~i)^l)|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[14]|0)+((c|~a)^d)|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[8]|0)+((o|~i)^l)|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[6]|0)+((c|~a)^d)|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[1]|0)+((o|~i)^l)|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[9]|0)+((c|~a)^d)|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[2]|0)+((o|~i)^l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[11]|0)+((c|~a)^d)|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[7]|0)+((o|~i)^l)|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[8]|0)+((c|~a)^d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[0]|0)+((o|~i)^l)|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[12]|0)+((c|~a)^d)|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[6]|0)+((o|~i)^l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[2]|0)+((c|~a)^d)|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[13]|0)+((o|~i)^l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[10]|0)+((c|~a)^d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[11]|0)+((o|~i)^l)|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[0]|0)+((c|~a)^d)|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[5]|0)+((o|~i)^l)|0,f=(s<<7|s>>>25)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[4]|0)+((c|~a)^d)|0,f=(s<<7|s>>>25)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+1859775393|0)+e[12]|0)+((o|~i)^l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+1836072691|0)+e[13]|0)+((c|~a)^d)|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[1]|0)+(o&l|i&~l)|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[8]|0)+(d^c&(a^d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[9]|0)+(o&l|i&~l)|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[6]|0)+(d^c&(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[11]|0)+(o&l|i&~l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[4]|0)+(d^c&(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[10]|0)+(o&l|i&~l)|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[1]|0)+(d^c&(a^d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[0]|0)+(o&l|i&~l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[3]|0)+(d^c&(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[8]|0)+(o&l|i&~l)|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[11]|0)+(d^c&(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[12]|0)+(o&l|i&~l)|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[15]|0)+(d^c&(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[4]|0)+(o&l|i&~l)|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[0]|0)+(d^c&(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[13]|0)+(o&l|i&~l)|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[5]|0)+(d^c&(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[3]|0)+(o&l|i&~l)|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[12]|0)+(d^c&(a^d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[7]|0)+(o&l|i&~l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[2]|0)+(d^c&(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[15]|0)+(o&l|i&~l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[13]|0)+(d^c&(a^d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[14]|0)+(o&l|i&~l)|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[9]|0)+(d^c&(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[5]|0)+(o&l|i&~l)|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[7]|0)+(d^c&(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[6]|0)+(o&l|i&~l)|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[10]|0)+(d^c&(a^d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1894007588|0)+e[2]|0)+(o&l|i&~l)|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=((t+2053994217|0)+e[14]|0)+(d^c&(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[4]|0)+(o^(i|~l))|0,f=(s<<9|s>>>23)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[12]|0)+(c^(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[0]|0)+(o^(i|~l))|0,f=(s<<15|s>>>17)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[15]|0)+(c^(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[5]|0)+(o^(i|~l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[10]|0)+(c^(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[9]|0)+(o^(i|~l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[4]|0)+(c^(a^d))|0,f=(s<<9|s>>>23)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[7]|0)+(o^(i|~l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[1]|0)+(c^(a^d))|0,f=(s<<12|s>>>20)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[12]|0)+(o^(i|~l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[5]|0)+(c^(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[2]|0)+(o^(i|~l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[8]|0)+(c^(a^d))|0,f=(s<<14|s>>>18)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[10]|0)+(o^(i|~l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[7]|0)+(c^(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[14]|0)+(o^(i|~l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[6]|0)+(c^(a^d))|0,f=(s<<8|s>>>24)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[1]|0)+(o^(i|~l))|0,f=(s<<12|s>>>20)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[2]|0)+(c^(a^d))|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[3]|0)+(o^(i|~l))|0,f=(s<<13|s>>>19)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[13]|0)+(c^(a^d))|0,f=(s<<6|s>>>26)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[8]|0)+(o^(i|~l))|0,f=(s<<14|s>>>18)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[14]|0)+(c^(a^d))|0,f=(s<<5|s>>>27)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[11]|0)+(o^(i|~l))|0,f=(s<<11|s>>>21)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[0]|0)+(c^(a^d))|0,f=(s<<15|s>>>17)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[6]|0)+(o^(i|~l))|0,f=(s<<8|s>>>24)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[3]|0)+(c^(a^d))|0,f=(s<<13|s>>>19)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[15]|0)+(o^(i|~l))|0,f=(s<<5|s>>>27)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[9]|0)+(c^(a^d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,s=((r+-1454113458|0)+e[13]|0)+(o^(i|~l))|0,f=(s<<6|s>>>26)+u|0,r=u,u=l,l=i<<10|i>>>22,i=o,o=f,s=(t+e[11]|0)+(c^(a^d))|0,f=(s<<11|s>>>21)+h|0,t=h,h=d,d=a<<10|a>>>22,a=c,c=f,f=(n[1]+i|0)+d|0,n[1]=(n[2]+l|0)+h|0,n[2]=(n[3]+u|0)+t|0,n[3]=(n[4]+r|0)+c|0,n[4]=(n[0]+o|0)+a|0,n[0]=f}function Fd(n,e,r,t){let o=0;for(;o+4<=e;o+=4)r[o>>>2]=n[o]|n[o+1]<<8|n[o+2]<<16|n[o+3]<<24;let c=0,i=0;for(;o<e;o++,i+=8)c|=n[o]<<i;r[o>>>2]=c|128<<i;let a=e>55;if(r[a?30:14]=e*8,t.set(Ms),$o(t,r),a){for(let d=0;d<16;d++)r[d]=r[d+16];$o(t,r)}let l=new Uint8Array(20);for(let d=0;d<5;d++)Pd(l,4*d,t[d]);return l}function qd(n,e){try{return Fd(n,e,Ls,Hs)}finally{let r=e>55?32:16;for(let t=0;t<r;t++)Ls[t]=0;for(let t=0;t<5;t++)Hs[t]=0}}var Zo=class extends Nt{constructor(){super(64,20,8,!0);T(this,"S",Ms.slice())}get(){return this.S}_cloneInto(r){return(r||(r=new this.constructor)).S.set(this.S),this._cloneIntoMeta(r)}process(r,t){for(let o=0;o<16;o++,t+=4)Yo[o]=r.getInt32(t,!0);$o(this.S,Yo)}roundClean(){for(let r=0;r<16;r++)Yo[r]=0}destroy(){this.destroyed=!0,this.buffer.fill(0);for(let r=0;r<5;r++)this.S[r]=0}},Kd=Gn(()=>new Zo);function Vd(n){return Zn(n,119,qd)}var Rs=Vd(Kd);var Wo=Un(en),Qo=41,Yd=100,$d=169,Go=2147483648,ea=n=>String(n||"").normalize("NFKD").trim().toLowerCase().split(/\s+/).join(" "),_s=()=>_a(Sr,128),ur=n=>za(n,Sr),Zd=n=>Rs(en(n)),Gd=n=>Array.from(n,e=>e.toString(16).padStart(2,"0")).join(""),js=n=>{let e=new Uint8Array(21);return e[0]=Qo,e.set(Zd(n),1),Wo.encode(e)};function ta(n){try{let e=Wo.decode(String(n).trim());return e.length!==21||e[0]!==Qo&&e[0]!==Yd?null:{kind:e[0]===Qo?"key":"script",hash:Gd(e.slice(1))}}catch{return null}}function na(n,e="",r=0){let t=Fn.fromMasterSeed(Ua(n,e)).deriveChild(Go+88).deriveChild(Go).deriveChild(Go+r);return{priv:t.privateKey,address:js(t.publicKey)}}function fr(n){let e=Wo.decode(String(n).trim());if(e[0]!==$d||!(e.length===33||e.length===34&&e[33]===1))throw new Error("This is not an HTMLCOIN private key.");let r=e.slice(1,33);return{priv:r,address:js(Ns.getPublicKey(r,e.length===34))}}var Ds=new TextEncoder,Xd=new TextDecoder,Ss=6e5,Xo=n=>btoa(String.fromCharCode(...n)),Jo=n=>Uint8Array.from(atob(n),e=>e.charCodeAt(0));async function zs(n,e,r){let t=await crypto.subtle.importKey("raw",Ds.encode(n.normalize("NFKC")),"PBKDF2",!1,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:e,iterations:r},t,{name:"AES-GCM",length:256},!1,["encrypt","decrypt"])}async function Us(n,e){let r=crypto.getRandomValues(new Uint8Array(16)),t=crypto.getRandomValues(new Uint8Array(12)),o=await crypto.subtle.encrypt({name:"AES-GCM",iv:t},await zs(e,r,Ss),Ds.encode(JSON.stringify(n)));return{v:1,iter:Ss,salt:Xo(r),iv:Xo(t),ct:Xo(new Uint8Array(o))}}async function ra(n,e){try{return JSON.parse(Xd.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:Jo(n.iv)},await zs(e,Jo(n.salt),n.iter),Jo(n.ct))))}catch{throw new Error("Wrong password.")}}var _t=function(n,e){let o=n,c=an[e],i=null,a=0,l=null,d=[],u={},h=function(v,N){a=o*4+17,i=(function(y){let B=new Array(y);for(let I=0;I<y;I+=1){B[I]=new Array(y);for(let j=0;j<y;j+=1)B[I][j]=null}return B})(a),s(0,0),s(a-7,0),s(0,a-7),b(),E(),O(v,N),o>=7&&x(v),l==null&&(l=re(o,c,d)),L(l,N)},s=function(v,N){for(let y=-1;y<=7;y+=1)if(!(v+y<=-1||a<=v+y))for(let B=-1;B<=7;B+=1)N+B<=-1||a<=N+B||(0<=y&&y<=6&&(B==0||B==6)||0<=B&&B<=6&&(y==0||y==6)||2<=y&&y<=4&&2<=B&&B<=4?i[v+y][N+B]=!0:i[v+y][N+B]=!1)},f=function(){let v=0,N=0;for(let y=0;y<8;y+=1){h(!0,y);let B=ot.getLostPoint(u);(y==0||v>B)&&(v=B,N=y)}return N},E=function(){for(let v=8;v<a-8;v+=1)i[v][6]==null&&(i[v][6]=v%2==0);for(let v=8;v<a-8;v+=1)i[6][v]==null&&(i[6][v]=v%2==0)},b=function(){let v=ot.getPatternPosition(o);for(let N=0;N<v.length;N+=1)for(let y=0;y<v.length;y+=1){let B=v[N],I=v[y];if(i[B][I]==null)for(let j=-2;j<=2;j+=1)for(let q=-2;q<=2;q+=1)j==-2||j==2||q==-2||q==2||j==0&&q==0?i[B+j][I+q]=!0:i[B+j][I+q]=!1}},x=function(v){let N=ot.getBCHTypeNumber(o);for(let y=0;y<18;y+=1){let B=!v&&(N>>y&1)==1;i[Math.floor(y/3)][y%3+a-8-3]=B}for(let y=0;y<18;y+=1){let B=!v&&(N>>y&1)==1;i[y%3+a-8-3][Math.floor(y/3)]=B}},O=function(v,N){let y=c<<3|N,B=ot.getBCHTypeInfo(y);for(let I=0;I<15;I+=1){let j=!v&&(B>>I&1)==1;I<6?i[I][8]=j:I<8?i[I+1][8]=j:i[a-15+I][8]=j}for(let I=0;I<15;I+=1){let j=!v&&(B>>I&1)==1;I<8?i[8][a-I-1]=j:I<9?i[8][15-I-1+1]=j:i[8][15-I-1]=j}i[a-8][8]=!v},L=function(v,N){let y=-1,B=a-1,I=7,j=0,q=ot.getMaskFunction(N);for(let G=a-1;G>0;G-=2)for(G==6&&(G-=1);;){for(let Q=0;Q<2;Q+=1)if(i[B][G-Q]==null){let te=!1;j<v.length&&(te=(v[j]>>>I&1)==1),q(B,G-Q)&&(te=!te),i[B][G-Q]=te,I-=1,I==-1&&(j+=1,I=7)}if(B+=y,B<0||a<=B){B-=y,y=-y;break}}},z=function(v,N){let y=0,B=0,I=0,j=new Array(N.length),q=new Array(N.length);for(let P=0;P<N.length;P+=1){let $=N[P].dataCount,Z=N[P].totalCount-$;B=Math.max(B,$),I=Math.max(I,Z),j[P]=new Array($);for(let g=0;g<j[P].length;g+=1)j[P][g]=255&v.getBuffer()[g+y];y+=$;let pe=ot.getErrorCorrectPolynomial(Z),A=sn(j[P],pe.getLength()-1).mod(pe);q[P]=new Array(pe.getLength()-1);for(let g=0;g<q[P].length;g+=1){let p=g+A.getLength()-q[P].length;q[P][g]=p>=0?A.getAt(p):0}}let G=0;for(let P=0;P<N.length;P+=1)G+=N[P].totalCount;let Q=new Array(G),te=0;for(let P=0;P<B;P+=1)for(let $=0;$<N.length;$+=1)P<j[$].length&&(Q[te]=j[$][P],te+=1);for(let P=0;P<I;P+=1)for(let $=0;$<N.length;$+=1)P<q[$].length&&(Q[te]=q[$][P],te+=1);return Q},re=function(v,N,y){let B=Ps.getRSBlocks(v,N),I=Fs();for(let q=0;q<y.length;q+=1){let G=y[q];I.put(G.getMode(),4),I.put(G.getLength(),ot.getLengthInBits(G.getMode(),v)),G.write(I)}let j=0;for(let q=0;q<B.length;q+=1)j+=B[q].dataCount;if(I.getLengthInBits()>j*8)throw"code length overflow. ("+I.getLengthInBits()+">"+j*8+")";for(I.getLengthInBits()+4<=j*8&&I.put(0,4);I.getLengthInBits()%8!=0;)I.putBit(!1);for(;!(I.getLengthInBits()>=j*8||(I.put(236,8),I.getLengthInBits()>=j*8));)I.put(17,8);return z(I,B)};u.addData=function(v,N){N=N||"Byte";let y=null;switch(N){case"Numeric":y=Qd(v);break;case"Alphanumeric":y=Wd(v);break;case"Byte":y=eu(v);break;case"Kanji":y=tu(v);break;default:throw"mode:"+N}d.push(y),l=null},u.isDark=function(v,N){if(v<0||a<=v||N<0||a<=N)throw v+","+N;return i[v][N]},u.getModuleCount=function(){return a},u.make=function(){if(o<1){let v=1;for(;v<40;v++){let N=Ps.getRSBlocks(v,c),y=Fs();for(let I=0;I<d.length;I++){let j=d[I];y.put(j.getMode(),4),y.put(j.getLength(),ot.getLengthInBits(j.getMode(),v)),j.write(y)}let B=0;for(let I=0;I<N.length;I++)B+=N[I].dataCount;if(y.getLengthInBits()<=B*8)break}o=v}h(!1,f())},u.createTableTag=function(v,N){v=v||2,N=typeof N>"u"?v*4:N;let y="";y+='<table style="',y+=" border-width: 0px; border-style: none;",y+=" border-collapse: collapse;",y+=" padding: 0px; margin: "+N+"px;",y+='">',y+="<tbody>";for(let B=0;B<u.getModuleCount();B+=1){y+="<tr>";for(let I=0;I<u.getModuleCount();I+=1)y+='<td style="',y+=" border-width: 0px; border-style: none;",y+=" border-collapse: collapse;",y+=" padding: 0px; margin: 0px;",y+=" width: "+v+"px;",y+=" height: "+v+"px;",y+=" background-color: ",y+=u.isDark(B,I)?"#000000":"#ffffff",y+=";",y+='"/>';y+="</tr>"}return y+="</tbody>",y+="</table>",y},u.createSvgTag=function(v,N,y,B){let I={};typeof arguments[0]=="object"&&(I=arguments[0],v=I.cellSize,N=I.margin,y=I.alt,B=I.title),v=v||2,N=typeof N>"u"?v*4:N,y=typeof y=="string"?{text:y}:y||{},y.text=y.text||null,y.id=y.text?y.id||"qrcode-description":null,B=typeof B=="string"?{text:B}:B||{},B.text=B.text||null,B.id=B.text?B.id||"qrcode-title":null;let j=u.getModuleCount()*v+N*2,q,G,Q,te,P="",$;for($="l"+v+",0 0,"+v+" -"+v+",0 0,-"+v+"z ",P+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',P+=I.scalable?"":' width="'+j+'px" height="'+j+'px"',P+=' viewBox="0 0 '+j+" "+j+'" ',P+=' preserveAspectRatio="xMinYMin meet"',P+=B.text||y.text?' role="img" aria-labelledby="'+V([B.id,y.id].join(" ").trim())+'"':"",P+=">",P+=B.text?'<title id="'+V(B.id)+'">'+V(B.text)+"</title>":"",P+=y.text?'<description id="'+V(y.id)+'">'+V(y.text)+"</description>":"",P+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',P+='<path d="',Q=0;Q<u.getModuleCount();Q+=1)for(te=Q*v+N,q=0;q<u.getModuleCount();q+=1)u.isDark(Q,q)&&(G=q*v+N,P+="M"+G+","+te+$);return P+='" stroke="transparent" fill="black"/>',P+="</svg>",P},u.createDataURL=function(v,N){v=v||2,N=typeof N>"u"?v*4:N;let y=u.getModuleCount()*v+N*2,B=N,I=y-N;return au(y,y,function(j,q){if(B<=j&&j<I&&B<=q&&q<I){let G=Math.floor((j-B)/v),Q=Math.floor((q-B)/v);return u.isDark(Q,G)?0:1}else return 1})},u.createImgTag=function(v,N,y){v=v||2,N=typeof N>"u"?v*4:N;let B=u.getModuleCount()*v+N*2,I="";return I+="<img",I+=' src="',I+=u.createDataURL(v,N),I+='"',I+=' width="',I+=B,I+='"',I+=' height="',I+=B,I+='"',y&&(I+=' alt="',I+=V(y),I+='"'),I+="/>",I};let V=function(v){let N="";for(let y=0;y<v.length;y+=1){let B=v.charAt(y);switch(B){case"<":N+="&lt;";break;case">":N+="&gt;";break;case"&":N+="&amp;";break;case'"':N+="&quot;";break;default:N+=B;break}}return N},ie=function(v){v=typeof v>"u"?2:v;let y=u.getModuleCount()*1+v*2,B=v,I=y-v,j,q,G,Q,te,P={"██":"█","█ ":"▀"," █":"▄","  ":" "},$={"██":"▀","█ ":"▀"," █":" ","  ":" "},Z="";for(j=0;j<y;j+=2){for(G=Math.floor((j-B)/1),Q=Math.floor((j+1-B)/1),q=0;q<y;q+=1)te="█",B<=q&&q<I&&B<=j&&j<I&&u.isDark(G,Math.floor((q-B)/1))&&(te=" "),B<=q&&q<I&&B<=j+1&&j+1<I&&u.isDark(Q,Math.floor((q-B)/1))?te+=" ":te+="█",Z+=v<1&&j+1>=I?$[te]:P[te];Z+=`
+`}return y%2&&v>0?Z.substring(0,Z.length-y-1)+Array(y+1).join("▀"):Z.substring(0,Z.length-1)};return u.createASCII=function(v,N){if(v=v||1,v<2)return ie(N);v-=1,N=typeof N>"u"?v*2:N;let y=u.getModuleCount()*v+N*2,B=N,I=y-N,j,q,G,Q,te=Array(v+1).join("██"),P=Array(v+1).join("  "),$="",Z="";for(j=0;j<y;j+=1){for(G=Math.floor((j-B)/v),Z="",q=0;q<y;q+=1)Q=1,B<=q&&q<I&&B<=j&&j<I&&u.isDark(G,Math.floor((q-B)/v))&&(Q=0),Z+=Q?te:P;for(G=0;G<v;G+=1)$+=Z+`
+`}return $.substring(0,$.length-1)},u.renderTo2dContext=function(v,N){N=N||2;let y=u.getModuleCount();for(let B=0;B<y;B++)for(let I=0;I<y;I++)v.fillStyle=u.isDark(B,I)?"black":"white",v.fillRect(I*N,B*N,N,N)},u};_t.stringToBytes=function(n){let e=[];for(let r=0;r<n.length;r+=1){let t=n.charCodeAt(r);e.push(t&255)}return e};_t.createStringToBytes=function(n,e){let r=(function(){let o=ru(n),c=function(){let l=o.read();if(l==-1)throw"eof";return l},i=0,a={};for(;;){let l=o.read();if(l==-1)break;let d=c(),u=c(),h=c(),s=String.fromCharCode(l<<8|d),f=u<<8|h;a[s]=f,i+=1}if(i!=e)throw i+" != "+e;return a})(),t=63;return function(o){let c=[];for(let i=0;i<o.length;i+=1){let a=o.charCodeAt(i);if(a<128)c.push(a);else{let l=r[o.charAt(i)];typeof l=="number"?(l&255)==l?c.push(l):(c.push(l>>>8),c.push(l&255)):c.push(t)}}return c}};var ve={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},an={L:1,M:0,Q:3,H:2},rt={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},ot=(function(){let n=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,r=7973,t=21522,o={},c=function(i){let a=0;for(;i!=0;)a+=1,i>>>=1;return a};return o.getBCHTypeInfo=function(i){let a=i<<10;for(;c(a)-c(e)>=0;)a^=e<<c(a)-c(e);return(i<<10|a)^t},o.getBCHTypeNumber=function(i){let a=i<<12;for(;c(a)-c(r)>=0;)a^=r<<c(a)-c(r);return i<<12|a},o.getPatternPosition=function(i){return n[i-1]},o.getMaskFunction=function(i){switch(i){case rt.PATTERN000:return function(a,l){return(a+l)%2==0};case rt.PATTERN001:return function(a,l){return a%2==0};case rt.PATTERN010:return function(a,l){return l%3==0};case rt.PATTERN011:return function(a,l){return(a+l)%3==0};case rt.PATTERN100:return function(a,l){return(Math.floor(a/2)+Math.floor(l/3))%2==0};case rt.PATTERN101:return function(a,l){return a*l%2+a*l%3==0};case rt.PATTERN110:return function(a,l){return(a*l%2+a*l%3)%2==0};case rt.PATTERN111:return function(a,l){return(a*l%3+(a+l)%2)%2==0};default:throw"bad maskPattern:"+i}},o.getErrorCorrectPolynomial=function(i){let a=sn([1],0);for(let l=0;l<i;l+=1)a=a.multiply(sn([1,at.gexp(l)],0));return a},o.getLengthInBits=function(i,a){if(1<=a&&a<10)switch(i){case ve.MODE_NUMBER:return 10;case ve.MODE_ALPHA_NUM:return 9;case ve.MODE_8BIT_BYTE:return 8;case ve.MODE_KANJI:return 8;default:throw"mode:"+i}else if(a<27)switch(i){case ve.MODE_NUMBER:return 12;case ve.MODE_ALPHA_NUM:return 11;case ve.MODE_8BIT_BYTE:return 16;case ve.MODE_KANJI:return 10;default:throw"mode:"+i}else if(a<41)switch(i){case ve.MODE_NUMBER:return 14;case ve.MODE_ALPHA_NUM:return 13;case ve.MODE_8BIT_BYTE:return 16;case ve.MODE_KANJI:return 12;default:throw"mode:"+i}else throw"type:"+a},o.getLostPoint=function(i){let a=i.getModuleCount(),l=0;for(let h=0;h<a;h+=1)for(let s=0;s<a;s+=1){let f=0,E=i.isDark(h,s);for(let b=-1;b<=1;b+=1)if(!(h+b<0||a<=h+b))for(let x=-1;x<=1;x+=1)s+x<0||a<=s+x||b==0&&x==0||E==i.isDark(h+b,s+x)&&(f+=1);f>5&&(l+=3+f-5)}for(let h=0;h<a-1;h+=1)for(let s=0;s<a-1;s+=1){let f=0;i.isDark(h,s)&&(f+=1),i.isDark(h+1,s)&&(f+=1),i.isDark(h,s+1)&&(f+=1),i.isDark(h+1,s+1)&&(f+=1),(f==0||f==4)&&(l+=3)}for(let h=0;h<a;h+=1)for(let s=0;s<a-6;s+=1)i.isDark(h,s)&&!i.isDark(h,s+1)&&i.isDark(h,s+2)&&i.isDark(h,s+3)&&i.isDark(h,s+4)&&!i.isDark(h,s+5)&&i.isDark(h,s+6)&&(l+=40);for(let h=0;h<a;h+=1)for(let s=0;s<a-6;s+=1)i.isDark(s,h)&&!i.isDark(s+1,h)&&i.isDark(s+2,h)&&i.isDark(s+3,h)&&i.isDark(s+4,h)&&!i.isDark(s+5,h)&&i.isDark(s+6,h)&&(l+=40);let d=0;for(let h=0;h<a;h+=1)for(let s=0;s<a;s+=1)i.isDark(s,h)&&(d+=1);let u=Math.abs(100*d/a/a-50)/5;return l+=u*10,l},o})(),at=(function(){let n=new Array(256),e=new Array(256);for(let t=0;t<8;t+=1)n[t]=1<<t;for(let t=8;t<256;t+=1)n[t]=n[t-4]^n[t-5]^n[t-6]^n[t-8];for(let t=0;t<255;t+=1)e[n[t]]=t;let r={};return r.glog=function(t){if(t<1)throw"glog("+t+")";return e[t]},r.gexp=function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return n[t]},r})(),sn=function(n,e){if(typeof n.length>"u")throw n.length+"/"+e;let r=(function(){let o=0;for(;o<n.length&&n[o]==0;)o+=1;let c=new Array(n.length-o+e);for(let i=0;i<n.length-o;i+=1)c[i]=n[i+o];return c})(),t={};return t.getAt=function(o){return r[o]},t.getLength=function(){return r.length},t.multiply=function(o){let c=new Array(t.getLength()+o.getLength()-1);for(let i=0;i<t.getLength();i+=1)for(let a=0;a<o.getLength();a+=1)c[i+a]^=at.gexp(at.glog(t.getAt(i))+at.glog(o.getAt(a)));return sn(c,0)},t.mod=function(o){if(t.getLength()-o.getLength()<0)return t;let c=at.glog(t.getAt(0))-at.glog(o.getAt(0)),i=new Array(t.getLength());for(let a=0;a<t.getLength();a+=1)i[a]=t.getAt(a);for(let a=0;a<o.getLength();a+=1)i[a]^=at.gexp(at.glog(o.getAt(a))+c);return sn(i,0).mod(o)},t},Ps=(function(){let n=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],e=function(o,c){let i={};return i.totalCount=o,i.dataCount=c,i},r={},t=function(o,c){switch(c){case an.L:return n[(o-1)*4+0];case an.M:return n[(o-1)*4+1];case an.Q:return n[(o-1)*4+2];case an.H:return n[(o-1)*4+3];default:return}};return r.getRSBlocks=function(o,c){let i=t(o,c);if(typeof i>"u")throw"bad rs block @ typeNumber:"+o+"/errorCorrectionLevel:"+c;let a=i.length/3,l=[];for(let d=0;d<a;d+=1){let u=i[d*3+0],h=i[d*3+1],s=i[d*3+2];for(let f=0;f<u;f+=1)l.push(e(h,s))}return l},r})(),Fs=function(){let n=[],e=0,r={};return r.getBuffer=function(){return n},r.getAt=function(t){let o=Math.floor(t/8);return(n[o]>>>7-t%8&1)==1},r.put=function(t,o){for(let c=0;c<o;c+=1)r.putBit((t>>>o-c-1&1)==1)},r.getLengthInBits=function(){return e},r.putBit=function(t){let o=Math.floor(e/8);n.length<=o&&n.push(0),t&&(n[o]|=128>>>e%8),e+=1},r},Qd=function(n){let e=ve.MODE_NUMBER,r=n,t={};t.getMode=function(){return e},t.getLength=function(i){return r.length},t.write=function(i){let a=r,l=0;for(;l+2<a.length;)i.put(o(a.substring(l,l+3)),10),l+=3;l<a.length&&(a.length-l==1?i.put(o(a.substring(l,l+1)),4):a.length-l==2&&i.put(o(a.substring(l,l+2)),7))};let o=function(i){let a=0;for(let l=0;l<i.length;l+=1)a=a*10+c(i.charAt(l));return a},c=function(i){if("0"<=i&&i<="9")return i.charCodeAt(0)-48;throw"illegal char :"+i};return t},Wd=function(n){let e=ve.MODE_ALPHA_NUM,r=n,t={};t.getMode=function(){return e},t.getLength=function(c){return r.length},t.write=function(c){let i=r,a=0;for(;a+1<i.length;)c.put(o(i.charAt(a))*45+o(i.charAt(a+1)),11),a+=2;a<i.length&&c.put(o(i.charAt(a)),6)};let o=function(c){if("0"<=c&&c<="9")return c.charCodeAt(0)-48;if("A"<=c&&c<="Z")return c.charCodeAt(0)-65+10;switch(c){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+c}};return t},eu=function(n){let e=ve.MODE_8BIT_BYTE,r=n,t=_t.stringToBytes(n),o={};return o.getMode=function(){return e},o.getLength=function(c){return t.length},o.write=function(c){for(let i=0;i<t.length;i+=1)c.put(t[i],8)},o},tu=function(n){let e=ve.MODE_KANJI,r=n,t=_t.stringToBytes;(function(i,a){let l=t(i);if(l.length!=2||(l[0]<<8|l[1])!=a)throw"sjis not supported."})("友",38726);let o=t(n),c={};return c.getMode=function(){return e},c.getLength=function(i){return~~(o.length/2)},c.write=function(i){let a=o,l=0;for(;l+1<a.length;){let d=(255&a[l])<<8|255&a[l+1];if(33088<=d&&d<=40956)d-=33088;else if(57408<=d&&d<=60351)d-=49472;else throw"illegal char at "+(l+1)+"/"+d;d=(d>>>8&255)*192+(d&255),i.put(d,13),l+=2}if(l<a.length)throw"illegal char at "+(l+1)},c},qs=function(){let n=[],e={};return e.writeByte=function(r){n.push(r&255)},e.writeShort=function(r){e.writeByte(r),e.writeByte(r>>>8)},e.writeBytes=function(r,t,o){t=t||0,o=o||r.length;for(let c=0;c<o;c+=1)e.writeByte(r[c+t])},e.writeString=function(r){for(let t=0;t<r.length;t+=1)e.writeByte(r.charCodeAt(t))},e.toByteArray=function(){return n},e.toString=function(){let r="";r+="[";for(let t=0;t<n.length;t+=1)t>0&&(r+=","),r+=n[t];return r+="]",r},e},nu=function(){let n=0,e=0,r=0,t="",o={},c=function(a){t+=String.fromCharCode(i(a&63))},i=function(a){if(a<0)throw"n:"+a;if(a<26)return 65+a;if(a<52)return 97+(a-26);if(a<62)return 48+(a-52);if(a==62)return 43;if(a==63)return 47;throw"n:"+a};return o.writeByte=function(a){for(n=n<<8|a&255,e+=8,r+=1;e>=6;)c(n>>>e-6),e-=6},o.flush=function(){if(e>0&&(c(n<<6-e),n=0,e=0),r%3!=0){let a=3-r%3;for(let l=0;l<a;l+=1)t+="="}},o.toString=function(){return t},o},ru=function(n){let e=n,r=0,t=0,o=0,c={};c.read=function(){for(;o<8;){if(r>=e.length){if(o==0)return-1;throw"unexpected end of file./"+o}let l=e.charAt(r);if(r+=1,l=="=")return o=0,-1;if(l.match(/^\s$/))continue;t=t<<6|i(l.charCodeAt(0)),o+=6}let a=t>>>o-8&255;return o-=8,a};let i=function(a){if(65<=a&&a<=90)return a-65;if(97<=a&&a<=122)return a-97+26;if(48<=a&&a<=57)return a-48+52;if(a==43)return 62;if(a==47)return 63;throw"c:"+a};return c},ou=function(n,e){let r=n,t=e,o=new Array(n*e),c={};c.setPixel=function(d,u,h){o[u*r+d]=h},c.write=function(d){d.writeString("GIF87a"),d.writeShort(r),d.writeShort(t),d.writeByte(128),d.writeByte(0),d.writeByte(0),d.writeByte(0),d.writeByte(0),d.writeByte(0),d.writeByte(255),d.writeByte(255),d.writeByte(255),d.writeString(","),d.writeShort(0),d.writeShort(0),d.writeShort(r),d.writeShort(t),d.writeByte(0);let u=2,h=a(u);d.writeByte(u);let s=0;for(;h.length-s>255;)d.writeByte(255),d.writeBytes(h,s,255),s+=255;d.writeByte(h.length-s),d.writeBytes(h,s,h.length-s),d.writeByte(0),d.writeString(";")};let i=function(d){let u=d,h=0,s=0,f={};return f.write=function(E,b){if(E>>>b)throw"length over";for(;h+b>=8;)u.writeByte(255&(E<<h|s)),b-=8-h,E>>>=8-h,s=0,h=0;s=E<<h|s,h=h+b},f.flush=function(){h>0&&u.writeByte(s)},f},a=function(d){let u=1<<d,h=(1<<d)+1,s=d+1,f=l();for(let L=0;L<u;L+=1)f.add(String.fromCharCode(L));f.add(String.fromCharCode(u)),f.add(String.fromCharCode(h));let E=qs(),b=i(E);b.write(u,s);let x=0,O=String.fromCharCode(o[x]);for(x+=1;x<o.length;){let L=String.fromCharCode(o[x]);x+=1,f.contains(O+L)?O=O+L:(b.write(f.indexOf(O),s),f.size()<4095&&(f.size()==1<<s&&(s+=1),f.add(O+L)),O=L)}return b.write(f.indexOf(O),s),b.write(h,s),b.flush(),E.toByteArray()},l=function(){let d={},u=0,h={};return h.add=function(s){if(h.contains(s))throw"dup key:"+s;d[s]=u,u+=1},h.size=function(){return u},h.indexOf=function(s){return d[s]},h.contains=function(s){return typeof d[s]<"u"},h};return c},au=function(n,e,r){let t=ou(n,e);for(let a=0;a<e;a+=1)for(let l=0;l<n;l+=1)t.setPixel(l,a,r(l,a));let o=qs();t.write(o);let c=nu(),i=o.toByteArray();for(let a=0;a<i.length;a+=1)c.writeByte(i[a]);return c.flush(),"data:image/gif;base64,"+c},Ks=_t,th=_t.stringToBytes;var hr=`Home
+Wallet
+Spin
+News
+Support
+Your keys stay on your device. We cannot see them, and we cannot recover a lost phrase.
+Test version. Crypto can lose value.
+Loading…
+Network
+Copying the chain
+Chain is paused
+Chain is running
+Node is offline
+of {0} blocks
+{0}% copied. Latest block here: {1}. Connected nodes: {2}.
+We cannot reach the node right now.
+No new blocks are arriving, so payments cannot be confirmed yet.
+Start here
+Open your wallet and see your assets.
+Create a wallet, or open your old one with its 12 words.
+Lucky Spin
+Try the wheel for free. No coins are used.
+Check any address
+HTMLCOIN address
+Check balance
+This is not an HTMLCOIN address.
+Not final. Our node has copied blocks up to {0}, so newer coins are not counted yet.
+Balance on {0}, the latest block we have.
+The node is offline, so this may be old.
+Token balances could not be loaded.
+Still maturing from staking or mining: {0} HTML
+Open this page with https
+The wallet needs a secure connection before it can create keys.
+Your HTMLCOIN wallet
+The wallet is made on this device. Your phrase and keys are never sent to us.
+Create new wallet
+I already have a wallet
+Test version
+You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.
+Write down these 12 words
+Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back.
+I wrote them down
+Cancel
+One of the words does not match your paper. Check and try again.
+Check your words
+Word number {0}
+Continue
+Start again
+Save wallet
+Use at least 10 characters.
+The two passwords are different.
+Lock this device
+This password protects the wallet on this device only. Your 12 words or private key can still open the wallet anywhere.
+New password
+Same password again
+This is not an HTMLCOIN private key.
+Open with a private key
+Private key (WIF)
+Use 12 words
+These words are not a valid phrase. Check the spelling and the order.
+Open your old wallet
+Your 12 words
+Old web wallet password
+Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens.
+Use a private key
+Choose your address
+The web wallet used the first address. The mobile wallet could use any of these ten.
+Balances are not final until the chain copy is finished.
+Back
+Refresh
+Copied
+Select and copy it by hand
+Copy address
+Your assets
+Send
+Sending opens after the chain is running again.
+Receive
+Backup and safety
+Show my backup
+Remove from this device
+Password
+Make sure nobody can see your screen. Never type these words on another website or send them to anyone.
+Show
+Your backup
+You also need the old web wallet password that you typed when you opened this wallet.
+Address number {0} in the list.
+This closes by itself after one minute.
+Hide
+The wallet is deleted from this browser. You can open it again only with your 12 words or private key.
+Remove
+Please confirm that you have your backup.
+I have my backup on paper
+Wrong password.
+Lucky Spin demo
+You
+Player {0}
+Ten demo players, one winner.
+Spin for free
+Spinning…
+Player {0} wins this demo round.
+You win this demo round!
+This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.
+News from the team
+NEW
+No news yet. Updates about the restart will appear here.
+Your tickets
+Removed by the team
+New reply
+Closed
+Waiting for the team
+Answered
+Ask the team
+Never send your 12 words, private key or password.
+The team will never ask for them.
+Topic
+Node and mining
+Tokens
+Other
+Subject
+Message
+Send ticket
+Write a subject and a message.
+Your message contains a wallet phrase or private key. Remove it. Support never needs it.
+Open a ticket from another device
+Ticket code
+Open ticket
+Ticket sent
+It is saved on this device. To read the answer on another device, keep this code. Anyone with the code can read the ticket.
+Ticket {0}
+HTMLCOIN team
+Visitor
+Your reply
+Send reply
+Forget on this device
+Something went wrong. Please try again.
+Too many tries. Please wait and try again.
+Ticket not found. Check the code.
+The node is busy or offline. Try again soon.
+`;var Vs=`Simula
+Wallet
+Spin
+Balita
+Tulong
+Nananatili sa iyong device ang mga susi. Hindi namin nakikita ang mga ito, at hindi namin mababawi ang nawalang mga salita.
+Pansubok na bersyon. Maaaring bumaba ang halaga ng crypto.
+Naglo-load…
+Network
+Kinokopya ang chain
+Nakahinto ang chain
+Tumatakbo ang chain
+Offline ang node
+sa {0} block
+{0}% ang nakopya. Pinakabagong block dito: {1}. Mga nakakonektang node: {2}.
+Hindi namin maabot ang node ngayon.
+Walang dumarating na bagong block, kaya hindi pa makukumpirma ang mga bayad.
+Magsimula rito
+Buksan ang iyong wallet at tingnan ang iyong mga asset.
+Gumawa ng wallet, o buksan ang luma gamit ang 12 salita nito.
+Lucky Spin
+Subukan ang gulong nang libre. Walang coin na ginagamit.
+Suriin ang anumang address
+HTMLCOIN address
+Tingnan ang balanse
+Hindi ito HTMLCOIN address.
+Hindi pa ito pinal. Hanggang {0} pa lang ang mga block na nakopya ng aming node, kaya hindi pa kasama ang mga mas bagong coin.
+Balanse noong {0}, ang pinakabagong block na mayroon kami.
+Offline ang node, kaya maaaring luma na ito.
+Hindi ma-load ang mga balanse ng token.
+Hindi pa magagastos mula sa staking o pagmimina: {0} HTML
+Buksan ang pahinang ito gamit ang https
+Kailangan ng wallet ang ligtas na koneksiyon bago ito makagawa ng mga susi.
+Ang iyong HTMLCOIN wallet
+Sa device na ito ginagawa ang wallet. Hindi kailanman ipinapadala sa amin ang iyong mga salita at susi.
+Gumawa ng bagong wallet
+Mayroon na akong wallet
+Pansubok na bersyon
+Maaari kang tumanggap at tumingin ng mga coin. Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain. Huwag munang maglipat ng malalaking halaga rito.
+Isulat ang 12 salitang ito
+Isulat ang mga ito sa papel, ayon sa pagkakasunod-sunod. Makukuha ng sinumang may hawak ng mga salitang ito ang iyong mga coin. Kapag nawala mo ang mga ito, walang makapagbabalik ng wallet.
+Naisulat ko na
+Kanselahin
+Hindi tugma sa iyong papel ang isa sa mga salita. Suriin at subukan muli.
+Suriin ang iyong mga salita
+Ika-{0} salita
+Magpatuloy
+Magsimula muli
+I-save ang wallet
+Gumamit ng hindi bababa sa 10 character.
+Magkaiba ang dalawang password.
+I-lock ang device na ito
+Pinoprotektahan lang ng password na ito ang wallet sa device na ito. Mabubuksan pa rin kahit saan ang wallet gamit ang iyong 12 salita o private key.
+Bagong password
+Ulitin ang password
+Hindi ito HTMLCOIN private key.
+Buksan gamit ang private key
+Private key (WIF)
+Gamitin ang 12 salita
+Hindi wasto ang mga salitang ito. Suriin ang baybay at pagkakasunod-sunod.
+Buksan ang luma mong wallet
+Ang iyong 12 salita
+Password ng lumang web wallet
+Iwanang blangko kung galing sa mobile wallet o sa site na ito ang iyong mga salita. Inihalo ng lumang HTMLCOIN web wallet ang password nito sa mga salita, kaya kung wala ito, ibang wallet na walang laman ang mabubuksan.
+Gumamit ng private key
+Piliin ang iyong address
+Ang unang address ang ginamit ng web wallet. Maaaring gamitin ng mobile wallet ang alinman sa sampung ito.
+Hindi pa pinal ang mga balanse hangga't hindi tapos ang pagkopya ng chain.
+Bumalik
+I-refresh
+Nakopya
+Piliin at kopyahin nang mano-mano
+Kopyahin ang address
+Ang iyong mga asset
+Magpadala
+Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain.
+Tumanggap
+Backup at kaligtasan
+Ipakita ang aking backup
+Alisin sa device na ito
+Password
+Tiyaking walang ibang nakakakita sa iyong screen. Huwag kailanman i-type ang mga salitang ito sa ibang website o ipadala kaninuman.
+Ipakita
+Ang iyong backup
+Kailangan mo rin ang password ng lumang web wallet na itinype mo noong binuksan mo ang wallet na ito.
+Ika-{0} address sa listahan.
+Kusa itong magsasara pagkatapos ng isang minuto.
+Itago
+Buburahin ang wallet sa browser na ito. Mabubuksan mo lang ito muli gamit ang iyong 12 salita o private key.
+Alisin
+Kumpirmahin na mayroon kang backup.
+Nasa papel ang aking backup
+Mali ang password.
+Demo ng Lucky Spin
+Ikaw
+Manlalaro {0}
+Sampung manlalaro sa demo, isang panalo.
+Paikutin nang libre
+Umiikot…
+Panalo si Manlalaro {0} sa demo na ito.
+Panalo ka sa demo na ito!
+Demo lamang ito. Walang coin na ibinabayad o napapanalunan. Hindi pa bukas ang mga round na may HTMLCOIN.
+Balita mula sa team
+BAGO
+Wala pang balita. Dito lalabas ang mga update tungkol sa muling pagsisimula.
+Ang iyong mga ticket
+Inalis ng team
+Bagong sagot
+Sarado
+Hinihintay ang team
+Nasagot na
+Magtanong sa team
+Huwag kailanman ipadala ang iyong 12 salita, private key o password.
+Hinding-hindi hihingin ng team ang mga ito.
+Paksa
+Node at pagmimina
+Mga token
+Iba pa
+Pamagat
+Mensahe
+Ipadala ang ticket
+Isulat ang pamagat at mensahe.
+May mga salita ng wallet o private key sa iyong mensahe. Alisin ito. Hindi ito kailanman kailangan ng support.
+Magbukas ng ticket mula sa ibang device
+Code ng ticket
+Buksan ang ticket
+Naipadala na ang ticket
+Naka-save ito sa device na ito. Para mabasa ang sagot sa ibang device, itago ang code na ito. Mababasa ng sinumang may code ang ticket.
+Ticket {0}
+HTMLCOIN team
+Bisita
+Ang iyong sagot
+Ipadala ang sagot
+Kalimutan sa device na ito
+May nangyaring mali. Subukan muli.
+Masyadong maraming pagsubok. Maghintay at subukan muli.
+Hindi nakita ang ticket. Suriin ang code.
+Abala o offline ang node. Subukan muli mamaya.
+`;var Ys=`ہوم
+والٹ
+سپن
+خبریں
+مدد
+آپ کی کیز آپ کے ڈیوائس پر رہتی ہیں۔ ہم انہیں دیکھ نہیں سکتے، اور کھوئے ہوئے الفاظ واپس نہیں لا سکتے۔
+آزمائشی ورژن۔ کرپٹو کی قیمت گر سکتی ہے۔
+لوڈ ہو رہا ہے…
+نیٹ ورک
+چین کاپی ہو رہی ہے
+چین رکی ہوئی ہے
+چین چل رہی ہے
+نوڈ بند ہے
+{0} بلاکس میں سے
+{0}% کاپی ہو گئی۔ یہاں کا تازہ ترین بلاک: {1}۔ جڑے ہوئے نوڈ: {2}۔
+اس وقت نوڈ سے رابطہ نہیں ہو رہا۔
+نئے بلاک نہیں آ رہے، اس لیے ادائیگیوں کی تصدیق ابھی نہیں ہو سکتی۔
+یہاں سے شروع کریں
+اپنا والٹ کھولیں اور اپنے اثاثے دیکھیں۔
+نیا والٹ بنائیں، یا پرانا والٹ اس کے 12 الفاظ سے کھولیں۔
+لکی سپن
+پہیہ مفت آزمائیں۔ کوئی کوائن استعمال نہیں ہوتا۔
+کوئی بھی ایڈریس چیک کریں
+HTMLCOIN ایڈریس
+بیلنس دیکھیں
+یہ HTMLCOIN ایڈریس نہیں ہے۔
+یہ حتمی نہیں۔ ہمارے نوڈ نے {0} تک کے بلاک کاپی کیے ہیں، اس لیے بعد کے کوائن ابھی شامل نہیں۔
+{0} کا بیلنس، جو ہمارے پاس تازہ ترین بلاک ہے۔
+نوڈ بند ہے، اس لیے یہ پرانا ہو سکتا ہے۔
+ٹوکن بیلنس لوڈ نہیں ہو سکے۔
+سٹیکنگ یا مائننگ کے وہ کوائن جو ابھی خرچ نہیں ہو سکتے: {0} HTML
+یہ صفحہ https سے کھولیں
+کیز بنانے سے پہلے والٹ کو محفوظ کنکشن چاہیے۔
+آپ کا HTMLCOIN والٹ
+والٹ اسی ڈیوائس پر بنتا ہے۔ آپ کے الفاظ اور کیز کبھی ہمیں نہیں بھیجی جاتیں۔
+نیا والٹ بنائیں
+میرے پاس پہلے سے والٹ ہے
+آزمائشی ورژن
+آپ کوائن وصول کر سکتے اور دیکھ سکتے ہیں۔ بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔ ابھی یہاں بڑی رقم نہ لائیں۔
+یہ 12 الفاظ لکھ لیں
+انہیں اسی ترتیب سے کاغذ پر لکھیں۔ جس کے پاس یہ الفاظ ہوں وہ آپ کے کوائن لے سکتا ہے۔ اگر یہ کھو گئے تو کوئی والٹ واپس نہیں لا سکتا۔
+میں نے لکھ لیے
+منسوخ کریں
+ایک لفظ آپ کے کاغذ سے نہیں ملتا۔ دیکھ کر دوبارہ کوشش کریں۔
+اپنے الفاظ چیک کریں
+لفظ نمبر {0}
+آگے بڑھیں
+دوبارہ شروع کریں
+والٹ محفوظ کریں
+کم از کم 10 حروف استعمال کریں۔
+دونوں پاس ورڈ مختلف ہیں۔
+اس ڈیوائس کو لاک کریں
+یہ پاس ورڈ صرف اس ڈیوائس پر والٹ کی حفاظت کرتا ہے۔ آپ کے 12 الفاظ یا پرائیویٹ کی سے والٹ پھر بھی کہیں بھی کھل سکتا ہے۔
+نیا پاس ورڈ
+وہی پاس ورڈ دوبارہ
+یہ HTMLCOIN پرائیویٹ کی نہیں ہے۔
+پرائیویٹ کی سے کھولیں
+پرائیویٹ کی (WIF)
+12 الفاظ استعمال کریں
+یہ الفاظ درست نہیں ہیں۔ ہجے اور ترتیب چیک کریں۔
+اپنا پرانا والٹ کھولیں
+آپ کے 12 الفاظ
+پرانے ویب والٹ کا پاس ورڈ
+اگر آپ کے الفاظ موبائل والٹ یا اسی سائٹ کے ہیں تو اسے خالی چھوڑ دیں۔ پرانا HTMLCOIN ویب والٹ اپنا پاس ورڈ الفاظ میں ملا دیتا تھا، اس لیے اس کے بغیر کوئی اور خالی والٹ کھلے گا۔
+پرائیویٹ کی استعمال کریں
+اپنا ایڈریس چنیں
+ویب والٹ پہلا ایڈریس استعمال کرتا تھا۔ موبائل والٹ ان دس میں سے کوئی بھی استعمال کر سکتا تھا۔
+چین کی کاپی مکمل ہونے تک بیلنس حتمی نہیں ہیں۔
+واپس
+تازہ کریں
+کاپی ہو گیا
+اسے خود منتخب کر کے کاپی کریں
+ایڈریس کاپی کریں
+آپ کے اثاثے
+بھیجیں
+بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔
+وصول کریں
+بیک اپ اور حفاظت
+میرا بیک اپ دکھائیں
+اس ڈیوائس سے ہٹائیں
+پاس ورڈ
+دیکھ لیں کہ کوئی آپ کی سکرین نہ دیکھ رہا ہو۔ یہ الفاظ کبھی کسی اور ویب سائٹ پر نہ لکھیں اور نہ کسی کو بھیجیں۔
+دکھائیں
+آپ کا بیک اپ
+آپ کو پرانے ویب والٹ کا وہ پاس ورڈ بھی چاہیے ہو گا جو آپ نے یہ والٹ کھولتے وقت لکھا تھا۔
+فہرست میں ایڈریس نمبر {0}۔
+یہ ایک منٹ بعد خود بند ہو جائے گا۔
+چھپائیں
+والٹ اس براؤزر سے مٹ جائے گا۔ آپ اسے صرف اپنے 12 الفاظ یا پرائیویٹ کی سے دوبارہ کھول سکیں گے۔
+ہٹائیں
+تصدیق کریں کہ آپ کے پاس بیک اپ ہے۔
+میرا بیک اپ کاغذ پر موجود ہے
+پاس ورڈ غلط ہے۔
+لکی سپن ڈیمو
+آپ
+کھلاڑی {0}
+دس ڈیمو کھلاڑی، ایک فاتح۔
+مفت گھمائیں
+گھوم رہا ہے…
+اس ڈیمو میں کھلاڑی {0} جیتا۔
+اس ڈیمو میں آپ جیت گئے!
+یہ صرف ڈیمو ہے۔ کوئی کوائن ادا نہیں ہوتا اور نہ جیتا جاتا ہے۔ HTMLCOIN والے راؤنڈ ابھی نہیں کھلے۔
+ٹیم کی خبریں
+نیا
+ابھی کوئی خبر نہیں۔ چین دوبارہ چلانے کی خبریں یہاں آئیں گی۔
+آپ کے ٹکٹ
+ٹیم نے ہٹا دیا
+نیا جواب
+بند
+ٹیم کے جواب کا انتظار
+جواب آ گیا
+ٹیم سے پوچھیں
+اپنے 12 الفاظ، پرائیویٹ کی یا پاس ورڈ کبھی نہ بھیجیں۔
+ٹیم یہ کبھی نہیں مانگے گی۔
+موضوع
+نوڈ اور مائننگ
+ٹوکن
+دیگر
+عنوان
+پیغام
+ٹکٹ بھیجیں
+عنوان اور پیغام لکھیں۔
+آپ کے پیغام میں والٹ کے الفاظ یا پرائیویٹ کی ہے۔ اسے ہٹا دیں۔ سپورٹ کو اس کی کبھی ضرورت نہیں ہوتی۔
+دوسرے ڈیوائس کا ٹکٹ کھولیں
+ٹکٹ کوڈ
+ٹکٹ کھولیں
+ٹکٹ بھیج دیا گیا
+یہ اس ڈیوائس پر محفوظ ہے۔ دوسرے ڈیوائس پر جواب پڑھنے کے لیے یہ کوڈ سنبھال لیں۔ جس کے پاس کوڈ ہو وہ ٹکٹ پڑھ سکتا ہے۔
+ٹکٹ {0}
+HTMLCOIN ٹیم
+وزیٹر
+آپ کا جواب
+جواب بھیجیں
+اس ڈیوائس سے بھلا دیں
+کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔
+بہت زیادہ کوششیں ہو گئیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔
+ٹکٹ نہیں ملا۔ کوڈ چیک کریں۔
+نوڈ مصروف یا بند ہے۔ تھوڑی دیر بعد کوشش کریں۔
+`;var $s=`होम
+वॉलेट
+स्पिन
+समाचार
+सहायता
+आपकी कुंजियाँ आपके डिवाइस पर रहती हैं। हम उन्हें देख नहीं सकते और खोए हुए शब्द वापस नहीं ला सकते।
+परीक्षण संस्करण। क्रिप्टो का मूल्य घट सकता है।
+लोड हो रहा है…
+नेटवर्क
+चेन कॉपी हो रही है
+चेन रुकी हुई है
+चेन चल रही है
+नोड बंद है
+{0} ब्लॉक में से
+{0}% कॉपी हुआ। यहाँ का नवीनतम ब्लॉक: {1}। जुड़े हुए नोड: {2}।
+अभी नोड से संपर्क नहीं हो रहा।
+नए ब्लॉक नहीं आ रहे, इसलिए भुगतान की पुष्टि अभी नहीं हो सकती।
+यहाँ से शुरू करें
+अपना वॉलेट खोलें और अपनी संपत्ति देखें।
+नया वॉलेट बनाएँ, या पुराने को उसके 12 शब्दों से खोलें।
+लकी स्पिन
+पहिया मुफ़्त आज़माएँ। कोई कॉइन इस्तेमाल नहीं होता।
+कोई भी पता जाँचें
+HTMLCOIN पता
+बैलेंस देखें
+यह HTMLCOIN पता नहीं है।
+यह अंतिम नहीं है। हमारे नोड ने {0} तक के ब्लॉक कॉपी किए हैं, इसलिए बाद के कॉइन अभी शामिल नहीं हैं।
+{0} का बैलेंस, जो हमारे पास नवीनतम ब्लॉक है।
+नोड बंद है, इसलिए यह पुराना हो सकता है।
+टोकन बैलेंस लोड नहीं हो सके।
+स्टेकिंग या माइनिंग के वे कॉइन जो अभी खर्च नहीं हो सकते: {0} HTML
+यह पेज https से खोलें
+कुंजियाँ बनाने से पहले वॉलेट को सुरक्षित कनेक्शन चाहिए।
+आपका HTMLCOIN वॉलेट
+वॉलेट इसी डिवाइस पर बनता है। आपके शब्द और कुंजियाँ हमें कभी नहीं भेजी जातीं।
+नया वॉलेट बनाएँ
+मेरे पास पहले से वॉलेट है
+परीक्षण संस्करण
+आप कॉइन प्राप्त कर सकते हैं और देख सकते हैं। भेजना चेन दोबारा चलने के बाद खुलेगा। अभी यहाँ बड़ी रकम न लाएँ।
+ये 12 शब्द लिख लें
+इन्हें इसी क्रम में कागज़ पर लिखें। जिसके पास ये शब्द हों, वह आपके कॉइन ले सकता है। खो जाने पर कोई भी वॉलेट वापस नहीं ला सकता।
+मैंने लिख लिए
+रद्द करें
+एक शब्द आपके कागज़ से मेल नहीं खाता। जाँचकर फिर कोशिश करें।
+अपने शब्द जाँचें
+शब्द संख्या {0}
+जारी रखें
+फिर से शुरू करें
+वॉलेट सहेजें
+कम से कम 10 अक्षर इस्तेमाल करें।
+दोनों पासवर्ड अलग हैं।
+इस डिवाइस को लॉक करें
+यह पासवर्ड केवल इस डिवाइस पर वॉलेट की रक्षा करता है। आपके 12 शब्दों या निजी कुंजी से वॉलेट फिर भी कहीं भी खुल सकता है।
+नया पासवर्ड
+वही पासवर्ड दोबारा
+यह HTMLCOIN निजी कुंजी नहीं है।
+निजी कुंजी से खोलें
+निजी कुंजी (WIF)
+12 शब्द इस्तेमाल करें
+ये शब्द मान्य नहीं हैं। वर्तनी और क्रम जाँचें।
+अपना पुराना वॉलेट खोलें
+आपके 12 शब्द
+पुराने वेब वॉलेट का पासवर्ड
+अगर आपके शब्द मोबाइल वॉलेट या इसी साइट के हैं, तो इसे खाली छोड़ें। पुराना HTMLCOIN वेब वॉलेट अपना पासवर्ड शब्दों में मिला देता था, इसलिए उसके बिना कोई दूसरा खाली वॉलेट खुलेगा।
+निजी कुंजी इस्तेमाल करें
+अपना पता चुनें
+वेब वॉलेट पहला पता इस्तेमाल करता था। मोबाइल वॉलेट इन दस में से कोई भी इस्तेमाल कर सकता था।
+चेन की कॉपी पूरी होने तक बैलेंस अंतिम नहीं हैं।
+वापस
+ताज़ा करें
+कॉपी हो गया
+इसे खुद चुनकर कॉपी करें
+पता कॉपी करें
+आपकी संपत्ति
+भेजें
+भेजना चेन दोबारा चलने के बाद खुलेगा।
+प्राप्त करें
+बैकअप और सुरक्षा
+मेरा बैकअप दिखाएँ
+इस डिवाइस से हटाएँ
+पासवर्ड
+पक्का करें कि कोई आपकी स्क्रीन न देख रहा हो। ये शब्द कभी किसी दूसरी वेबसाइट पर न लिखें और किसी को न भेजें।
+दिखाएँ
+आपका बैकअप
+आपको पुराने वेब वॉलेट का वह पासवर्ड भी चाहिए जो आपने यह वॉलेट खोलते समय लिखा था।
+सूची में पता संख्या {0}।
+यह एक मिनट बाद अपने आप बंद हो जाएगा।
+छिपाएँ
+वॉलेट इस ब्राउज़र से मिट जाएगा। इसे केवल अपने 12 शब्दों या निजी कुंजी से दोबारा खोल सकेंगे।
+हटाएँ
+पुष्टि करें कि आपके पास बैकअप है।
+मेरा बैकअप कागज़ पर है
+पासवर्ड गलत है।
+लकी स्पिन डेमो
+आप
+खिलाड़ी {0}
+दस डेमो खिलाड़ी, एक विजेता।
+मुफ़्त घुमाएँ
+घूम रहा है…
+इस डेमो में खिलाड़ी {0} जीता।
+इस डेमो में आप जीत गए!
+यह केवल डेमो है। कोई कॉइन न दिया जाता है, न जीता जाता है। HTMLCOIN वाले राउंड अभी खुले नहीं हैं।
+टीम के समाचार
+नया
+अभी कोई समाचार नहीं। चेन दोबारा चलाने की जानकारी यहाँ आएगी।
+आपके टिकट
+टीम ने हटा दिया
+नया जवाब
+बंद
+टीम के जवाब का इंतज़ार
+जवाब मिल गया
+टीम से पूछें
+अपने 12 शब्द, निजी कुंजी या पासवर्ड कभी न भेजें।
+टीम इन्हें कभी नहीं माँगेगी।
+विषय
+नोड और माइनिंग
+टोकन
+अन्य
+शीर्षक
+संदेश
+टिकट भेजें
+शीर्षक और संदेश लिखें।
+आपके संदेश में वॉलेट के शब्द या निजी कुंजी है। इसे हटाएँ। सहायता टीम को इसकी कभी ज़रूरत नहीं होती।
+दूसरे डिवाइस का टिकट खोलें
+टिकट कोड
+टिकट खोलें
+टिकट भेज दिया गया
+यह इस डिवाइस पर सहेजा गया है। दूसरे डिवाइस पर जवाब पढ़ने के लिए यह कोड संभालकर रखें। जिसके पास कोड हो, वह टिकट पढ़ सकता है।
+टिकट {0}
+HTMLCOIN टीम
+आगंतुक
+आपका जवाब
+जवाब भेजें
+इस डिवाइस से भुला दें
+कुछ गड़बड़ हुई। फिर कोशिश करें।
+बहुत अधिक कोशिशें हुईं। रुककर फिर कोशिश करें।
+टिकट नहीं मिला। कोड जाँचें।
+नोड व्यस्त या बंद है। थोड़ी देर बाद कोशिश करें।
+`;var Zs=`الرئيسية
+المحفظة
+العجلة
+الأخبار
+الدعم
+تبقى مفاتيحك على جهازك. لا يمكننا رؤيتها ولا استعادة كلمات مفقودة.
+نسخة تجريبية. قد تفقد العملات المشفرة قيمتها.
+جارٍ التحميل…
+الشبكة
+جارٍ نسخ السلسلة
+السلسلة متوقفة
+السلسلة تعمل
+العقدة غير متصلة
+من أصل {0} كتلة
+نُسخ {0}%. أحدث كتلة هنا: {1}. العقد المتصلة: {2}.
+لا يمكننا الوصول إلى العقدة الآن.
+لا تصل كتل جديدة، لذلك لا يمكن تأكيد المدفوعات بعد.
+ابدأ من هنا
+افتح محفظتك وشاهد أصولك.
+أنشئ محفظة، أو افتح القديمة بكلماتها الـ 12.
+عجلة الحظ
+جرّب العجلة مجانًا. لا تُستخدم أي عملات.
+افحص أي عنوان
+عنوان HTMLCOIN
+عرض الرصيد
+هذا ليس عنوان HTMLCOIN.
+ليس نهائيًا. نسخت عقدتنا الكتل حتى {0}، لذلك لم تُحتسب العملات الأحدث بعد.
+الرصيد في {0}، وهو تاريخ أحدث كتلة لدينا.
+العقدة غير متصلة، لذلك قد يكون هذا قديمًا.
+تعذّر تحميل أرصدة الرموز.
+عملات من التخزين أو التعدين لا يمكن إنفاقها بعد: {0} HTML
+افتح هذه الصفحة عبر https
+تحتاج المحفظة إلى اتصال آمن قبل إنشاء المفاتيح.
+محفظة HTMLCOIN الخاصة بك
+تُنشأ المحفظة على هذا الجهاز. لا تُرسل كلماتك ومفاتيحك إلينا أبدًا.
+إنشاء محفظة جديدة
+لدي محفظة بالفعل
+نسخة تجريبية
+يمكنك استلام العملات وعرضها. يُفتح الإرسال بعد عودة السلسلة إلى العمل. لا تنقل مبالغ كبيرة إلى هنا الآن.
+اكتب هذه الكلمات الـ 12
+اكتبها على ورقة بهذا الترتيب. من يملك هذه الكلمات يستطيع أخذ عملاتك. إن فقدتها فلن يستطيع أحد استعادة المحفظة.
+كتبتها
+إلغاء
+إحدى الكلمات لا تطابق ورقتك. تحقق وحاول مرة أخرى.
+تحقق من كلماتك
+الكلمة رقم {0}
+متابعة
+البدء من جديد
+حفظ المحفظة
+استخدم 10 أحرف على الأقل.
+كلمتا المرور مختلفتان.
+قفل هذا الجهاز
+تحمي كلمة المرور هذه المحفظة على هذا الجهاز فقط. ما زالت كلماتك الـ 12 أو مفتاحك الخاص تفتح المحفظة في أي مكان.
+كلمة مرور جديدة
+كلمة المرور نفسها مرة أخرى
+هذا ليس مفتاح HTMLCOIN خاصًا.
+الفتح بمفتاح خاص
+المفتاح الخاص (WIF)
+استخدام 12 كلمة
+هذه الكلمات غير صالحة. تحقق من الإملاء والترتيب.
+افتح محفظتك القديمة
+كلماتك الـ 12
+كلمة مرور محفظة الويب القديمة
+اتركها فارغة إذا كانت كلماتك من محفظة الهاتف أو من هذا الموقع. كانت محفظة الويب القديمة من HTMLCOIN تدمج كلمة مرورها مع الكلمات، ومن دونها تُفتح محفظة أخرى فارغة.
+استخدام مفتاح خاص
+اختر عنوانك
+استخدمت محفظة الويب العنوان الأول. ويمكن لمحفظة الهاتف استخدام أي من هذه العشرة.
+الأرصدة ليست نهائية حتى يكتمل نسخ السلسلة.
+رجوع
+تحديث
+تم النسخ
+حدّده وانسخه يدويًا
+نسخ العنوان
+أصولك
+إرسال
+يُفتح الإرسال بعد عودة السلسلة إلى العمل.
+استلام
+النسخة الاحتياطية والأمان
+عرض نسختي الاحتياطية
+إزالة من هذا الجهاز
+كلمة المرور
+تأكد من أن لا أحد يرى شاشتك. لا تكتب هذه الكلمات في موقع آخر ولا ترسلها إلى أي شخص.
+عرض
+نسختك الاحتياطية
+تحتاج أيضًا إلى كلمة مرور محفظة الويب القديمة التي كتبتها عند فتح هذه المحفظة.
+العنوان رقم {0} في القائمة.
+يُغلق هذا تلقائيًا بعد دقيقة واحدة.
+إخفاء
+ستُحذف المحفظة من هذا المتصفح. لا يمكنك فتحها مجددًا إلا بكلماتك الـ 12 أو بمفتاحك الخاص.
+إزالة
+أكّد أن لديك نسخة احتياطية.
+نسختي الاحتياطية مكتوبة على ورقة
+كلمة المرور خاطئة.
+تجربة عجلة الحظ
+أنت
+اللاعب {0}
+عشرة لاعبين تجريبيين وفائز واحد.
+أدر مجانًا
+تدور…
+فاز اللاعب {0} في هذه الجولة التجريبية.
+فزت في هذه الجولة التجريبية!
+هذه تجربة فقط. لا تُدفع عملات ولا تُربح. جولات HTMLCOIN غير مفتوحة.
+أخبار الفريق
+جديد
+لا أخبار بعد. ستظهر هنا مستجدات إعادة التشغيل.
+تذاكرك
+أزالها الفريق
+رد جديد
+مغلقة
+بانتظار الفريق
+تم الرد
+اسأل الفريق
+لا ترسل أبدًا كلماتك الـ 12 أو مفتاحك الخاص أو كلمة المرور.
+لن يطلبها الفريق منك أبدًا.
+الموضوع
+العقد والتعدين
+الرموز
+أخرى
+العنوان
+الرسالة
+إرسال التذكرة
+اكتب عنوانًا ورسالة.
+تحتوي رسالتك على كلمات محفظة أو مفتاح خاص. احذفها. لا يحتاج إليها الدعم أبدًا.
+فتح تذكرة من جهاز آخر
+رمز التذكرة
+فتح التذكرة
+أُرسلت التذكرة
+حُفظت على هذا الجهاز. لقراءة الرد على جهاز آخر احتفظ بهذا الرمز. يستطيع كل من لديه الرمز قراءة التذكرة.
+التذكرة {0}
+فريق HTMLCOIN
+زائر
+ردك
+إرسال الرد
+نسيانها على هذا الجهاز
+حدث خطأ. حاول مرة أخرى.
+محاولات كثيرة. انتظر ثم حاول مرة أخرى.
+لم يُعثر على التذكرة. تحقق من الرمز.
+العقدة مشغولة أو غير متصلة. حاول بعد قليل.
+`;var Gs=`خانه
+کیف پول
+گردونه
+خبرها
+پشتیبانی
+کلیدهای شما روی دستگاه شما می‌مانند. ما آنها را نمی‌بینیم و نمی‌توانیم کلمات گم‌شده را بازگردانیم.
+نسخه آزمایشی. ارزش رمزارز ممکن است کم شود.
+در حال بارگذاری…
+شبکه
+در حال کپی زنجیره
+زنجیره متوقف است
+زنجیره در حال کار است
+نود آفلاین است
+از {0} بلاک
+{0}% کپی شد. تازه‌ترین بلاک اینجا: {1}. نودهای متصل: {2}.
+اکنون به نود دسترسی نداریم.
+بلاک جدیدی نمی‌رسد، پس پرداخت‌ها هنوز تأیید نمی‌شوند.
+از اینجا شروع کنید
+کیف پول خود را باز کنید و دارایی‌ها را ببینید.
+کیف پول بسازید یا کیف قدیمی را با 12 کلمه‌اش باز کنید.
+گردونه شانس
+گردونه را رایگان امتحان کنید. کوینی مصرف نمی‌شود.
+بررسی هر آدرس
+آدرس HTMLCOIN
+دیدن موجودی
+این آدرس HTMLCOIN نیست.
+نهایی نیست. نود ما بلاک‌ها را تا {0} کپی کرده است، پس کوین‌های جدیدتر هنوز حساب نشده‌اند.
+موجودی در {0}، تاریخ تازه‌ترین بلاکی که داریم.
+نود آفلاین است، پس شاید این قدیمی باشد.
+موجودی توکن‌ها بارگذاری نشد.
+کوین‌های استیکینگ یا ماینینگ که هنوز قابل خرج نیستند: {0} HTML
+این صفحه را با https باز کنید
+کیف پول پیش از ساخت کلید به اتصال امن نیاز دارد.
+کیف پول HTMLCOIN شما
+کیف پول روی همین دستگاه ساخته می‌شود. کلمات و کلیدهای شما هرگز برای ما فرستاده نمی‌شوند.
+ساخت کیف پول جدید
+از قبل کیف پول دارم
+نسخه آزمایشی
+می‌توانید کوین دریافت کنید و ببینید. ارسال پس از کار کردن دوباره زنجیره باز می‌شود. فعلاً مبلغ زیاد به اینجا منتقل نکنید.
+این 12 کلمه را بنویسید
+آنها را به همین ترتیب روی کاغذ بنویسید. هر کس این کلمات را داشته باشد می‌تواند کوین‌های شما را بردارد. اگر گم شوند، هیچ‌کس نمی‌تواند کیف پول را بازگرداند.
+نوشتم
+لغو
+یکی از کلمات با کاغذ شما یکی نیست. بررسی و دوباره تلاش کنید.
+کلمات خود را بررسی کنید
+کلمه شماره {0}
+ادامه
+شروع دوباره
+ذخیره کیف پول
+دست‌کم 10 نویسه وارد کنید.
+دو گذرواژه یکسان نیستند.
+قفل کردن این دستگاه
+این گذرواژه فقط از کیف پول روی همین دستگاه محافظت می‌کند. 12 کلمه یا کلید خصوصی شما همچنان کیف پول را در هر جایی باز می‌کند.
+گذرواژه جدید
+تکرار گذرواژه
+این کلید خصوصی HTMLCOIN نیست.
+باز کردن با کلید خصوصی
+کلید خصوصی (WIF)
+استفاده از 12 کلمه
+این کلمات معتبر نیستند. املا و ترتیب را بررسی کنید.
+باز کردن کیف پول قدیمی
+12 کلمه شما
+گذرواژه کیف پول وب قدیمی
+اگر کلمات شما از کیف پول موبایل یا همین سایت است، خالی بگذارید. کیف پول وب قدیمی HTMLCOIN گذرواژه را با کلمات ترکیب می‌کرد، پس بدون آن کیف پول دیگری و خالی باز می‌شود.
+استفاده از کلید خصوصی
+آدرس خود را انتخاب کنید
+کیف پول وب از آدرس اول استفاده می‌کرد. کیف پول موبایل می‌توانست هر یک از این ده آدرس را به کار ببرد.
+تا پایان کپی زنجیره، موجودی‌ها نهایی نیستند.
+بازگشت
+تازه‌سازی
+کپی شد
+خودتان انتخاب و کپی کنید
+کپی آدرس
+دارایی‌های شما
+ارسال
+ارسال پس از کار کردن دوباره زنجیره باز می‌شود.
+دریافت
+پشتیبان و ایمنی
+نمایش نسخه پشتیبان
+حذف از این دستگاه
+گذرواژه
+مطمئن شوید کسی صفحه شما را نمی‌بیند. این کلمات را هرگز در سایت دیگری ننویسید و برای کسی نفرستید.
+نمایش
+نسخه پشتیبان شما
+به گذرواژه کیف پول وب قدیمی که هنگام باز کردن این کیف وارد کردید نیز نیاز دارید.
+آدرس شماره {0} در فهرست.
+این پس از یک دقیقه خودبه‌خود بسته می‌شود.
+پنهان کردن
+کیف پول از این مرورگر پاک می‌شود. فقط با 12 کلمه یا کلید خصوصی می‌توانید دوباره آن را باز کنید.
+حذف
+تأیید کنید که نسخه پشتیبان دارید.
+نسخه پشتیبان را روی کاغذ دارم
+گذرواژه نادرست است.
+نمونه گردونه شانس
+شما
+بازیکن {0}
+ده بازیکن نمونه، یک برنده.
+چرخش رایگان
+در حال چرخش…
+بازیکن {0} این دور نمونه را برد.
+شما این دور نمونه را بردید!
+این فقط نمونه است. کوینی پرداخت یا برنده نمی‌شود. دورهای HTMLCOIN باز نیستند.
+خبرهای تیم
+جدید
+هنوز خبری نیست. خبرهای راه‌اندازی دوباره اینجا می‌آید.
+تیکت‌های شما
+تیم آن را حذف کرد
+پاسخ جدید
+بسته
+در انتظار تیم
+پاسخ داده شد
+پرسش از تیم
+هرگز 12 کلمه، کلید خصوصی یا گذرواژه خود را نفرستید.
+تیم هرگز آنها را نمی‌خواهد.
+موضوع
+نود و ماینینگ
+توکن‌ها
+دیگر
+عنوان
+پیام
+ارسال تیکت
+عنوان و پیام را بنویسید.
+پیام شما کلمات کیف پول یا کلید خصوصی دارد. آن را پاک کنید. پشتیبانی هرگز به آن نیاز ندارد.
+باز کردن تیکت از دستگاه دیگر
+کد تیکت
+باز کردن تیکت
+تیکت فرستاده شد
+روی این دستگاه ذخیره شد. برای خواندن پاسخ در دستگاه دیگر، این کد را نگه دارید. هر کس کد را داشته باشد می‌تواند تیکت را بخواند.
+تیکت {0}
+تیم HTMLCOIN
+بازدیدکننده
+پاسخ شما
+ارسال پاسخ
+فراموش کردن در این دستگاه
+مشکلی پیش آمد. دوباره تلاش کنید.
+تلاش‌ها زیاد بود. صبر کنید و دوباره تلاش کنید.
+تیکت پیدا نشد. کد را بررسی کنید.
+نود مشغول یا آفلاین است. کمی بعد تلاش کنید.
+`;var Xs=`Inicio
+Monedero
+Ruleta
+Noticias
+Ayuda
+Tus claves se quedan en tu dispositivo. No podemos verlas ni recuperar una frase perdida.
+Versión de prueba. Las criptomonedas pueden perder valor.
+Cargando…
+Red
+Copiando la cadena
+La cadena está en pausa
+La cadena está en marcha
+El nodo está desconectado
+de {0} bloques
+{0}% copiado. Último bloque aquí: {1}. Nodos conectados: {2}.
+Ahora no podemos conectar con el nodo.
+No llegan bloques nuevos, así que los pagos aún no pueden confirmarse.
+Empieza aquí
+Abre tu monedero y mira tus activos.
+Crea un monedero o abre el antiguo con sus 12 palabras.
+Ruleta de la suerte
+Prueba la ruleta gratis. No se usan monedas.
+Consultar una dirección
+Dirección HTMLCOIN
+Ver saldo
+Esto no es una dirección HTMLCOIN.
+No es definitivo. Nuestro nodo ha copiado los bloques hasta el {0}, así que las monedas más recientes aún no cuentan.
+Saldo al {0}, el último bloque que tenemos.
+El nodo está desconectado, así que esto puede ser antiguo.
+No se pudieron cargar los saldos de tokens.
+Aún no se puede gastar, de staking o minería: {0} HTML
+Abre esta página con https
+El monedero necesita una conexión segura antes de crear claves.
+Tu monedero HTMLCOIN
+El monedero se crea en este dispositivo. Tu frase y tus claves nunca se nos envían.
+Crear monedero nuevo
+Ya tengo un monedero
+Versión de prueba
+Puedes recibir y ver monedas. Los envíos se abrirán cuando la cadena vuelva a funcionar. No traigas aquí grandes cantidades todavía.
+Escribe estas 12 palabras
+Escríbelas en papel, en este orden. Quien tenga estas palabras puede llevarse tus monedas. Si las pierdes, nadie puede recuperar el monedero.
+Ya las escribí
+Cancelar
+Una de las palabras no coincide con tu papel. Revísala e inténtalo de nuevo.
+Comprueba tus palabras
+Palabra número {0}
+Continuar
+Empezar de nuevo
+Guardar monedero
+Usa al menos 10 caracteres.
+Las dos contraseñas son distintas.
+Bloquea este dispositivo
+Esta contraseña protege el monedero solo en este dispositivo. Tus 12 palabras o tu clave privada siguen abriendo el monedero en cualquier lugar.
+Contraseña nueva
+Repite la contraseña
+Esto no es una clave privada de HTMLCOIN.
+Abrir con una clave privada
+Clave privada (WIF)
+Usar 12 palabras
+Estas palabras no son una frase válida. Revisa la ortografía y el orden.
+Abre tu monedero antiguo
+Tus 12 palabras
+Contraseña del monedero web antiguo
+Déjalo vacío si tus palabras vienen del monedero móvil o de este sitio. El antiguo monedero web de HTMLCOIN mezclaba su contraseña con la frase; sin ella se abre otro monedero vacío.
+Usar una clave privada
+Elige tu dirección
+El monedero web usaba la primera dirección. El móvil podía usar cualquiera de estas diez.
+Los saldos no son definitivos hasta que termine la copia de la cadena.
+Atrás
+Actualizar
+Copiado
+Selecciónala y cópiala a mano
+Copiar dirección
+Tus activos
+Enviar
+Los envíos se abrirán cuando la cadena vuelva a funcionar.
+Recibir
+Copia de seguridad y protección
+Mostrar mi copia
+Quitar de este dispositivo
+Contraseña
+Asegúrate de que nadie vea tu pantalla. Nunca escribas estas palabras en otro sitio web ni se las envíes a nadie.
+Mostrar
+Tu copia de seguridad
+También necesitas la contraseña del monedero web antiguo que escribiste al abrir este monedero.
+Dirección número {0} de la lista.
+Esto se cierra solo después de un minuto.
+Ocultar
+El monedero se borrará de este navegador. Solo podrás abrirlo de nuevo con tus 12 palabras o tu clave privada.
+Quitar
+Confirma que tienes tu copia de seguridad.
+Tengo mi copia en papel
+Contraseña incorrecta.
+Demo de la ruleta
+Tú
+Jugador {0}
+Diez jugadores de prueba, un ganador.
+Girar gratis
+Girando…
+El jugador {0} gana esta ronda de prueba.
+¡Ganas esta ronda de prueba!
+Es solo una demo. No se pagan ni se ganan monedas. Las rondas con HTMLCOIN no están abiertas.
+Noticias del equipo
+NUEVO
+Aún no hay noticias. Aquí aparecerán las novedades del reinicio.
+Tus consultas
+Eliminada por el equipo
+Respuesta nueva
+Cerrada
+Esperando al equipo
+Respondida
+Pregunta al equipo
+Nunca envíes tus 12 palabras, tu clave privada ni tu contraseña.
+El equipo nunca te las pedirá.
+Tema
+Nodo y minería
+Tokens
+Otro
+Asunto
+Mensaje
+Enviar consulta
+Escribe un asunto y un mensaje.
+Tu mensaje contiene una frase de monedero o una clave privada. Quítala. El equipo de ayuda nunca la necesita.
+Abrir una consulta de otro dispositivo
+Código de la consulta
+Abrir consulta
+Consulta enviada
+Está guardada en este dispositivo. Para leer la respuesta en otro, guarda este código. Cualquiera que tenga el código puede leer la consulta.
+Consulta {0}
+Equipo HTMLCOIN
+Visitante
+Tu respuesta
+Enviar respuesta
+Olvidar en este dispositivo
+Algo salió mal. Inténtalo de nuevo.
+Demasiados intentos. Espera e inténtalo de nuevo.
+No se encontró la consulta. Revisa el código.
+El nodo está ocupado o desconectado. Inténtalo pronto.
+`;var Js=`Início
+Carteira
+Roleta
+Notícias
+Suporte
+Suas chaves ficam no seu aparelho. Não podemos vê-las nem recuperar uma frase perdida.
+Versão de teste. Criptomoedas podem perder valor.
+Carregando…
+Rede
+Copiando a rede
+A rede está pausada
+A rede está funcionando
+O nó está offline
+de {0} blocos
+{0}% copiado. Último bloco aqui: {1}. Nós conectados: {2}.
+Não conseguimos acessar o nó agora.
+Não chegam blocos novos, então os pagamentos ainda não podem ser confirmados.
+Comece aqui
+Abra sua carteira e veja seus ativos.
+Crie uma carteira ou abra a antiga com as 12 palavras.
+Roleta da sorte
+Teste a roleta de graça. Nenhuma moeda é usada.
+Consultar um endereço
+Endereço HTMLCOIN
+Ver saldo
+Isto não é um endereço HTMLCOIN.
+Não é definitivo. Nosso nó copiou os blocos até {0}, então as moedas mais novas ainda não foram contadas.
+Saldo em {0}, o último bloco que temos.
+O nó está offline, então isto pode estar antigo.
+Não foi possível carregar os saldos de tokens.
+Ainda não pode ser gasto, de staking ou mineração: {0} HTML
+Abra esta página com https
+A carteira precisa de uma conexão segura antes de criar chaves.
+Sua carteira HTMLCOIN
+A carteira é criada neste aparelho. Sua frase e suas chaves nunca são enviadas para nós.
+Criar carteira nova
+Já tenho uma carteira
+Versão de teste
+Você pode receber e ver moedas. O envio será aberto quando a rede voltar a funcionar. Não traga valores altos para cá ainda.
+Anote estas 12 palavras
+Escreva-as em papel, nesta ordem. Quem tiver estas palavras pode levar suas moedas. Se você perdê-las, ninguém consegue recuperar a carteira.
+Já anotei
+Cancelar
+Uma das palavras não confere com o seu papel. Verifique e tente de novo.
+Confira suas palavras
+Palavra número {0}
+Continuar
+Começar de novo
+Salvar carteira
+Use pelo menos 10 caracteres.
+As duas senhas são diferentes.
+Bloqueie este aparelho
+Esta senha protege a carteira apenas neste aparelho. Suas 12 palavras ou a chave privada ainda abrem a carteira em qualquer lugar.
+Nova senha
+Repita a senha
+Isto não é uma chave privada HTMLCOIN.
+Abrir com uma chave privada
+Chave privada (WIF)
+Usar 12 palavras
+Estas palavras não são uma frase válida. Confira a grafia e a ordem.
+Abra sua carteira antiga
+Suas 12 palavras
+Senha da carteira web antiga
+Deixe vazio se suas palavras vieram da carteira do celular ou deste site. A antiga carteira web da HTMLCOIN misturava a senha com a frase; sem ela, abre-se outra carteira vazia.
+Usar uma chave privada
+Escolha seu endereço
+A carteira web usava o primeiro endereço. A do celular podia usar qualquer um destes dez.
+Os saldos não são definitivos até a cópia da rede terminar.
+Voltar
+Atualizar
+Copiado
+Selecione e copie manualmente
+Copiar endereço
+Seus ativos
+Enviar
+O envio será aberto quando a rede voltar a funcionar.
+Receber
+Backup e segurança
+Mostrar meu backup
+Remover deste aparelho
+Senha
+Garanta que ninguém veja sua tela. Nunca digite estas palavras em outro site nem as envie a ninguém.
+Mostrar
+Seu backup
+Você também precisa da senha da carteira web antiga que digitou ao abrir esta carteira.
+Endereço número {0} da lista.
+Isto fecha sozinho depois de um minuto.
+Ocultar
+A carteira será apagada deste navegador. Você só poderá abri-la de novo com as 12 palavras ou a chave privada.
+Remover
+Confirme que você tem o backup.
+Tenho meu backup em papel
+Senha incorreta.
+Demonstração da roleta
+Você
+Jogador {0}
+Dez jogadores de teste, um vencedor.
+Girar de graça
+Girando…
+O jogador {0} venceu esta rodada de teste.
+Você venceu esta rodada de teste!
+É só uma demonstração. Nenhuma moeda é paga ou ganha. As rodadas com HTMLCOIN não estão abertas.
+Notícias da equipe
+NOVO
+Ainda não há notícias. As novidades sobre o reinício aparecerão aqui.
+Seus chamados
+Removido pela equipe
+Nova resposta
+Fechado
+Aguardando a equipe
+Respondido
+Fale com a equipe
+Nunca envie suas 12 palavras, chave privada ou senha.
+A equipe nunca vai pedir isso.
+Tema
+Nó e mineração
+Tokens
+Outro
+Assunto
+Mensagem
+Enviar chamado
+Escreva um assunto e uma mensagem.
+Sua mensagem contém uma frase de carteira ou chave privada. Remova-a. O suporte nunca precisa disso.
+Abrir um chamado de outro aparelho
+Código do chamado
+Abrir chamado
+Chamado enviado
+Ele está salvo neste aparelho. Para ler a resposta em outro, guarde este código. Quem tiver o código pode ler o chamado.
+Chamado {0}
+Equipe HTMLCOIN
+Visitante
+Sua resposta
+Enviar resposta
+Esquecer neste aparelho
+Algo deu errado. Tente de novo.
+Tentativas demais. Espere e tente de novo.
+Chamado não encontrado. Confira o código.
+O nó está ocupado ou offline. Tente em breve.
+`;var Qs=`Accueil
+Portefeuille
+Roue
+Actualités
+Aide
+Vos clés restent sur votre appareil. Nous ne pouvons ni les voir ni récupérer une phrase perdue.
+Version de test. Les cryptomonnaies peuvent perdre de la valeur.
+Chargement…
+Réseau
+Copie de la chaîne en cours
+La chaîne est en pause
+La chaîne fonctionne
+Le nœud est hors ligne
+sur {0} blocs
+{0} % copiés. Dernier bloc ici : {1}. Nœuds connectés : {2}.
+Nous ne pouvons pas joindre le nœud pour le moment.
+Aucun nouveau bloc n'arrive, les paiements ne peuvent donc pas encore être confirmés.
+Commencez ici
+Ouvrez votre portefeuille et voyez vos avoirs.
+Créez un portefeuille ou ouvrez l'ancien avec ses 12 mots.
+Roue de la chance
+Essayez la roue gratuitement. Aucune pièce n'est utilisée.
+Vérifier une adresse
+Adresse HTMLCOIN
+Voir le solde
+Ce n'est pas une adresse HTMLCOIN.
+Pas définitif. Notre nœud a copié les blocs jusqu'au {0}, les pièces plus récentes ne sont donc pas encore comptées.
+Solde au {0}, date du dernier bloc que nous avons.
+Le nœud est hors ligne, ceci peut donc être ancien.
+Impossible de charger les soldes de jetons.
+Pas encore dépensable, issu du staking ou du minage : {0} HTML
+Ouvrez cette page en https
+Le portefeuille a besoin d'une connexion sécurisée avant de créer des clés.
+Votre portefeuille HTMLCOIN
+Le portefeuille est créé sur cet appareil. Votre phrase et vos clés ne nous sont jamais envoyées.
+Créer un portefeuille
+J'ai déjà un portefeuille
+Version de test
+Vous pouvez recevoir et voir des pièces. L'envoi ouvrira quand la chaîne fonctionnera à nouveau. N'apportez pas encore de grosses sommes ici.
+Notez ces 12 mots
+Écrivez-les sur papier, dans cet ordre. Toute personne qui a ces mots peut prendre vos pièces. Si vous les perdez, personne ne peut récupérer le portefeuille.
+Je les ai notés
+Annuler
+Un des mots ne correspond pas à votre papier. Vérifiez et réessayez.
+Vérifiez vos mots
+Mot numéro {0}
+Continuer
+Recommencer
+Enregistrer
+Utilisez au moins 10 caractères.
+Les deux mots de passe sont différents.
+Verrouillez cet appareil
+Ce mot de passe protège le portefeuille sur cet appareil seulement. Vos 12 mots ou votre clé privée l'ouvrent toujours n'importe où.
+Nouveau mot de passe
+Répétez le mot de passe
+Ce n'est pas une clé privée HTMLCOIN.
+Ouvrir avec une clé privée
+Clé privée (WIF)
+Utiliser 12 mots
+Ces mots ne forment pas une phrase valide. Vérifiez l'orthographe et l'ordre.
+Ouvrez votre ancien portefeuille
+Vos 12 mots
+Mot de passe de l'ancien portefeuille web
+Laissez vide si vos mots viennent du portefeuille mobile ou de ce site. L'ancien portefeuille web HTMLCOIN mêlait son mot de passe à la phrase ; sans lui, un autre portefeuille vide s'ouvre.
+Utiliser une clé privée
+Choisissez votre adresse
+Le portefeuille web utilisait la première adresse. Le portefeuille mobile pouvait utiliser l'une de ces dix.
+Les soldes ne sont pas définitifs tant que la copie de la chaîne n'est pas finie.
+Retour
+Actualiser
+Copié
+Sélectionnez-la et copiez-la à la main
+Copier l'adresse
+Vos avoirs
+Envoyer
+L'envoi ouvrira quand la chaîne fonctionnera à nouveau.
+Recevoir
+Sauvegarde et sécurité
+Afficher ma sauvegarde
+Retirer de cet appareil
+Mot de passe
+Assurez-vous que personne ne voit votre écran. Ne tapez jamais ces mots sur un autre site et ne les envoyez à personne.
+Afficher
+Votre sauvegarde
+Il vous faut aussi le mot de passe de l'ancien portefeuille web saisi en ouvrant ce portefeuille.
+Adresse numéro {0} de la liste.
+Ceci se ferme tout seul après une minute.
+Masquer
+Le portefeuille sera effacé de ce navigateur. Vous ne pourrez le rouvrir qu'avec vos 12 mots ou votre clé privée.
+Retirer
+Confirmez que vous avez votre sauvegarde.
+J'ai ma sauvegarde sur papier
+Mot de passe incorrect.
+Démo de la roue
+Vous
+Joueur {0}
+Dix joueurs de démonstration, un gagnant.
+Tourner gratuitement
+La roue tourne…
+Le joueur {0} gagne cette manche de démonstration.
+Vous gagnez cette manche de démonstration !
+Ce n'est qu'une démo. Aucune pièce n'est payée ni gagnée. Les manches avec HTMLCOIN ne sont pas ouvertes.
+Actualités de l'équipe
+NOUVEAU
+Pas encore d'actualités. Les nouvelles de la relance paraîtront ici.
+Vos tickets
+Supprimé par l'équipe
+Nouvelle réponse
+Fermé
+En attente de l'équipe
+Répondu
+Contacter l'équipe
+N'envoyez jamais vos 12 mots, votre clé privée ou votre mot de passe.
+L'équipe ne vous les demandera jamais.
+Sujet
+Nœud et minage
+Jetons
+Autre
+Objet
+Message
+Envoyer le ticket
+Écrivez un objet et un message.
+Votre message contient une phrase de portefeuille ou une clé privée. Retirez-la. L'aide n'en a jamais besoin.
+Ouvrir un ticket d'un autre appareil
+Code du ticket
+Ouvrir le ticket
+Ticket envoyé
+Il est enregistré sur cet appareil. Pour lire la réponse ailleurs, gardez ce code. Toute personne qui a le code peut lire le ticket.
+Ticket {0}
+Équipe HTMLCOIN
+Visiteur
+Votre réponse
+Envoyer la réponse
+Oublier sur cet appareil
+Une erreur est survenue. Réessayez.
+Trop de tentatives. Attendez puis réessayez.
+Ticket introuvable. Vérifiez le code.
+Le nœud est occupé ou hors ligne. Réessayez bientôt.
+`;var Ws=`Start
+Wallet
+Glücksrad
+Neuigkeiten
+Hilfe
+Deine Schlüssel bleiben auf deinem Gerät. Wir können sie nicht sehen und verlorene Wörter nicht wiederherstellen.
+Testversion. Kryptowährungen können an Wert verlieren.
+Lädt…
+Netzwerk
+Chain wird kopiert
+Chain pausiert
+Chain läuft
+Node ist offline
+von {0} Blöcken
+{0} % kopiert. Neuester Block hier: {1}. Verbundene Nodes: {2}.
+Der Node ist gerade nicht erreichbar.
+Es kommen keine neuen Blöcke, deshalb können Zahlungen noch nicht bestätigt werden.
+Hier starten
+Öffne deine Wallet und sieh dein Guthaben.
+Erstelle eine Wallet oder öffne deine alte mit ihren 12 Wörtern.
+Glücksrad
+Probiere das Rad kostenlos aus. Es werden keine Coins verwendet.
+Beliebige Adresse prüfen
+HTMLCOIN-Adresse
+Guthaben prüfen
+Das ist keine HTMLCOIN-Adresse.
+Nicht endgültig. Unser Node hat die Blöcke bis zum {0} kopiert, neuere Coins sind noch nicht gezählt.
+Guthaben am {0}, dem Datum unseres neuesten Blocks.
+Der Node ist offline, diese Angabe kann alt sein.
+Token-Guthaben konnten nicht geladen werden.
+Noch nicht ausgebbar, aus Staking oder Mining: {0} HTML
+Öffne diese Seite mit https
+Die Wallet braucht eine sichere Verbindung, bevor sie Schlüssel erstellen kann.
+Deine HTMLCOIN-Wallet
+Die Wallet entsteht auf diesem Gerät. Deine Wörter und Schlüssel werden nie an uns gesendet.
+Neue Wallet erstellen
+Ich habe schon eine Wallet
+Testversion
+Du kannst Coins empfangen und ansehen. Das Senden öffnet, wenn die Chain wieder läuft. Bringe noch keine großen Beträge hierher.
+Schreibe diese 12 Wörter auf
+Schreibe sie in dieser Reihenfolge auf Papier. Wer diese Wörter hat, kann deine Coins nehmen. Gehen sie verloren, kann niemand die Wallet zurückholen.
+Ich habe sie notiert
+Abbrechen
+Eines der Wörter stimmt nicht mit deinem Zettel überein. Prüfe es und versuche es erneut.
+Prüfe deine Wörter
+Wort Nummer {0}
+Weiter
+Neu beginnen
+Wallet speichern
+Verwende mindestens 10 Zeichen.
+Die beiden Passwörter sind verschieden.
+Dieses Gerät sperren
+Dieses Passwort schützt die Wallet nur auf diesem Gerät. Deine 12 Wörter oder dein privater Schlüssel öffnen sie weiterhin überall.
+Neues Passwort
+Passwort wiederholen
+Das ist kein privater HTMLCOIN-Schlüssel.
+Mit privatem Schlüssel öffnen
+Privater Schlüssel (WIF)
+12 Wörter verwenden
+Diese Wörter sind nicht gültig. Prüfe Schreibweise und Reihenfolge.
+Alte Wallet öffnen
+Deine 12 Wörter
+Passwort der alten Web-Wallet
+Lass das leer, wenn deine Wörter aus der mobilen Wallet oder von dieser Seite stammen. Die alte HTMLCOIN-Web-Wallet mischte ihr Passwort in die Wörter; ohne es öffnet sich eine andere, leere Wallet.
+Privaten Schlüssel verwenden
+Wähle deine Adresse
+Die Web-Wallet nutzte die erste Adresse. Die mobile Wallet konnte jede dieser zehn nutzen.
+Guthaben sind erst endgültig, wenn die Chain fertig kopiert ist.
+Zurück
+Aktualisieren
+Kopiert
+Bitte von Hand markieren und kopieren
+Adresse kopieren
+Dein Guthaben
+Senden
+Das Senden öffnet, wenn die Chain wieder läuft.
+Empfangen
+Backup und Sicherheit
+Mein Backup zeigen
+Von diesem Gerät entfernen
+Passwort
+Achte darauf, dass niemand deinen Bildschirm sieht. Gib diese Wörter nie auf einer anderen Website ein und sende sie niemandem.
+Zeigen
+Dein Backup
+Du brauchst außerdem das Passwort der alten Web-Wallet, das du beim Öffnen dieser Wallet eingegeben hast.
+Adresse Nummer {0} in der Liste.
+Das schließt sich nach einer Minute von selbst.
+Ausblenden
+Die Wallet wird aus diesem Browser gelöscht. Du kannst sie nur mit deinen 12 Wörtern oder deinem privaten Schlüssel wieder öffnen.
+Entfernen
+Bitte bestätige, dass du dein Backup hast.
+Ich habe mein Backup auf Papier
+Falsches Passwort.
+Glücksrad-Demo
+Du
+Spieler {0}
+Zehn Demo-Spieler, ein Gewinner.
+Kostenlos drehen
+Dreht sich…
+Spieler {0} gewinnt diese Demo-Runde.
+Du gewinnst diese Demo-Runde!
+Das ist nur eine Demo. Es werden keine Coins gezahlt oder gewonnen. Runden mit HTMLCOIN sind nicht offen.
+Neuigkeiten vom Team
+NEU
+Noch keine Neuigkeiten. Meldungen zum Neustart erscheinen hier.
+Deine Tickets
+Vom Team entfernt
+Neue Antwort
+Geschlossen
+Wartet auf das Team
+Beantwortet
+Frag das Team
+Sende niemals deine 12 Wörter, deinen privaten Schlüssel oder dein Passwort.
+Das Team wird nie danach fragen.
+Thema
+Node und Mining
+Token
+Sonstiges
+Betreff
+Nachricht
+Ticket senden
+Schreibe einen Betreff und eine Nachricht.
+Deine Nachricht enthält Wallet-Wörter oder einen privaten Schlüssel. Entferne sie. Der Support braucht sie nie.
+Ticket von einem anderen Gerät öffnen
+Ticket-Code
+Ticket öffnen
+Ticket gesendet
+Es ist auf diesem Gerät gespeichert. Um die Antwort auf einem anderen Gerät zu lesen, bewahre diesen Code auf. Wer den Code hat, kann das Ticket lesen.
+Ticket {0}
+HTMLCOIN-Team
+Besucher
+Deine Antwort
+Antwort senden
+Auf diesem Gerät vergessen
+Etwas ist schiefgelaufen. Bitte versuche es erneut.
+Zu viele Versuche. Warte kurz und versuche es erneut.
+Ticket nicht gefunden. Prüfe den Code.
+Der Node ist ausgelastet oder offline. Versuche es bald erneut.
+`;var ec=`Start
+Wallet
+Rad
+Nieuws
+Hulp
+Je sleutels blijven op je apparaat. Wij kunnen ze niet zien en verloren woorden niet terughalen.
+Testversie. Crypto kan in waarde dalen.
+Laden…
+Netwerk
+Keten wordt gekopieerd
+Keten staat stil
+Keten draait
+Node is offline
+van {0} blokken
+{0}% gekopieerd. Nieuwste blok hier: {1}. Verbonden nodes: {2}.
+We kunnen de node nu niet bereiken.
+Er komen geen nieuwe blokken, dus betalingen kunnen nog niet worden bevestigd.
+Begin hier
+Open je wallet en bekijk je tegoeden.
+Maak een wallet of open je oude met de 12 woorden.
+Geluksrad
+Probeer het rad gratis. Er worden geen munten gebruikt.
+Een adres controleren
+HTMLCOIN-adres
+Saldo bekijken
+Dit is geen HTMLCOIN-adres.
+Niet definitief. Onze node heeft blokken gekopieerd tot {0}, dus nieuwere munten tellen nog niet mee.
+Saldo op {0}, de datum van ons nieuwste blok.
+De node is offline, dus dit kan verouderd zijn.
+De tokensaldo's konden niet worden geladen.
+Nog niet uit te geven, van staken of minen: {0} HTML
+Open deze pagina met https
+De wallet heeft een veilige verbinding nodig voordat er sleutels worden gemaakt.
+Je HTMLCOIN-wallet
+De wallet wordt op dit apparaat gemaakt. Je woorden en sleutels worden nooit naar ons gestuurd.
+Nieuwe wallet maken
+Ik heb al een wallet
+Testversie
+Je kunt munten ontvangen en bekijken. Verzenden gaat open als de keten weer draait. Breng hier nog geen grote bedragen naartoe.
+Schrijf deze 12 woorden op
+Schrijf ze in deze volgorde op papier. Wie deze woorden heeft, kan je munten nemen. Raak je ze kwijt, dan kan niemand de wallet terughalen.
+Ik heb ze opgeschreven
+Annuleren
+Een van de woorden klopt niet met je papier. Controleer het en probeer opnieuw.
+Controleer je woorden
+Woord nummer {0}
+Doorgaan
+Opnieuw beginnen
+Wallet opslaan
+Gebruik minstens 10 tekens.
+De twee wachtwoorden zijn verschillend.
+Vergrendel dit apparaat
+Dit wachtwoord beschermt de wallet alleen op dit apparaat. Je 12 woorden of privésleutel openen de wallet nog steeds overal.
+Nieuw wachtwoord
+Herhaal het wachtwoord
+Dit is geen HTMLCOIN-privésleutel.
+Openen met een privésleutel
+Privésleutel (WIF)
+12 woorden gebruiken
+Deze woorden zijn niet geldig. Controleer de spelling en de volgorde.
+Open je oude wallet
+Je 12 woorden
+Wachtwoord van de oude webwallet
+Laat dit leeg als je woorden uit de mobiele wallet of van deze site komen. De oude HTMLCOIN-webwallet mengde het wachtwoord met de woorden; zonder dat wachtwoord opent een andere, lege wallet.
+Een privésleutel gebruiken
+Kies je adres
+De webwallet gebruikte het eerste adres. De mobiele wallet kon elk van deze tien gebruiken.
+Saldo's zijn pas definitief als de keten volledig is gekopieerd.
+Terug
+Vernieuwen
+Gekopieerd
+Selecteer en kopieer het zelf
+Adres kopiëren
+Je tegoeden
+Verzenden
+Verzenden gaat open als de keten weer draait.
+Ontvangen
+Back-up en veiligheid
+Mijn back-up tonen
+Van dit apparaat verwijderen
+Wachtwoord
+Zorg dat niemand je scherm ziet. Typ deze woorden nooit op een andere website en stuur ze naar niemand.
+Tonen
+Je back-up
+Je hebt ook het wachtwoord van de oude webwallet nodig dat je intypte toen je deze wallet opende.
+Adres nummer {0} in de lijst.
+Dit sluit vanzelf na één minuut.
+Verbergen
+De wallet wordt uit deze browser gewist. Je kunt hem alleen weer openen met je 12 woorden of privésleutel.
+Verwijderen
+Bevestig dat je een back-up hebt.
+Ik heb mijn back-up op papier
+Verkeerd wachtwoord.
+Demo van het geluksrad
+Jij
+Speler {0}
+Tien demospelers, één winnaar.
+Gratis draaien
+Draait…
+Speler {0} wint deze demoronde.
+Jij wint deze demoronde!
+Dit is alleen een demo. Er worden geen munten betaald of gewonnen. Rondes met HTMLCOIN zijn niet open.
+Nieuws van het team
+NIEUW
+Nog geen nieuws. Berichten over de herstart verschijnen hier.
+Je tickets
+Verwijderd door het team
+Nieuw antwoord
+Gesloten
+Wacht op het team
+Beantwoord
+Vraag het team
+Stuur nooit je 12 woorden, privésleutel of wachtwoord.
+Het team zal er nooit om vragen.
+Onderwerp
+Node en minen
+Tokens
+Anders
+Titel
+Bericht
+Ticket versturen
+Schrijf een titel en een bericht.
+Je bericht bevat walletwoorden of een privésleutel. Verwijder die. De hulpdienst heeft ze nooit nodig.
+Een ticket van een ander apparaat openen
+Ticketcode
+Ticket openen
+Ticket verstuurd
+Het is op dit apparaat opgeslagen. Bewaar deze code om het antwoord op een ander apparaat te lezen. Iedereen met de code kan het ticket lezen.
+Ticket {0}
+HTMLCOIN-team
+Bezoeker
+Je antwoord
+Antwoord versturen
+Vergeten op dit apparaat
+Er ging iets mis. Probeer het opnieuw.
+Te veel pogingen. Wacht even en probeer het opnieuw.
+Ticket niet gevonden. Controleer de code.
+De node is bezet of offline. Probeer het straks opnieuw.
+`;var tc=`Главная
+Кошелёк
+Колесо
+Новости
+Помощь
+Ключи остаются на вашем устройстве. Мы их не видим и не можем восстановить утерянную фразу.
+Тестовая версия. Криптовалюта может терять в цене.
+Загрузка…
+Сеть
+Копируем блокчейн
+Сеть остановлена
+Сеть работает
+Узел недоступен
+из {0} блоков
+Скопировано {0}%. Последний блок здесь: {1}. Подключённых узлов: {2}.
+Сейчас узел недоступен.
+Новые блоки не поступают, поэтому платежи пока нельзя подтвердить.
+Начните здесь
+Откройте кошелёк и посмотрите свои активы.
+Создайте кошелёк или откройте старый по 12 словам.
+Колесо удачи
+Попробуйте колесо бесплатно. Монеты не используются.
+Проверить любой адрес
+Адрес HTMLCOIN
+Проверить баланс
+Это не адрес HTMLCOIN.
+Данные не окончательные. Наш узел скопировал блоки до даты {0}, более новые монеты ещё не учтены.
+Баланс на дату {0}, это дата нашего последнего блока.
+Узел недоступен, данные могли устареть.
+Не удалось загрузить балансы токенов.
+Пока нельзя потратить, из стейкинга или майнинга: {0} HTML
+Откройте эту страницу по https
+Для создания ключей кошельку нужно защищённое соединение.
+Ваш кошелёк HTMLCOIN
+Кошелёк создаётся на этом устройстве. Ваша фраза и ключи никогда нам не отправляются.
+Создать новый кошелёк
+У меня уже есть кошелёк
+Тестовая версия
+Можно получать и просматривать монеты. Отправка откроется, когда сеть снова заработает. Пока не переводите сюда крупные суммы.
+Запишите эти 12 слов
+Запишите их на бумаге в этом порядке. Любой, у кого есть эти слова, может забрать ваши монеты. Если вы их потеряете, никто не вернёт кошелёк.
+Я записал слова
+Отмена
+Одно из слов не совпадает с вашей записью. Проверьте и попробуйте снова.
+Проверьте слова
+Слово номер {0}
+Продолжить
+Начать заново
+Сохранить кошелёк
+Нужно не менее 10 символов.
+Пароли не совпадают.
+Защитите это устройство
+Этот пароль защищает кошелёк только на этом устройстве. 12 слов или приватный ключ по-прежнему откроют кошелёк где угодно.
+Новый пароль
+Повторите пароль
+Это не приватный ключ HTMLCOIN.
+Открыть приватным ключом
+Приватный ключ (WIF)
+Использовать 12 слов
+Эта фраза неверна. Проверьте написание и порядок слов.
+Откройте старый кошелёк
+Ваши 12 слов
+Пароль старого веб-кошелька
+Оставьте пустым, если слова из мобильного кошелька или с этого сайта. Старый веб-кошелёк HTMLCOIN добавлял свой пароль к фразе, поэтому без него откроется другой, пустой кошелёк.
+Использовать приватный ключ
+Выберите адрес
+Веб-кошелёк использовал первый адрес. Мобильный мог использовать любой из этих десяти.
+Балансы не окончательные, пока копирование сети не завершено.
+Назад
+Обновить
+Скопировано
+Выделите и скопируйте вручную
+Копировать адрес
+Ваши активы
+Отправить
+Отправка откроется, когда сеть снова заработает.
+Получить
+Резервная копия и защита
+Показать резервную копию
+Удалить с этого устройства
+Пароль
+Убедитесь, что никто не видит ваш экран. Никогда не вводите эти слова на другом сайте и никому их не отправляйте.
+Показать
+Ваша резервная копия
+Вам также понадобится пароль старого веб-кошелька, который вы ввели при открытии этого кошелька.
+Адрес номер {0} в списке.
+Это окно само закроется через минуту.
+Скрыть
+Кошелёк будет удалён из этого браузера. Открыть его снова можно только по 12 словам или приватному ключу.
+Удалить
+Подтвердите, что у вас есть резервная копия.
+Моя резервная копия записана на бумаге
+Неверный пароль.
+Демо колеса удачи
+Вы
+Игрок {0}
+Десять демо-игроков, один победитель.
+Крутить бесплатно
+Крутится…
+В этом демо-раунде победил игрок {0}.
+Вы победили в этом демо-раунде!
+Это только демо. Монеты не платятся и не выигрываются. Раунды с HTMLCOIN не открыты.
+Новости команды
+НОВОЕ
+Новостей пока нет. Здесь появятся сообщения о перезапуске.
+Ваши обращения
+Удалено командой
+Новый ответ
+Закрыто
+Ждёт ответа команды
+Есть ответ
+Спросить команду
+Никогда не отправляйте 12 слов, приватный ключ или пароль.
+Команда никогда их не попросит.
+Раздел
+Узел и майнинг
+Токены
+Другое
+Тема
+Сообщение
+Отправить обращение
+Напишите тему и сообщение.
+В сообщении есть фраза кошелька или приватный ключ. Удалите их. Поддержке они никогда не нужны.
+Открыть обращение с другого устройства
+Код обращения
+Открыть обращение
+Обращение отправлено
+Оно сохранено на этом устройстве. Чтобы прочитать ответ на другом, сохраните этот код. Любой, у кого есть код, может прочитать обращение.
+Обращение {0}
+Команда HTMLCOIN
+Посетитель
+Ваш ответ
+Отправить ответ
+Забыть на этом устройстве
+Что-то пошло не так. Попробуйте снова.
+Слишком много попыток. Подождите и попробуйте снова.
+Обращение не найдено. Проверьте код.
+Узел занят или недоступен. Попробуйте чуть позже.
+`;var nc=`Ana sayfa
+Cüzdan
+Çark
+Haberler
+Destek
+Anahtarların cihazında kalır. Onları göremeyiz ve kaybolan kelimeleri geri getiremeyiz.
+Test sürümü. Kripto değer kaybedebilir.
+Yükleniyor…
+Ağ
+Zincir kopyalanıyor
+Zincir durdu
+Zincir çalışıyor
+Düğüm çevrimdışı
+/ {0} blok
+%{0} kopyalandı. Buradaki son blok: {1}. Bağlı düğüm: {2}.
+Şu anda düğüme ulaşamıyoruz.
+Yeni blok gelmiyor, bu yüzden ödemeler henüz onaylanamaz.
+Buradan başla
+Cüzdanını aç ve varlıklarını gör.
+Cüzdan oluştur veya eskisini 12 kelimesiyle aç.
+Şans çarkı
+Çarkı ücretsiz dene. Coin kullanılmaz.
+Bir adresi kontrol et
+HTMLCOIN adresi
+Bakiyeyi gör
+Bu bir HTMLCOIN adresi değil.
+Kesin değil. Düğümümüzün kopyaladığı son blokların tarihi {0}; daha yeni coinler henüz sayılmadı.
+{0} tarihli bakiye; elimizdeki son blok bu.
+Düğüm çevrimdışı, bu bilgi eski olabilir.
+Token bakiyeleri yüklenemedi.
+Staking veya madencilikten gelen, henüz harcanamayan: {0} HTML
+Bu sayfayı https ile aç
+Cüzdan anahtar oluşturmadan önce güvenli bağlantı ister.
+HTMLCOIN cüzdanın
+Cüzdan bu cihazda oluşturulur. Kelimelerin ve anahtarların bize asla gönderilmez.
+Yeni cüzdan oluştur
+Zaten cüzdanım var
+Test sürümü
+Coin alabilir ve görebilirsin. Gönderim, zincir yeniden çalışınca açılacak. Buraya henüz büyük miktar taşıma.
+Bu 12 kelimeyi yaz
+Bu sırayla kâğıda yaz. Bu kelimelere sahip olan herkes coinlerini alabilir. Kaybedersen cüzdanı kimse geri getiremez.
+Yazdım
+İptal
+Kelimelerden biri kâğıdındakiyle uyuşmuyor. Kontrol edip yeniden dene.
+Kelimelerini kontrol et
+{0}. kelime
+Devam
+Baştan başla
+Cüzdanı kaydet
+En az 10 karakter kullan.
+İki parola farklı.
+Bu cihazı kilitle
+Bu parola cüzdanı yalnızca bu cihazda korur. 12 kelimen veya özel anahtarın cüzdanı yine her yerde açar.
+Yeni parola
+Parolayı yinele
+Bu bir HTMLCOIN özel anahtarı değil.
+Özel anahtarla aç
+Özel anahtar (WIF)
+12 kelime kullan
+Bu kelimeler geçerli değil. Yazımı ve sırayı kontrol et.
+Eski cüzdanını aç
+12 kelimen
+Eski web cüzdanının parolası
+Kelimelerin mobil cüzdandan veya bu siteden geldiyse boş bırak. Eski HTMLCOIN web cüzdanı parolasını kelimelere katıyordu; parola olmadan başka, boş bir cüzdan açılır.
+Özel anahtar kullan
+Adresini seç
+Web cüzdanı ilk adresi kullanıyordu. Mobil cüzdan bu on adresten herhangi birini kullanabiliyordu.
+Zincir kopyası bitene kadar bakiyeler kesin değildir.
+Geri
+Yenile
+Kopyalandı
+Seçip elle kopyala
+Adresi kopyala
+Varlıkların
+Gönder
+Gönderim, zincir yeniden çalışınca açılacak.
+Al
+Yedek ve güvenlik
+Yedeğimi göster
+Bu cihazdan kaldır
+Parola
+Ekranını kimsenin görmediğinden emin ol. Bu kelimeleri asla başka bir siteye yazma ve kimseye gönderme.
+Göster
+Yedeğin
+Bu cüzdanı açarken yazdığın eski web cüzdanı parolasına da ihtiyacın var.
+Listedeki {0}. adres.
+Bu, bir dakika sonra kendiliğinden kapanır.
+Gizle
+Cüzdan bu tarayıcıdan silinecek. Onu yalnızca 12 kelimenle veya özel anahtarınla yeniden açabilirsin.
+Kaldır
+Yedeğin olduğunu onayla.
+Yedeğim kâğıtta yazılı
+Yanlış parola.
+Şans çarkı demosu
+Sen
+Oyuncu {0}
+On demo oyuncu, bir kazanan.
+Ücretsiz çevir
+Dönüyor…
+Bu demo turunu Oyuncu {0} kazandı.
+Bu demo turunu sen kazandın!
+Bu yalnızca bir demo. Coin ödenmez ve kazanılmaz. HTMLCOIN'li turlar açık değil.
+Ekipten haberler
+YENİ
+Henüz haber yok. Yeniden başlatma haberleri burada çıkacak.
+Destek taleplerin
+Ekip kaldırdı
+Yeni yanıt
+Kapalı
+Ekibin yanıtı bekleniyor
+Yanıtlandı
+Ekibe sor
+12 kelimeni, özel anahtarını veya parolanı asla gönderme.
+Ekip bunları asla istemez.
+Konu
+Düğüm ve madencilik
+Tokenlar
+Diğer
+Başlık
+Mesaj
+Talebi gönder
+Bir başlık ve mesaj yaz.
+Mesajında cüzdan kelimeleri veya özel anahtar var. Onu çıkar. Destek ekibinin buna asla ihtiyacı olmaz.
+Başka cihazdaki talebi aç
+Talep kodu
+Talebi aç
+Talep gönderildi
+Bu cihaza kaydedildi. Yanıtı başka cihazda okumak için bu kodu sakla. Koda sahip olan herkes talebi okuyabilir.
+Talep {0}
+HTMLCOIN ekibi
+Ziyaretçi
+Yanıtın
+Yanıtı gönder
+Bu cihazda unut
+Bir sorun oluştu. Yeniden dene.
+Çok fazla deneme oldu. Bekleyip yeniden dene.
+Talep bulunamadı. Kodu kontrol et.
+Düğüm meşgul veya çevrimdışı. Biraz sonra dene.
+`;var rc=`Beranda
+Dompet
+Roda
+Berita
+Bantuan
+Kunci Anda tetap di perangkat Anda. Kami tidak bisa melihatnya dan tidak bisa memulihkan kata yang hilang.
+Versi uji coba. Nilai kripto bisa turun.
+Memuat…
+Jaringan
+Menyalin rantai
+Rantai berhenti
+Rantai berjalan
+Node sedang offline
+dari {0} blok
+{0}% tersalin. Blok terbaru di sini: {1}. Node terhubung: {2}.
+Kami tidak dapat menjangkau node sekarang.
+Tidak ada blok baru yang masuk, jadi pembayaran belum bisa dikonfirmasi.
+Mulai di sini
+Buka dompet dan lihat aset Anda.
+Buat dompet, atau buka yang lama dengan 12 katanya.
+Roda keberuntungan
+Coba rodanya gratis. Tidak ada koin yang dipakai.
+Periksa alamat apa pun
+Alamat HTMLCOIN
+Lihat saldo
+Ini bukan alamat HTMLCOIN.
+Belum final. Node kami telah menyalin blok sampai {0}, jadi koin yang lebih baru belum dihitung.
+Saldo pada {0}, tanggal blok terbaru yang kami punya.
+Node sedang offline, jadi ini mungkin sudah lama.
+Saldo token tidak dapat dimuat.
+Belum bisa dibelanjakan, dari staking atau mining: {0} HTML
+Buka halaman ini dengan https
+Dompet memerlukan koneksi aman sebelum membuat kunci.
+Dompet HTMLCOIN Anda
+Dompet dibuat di perangkat ini. Kata dan kunci Anda tidak pernah dikirim kepada kami.
+Buat dompet baru
+Saya sudah punya dompet
+Versi uji coba
+Anda bisa menerima dan melihat koin. Pengiriman dibuka setelah rantai berjalan lagi. Jangan pindahkan jumlah besar ke sini dulu.
+Catat 12 kata ini
+Tulis di kertas sesuai urutan ini. Siapa pun yang punya kata ini bisa mengambil koin Anda. Jika hilang, tidak ada yang bisa mengembalikan dompet.
+Sudah saya catat
+Batal
+Salah satu kata tidak cocok dengan catatan Anda. Periksa dan coba lagi.
+Periksa kata Anda
+Kata nomor {0}
+Lanjutkan
+Mulai lagi
+Simpan dompet
+Gunakan minimal 10 karakter.
+Kedua kata sandi berbeda.
+Kunci perangkat ini
+Kata sandi ini melindungi dompet hanya di perangkat ini. 12 kata atau kunci pribadi Anda tetap bisa membuka dompet di mana saja.
+Kata sandi baru
+Ulangi kata sandi
+Ini bukan kunci pribadi HTMLCOIN.
+Buka dengan kunci pribadi
+Kunci pribadi (WIF)
+Gunakan 12 kata
+Kata-kata ini tidak valid. Periksa ejaan dan urutannya.
+Buka dompet lama Anda
+12 kata Anda
+Kata sandi dompet web lama
+Kosongkan jika kata Anda berasal dari dompet ponsel atau situs ini. Dompet web HTMLCOIN lama mencampurkan kata sandinya ke dalam kata-kata itu; tanpanya, dompet lain yang kosong akan terbuka.
+Gunakan kunci pribadi
+Pilih alamat Anda
+Dompet web memakai alamat pertama. Dompet ponsel bisa memakai salah satu dari sepuluh ini.
+Saldo belum final sampai penyalinan rantai selesai.
+Kembali
+Segarkan
+Tersalin
+Pilih dan salin sendiri
+Salin alamat
+Aset Anda
+Kirim
+Pengiriman dibuka setelah rantai berjalan lagi.
+Terima
+Cadangan dan keamanan
+Tampilkan cadangan saya
+Hapus dari perangkat ini
+Kata sandi
+Pastikan tidak ada yang melihat layar Anda. Jangan pernah mengetik kata ini di situs lain atau mengirimnya kepada siapa pun.
+Tampilkan
+Cadangan Anda
+Anda juga memerlukan kata sandi dompet web lama yang Anda ketik saat membuka dompet ini.
+Alamat nomor {0} dalam daftar.
+Ini tertutup sendiri setelah satu menit.
+Sembunyikan
+Dompet akan dihapus dari peramban ini. Anda hanya bisa membukanya lagi dengan 12 kata atau kunci pribadi.
+Hapus
+Pastikan Anda sudah punya cadangan.
+Cadangan saya ada di kertas
+Kata sandi salah.
+Demo roda keberuntungan
+Anda
+Pemain {0}
+Sepuluh pemain demo, satu pemenang.
+Putar gratis
+Berputar…
+Pemain {0} memenangkan putaran demo ini.
+Anda memenangkan putaran demo ini!
+Ini hanya demo. Tidak ada koin yang dibayar atau dimenangkan. Putaran dengan HTMLCOIN belum dibuka.
+Berita dari tim
+BARU
+Belum ada berita. Kabar tentang menjalankan kembali rantai akan muncul di sini.
+Tiket Anda
+Dihapus oleh tim
+Balasan baru
+Ditutup
+Menunggu tim
+Sudah dijawab
+Tanya tim
+Jangan pernah mengirim 12 kata, kunci pribadi, atau kata sandi Anda.
+Tim tidak akan pernah memintanya.
+Topik
+Node dan mining
+Token
+Lainnya
+Judul
+Pesan
+Kirim tiket
+Tulis judul dan pesan.
+Pesan Anda berisi kata dompet atau kunci pribadi. Hapus dulu. Tim bantuan tidak pernah memerlukannya.
+Buka tiket dari perangkat lain
+Kode tiket
+Buka tiket
+Tiket terkirim
+Tiket disimpan di perangkat ini. Untuk membaca jawaban di perangkat lain, simpan kode ini. Siapa pun yang punya kode bisa membaca tiket.
+Tiket {0}
+Tim HTMLCOIN
+Pengunjung
+Balasan Anda
+Kirim balasan
+Lupakan di perangkat ini
+Terjadi kesalahan. Coba lagi.
+Terlalu banyak percobaan. Tunggu lalu coba lagi.
+Tiket tidak ditemukan. Periksa kodenya.
+Node sibuk atau offline. Coba lagi sebentar.
+`;var oc=`Trang chủ
+Ví
+Vòng quay
+Tin tức
+Hỗ trợ
+Khóa của bạn ở lại trên thiết bị của bạn. Chúng tôi không thấy được và không thể khôi phục cụm từ đã mất.
+Bản thử nghiệm. Tiền mã hóa có thể mất giá.
+Đang tải…
+Mạng lưới
+Đang sao chép chuỗi
+Chuỗi đang tạm dừng
+Chuỗi đang chạy
+Nút đang ngoại tuyến
+trên {0} khối
+Đã sao chép {0}%. Khối mới nhất ở đây: {1}. Số nút kết nối: {2}.
+Hiện không thể kết nối tới nút.
+Không có khối mới nên chưa thể xác nhận thanh toán.
+Bắt đầu tại đây
+Mở ví và xem tài sản của bạn.
+Tạo ví, hoặc mở ví cũ bằng 12 từ.
+Vòng quay may mắn
+Thử vòng quay miễn phí. Không dùng coin.
+Kiểm tra địa chỉ bất kỳ
+Địa chỉ HTMLCOIN
+Xem số dư
+Đây không phải địa chỉ HTMLCOIN.
+Chưa phải con số cuối. Nút của chúng tôi đã sao chép khối đến {0}, nên coin mới hơn chưa được tính.
+Số dư vào {0}, ngày của khối mới nhất chúng tôi có.
+Nút đang ngoại tuyến nên thông tin này có thể đã cũ.
+Không tải được số dư token.
+Chưa tiêu được, từ staking hoặc đào: {0} HTML
+Hãy mở trang này bằng https
+Ví cần kết nối an toàn trước khi tạo khóa.
+Ví HTMLCOIN của bạn
+Ví được tạo trên thiết bị này. Cụm từ và khóa của bạn không bao giờ được gửi cho chúng tôi.
+Tạo ví mới
+Tôi đã có ví
+Bản thử nghiệm
+Bạn có thể nhận và xem coin. Chức năng gửi mở khi chuỗi chạy trở lại. Chưa nên chuyển số tiền lớn vào đây.
+Hãy ghi lại 12 từ này
+Viết ra giấy theo đúng thứ tự. Ai có những từ này đều có thể lấy coin của bạn. Nếu bạn làm mất, không ai khôi phục được ví.
+Tôi đã ghi lại
+Hủy
+Có một từ không khớp với tờ giấy của bạn. Hãy kiểm tra và thử lại.
+Kiểm tra các từ của bạn
+Từ số {0}
+Tiếp tục
+Làm lại từ đầu
+Lưu ví
+Dùng ít nhất 10 ký tự.
+Hai mật khẩu khác nhau.
+Khóa thiết bị này
+Mật khẩu này chỉ bảo vệ ví trên thiết bị này. 12 từ hoặc khóa riêng của bạn vẫn mở được ví ở bất cứ đâu.
+Mật khẩu mới
+Nhập lại mật khẩu
+Đây không phải khóa riêng HTMLCOIN.
+Mở bằng khóa riêng
+Khóa riêng (WIF)
+Dùng 12 từ
+Các từ này không hợp lệ. Hãy kiểm tra chính tả và thứ tự.
+Mở ví cũ của bạn
+12 từ của bạn
+Mật khẩu ví web cũ
+Để trống nếu các từ đến từ ví di động hoặc trang này. Ví web HTMLCOIN cũ trộn mật khẩu vào cụm từ, nên thiếu mật khẩu thì một ví khác, trống sẽ mở ra.
+Dùng khóa riêng
+Chọn địa chỉ của bạn
+Ví web dùng địa chỉ đầu tiên. Ví di động có thể dùng bất kỳ địa chỉ nào trong mười địa chỉ này.
+Số dư chưa phải con số cuối cho đến khi sao chép xong chuỗi.
+Quay lại
+Làm mới
+Đã sao chép
+Hãy chọn và tự sao chép
+Sao chép địa chỉ
+Tài sản của bạn
+Gửi
+Chức năng gửi mở khi chuỗi chạy trở lại.
+Nhận
+Sao lưu và an toàn
+Hiện bản sao lưu
+Xóa khỏi thiết bị này
+Mật khẩu
+Hãy chắc rằng không ai nhìn thấy màn hình của bạn. Đừng bao giờ nhập các từ này ở trang khác hoặc gửi cho ai.
+Hiện
+Bản sao lưu của bạn
+Bạn cũng cần mật khẩu ví web cũ đã nhập khi mở ví này.
+Địa chỉ số {0} trong danh sách.
+Mục này tự đóng sau một phút.
+Ẩn
+Ví sẽ bị xóa khỏi trình duyệt này. Bạn chỉ có thể mở lại bằng 12 từ hoặc khóa riêng.
+Xóa
+Hãy xác nhận rằng bạn có bản sao lưu.
+Tôi đã có bản sao lưu trên giấy
+Sai mật khẩu.
+Bản thử vòng quay may mắn
+Bạn
+Người chơi {0}
+Mười người chơi thử, một người thắng.
+Quay miễn phí
+Đang quay…
+Người chơi {0} thắng lượt thử này.
+Bạn thắng lượt thử này!
+Đây chỉ là bản thử. Không trả hay thắng coin nào. Các lượt dùng HTMLCOIN chưa mở.
+Tin từ đội ngũ
+MỚI
+Chưa có tin. Thông tin về việc khởi động lại sẽ xuất hiện ở đây.
+Yêu cầu của bạn
+Đội ngũ đã xóa
+Trả lời mới
+Đã đóng
+Đang chờ đội ngũ
+Đã trả lời
+Hỏi đội ngũ
+Đừng bao giờ gửi 12 từ, khóa riêng hoặc mật khẩu của bạn.
+Đội ngũ sẽ không bao giờ hỏi những thứ này.
+Chủ đề
+Nút và đào
+Token
+Khác
+Tiêu đề
+Tin nhắn
+Gửi yêu cầu
+Hãy viết tiêu đề và tin nhắn.
+Tin nhắn có cụm từ ví hoặc khóa riêng. Hãy xóa đi. Bộ phận hỗ trợ không bao giờ cần thông tin này.
+Mở yêu cầu từ thiết bị khác
+Mã yêu cầu
+Mở yêu cầu
+Đã gửi yêu cầu
+Yêu cầu được lưu trên thiết bị này. Để đọc trả lời trên thiết bị khác, hãy giữ mã này. Ai có mã đều đọc được yêu cầu.
+Yêu cầu {0}
+Đội ngũ HTMLCOIN
+Khách
+Trả lời của bạn
+Gửi trả lời
+Quên trên thiết bị này
+Đã xảy ra lỗi. Hãy thử lại.
+Quá nhiều lần thử. Hãy đợi rồi thử lại.
+Không tìm thấy yêu cầu. Hãy kiểm tra mã.
+Nút đang bận hoặc ngoại tuyến. Hãy thử lại sau.
+`;var ac=`홈
+지갑
+룰렛
+소식
+지원
+키는 내 기기에만 있습니다. 저희는 볼 수 없으며 잃어버린 단어를 복구할 수 없습니다.
+시험 버전입니다. 암호화폐는 가치가 떨어질 수 있습니다.
+불러오는 중…
+네트워크
+체인 복사 중
+체인이 멈춰 있음
+체인 작동 중
+노드 오프라인
+전체 {0}블록 중
+{0}% 복사됨. 최신 블록: {1}. 연결된 노드: {2}.
+지금은 노드에 연결할 수 없습니다.
+새 블록이 없어 아직 결제를 확인할 수 없습니다.
+여기서 시작하세요
+지갑을 열고 자산을 확인하세요.
+지갑을 만들거나 12개 단어로 예전 지갑을 여세요.
+행운의 룰렛
+룰렛을 무료로 돌려 보세요. 코인은 쓰지 않습니다.
+주소 확인
+HTMLCOIN 주소
+잔액 확인
+HTMLCOIN 주소가 아닙니다.
+최종 금액이 아닙니다. 노드가 {0}까지의 블록을 복사했으며 이후 코인은 아직 포함되지 않았습니다.
+{0} 기준 잔액이며, 저희가 가진 최신 블록의 날짜입니다.
+노드가 오프라인이라 오래된 정보일 수 있습니다.
+토큰 잔액을 불러올 수 없습니다.
+스테이킹이나 채굴로 받아 아직 쓸 수 없는 금액: {0} HTML
+https로 이 페이지를 여세요
+키를 만들려면 안전한 연결이 필요합니다.
+내 HTMLCOIN 지갑
+지갑은 이 기기에서 만들어집니다. 단어와 키는 저희에게 전송되지 않습니다.
+새 지갑 만들기
+이미 지갑이 있습니다
+시험 버전
+코인을 받고 볼 수 있습니다. 전송은 체인이 다시 작동하면 열립니다. 아직 큰 금액을 옮기지 마세요.
+이 12개 단어를 적으세요
+이 순서대로 종이에 적으세요. 이 단어를 가진 사람은 누구나 코인을 가져갈 수 있습니다. 잃어버리면 아무도 지갑을 되찾아 줄 수 없습니다.
+적었습니다
+취소
+단어 하나가 적은 내용과 다릅니다. 확인하고 다시 시도하세요.
+단어를 확인하세요
+{0}번째 단어
+계속
+다시 시작
+지갑 저장
+10자 이상 입력하세요.
+두 비밀번호가 다릅니다.
+이 기기 잠그기
+이 비밀번호는 이 기기의 지갑만 보호합니다. 12개 단어나 개인 키가 있으면 어디서든 지갑을 열 수 있습니다.
+새 비밀번호
+비밀번호 다시 입력
+HTMLCOIN 개인 키가 아닙니다.
+개인 키로 열기
+개인 키(WIF)
+12개 단어 사용
+올바른 단어가 아닙니다. 철자와 순서를 확인하세요.
+예전 지갑 열기
+12개 단어
+예전 웹 지갑 비밀번호
+모바일 지갑이나 이 사이트에서 받은 단어라면 비워 두세요. 예전 HTMLCOIN 웹 지갑은 비밀번호를 단어에 섞어 사용했으므로, 비밀번호가 없으면 다른 빈 지갑이 열립니다.
+개인 키 사용
+주소 선택
+웹 지갑은 첫 번째 주소를 썼습니다. 모바일 지갑은 이 열 개 중 어느 것이든 쓸 수 있었습니다.
+체인 복사가 끝날 때까지 잔액은 최종이 아닙니다.
+뒤로
+새로 고침
+복사됨
+직접 선택해 복사하세요
+주소 복사
+내 자산
+보내기
+전송은 체인이 다시 작동하면 열립니다.
+받기
+백업과 안전
+백업 보기
+이 기기에서 제거
+비밀번호
+아무도 화면을 보지 않는지 확인하세요. 이 단어를 다른 웹사이트에 입력하거나 누구에게도 보내지 마세요.
+보기
+내 백업
+이 지갑을 열 때 입력한 예전 웹 지갑 비밀번호도 필요합니다.
+목록의 {0}번 주소입니다.
+1분 뒤 자동으로 닫힙니다.
+숨기기
+이 브라우저에서 지갑이 삭제됩니다. 12개 단어나 개인 키로만 다시 열 수 있습니다.
+제거
+백업이 있는지 확인해 주세요.
+백업을 종이에 적어 두었습니다
+비밀번호가 틀렸습니다.
+룰렛 데모
+나
+참가자 {0}
+데모 참가자 열 명, 당첨자 한 명.
+무료로 돌리기
+돌아가는 중…
+이번 데모는 참가자 {0}의 승리입니다.
+이번 데모에서 이겼습니다!
+데모일 뿐입니다. 코인을 내거나 따지 않습니다. HTMLCOIN을 쓰는 라운드는 열려 있지 않습니다.
+팀 소식
+새 글
+아직 소식이 없습니다. 재가동 소식이 여기에 올라옵니다.
+내 문의
+팀이 삭제함
+새 답변
+닫힘
+팀 답변 대기 중
+답변 완료
+팀에 문의하기
+12개 단어, 개인 키, 비밀번호를 절대 보내지 마세요.
+팀은 절대 요구하지 않습니다.
+분야
+노드와 채굴
+토큰
+기타
+제목
+메시지
+문의 보내기
+제목과 메시지를 쓰세요.
+메시지에 지갑 단어나 개인 키가 있습니다. 지워 주세요. 지원팀에는 절대 필요하지 않습니다.
+다른 기기의 문의 열기
+문의 코드
+문의 열기
+문의를 보냈습니다
+이 기기에 저장되었습니다. 다른 기기에서 답변을 보려면 이 코드를 보관하세요. 코드를 가진 사람은 누구나 문의를 읽을 수 있습니다.
+문의 {0}
+HTMLCOIN 팀
+방문자
+내 답글
+답글 보내기
+이 기기에서 지우기
+문제가 생겼습니다. 다시 시도하세요.
+시도가 너무 많습니다. 잠시 후 다시 시도하세요.
+문의를 찾을 수 없습니다. 코드를 확인하세요.
+노드가 바쁘거나 오프라인입니다. 잠시 후 시도하세요.
+`;var ic=`ホーム
+ウォレット
+ルーレット
+お知らせ
+サポート
+鍵はあなたの端末に残ります。私たちには見えず、失った単語を復元することもできません。
+テスト版です。暗号資産は価値が下がることがあります。
+読み込み中…
+ネットワーク
+チェーンをコピー中
+チェーンは停止中
+チェーンは稼働中
+ノードはオフライン
+全{0}ブロック中
+{0}%コピー済み。ここでの最新ブロック：{1}。接続ノード：{2}。
+現在ノードに接続できません。
+新しいブロックが来ないため、支払いはまだ確認できません。
+ここから始める
+ウォレットを開いて資産を確認します。
+ウォレットを作るか、12個の単語で以前のものを開きます。
+ラッキールーレット
+無料で試せます。コインは使いません。
+アドレスを調べる
+HTMLCOINアドレス
+残高を見る
+HTMLCOINのアドレスではありません。
+確定ではありません。ノードは{0}までのブロックをコピー済みで、それより新しいコインはまだ含まれていません。
+{0}時点の残高です。手元の最新ブロックの日付です。
+ノードがオフラインのため、古い情報の可能性があります。
+トークン残高を読み込めませんでした。
+ステーキングやマイニングによる、まだ使えない分：{0} HTML
+httpsでこのページを開いてください
+鍵を作るには安全な接続が必要です。
+あなたのHTMLCOINウォレット
+ウォレットはこの端末で作られます。単語と鍵が私たちに送られることはありません。
+新しいウォレットを作る
+すでにウォレットがあります
+テスト版
+コインの受け取りと確認ができます。送金はチェーンが再び動いてから使えます。まだ大きな金額を移さないでください。
+この12個の単語を書き留めてください
+この順番で紙に書いてください。この単語を持つ人は誰でもコインを取り出せます。失うと、誰もウォレットを元に戻せません。
+書き留めました
+キャンセル
+紙と合わない単語があります。確認してもう一度お試しください。
+単語を確認
+{0}番目の単語
+続ける
+最初からやり直す
+ウォレットを保存
+10文字以上にしてください。
+2つのパスワードが違います。
+この端末をロック
+このパスワードが守るのは、この端末のウォレットだけです。12個の単語か秘密鍵があれば、どこでもウォレットを開けます。
+新しいパスワード
+パスワードをもう一度
+HTMLCOINの秘密鍵ではありません。
+秘密鍵で開く
+秘密鍵（WIF）
+12個の単語を使う
+正しい単語ではありません。つづりと順番を確認してください。
+以前のウォレットを開く
+12個の単語
+以前のウェブウォレットのパスワード
+モバイルウォレットまたはこのサイトの単語なら空欄にしてください。以前のHTMLCOINウェブウォレットはパスワードを単語に組み合わせていたため、パスワードがないと別の空のウォレットが開きます。
+秘密鍵を使う
+アドレスを選ぶ
+ウェブウォレットは最初のアドレスを使っていました。モバイルウォレットはこの10個のどれでも使えました。
+チェーンのコピーが終わるまで残高は確定しません。
+戻る
+更新
+コピーしました
+手動で選んでコピーしてください
+アドレスをコピー
+あなたの資産
+送る
+送金はチェーンが再び動いてから使えます。
+受け取る
+バックアップと安全
+バックアップを表示
+この端末から削除
+パスワード
+誰にも画面を見られていないことを確認してください。この単語を他のサイトに入力したり、誰かに送ったりしないでください。
+表示
+あなたのバックアップ
+このウォレットを開くときに入力した、以前のウェブウォレットのパスワードも必要です。
+一覧の{0}番目のアドレスです。
+1分後に自動で閉じます。
+隠す
+ウォレットはこのブラウザから消えます。再び開くには12個の単語か秘密鍵が必要です。
+削除
+バックアップがあることを確認してください。
+バックアップを紙に書いてあります
+パスワードが違います。
+ルーレットのデモ
+あなた
+プレイヤー{0}
+デモの参加者は10人、当たりは1人です。
+無料で回す
+回転中…
+このデモはプレイヤー{0}の勝ちです。
+このデモはあなたの勝ちです！
+これはデモです。コインの支払いも獲得もありません。HTMLCOINを使う回は開いていません。
+チームからのお知らせ
+新着
+まだお知らせはありません。再始動の情報はここに載ります。
+あなたの問い合わせ
+チームが削除しました
+新しい返信
+終了
+チームの返信待ち
+返信済み
+チームに質問する
+12個の単語、秘密鍵、パスワードは絶対に送らないでください。
+チームがそれらを尋ねることはありません。
+分類
+ノードとマイニング
+トークン
+その他
+件名
+メッセージ
+問い合わせを送る
+件名とメッセージを書いてください。
+メッセージにウォレットの単語か秘密鍵が含まれています。削除してください。サポートに必要になることはありません。
+別の端末の問い合わせを開く
+問い合わせコード
+問い合わせを開く
+問い合わせを送りました
+この端末に保存しました。別の端末で返信を読むには、このコードを保管してください。コードを持つ人は誰でも内容を読めます。
+問い合わせ {0}
+HTMLCOINチーム
+訪問者
+あなたの返信
+返信を送る
+この端末から消す
+問題が起きました。もう一度お試しください。
+試行回数が多すぎます。しばらくしてからお試しください。
+問い合わせが見つかりません。コードを確認してください。
+ノードが混み合っているかオフラインです。後でお試しください。
+`;var sc=`首页
+钱包
+转盘
+消息
+支持
+密钥留在你的设备上。我们看不到，也无法找回丢失的助记词。
+测试版。加密货币可能贬值。
+加载中…
+网络
+正在复制区块链
+区块链已暂停
+区块链正在运行
+节点离线
+共 {0} 个区块
+已复制 {0}%。此处最新区块：{1}。已连接节点：{2}。
+目前无法连接节点。
+没有新区块，因此付款暂时无法确认。
+从这里开始
+打开钱包，查看资产。
+创建钱包，或用 12 个单词打开旧钱包。
+幸运转盘
+免费试玩转盘，不使用任何币。
+查询任意地址
+HTMLCOIN 地址
+查看余额
+这不是 HTMLCOIN 地址。
+并非最终结果。我们的节点已复制到 {0} 的区块，更新的币尚未计入。
+{0} 的余额，这是我们最新区块的日期。
+节点离线，信息可能已过时。
+无法加载代币余额。
+来自质押或挖矿、尚不能花费：{0} HTML
+请用 https 打开本页
+钱包需要安全连接才能创建密钥。
+你的 HTMLCOIN 钱包
+钱包在本设备上创建。你的单词和密钥绝不会发送给我们。
+创建新钱包
+我已有钱包
+测试版
+你可以接收和查看币。区块链恢复运行后才开放转账。现在请不要转入大额资金。
+请抄下这 12 个单词
+按此顺序写在纸上。任何拿到这些单词的人都能取走你的币。如果丢失，没有人能恢复钱包。
+我已抄好
+取消
+有一个单词与你纸上的不符。请检查后重试。
+核对你的单词
+第 {0} 个单词
+继续
+重新开始
+保存钱包
+请至少使用 10 个字符。
+两次输入的密码不同。
+锁定本设备
+此密码只保护本设备上的钱包。你的 12 个单词或私钥仍可在任何地方打开钱包。
+新密码
+再次输入密码
+这不是 HTMLCOIN 私钥。
+用私钥打开
+私钥（WIF）
+使用 12 个单词
+这些单词无效。请检查拼写和顺序。
+打开旧钱包
+你的 12 个单词
+旧网页钱包密码
+如果单词来自手机钱包或本网站，请留空。旧的 HTMLCOIN 网页钱包会把密码混入助记词，没有密码就会打开另一个空钱包。
+使用私钥
+选择你的地址
+网页钱包使用第一个地址。手机钱包可能使用这十个中的任意一个。
+区块链复制完成之前，余额不是最终结果。
+返回
+刷新
+已复制
+请手动选择并复制
+复制地址
+你的资产
+发送
+区块链恢复运行后才开放转账。
+接收
+备份与安全
+显示我的备份
+从本设备移除
+密码
+请确保没有人看到你的屏幕。切勿在其他网站输入这些单词，也不要发给任何人。
+显示
+你的备份
+你还需要打开此钱包时输入的旧网页钱包密码。
+列表中的第 {0} 个地址。
+一分钟后自动关闭。
+隐藏
+钱包将从此浏览器中删除。只能用 12 个单词或私钥重新打开。
+移除
+请确认你有备份。
+我的备份已写在纸上
+密码错误。
+幸运转盘演示
+你
+玩家 {0}
+十名演示玩家，一名赢家。
+免费转动
+转动中…
+本轮演示由玩家 {0} 获胜。
+本轮演示你赢了！
+这只是演示。不支付也不赢取任何币。使用 HTMLCOIN 的回合尚未开放。
+团队消息
+新
+暂无消息。重启的最新情况会显示在这里。
+你的工单
+已被团队删除
+新回复
+已关闭
+等待团队回复
+已回复
+向团队提问
+切勿发送你的 12 个单词、私钥或密码。
+团队绝不会索要这些信息。
+类别
+节点与挖矿
+代币
+其他
+主题
+内容
+发送工单
+请填写主题和内容。
+内容中含有钱包单词或私钥。请删除。支持人员绝不需要它。
+打开其他设备上的工单
+工单代码
+打开工单
+工单已发送
+工单已保存在本设备上。如需在其他设备查看回复，请保存此代码。任何拿到代码的人都能查看工单。
+工单 {0}
+HTMLCOIN 团队
+访客
+你的回复
+发送回复
+在本设备上忘记
+出错了，请重试。
+尝试次数过多，请稍后再试。
+未找到工单，请检查代码。
+节点繁忙或离线，请稍后再试。
+`;var kh="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" "),oa={en:"English",tl:"Filipino",ur:"اردو",hi:"हिन्दी",ar:"العربية",fa:"فارسی",es:"Español",pt:"Português",fr:"Français",de:"Deutsch",nl:"Nederlands",ru:"Русский",tr:"Türkçe",id:"Bahasa Indonesia",vi:"Tiếng Việt",ko:"한국어",ja:"日本語",zh:"中文"},cc=["ur","ar","fa"];var pr={en:hr,tl:Vs,ur:Ys,hi:$s,ar:Zs,fa:Gs,es:Xs,pt:Js,fr:Qs,de:Ws,nl:ec,ru:tc,tr:nc,id:rc,vi:oc,ko:ac,ja:ic,zh:sc},aa=n=>n.trimEnd().split(`
+`),lc=new Map(aa(hr).map((n,e)=>[n,e])),jt="en",dc=aa(hr),Ve=()=>jt;function ia(n){jt=pr[n]?n:"en",dc=aa(pr[jt]),document.documentElement.lang=jt,document.documentElement.dir=cc.includes(jt)?"rtl":"ltr"}function uc(){let n;try{n=localStorage.getItem("hcLang")}catch{}pr[n]||(n=(navigator.languages||[]).map(e=>e.toLowerCase().replace(/^fil/,"tl").slice(0,2)).find(e=>pr[e])||"en"),ia(n)}var de=(n,...e)=>{let r=lc.get(n);return(r===void 0?n:dc[r]).replace(/\{(\d)\}/g,(t,o)=>e[o])},Bu=n=>lc.has(n),gr=n=>Bu(n)||jt==="en"?de(n):de("Something went wrong. Please try again.");var dn=n=>document.createTextNode(n),cn="hcTickets",sa="hcNewsSeen",ca=(n,e)=>{try{return JSON.parse(localStorage.getItem(n))??e}catch{return e}},ln=(n,e)=>{try{localStorage.setItem(n,JSON.stringify(e))}catch{}},Dt=async(n,e,r={})=>{let t=await fetch("/api/desk/"+n,e?{method:"POST",headers:{"Content-Type":"application/json",...r},body:JSON.stringify(e)}:{headers:r}),o=await t.json();if(!t.ok){let c=new Error(o.error||"Something went wrong");throw c.status=t.status,c}return o},fc=n=>new Date(n*1e3).toLocaleString(Ve()==="en"?"en-GB":Ve(),{calendar:"gregory",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});function Tu(n){let e=n.toLowerCase().split(/[^a-z]+/).filter(Boolean);for(let r of[12,15,18,21,24])for(let t=0;t+r<=e.length;t++)if(ur(e.slice(t,t+r).join(" ")))return!0;return n.split(/[^A-Za-z0-9]+/).some(r=>{if(/^(0x)?[0-9a-f]{64}$/i.test(r)||r.length<50||r.length>53)return!1;try{return fr(r),!0}catch{return!1}})}function hc({h:n,show:e,errBox:r,busy:t}){let o=[],c={},i=()=>ca(cn,[]),a=b=>b.messages.filter(x=>x.team).length,l=()=>({news:o.filter(b=>b.id>ca(sa,0)).length,support:i().filter(b=>c[b.code]&&a(c[b.code])>(b.seen||0)).length});function d(){let b=l();for(let x of["news","support"]){let O=document.getElementById("b-"+x);O.textContent=b[x]||"",O.hidden=!b[x],b[x]&&O.setAttribute("aria-label",b[x]+" new")}document.title=(b.news+b.support?"("+(b.news+b.support)+") ":"")+"HTMLCOIN Hub"}async function u(){try{o=(await Dt("news")).news}catch{}for(let b of i().slice(0,10))try{c[b.code]=await Dt("ticket",null,{"X-Ticket":b.code})}catch(x){x.status===404&&(c[b.code]=null)}d()}let h=b=>{if(Tu(b))throw new Error("Your message contains a wallet phrase or private key. Remove it. Support never needs it.")};function s(){let b=ca(sa,0),x=n("div",{},n("p",{},"Loading…"));e(n("h2",{},"News from the team"),x),u().then(()=>{x.replaceChildren(...o.length?o.map(O=>n("article",{class:"c"},O.id>b&&n("span",{class:"tag new"},"NEW"),n("b",{class:"t"},dn(O.title)),n("div",{class:"m"},fc(O.at)),n("p",{class:"txt"},dn(O.body)))):[n("div",{class:"c"},n("p",{},"No news yet. Updates about the restart will appear here."))]),o.length&&ln(sa,o[0].id),d()})}function f(){let b=n("select",{id:"tp"},["Wallet","Node and mining","Tokens","Other"].map(y=>n("option",{value:y},y))),x=n("input",{id:"sj",maxlength:120}),O=n("textarea",{id:"ms",maxlength:4e3}),L=r(),z=n("button",{},"Send ticket");z.onclick=()=>t(z,L,async()=>{if(!x.value.trim()||!O.value.trim())throw new Error("Write a subject and a message.");h(x.value+" "+O.value);let y=await Dt("open",{topic:b.value,subject:x.value,text:O.value});ln(cn,[{code:y.code,subject:x.value.trim(),seen:0},...i()]),E(y.code,!0)});let re=n("div"),V=n("input",{id:"tc",autocomplete:"off",spellcheck:"false",autocapitalize:"characters"}),ie=r(),v=n("button",{class:"b"},"Open ticket");v.onclick=()=>t(v,ie,async()=>{let y=V.value.toUpperCase().replace(/[^A-Z2-7]/g,""),B=await Dt("ticket",null,{"X-Ticket":y});i().some(I=>I.code===y)||ln(cn,[{code:y,subject:B.subject,seen:0},...i()]),E(y)});let N=()=>re.replaceChildren(...i().length?[n("h2",{},"Your tickets"),...i().map(y=>{let B=c[y.code],I=B&&a(B)>(y.seen||0);return n("button",{class:"b pick",onclick:()=>E(y.code)},n("b",{},dn(y.subject)),n("span",{},B===null?"Removed by the team":B?I?"New reply":B.open?B.waiting?"Waiting for the team":"Answered":"Closed":""))})]:[]);N(),u().then(N),e(re,n("h2",{},"Ask the team"),n("div",{class:"c"},n("p",{},n("b",{},"Never send your 12 words, private key or password.")," ","The team will never ask for them."),n("label",{for:"tp"},"Topic"),b,n("label",{for:"sj"},"Subject"),x,n("label",{for:"ms"},"Message"),O,L,n("div",{class:"row"},z)),n("h2",{},"Open a ticket from another device"),n("div",{class:"c"},n("label",{for:"tc"},"Ticket code"),V,ie,n("div",{class:"row"},v)))}async function E(b,x){let O=r(),L;try{L=await Dt("ticket",null,{"X-Ticket":b})}catch(V){return O.textContent=gr(V.message),e(n("h2",{},"Support"),n("div",{class:"c"},O,n("div",{class:"row"},n("button",{class:"b",onclick:f},"Back"),n("button",{class:"b",onclick:()=>{ln(cn,i().filter(ie=>ie.code!==b)),f()}},"Forget on this device"))))}c[b]=L,ln(cn,i().map(V=>V.code===b?{...V,seen:a(L)}:V)),d();let z=n("textarea",{id:"rp",maxlength:4e3}),re=n("button",{},"Send reply");re.onclick=()=>t(re,O,async()=>{if(!z.value.trim())throw new Error("Write a message.");h(z.value),await Dt("reply",{text:z.value},{"X-Ticket":b}),E(b)}),e(n("h2",{},dn(L.subject)),x&&n("div",{class:"c warn"},n("b",{},"Ticket sent"),n("p",{},"It is saved on this device. To read the answer on another device, keep this code. Anyone with the code can read the ticket.")),n("div",{class:"c"},n("div",{class:"m"},[de("Ticket {0}",L.id),de(L.topic),de(L.open?L.waiting?"Waiting for the team":"Answered":"Closed")].join(" · ")),n("div",{class:"addr"},b.match(/.{1,5}/g).join(" "))),Au(n,L),n("div",{class:"c"},n("label",{for:"rp"},"Your reply"),z,O,n("div",{class:"row"},re,n("button",{class:"b",onclick:f},"Back"))))}return{news:s,support:f,poll:u}}var Au=(n,e)=>n("div",{class:"thread"},e.messages.map(r=>n("div",{class:"msg"+(r.team?" team":"")},n("b",{},de(r.team?"HTMLCOIN team":"Visitor")),n("span",{class:"m"},fc(r.at)),n("p",{class:"txt"},dn(r.body)))));var ua="htmlcoinWallet1",Ou=document.getElementById("main"),k=(n,e,...r)=>{let t=document.createElement(n);for(let[o,c]of Object.entries(e||{}))o.startsWith("on")?t.addEventListener(o.slice(2),c):o==="class"?t.className=c:c===!0?t.setAttribute(o,""):c!==!1&&c!=null&&t.setAttribute(o,c);return t.append(...r.flat(9).filter(o=>o!=null&&o!==!1).map(o=>typeof o=="string"?de(o):o)),t},br=n=>document.createTextNode(n),Ce=(...n)=>Ou.replaceChildren(...n.flat(9).filter(Boolean)),pc=n=>Number(n).toLocaleString("en-US");function mr(n,e){n=String(n);let r=n[0]==="-";r&&(n=n.slice(1)),n=n.padStart(e+1,"0");let t=n.slice(0,n.length-e),o=e?n.slice(-e).replace(/0+$/,""):"";return(r?"-":"")+t.replace(/\B(?=(\d{3})+$)/g,",")+(o?"."+o:"")}var da=n=>new Date(n*1e3).toLocaleDateString(Ve()==="en"?"en-GB":Ve(),{calendar:"gregory",day:"numeric",month:"long",year:"numeric"}),wc=()=>{try{let n=JSON.parse(localStorage.getItem(ua));return n&&n.address&&n.box?n:null}catch{return null}},yr=async n=>{let e=await fetch(n),r=await e.json();if(!e.ok)throw new Error(r.error||"Something went wrong");return r},un=null,la="home",yt=null,wt=async(n,e,r)=>{e.textContent="",n.disabled=!0;try{await r()}catch(t){e.textContent=gr(t.message)}n.disabled=!1},xt=()=>k("p",{class:"err",role:"alert"}),gc={syncing:["Copying the chain","SYNCING"],paused:["Chain is paused","PAUSED"],live:["Chain is running","LIVE"],offline:["Node is offline","OFFLINE"]};function xc(){let n=un;if(!n)return k("div",{class:"c"},"Loading…");let[e,r]=gc[n.state]||gc.offline,t=n.height?Math.min(100,n.height/n.target*100):0,o=k("i");return o.style.width=t+"%",k("div",{class:"c"},k("span",{class:"tag"+(n.state==="live"?" live":"")},r),k("b",{class:"t"},e),n.height?[k("div",{class:"big"},pc(n.height)),k("div",{class:"m"},de("of {0} blocks",pc(n.target))),k("div",{class:"bar",role:"img","aria-label":t.toFixed(1)+" percent copied"},o),k("div",{class:"m"},de("{0}% copied. Latest block here: {1}. Connected nodes: {2}.",t.toFixed(1),da(n.tipTime),n.peers))]:k("p",{class:"m"},"We cannot reach the node right now."),n.state==="paused"&&k("p",{class:"m"},"No new blocks are arriving, so payments cannot be confirmed yet."))}function Cu(){let n=k("input",{id:"look",autocomplete:"off",spellcheck:"false",placeholder:"H…"}),e=xt(),r=k("div"),t=k("button",{},"Check balance");t.onclick=()=>wt(t,e,async()=>{r.replaceChildren();let o=n.value.trim();if(!ta(o))throw new Error("This is not an HTMLCOIN address.");r.replaceChildren(await kc(o))}),Ce(k("h2",{},"Network"),k("div",{id:"net"},xc()),k("h2",{},"Start here"),k("div",{class:"grid"},mc("#wallet","Wallet",wc()?"Open your wallet and see your assets.":"Create a wallet, or open your old one with its 12 words.","TEST","new"),mc("#spin","Lucky Spin","Try the wheel for free. No coins are used.","DEMO","new")),k("h2",{},"Check any address"),k("div",{class:"c"},k("label",{for:"look"},"HTMLCOIN address"),n,k("div",{class:"row"},t),e,r))}var mc=(n,e,r,t,o)=>k("a",{class:"c",href:n},k("span",{class:"tag "+o},t),k("b",{class:"t"},e),k("div",{class:"m"},r)),bc=n=>n.state==="syncing"?de("Not final. Our node has copied blocks up to {0}, so newer coins are not counted yet.",n.tipTime?da(n.tipTime):"…"):n.state==="paused"?de("Balance on {0}, the latest block we have.",da(n.tipTime)):n.state==="offline"?"The node is offline, so this may be old.":"";async function kc(n){let e=await yr("/api/address/"+n),r=ta(n),t=k("div");return r.kind==="key"&&yr("/api/tokens/"+r.hash).then(o=>t.replaceChildren(...o.tokens.filter(c=>c.balance!=="0").map(c=>k("div",{class:"tok"},k("span",{},br(c.name)),k("b",{},br(mr(c.balance,c.decimals)+" "+c.symbol)))))).catch(()=>t.replaceChildren(k("p",{class:"m"},"Token balances could not be loaded."))),k("div",{},k("div",{class:"big"},mr(e.balance,8)+" HTML"),e.immature!=="0"&&k("div",{class:"m"},de("Still maturing from staking or mining: {0} HTML",mr(e.immature,8))),bc(e)&&k("p",{class:"m"},bc(e)),t)}function it(){yt=null;let n=wc();if(!window.isSecureContext||!crypto.subtle)return Ce(k("div",{class:"c warn"},k("b",{},"Open this page with https"),k("p",{},"The wallet needs a secure connection before it can create keys.")));if(n)return Ec(n);Ce(k("h2",{},"Your HTMLCOIN wallet"),k("div",{class:"c"},k("p",{},"The wallet is made on this device. Your phrase and keys are never sent to us."),k("div",{class:"row"},k("button",{onclick:vc},"Create new wallet"),k("button",{class:"b",onclick:()=>wr()},"I already have a wallet"))),k("div",{class:"c warn"},k("b",{},"Test version"),k("p",{},"You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.")))}function vc(){yt=_s();let n=yt.split(" ");Ce(k("h2",{},"Write down these 12 words"),k("div",{class:"c"},k("p",{},"Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back."),k("ol",{class:"words"},n.map((e,r)=>k("li",{},k("span",{},String(r+1)),br(e)))),k("div",{class:"row"},k("button",{onclick:Iu},"I wrote them down"),k("button",{class:"b",onclick:it},"Cancel"))))}function Iu(){let n=yt.split(" "),e=crypto.getRandomValues(new Uint32Array(12)),r=[...n.keys()].sort((i,a)=>e[i]-e[a]).slice(0,3).sort((i,a)=>i-a),t=xt(),o=r.map(i=>k("input",{id:"w"+i,autocomplete:"off",autocapitalize:"none",spellcheck:"false"})),c=()=>{if(r.every((i,a)=>ea(o[a].value)===n[i])){let i=yt;fa({type:"words",words:i,pass:"",index:0},na(i).address)}else t.textContent=de("One of the words does not match your paper. Check and try again.")};Ce(k("h2",{},"Check your words"),k("div",{class:"c"},r.map((i,a)=>[k("label",{for:"w"+i},de("Word number {0}",i+1)),o[a]]),t,k("div",{class:"row"},k("button",{onclick:c},"Continue"),k("button",{class:"b",onclick:vc},"Start again"))))}function fa(n,e){let r=k("input",{id:"p1",type:"password",autocomplete:"new-password"}),t=k("input",{id:"p2",type:"password",autocomplete:"new-password"}),o=xt(),c=k("button",{},"Save wallet");c.onclick=()=>wt(c,o,async()=>{if(r.value.length<10)throw new Error("Use at least 10 characters.");if(r.value!==t.value)throw new Error("The two passwords are different.");let i={address:e,box:await Us(n,r.value)};localStorage.setItem(ua,JSON.stringify(i)),yt=null,Ec(i)}),Ce(k("h2",{},"Lock this device"),k("div",{class:"c"},k("p",{},"This password protects the wallet on this device only. Your 12 words or private key can still open the wallet anywhere."),k("label",{for:"p1"},"New password"),r,k("label",{for:"p2"},"Same password again"),t,o,k("div",{class:"row"},c,k("button",{class:"b",onclick:it},"Cancel"))))}function wr(n){let e=xt(),r=k("button",{},"Continue");if(n){let c=k("input",{id:"k",type:"password",autocomplete:"off"});return r.onclick=()=>wt(r,e,async()=>{let i;try{i=fr(c.value)}catch{throw new Error("This is not an HTMLCOIN private key.")}fa({type:"wif",wif:c.value.trim()},i.address)}),Ce(k("h2",{},"Open with a private key"),k("div",{class:"c"},k("label",{for:"k"},"Private key (WIF)"),c,e,k("div",{class:"row"},r,k("button",{class:"b",onclick:()=>wr()},"Use 12 words"))))}let t=k("textarea",{id:"ph",autocomplete:"off",autocapitalize:"none",spellcheck:"false"}),o=k("input",{id:"op",type:"password",autocomplete:"off"});r.onclick=()=>wt(r,e,async()=>{let c=ea(t.value);if(!ur(c))throw new Error("These words are not a valid phrase. Check the spelling and the order.");await new Promise(i=>setTimeout(i,20)),Nu(c,o.value)}),Ce(k("h2",{},"Open your old wallet"),k("div",{class:"c"},k("label",{for:"ph"},"Your 12 words"),t,k("label",{for:"op"},"Old web wallet password"),o,k("p",{class:"m"},"Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens."),e,k("div",{class:"row"},r,k("button",{class:"b",onclick:()=>wr(!0)},"Use a private key"),k("button",{class:"b",onclick:it},"Cancel"))))}function Nu(n,e){let r=k("div");for(let t=0;t<10;t++){let{address:o}=na(n,e,t),c=k("b",{},"…");r.append(k("button",{class:"b pick",onclick:()=>fa({type:"words",words:n,pass:e,index:t},o)},k("span",{},o),c)),yr("/api/address/"+o).then(i=>{c.textContent=mr(i.balance,8)}).catch(()=>{c.textContent="?"})}Ce(k("h2",{},"Choose your address"),k("div",{class:"c"},k("p",{},"The web wallet used the first address. The mobile wallet could use any of these ten."),un&&un.state==="syncing"&&k("p",{class:"m"},"Balances are not final until the chain copy is finished."),r,k("div",{class:"row"},k("button",{class:"b",onclick:()=>wr()},"Back"))))}function Lu(n){let e=Ks(0,"M");e.addData(n),e.make();let r=e.getModuleCount(),t=8,o=4,c=k("canvas",{class:"qr",role:"img","aria-label":"QR code of your address"});c.width=c.height=(r+o*2)*t;let i=c.getContext("2d");i.fillStyle="#fff",i.fillRect(0,0,c.width,c.height),i.fillStyle="#000";for(let a=0;a<r;a++)for(let l=0;l<r;l++)e.isDark(a,l)&&i.fillRect((l+o)*t,(a+o)*t,t,t);return c}function Ec(n){let e=k("div",{},"Loading balance…"),r=xt(),t=k("button",{class:"b"},"Refresh"),o=()=>wt(t,r,async()=>e.replaceChildren(await kc(n.address)));t.onclick=o;let c=k("button",{onclick:async()=>{try{await navigator.clipboard.writeText(n.address),c.textContent=de("Copied")}catch{c.textContent=de("Select and copy it by hand")}setTimeout(()=>{c.textContent=de("Copy address")},1800)}},"Copy address");Ce(k("h2",{},"Your assets"),k("div",{class:"c"},e,r,k("div",{class:"row"},t,k("button",{disabled:!0},"Send"))),k("p",{class:"m"},"Sending opens after the chain is running again."),k("h2",{},"Receive"),k("div",{class:"c"},Lu(n.address),k("div",{class:"addr"},n.address),c),k("h2",{},"Backup and safety"),k("div",{class:"c"},k("div",{class:"row"},k("button",{class:"b",onclick:()=>Hu(n)},"Show my backup"),k("button",{class:"b",onclick:()=>Mu(n)},"Remove from this device")))),o()}function Bc(n,e,r,t,o){let c=k("input",{id:"pw",type:"password",autocomplete:"current-password"}),i=xt(),a=k("button",{},r);a.onclick=()=>wt(a,i,()=>t(c.value)),Ce(k("h2",{},n),k("div",{class:"c warn"},k("p",{},e),o,k("label",{for:"pw"},"Password"),c,i,k("div",{class:"row"},a,k("button",{class:"b",onclick:it},"Back"))))}var Hu=n=>Bc("Show my backup","Make sure nobody can see your screen. Never type these words on another website or send them to anyone.","Show",async e=>{let r=await ra(n.box,e),t=setTimeout(()=>{document.getElementById("bk")&&it()},6e4);Ce(k("h2",{},"Your backup"),k("div",{class:"c",id:"bk"},r.type==="wif"?k("div",{class:"addr"},r.wif):k("ol",{class:"words"},r.words.split(" ").map((o,c)=>k("li",{},k("span",{},String(c+1)),br(o)))),r.pass&&k("p",{},"You also need the old web wallet password that you typed when you opened this wallet."),r.index>0&&k("p",{},de("Address number {0} in the list.",r.index+1)),k("p",{class:"m"},"This closes by itself after one minute."),k("div",{class:"row"},k("button",{onclick:()=>{clearTimeout(t),it()}},"Hide"))))}),Mu=n=>{let e=k("input",{type:"checkbox",id:"ck"});Bc("Remove from this device","The wallet is deleted from this browser. You can open it again only with your 12 words or private key.","Remove",async r=>{if(!e.checked)throw new Error("Please confirm that you have your backup.");await ra(n.box,r),localStorage.removeItem(ua),it()},k("label",{class:"ck",for:"ck"},e,"I have my backup on paper"))};function Ru(){let e=k("canvas",{width:680,height:680,role:"img","aria-label":"Wheel with ten demo players"}),r=e.getContext("2d"),t=340,o=["#ffd034","#3d4fae","#cfe9f5","#7b3f9e","#0793b8"],c=["#231a00","#fff","#1c2350","#fff","#fff"];for(let d=0;d<10;d++){let u=d*2*Math.PI/10-Math.PI/2,h=u+2*Math.PI/10;r.beginPath(),r.moveTo(t,t),r.arc(t,t,t-8,u,h),r.fillStyle=o[d%5],r.fill(),r.strokeStyle="#fff",r.lineWidth=5,r.stroke(),r.save(),r.translate(t,t),r.rotate((u+h)/2),r.fillStyle=c[d%5],r.font="700 32px system-ui,sans-serif",r.textAlign="right",r.textBaseline="middle",r.fillText(d?String(d+1):de("You"),t-36,0),r.restore()}r.beginPath(),r.arc(t,t,46,0,7),r.fillStyle="#fff",r.fill();let i=0,a=k("p",{role:"status"},"Ten demo players, one winner."),l=k("button",{},"Spin for free");l.onclick=()=>{l.disabled=!0,a.textContent=de("Spinning…");let d=new Uint32Array(1);do crypto.getRandomValues(d);while(d[0]>=4294967290);let u=d[0]%10,h=360-(u+.5)*36;i+=360*5+(h-i%360+360)%360,e.style.transform="rotate("+i+"deg)",setTimeout(()=>{a.textContent=u?de("Player {0} wins this demo round.",u+1):de("You win this demo round!"),l.disabled=!1},matchMedia("(prefers-reduced-motion:reduce)").matches?50:4600)},Ce(k("h2",{},"Lucky Spin demo"),k("div",{class:"c"},k("div",{class:"wheel"},e),a,l),k("p",{class:"m"},"This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open."))}var xr=hc({h:k,show:Ce,errBox:xt,busy:wt}),yc={home:Cu,wallet:it,spin:Ru,news:xr.news,support:xr.support};function ha(){la=yc[location.hash.slice(1)]?location.hash.slice(1):"home";for(let n of document.querySelectorAll("#nav a")){let e=n.hash.slice(1)===la;n.classList.toggle("on",e),e?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current")}yc[la](),scrollTo(0,0)}async function Tc(){try{un=await yr("/api/status")}catch{un={state:"offline"}}let n=document.getElementById("net");n&&n.replaceChildren(xc())}var bt=document.getElementById("lang");for(let[n,e]of Object.entries(oa))bt.add(new Option(e,n));function Ac(){for(let n of document.querySelectorAll("[data-t]"))n.textContent=de(n.dataset.t);bt.value=Ve()}bt.onchange=()=>{if(yt||[...document.querySelectorAll("#main input:not([type=checkbox]),#main textarea")].some(n=>n.value)){bt.value=Ve(),bt.classList.add("no"),setTimeout(()=>bt.classList.remove("no"),600);return}ia(bt.value);try{localStorage.setItem("hcLang",Ve())}catch{}Ac(),ha()};uc();Ac();addEventListener("hashchange",ha);ha();Tc();setInterval(Tc,2e4);xr.poll();setInterval(xr.poll,6e4);})();
 /*! Bundled license information:
 
 @scure/bip39/index.js:

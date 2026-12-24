@@ -1,0 +1,48 @@
+HTMLCOIN Teknik Belgesi|Taslak, Aralık 2026|KhalidXpert tarafından HTMLCOIN ekibi için hazırlandı|İçindekiler|İleri|Geri|Sayfa
+# Özet
+HTMLCOIN, Althash ağının coinidir. Bakiyeleri Bitcoin gibi tutar, akıllı sözleşmeleri Ethereum gibi çalıştırır.
+Zincir 24 Eylül 2017'de başladı. Blokları hem madencilik hem de staking ile üretilir.
+Bulduğumuz en yeni blok 21 Mayıs 2025 tarihli. Bu belge zincirin nasıl çalıştığını ve ekibin onu nasıl yeniden başlatmayı planladığını anlatır.
+# Nereden geldi
+Amando Boncales coini Mart 2014'te başlattı.
+2017'de proje, Bitcoin Core üzerine kurulu ve sözleşme desteği Qtum tasarımına dayanan yeni bir zincire geçti. Eski coini tutanlar onu yenisiyle değiştirebiliyordu.
+Temmuz 2018'de ağ Althash adını aldı. HTMLCOIN işlem ücretlerini ödeyen coin olarak kaldı.
+# Bir arada iki sistem
+Bitcoin'de hesap yoktur. Bakiye, harcanmamış çıktıların toplamıdır ve birini harcamak yenilerini oluşturur. Bu sayede her ödeme kolayca doğrulanır.
+Ethereum sözleşmeleri hesap ister. HTMLCOIN ikisinin arasına bir katman koyar: sözleşmeler hesapları görür, zincir çıktıları tutar.
+Geliştiriciler Solidity kullanabilir. Sözleşme motoru, Ethereum sanal makinesinin Constantinople sürümüne karşılık gelir.
+# Bloklar nasıl üretilir
+Madenciler, Bitcoin'in de kullandığı çift SHA-256 ile yarışır.
+Coin sahipleri de staking ile blok üretebilir. Cüzdanları çevrimiçi kalır ve coinleriyle blok ekleme hakkını kazanır. Kullanılan coinler harcanabilmek için 500 blok bekler.
+Madencilik ve staking birlikte dakikada yaklaşık bir blok hedefler.
+# Arz ve ödüller
+Azami arz 90 milyar HTML'dir.
+Her blok 1.250 HTML öder. Ödül her 7.680.000 blokta yarıya iner; dakikada bir blokla bu yaklaşık 14,6 yıldır. Henüz hiç yarılanma olmadı.
+İlk 798 bloğun her biri 100 milyon HTML'ye kadar üretebiliyordu. Koda göre bunlar mevcut coinleri, geliştirici fonunu ve bir borsanın zararının karşılanmasını kapsıyordu.
+Var olan coinlerin kesin sayısı, düğümümüz zinciri kontrol etmeyi bitirince yayımlanacak.
+# Ücretler, tokenlar ve koleksiyonlar
+Düğümlerin kabul ettiği en düşük ücret kilobayt başına 0,004 HTML'dir.
+HRC20 token standardıdır. HRC721 ise her parçanın benzersiz olduğu koleksiyonların standardıdır. İkisi de Ethereum'daki karşılıklarını izler.
+Sözleşme çalıştırmak gas da gerektirir ve bu HTML ile ödenir.
+# Güvenlik
+Her düğüm her bloğu kendisi kontrol eder.
+Yazılım imzalı kontrol noktalarını da destekler. Bunlar az kişi madencilik veya staking yaparken zinciri korur, ancak imza anahtarını tutana özel bir etki verir. Ekip anahtarın kimde olduğunu ve nasıl korunduğunu açıklamalıdır.
+Ana yazılım son olarak 2022'de yayımlandı. Zincir yeniden gerçek değer taşımadan önce güvenlik incelemesi gerekir.
+# Zincir bugün nerede
+Aralık 2026'da dört eski sunucu hâlâ yanıt veriyordu ve her biri farklı bir blokta durmuştu. Dördünde de aynı zincirin parçaları var.
+Aralarındaki en yüksek blok 3.758.979; 21 Mayıs 2025'te üretildi.
+Daha yeni bir bloğa sahip olan var mı, henüz bilmiyoruz. Sende varsa yeniden başlatmadan önce ekiple iletişime geç.
+# Geri dönüş yolu
+Birincisi, her bloğu kopyalayıp kontrol etmek ve birkaç yerde yedek tutmak.
+İkincisi, yeni düğümler, bir gezgin ve herkesin kullanabileceği bir cüzdan çalıştırmak.
+Üçüncüsü, topluluğa daha yeni blokları sormak ve hangi bloktan devam edileceğinde anlaşmak.
+Dördüncüsü, bir tarih duyurup madenciliği ve stakingi herkese açık başlatmak; böylece kimse gizli bir avantaj elde etmez.
+# Cüzdan ve uygulamalar
+Yeni cüzdan tarayıcıda çalışır. Anahtarlar cihazında oluşturulur ve asla sunucuya gönderilmez. Eski 12 kelimen eskisiyle aynı adresi açar.
+Gönderim yeniden başlatmadan sonra açılacak. Ardından dijital kartlar, evcil hayvan profilleri, serbest çalışma ve pazar yeri içeren bir topluluk alanı planlanıyor.
+Bunların hiçbiri için tarih sözü verilmiyor.
+# Riskler
+Zincir yeniden başlamayabilir ya da az kullanıcıyla başlayabilir.
+Bugün coin neredeyse hiç işlem görmüyor, bu yüzden onu satamayabilirsin.
+Yazılımda hatalar olabilir ve kaybolan anahtarlar geri getirilemez.
+Bu belge bilgi amaçlıdır. Bir satış teklifi veya yatırım tavsiyesi değildir.

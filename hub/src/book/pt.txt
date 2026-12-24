@@ -1,0 +1,48 @@
+White paper da HTMLCOIN|Rascunho, dezembro de 2026|Preparado por KhalidXpert para a equipe da HTMLCOIN|Sumário|Avançar|Voltar|Página
+# Resumo
+A HTMLCOIN é a moeda da rede Althash. Ela guarda os saldos como o Bitcoin e executa contratos inteligentes como o Ethereum.
+A rede começou em 24 de setembro de 2017. Seus blocos são criados por mineração e por staking.
+O bloco mais recente que encontramos é de 21 de maio de 2025. Este documento explica como a rede funciona e como a equipe pretende colocá-la no ar novamente.
+# De onde veio
+Amando Boncales lançou a moeda em março de 2014.
+Em 2017 o projeto passou para uma nova rede construída sobre o Bitcoin Core, com contratos baseados no projeto da Qtum. Quem tinha a moeda anterior podia trocá-la pela nova.
+Em julho de 2018 a rede recebeu o nome Althash. A HTMLCOIN continuou sendo a moeda que paga suas transações.
+# Dois sistemas em um
+O Bitcoin não tem contas. Um saldo é um conjunto de saídas não gastas, e gastar uma delas cria novas. Isso facilita a verificação de cada pagamento.
+Os contratos do Ethereum precisam de contas. A HTMLCOIN coloca uma camada entre os dois: os contratos veem contas, e a rede mantém as saídas.
+Os desenvolvedores podem usar Solidity. O motor de contratos corresponde à versão Constantinople da máquina virtual do Ethereum.
+# Como os blocos são criados
+Os mineradores competem com SHA-256 duplo, a mesma função usada pelo Bitcoin.
+Quem tem moedas também pode criar blocos por staking. A carteira fica online e usa suas moedas para ganhar o direito de adicionar um bloco. Depois, as moedas usadas precisam esperar 500 blocos antes de serem gastas.
+Juntos, a mineração e o staking buscam cerca de um bloco por minuto.
+# Oferta e recompensas
+A oferta máxima é de 90 bilhões de HTML.
+Cada bloco paga 1.250 HTML. A recompensa cai pela metade a cada 7.680.000 blocos, cerca de 14,6 anos a um bloco por minuto. Nenhuma redução aconteceu até agora.
+Cada um dos primeiros 798 blocos podia emitir até 100 milhões de HTML. O código diz que eles cobriram as moedas já existentes, um fundo para desenvolvedores e o reembolso de uma corretora.
+O número exato de moedas existentes será publicado quando nosso nó terminar de verificar a rede.
+# Taxas, tokens e colecionáveis
+A menor taxa aceita pelos nós é de 0,004 HTML por kilobyte.
+HRC20 é o padrão para tokens. HRC721 é o padrão para colecionáveis, em que cada item é único. Ambos seguem os padrões equivalentes do Ethereum.
+Executar um contrato também custa gas, pago em HTML.
+# Segurança
+Cada nó verifica cada bloco por conta própria.
+O software também aceita pontos de verificação assinados. Eles protegem a rede quando há poucos mineradores ou participantes de staking, mas dão influência especial a quem tem a chave de assinatura. A equipe deve dizer quem a guarda e como ela é protegida.
+O software principal foi lançado pela última vez em 2022. Ele precisa de uma revisão de segurança antes que a rede volte a carregar valor real.
+# Como a rede está hoje
+Em dezembro de 2026 os quatro servidores antigos ainda respondiam, cada um parado em um bloco diferente. Os quatro guardam partes da mesma rede.
+O bloco mais alto entre eles é o 3.758.979, criado em 21 de maio de 2025.
+Ainda não sabemos se alguém tem um bloco posterior. Se você tiver, fale com a equipe antes do reinício.
+# O caminho de volta
+Primeiro, copiar e verificar cada bloco e manter cópias em vários lugares.
+Segundo, colocar no ar novos nós, um explorador e uma carteira que qualquer pessoa possa usar.
+Terceiro, perguntar à comunidade sobre blocos posteriores e combinar de qual bloco continuar.
+Quarto, anunciar uma data e começar a mineração e o staking em público, para que ninguém tenha vantagem escondida.
+# Carteira e aplicativos
+A nova carteira funciona no navegador. As chaves são criadas no seu aparelho e nunca são enviadas a um servidor. Suas 12 palavras antigas abrem o mesmo endereço de antes.
+Os envios serão abertos depois do reinício. Em seguida está previsto um espaço da comunidade com cartões digitais, perfis de animais de estimação, trabalho freelance e um mercado.
+Nenhuma data é prometida para isso.
+# Riscos
+A rede pode não voltar a funcionar, ou pode voltar com poucos usuários.
+Hoje a moeda quase não é negociada, então talvez você não consiga vendê-la.
+O software pode conter erros, e chaves perdidas não podem ser recuperadas.
+Este documento é informativo. Não é uma oferta de venda nem um conselho de investimento.

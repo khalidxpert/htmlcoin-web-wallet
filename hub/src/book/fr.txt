@@ -1,0 +1,48 @@
+Livre blanc de HTMLCOIN|Brouillon, décembre 2026|Préparé par KhalidXpert pour l'équipe HTMLCOIN|Sommaire|Suivant|Retour|Page
+# Résumé
+HTMLCOIN est la monnaie du réseau Althash. Elle conserve les soldes comme Bitcoin et exécute des contrats intelligents comme Ethereum.
+La chaîne a démarré le 24 septembre 2017. Ses blocs sont créés par le minage et par le staking.
+Le bloc le plus récent que nous ayons trouvé date du 21 mai 2025. Ce document explique comment fonctionne la chaîne et comment l'équipe compte la relancer.
+# D'où elle vient
+Amando Boncales a lancé la monnaie en mars 2014.
+En 2017, le projet est passé sur une nouvelle chaîne construite sur Bitcoin Core, avec des contrats fondés sur la conception de Qtum. Les détenteurs de l'ancienne monnaie pouvaient l'échanger contre la nouvelle.
+En juillet 2018, le réseau a pris le nom d'Althash. HTMLCOIN est restée la monnaie qui paie ses transactions.
+# Deux systèmes en un
+Bitcoin n'a pas de comptes. Un solde est un ensemble de sorties non dépensées, et en dépenser une en crée de nouvelles. Chaque paiement est ainsi facile à vérifier.
+Les contrats d'Ethereum ont besoin de comptes. HTMLCOIN place une couche entre les deux : les contrats voient des comptes et la chaîne conserve les sorties.
+Les développeurs peuvent utiliser Solidity. Le moteur de contrats correspond à la version Constantinople de la machine virtuelle d'Ethereum.
+# Comment les blocs sont créés
+Les mineurs s'affrontent avec un double SHA-256, la fonction qu'utilise aussi Bitcoin.
+Les détenteurs peuvent aussi créer des blocs par staking. Leur portefeuille reste en ligne et utilise ses pièces pour gagner le droit d'ajouter un bloc. Les pièces utilisées doivent ensuite attendre 500 blocs avant de pouvoir être dépensées.
+Ensemble, le minage et le staking visent environ un bloc par minute.
+# Offre et récompenses
+L'offre maximale est de 90 milliards de HTML.
+Chaque bloc rapporte 1 250 HTML. La récompense est divisée par deux tous les 7 680 000 blocs, soit environ 14,6 ans à un bloc par minute. Aucune division n'a encore eu lieu.
+Chacun des 798 premiers blocs pouvait émettre jusqu'à 100 millions de HTML. Selon le code, ils couvraient les pièces existantes, un fonds pour les développeurs et le remboursement d'une plateforme d'échange.
+Le nombre exact de pièces existantes sera publié quand notre nœud aura fini de vérifier la chaîne.
+# Frais, jetons et objets de collection
+Les frais minimaux acceptés par les nœuds sont de 0,004 HTML par kilooctet.
+HRC20 est la norme des jetons. HRC721 est la norme des objets de collection, dont chaque pièce est unique. Toutes deux suivent les normes équivalentes d'Ethereum.
+Exécuter un contrat coûte aussi du gas, payé en HTML.
+# Sécurité
+Chaque nœud vérifie lui-même chaque bloc.
+Le logiciel accepte aussi des points de contrôle signés. Ils protègent la chaîne quand il y a peu de mineurs ou de participants au staking, mais ils donnent une influence particulière à celui qui détient la clé de signature. L'équipe devrait dire qui la détient et comment elle est protégée.
+La dernière version du logiciel principal date de 2022. Il faut une revue de sécurité avant que la chaîne transporte à nouveau de la valeur réelle.
+# Où en est la chaîne
+En décembre 2026, les quatre anciens serveurs répondaient encore, chacun arrêté à un bloc différent. Tous les quatre détiennent des parties de la même chaîne.
+Le bloc le plus haut parmi eux est le 3 758 979, créé le 21 mai 2025.
+Nous ne savons pas encore si quelqu'un possède un bloc plus récent. Si c'est votre cas, contactez l'équipe avant la relance.
+# Le chemin du retour
+D'abord, copier et vérifier chaque bloc, et garder des sauvegardes à plusieurs endroits.
+Ensuite, mettre en service de nouveaux nœuds, un explorateur et un portefeuille ouvert à tous.
+Puis, demander à la communauté s'il existe des blocs plus récents et convenir du bloc à partir duquel continuer.
+Enfin, annoncer une date et commencer publiquement le minage et le staking, pour que personne n'ait d'avance cachée.
+# Portefeuille et applications
+Le nouveau portefeuille fonctionne dans le navigateur. Les clés sont créées sur votre appareil et ne sont jamais envoyées à un serveur. Vos 12 mots d'origine ouvrent la même adresse qu'avant.
+Les envois ouvriront après la relance. Un espace communautaire avec cartes numériques, profils d'animaux, travail indépendant et place de marché est prévu par la suite.
+Aucune date n'est promise.
+# Risques
+La chaîne pourrait ne pas redémarrer, ou redémarrer avec peu d'utilisateurs.
+La monnaie ne s'échange presque plus aujourd'hui, vous pourriez donc ne pas réussir à la vendre.
+Le logiciel peut contenir des erreurs, et les clés perdues sont irrécupérables.
+Ce document est informatif. Ce n'est ni une offre de vente ni un conseil en investissement.

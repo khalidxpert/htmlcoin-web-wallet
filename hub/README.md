@@ -30,4 +30,4 @@ Tickets and news are stored in `DATA_DIR/hub.db`. Set the team password for `/ad
 
 ## Languages
 
-The front page has 18 languages (`src/lang.mjs`). The white paper is in English and Urdu (`src/book.mjs`). Native speakers are welcome to correct them.
+The site, wallet, support pages and white paper have 18 languages (`src/lang.mjs`, `src/app`, `src/book`). Native speakers are welcome to correct them.

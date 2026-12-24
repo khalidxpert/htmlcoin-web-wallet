@@ -1,0 +1,138 @@
+Beranda
+Dompet
+Roda
+Berita
+Bantuan
+Kunci Anda tetap di perangkat Anda. Kami tidak bisa melihatnya dan tidak bisa memulihkan kata yang hilang.
+Versi uji coba. Nilai kripto bisa turun.
+Memuat…
+Jaringan
+Menyalin rantai
+Rantai berhenti
+Rantai berjalan
+Node sedang offline
+dari {0} blok
+{0}% tersalin. Blok terbaru di sini: {1}. Node terhubung: {2}.
+Kami tidak dapat menjangkau node sekarang.
+Tidak ada blok baru yang masuk, jadi pembayaran belum bisa dikonfirmasi.
+Mulai di sini
+Buka dompet dan lihat aset Anda.
+Buat dompet, atau buka yang lama dengan 12 katanya.
+Roda keberuntungan
+Coba rodanya gratis. Tidak ada koin yang dipakai.
+Periksa alamat apa pun
+Alamat HTMLCOIN
+Lihat saldo
+Ini bukan alamat HTMLCOIN.
+Belum final. Node kami telah menyalin blok sampai {0}, jadi koin yang lebih baru belum dihitung.
+Saldo pada {0}, tanggal blok terbaru yang kami punya.
+Node sedang offline, jadi ini mungkin sudah lama.
+Saldo token tidak dapat dimuat.
+Belum bisa dibelanjakan, dari staking atau mining: {0} HTML
+Buka halaman ini dengan https
+Dompet memerlukan koneksi aman sebelum membuat kunci.
+Dompet HTMLCOIN Anda
+Dompet dibuat di perangkat ini. Kata dan kunci Anda tidak pernah dikirim kepada kami.
+Buat dompet baru
+Saya sudah punya dompet
+Versi uji coba
+Anda bisa menerima dan melihat koin. Pengiriman dibuka setelah rantai berjalan lagi. Jangan pindahkan jumlah besar ke sini dulu.
+Catat 12 kata ini
+Tulis di kertas sesuai urutan ini. Siapa pun yang punya kata ini bisa mengambil koin Anda. Jika hilang, tidak ada yang bisa mengembalikan dompet.
+Sudah saya catat
+Batal
+Salah satu kata tidak cocok dengan catatan Anda. Periksa dan coba lagi.
+Periksa kata Anda
+Kata nomor {0}
+Lanjutkan
+Mulai lagi
+Simpan dompet
+Gunakan minimal 10 karakter.
+Kedua kata sandi berbeda.
+Kunci perangkat ini
+Kata sandi ini melindungi dompet hanya di perangkat ini. 12 kata atau kunci pribadi Anda tetap bisa membuka dompet di mana saja.
+Kata sandi baru
+Ulangi kata sandi
+Ini bukan kunci pribadi HTMLCOIN.
+Buka dengan kunci pribadi
+Kunci pribadi (WIF)
+Gunakan 12 kata
+Kata-kata ini tidak valid. Periksa ejaan dan urutannya.
+Buka dompet lama Anda
+12 kata Anda
+Kata sandi dompet web lama
+Kosongkan jika kata Anda berasal dari dompet ponsel atau situs ini. Dompet web HTMLCOIN lama mencampurkan kata sandinya ke dalam kata-kata itu; tanpanya, dompet lain yang kosong akan terbuka.
+Gunakan kunci pribadi
+Pilih alamat Anda
+Dompet web memakai alamat pertama. Dompet ponsel bisa memakai salah satu dari sepuluh ini.
+Saldo belum final sampai penyalinan rantai selesai.
+Kembali
+Segarkan
+Tersalin
+Pilih dan salin sendiri
+Salin alamat
+Aset Anda
+Kirim
+Pengiriman dibuka setelah rantai berjalan lagi.
+Terima
+Cadangan dan keamanan
+Tampilkan cadangan saya
+Hapus dari perangkat ini
+Kata sandi
+Pastikan tidak ada yang melihat layar Anda. Jangan pernah mengetik kata ini di situs lain atau mengirimnya kepada siapa pun.
+Tampilkan
+Cadangan Anda
+Anda juga memerlukan kata sandi dompet web lama yang Anda ketik saat membuka dompet ini.
+Alamat nomor {0} dalam daftar.
+Ini tertutup sendiri setelah satu menit.
+Sembunyikan
+Dompet akan dihapus dari peramban ini. Anda hanya bisa membukanya lagi dengan 12 kata atau kunci pribadi.
+Hapus
+Pastikan Anda sudah punya cadangan.
+Cadangan saya ada di kertas
+Kata sandi salah.
+Demo roda keberuntungan
+Anda
+Pemain {0}
+Sepuluh pemain demo, satu pemenang.
+Putar gratis
+Berputar…
+Pemain {0} memenangkan putaran demo ini.
+Anda memenangkan putaran demo ini!
+Ini hanya demo. Tidak ada koin yang dibayar atau dimenangkan. Putaran dengan HTMLCOIN belum dibuka.
+Berita dari tim
+BARU
+Belum ada berita. Kabar tentang menjalankan kembali rantai akan muncul di sini.
+Tiket Anda
+Dihapus oleh tim
+Balasan baru
+Ditutup
+Menunggu tim
+Sudah dijawab
+Tanya tim
+Jangan pernah mengirim 12 kata, kunci pribadi, atau kata sandi Anda.
+Tim tidak akan pernah memintanya.
+Topik
+Node dan mining
+Token
+Lainnya
+Judul
+Pesan
+Kirim tiket
+Tulis judul dan pesan.
+Pesan Anda berisi kata dompet atau kunci pribadi. Hapus dulu. Tim bantuan tidak pernah memerlukannya.
+Buka tiket dari perangkat lain
+Kode tiket
+Buka tiket
+Tiket terkirim
+Tiket disimpan di perangkat ini. Untuk membaca jawaban di perangkat lain, simpan kode ini. Siapa pun yang punya kode bisa membaca tiket.
+Tiket {0}
+Tim HTMLCOIN
+Pengunjung
+Balasan Anda
+Kirim balasan
+Lupakan di perangkat ini
+Terjadi kesalahan. Coba lagi.
+Terlalu banyak percobaan. Tunggu lalu coba lagi.
+Tiket tidak ditemukan. Periksa kodenya.
+Node sibuk atau offline. Coba lagi sebentar.

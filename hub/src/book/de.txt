@@ -1,0 +1,48 @@
+HTMLCOIN Whitepaper|Entwurf, Dezember 2026|Erstellt von KhalidXpert für das HTMLCOIN-Team|Inhalt|Weiter|Zurück|Seite
+# Zusammenfassung
+HTMLCOIN ist der Coin des Althash-Netzwerks. Guthaben werden wie bei Bitcoin geführt, Smart Contracts laufen wie bei Ethereum.
+Die Chain startete am 24. September 2017. Ihre Blöcke entstehen durch Mining und durch Staking.
+Der neueste Block, den wir gefunden haben, stammt vom 21. Mai 2025. Dieses Papier erklärt, wie die Chain funktioniert und wie das Team sie wieder in Gang bringen will.
+# Die Anfänge
+Amando Boncales startete den Coin im März 2014.
+2017 zog das Projekt auf eine neue Chain um, die auf Bitcoin Core aufbaut und deren Verträge auf dem Entwurf von Qtum beruhen. Wer den alten Coin besaß, konnte ihn gegen den neuen tauschen.
+Im Juli 2018 erhielt das Netzwerk den Namen Althash. HTMLCOIN blieb der Coin, mit dem Transaktionen bezahlt werden.
+# Zwei Systeme in einem
+Bitcoin kennt keine Konten. Ein Guthaben ist eine Menge nicht ausgegebener Outputs, und wer einen ausgibt, erzeugt neue. So lässt sich jede Zahlung leicht prüfen.
+Verträge von Ethereum brauchen Konten. HTMLCOIN legt eine Schicht dazwischen: Die Verträge sehen Konten, die Chain behält die Outputs.
+Entwickler können Solidity verwenden. Die Vertrags-Engine entspricht der Version Constantinople der Ethereum Virtual Machine.
+# Wie Blöcke entstehen
+Miner treten mit doppeltem SHA-256 gegeneinander an, derselben Funktion wie bei Bitcoin.
+Auch wer Coins hält, kann durch Staking Blöcke erzeugen. Die Wallet bleibt online und gewinnt mit ihren Coins das Recht, einen Block anzufügen. Danach müssen die eingesetzten Coins 500 Blöcke warten, bevor sie ausgegeben werden können.
+Mining und Staking zusammen zielen auf etwa einen Block pro Minute.
+# Menge und Belohnung
+Die maximale Menge beträgt 90 Milliarden HTML.
+Jeder Block zahlt 1.250 HTML. Die Belohnung halbiert sich alle 7.680.000 Blöcke, das sind etwa 14,6 Jahre bei einem Block pro Minute. Bisher gab es noch keine Halbierung.
+Jeder der ersten 798 Blöcke konnte bis zu 100 Millionen HTML ausgeben. Laut Code deckten sie bestehende Coins, einen Entwicklerfonds und die Entschädigung einer Börse ab.
+Die genaue Zahl der vorhandenen Coins wird veröffentlicht, sobald unser Node die Chain fertig geprüft hat.
+# Gebühren, Token und Sammlerstücke
+Die niedrigste Gebühr, die Nodes annehmen, beträgt 0,004 HTML pro Kilobyte.
+HRC20 ist der Standard für Token. HRC721 ist der Standard für Sammlerstücke, bei denen jedes Stück einzigartig ist. Beide folgen den entsprechenden Standards von Ethereum.
+Das Ausführen eines Vertrags kostet außerdem Gas, das in HTML bezahlt wird.
+# Sicherheit
+Jeder Node prüft jeden Block selbst.
+Die Software unterstützt auch signierte Checkpoints. Sie schützen die Chain, solange wenige Menschen minen oder staken, geben aber dem Besitzer des Signaturschlüssels besonderen Einfluss. Das Team sollte sagen, wer ihn hat und wie er geschützt ist.
+Die Kernsoftware erschien zuletzt 2022. Sie braucht eine Sicherheitsprüfung, bevor die Chain wieder echte Werte trägt.
+# Wo die Chain heute steht
+Im Dezember 2026 antworteten die vier alten Seed-Server noch, jeder bei einem anderen Block stehen geblieben. Alle vier haben Teile derselben Chain.
+Der höchste Block unter ihnen ist 3.758.979 vom 21. Mai 2025.
+Wir wissen noch nicht, ob jemand einen späteren Block hat. Falls du einen hast, melde dich vor dem Neustart beim Team.
+# Der Weg zurück
+Erstens: jeden Block kopieren und prüfen und Sicherungen an mehreren Orten aufbewahren.
+Zweitens: neue Nodes, einen Explorer und eine Wallet für alle betreiben.
+Drittens: die Community nach späteren Blöcken fragen und festlegen, ab welchem Block es weitergeht.
+Viertens: ein Datum ankündigen und Mining und Staking öffentlich beginnen, damit niemand einen heimlichen Vorsprung hat.
+# Wallet und Apps
+Die neue Wallet läuft im Browser. Die Schlüssel entstehen auf deinem Gerät und werden nie an einen Server geschickt. Deine alten 12 Wörter öffnen dieselbe Adresse wie früher.
+Das Senden öffnet nach dem Neustart. Danach ist ein Bereich für die Community mit digitalen Karten, Haustierprofilen, freiberuflicher Arbeit und einem Marktplatz geplant.
+Für nichts davon wird ein Datum versprochen.
+# Risiken
+Es kann sein, dass die Chain nicht wieder startet oder nur mit wenigen Nutzern.
+Der Coin wird heute kaum gehandelt, deshalb kannst du ihn vielleicht nicht verkaufen.
+Software kann Fehler enthalten, und verlorene Schlüssel lassen sich nicht wiederherstellen.
+Dieses Papier dient der Information. Es ist kein Verkaufsangebot und keine Anlageberatung.

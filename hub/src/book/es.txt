@@ -1,0 +1,48 @@
+Libro blanco de HTMLCOIN|Borrador, diciembre de 2026|Preparado por KhalidXpert para el equipo de HTMLCOIN|Contenido|Siguiente|Atrás|Página
+# Resumen
+HTMLCOIN es la moneda de la red Althash. Guarda los saldos como Bitcoin y ejecuta contratos inteligentes como Ethereum.
+La cadena comenzó el 24 de septiembre de 2017. Crea bloques mediante minería y staking.
+El bloque más reciente que hemos encontrado es del 21 de mayo de 2025. Este documento explica cómo funciona la cadena y cómo piensa el equipo ponerla de nuevo en marcha.
+# De dónde viene
+Amando Boncales lanzó la moneda en marzo de 2014.
+En 2017 el proyecto pasó a una nueva cadena construida sobre Bitcoin Core, con contratos basados en el diseño de Qtum. Quienes tenían la moneda anterior podían cambiarla por la nueva.
+En julio de 2018 la red adoptó el nombre Althash. HTMLCOIN siguió siendo la moneda que paga sus transacciones.
+# Dos sistemas en uno
+Bitcoin no tiene cuentas. Un saldo es un conjunto de salidas no gastadas, y al gastar una se crean otras nuevas. Así es fácil verificar cada pago.
+Los contratos de Ethereum necesitan cuentas. HTMLCOIN pone una capa entre ambos: los contratos ven cuentas y la cadena conserva las salidas.
+Los desarrolladores pueden usar Solidity. El motor de contratos corresponde a la versión Constantinople de la máquina virtual de Ethereum.
+# Cómo se crean los bloques
+Los mineros compiten con doble SHA-256, la misma función que usa Bitcoin.
+Quienes tienen monedas también pueden crear bloques mediante staking. Su monedero permanece conectado y usa sus monedas para ganar el derecho a añadir un bloque. Después, las monedas usadas deben esperar 500 bloques antes de poder gastarse.
+Entre la minería y el staking se busca crear cerca de un bloque por minuto.
+# Suministro y recompensas
+El suministro máximo es de 90 mil millones de HTML.
+Cada bloque paga 1.250 HTML. La recompensa se reduce a la mitad cada 7.680.000 bloques, unos 14,6 años a un bloque por minuto. Todavía no ha habido ninguna reducción.
+Cada uno de los primeros 798 bloques podía emitir hasta 100 millones de HTML. El código dice que cubrieron las monedas ya existentes, un fondo para desarrolladores y un reembolso a una casa de cambio.
+El número exacto de monedas existentes se publicará cuando nuestro nodo termine de comprobar la cadena.
+# Comisiones, tokens y coleccionables
+La comisión mínima que aceptan los nodos es de 0,004 HTML por kilobyte.
+HRC20 es el estándar para tokens. HRC721 es el estándar para coleccionables, donde cada pieza es única. Ambos siguen los estándares equivalentes de Ethereum.
+Ejecutar un contrato también cuesta gas, que se paga en HTML.
+# Seguridad
+Cada nodo comprueba cada bloque por sí mismo.
+El software también admite puntos de control firmados. Protegen la cadena cuando hay pocos mineros o participantes en staking, pero dan una influencia especial a quien tiene la clave de firma. El equipo debería decir quién la tiene y cómo se protege.
+La última versión del software principal es de 2022. Necesita una revisión de seguridad antes de que la cadena vuelva a mover valor real.
+# Cómo está hoy la cadena
+En diciembre de 2026 los cuatro servidores antiguos aún respondían, cada uno detenido en un bloque distinto. Los cuatro guardan partes de la misma cadena.
+El bloque más alto entre ellos es el 3.758.979, creado el 21 de mayo de 2025.
+Aún no sabemos si alguien tiene un bloque posterior. Si lo tienes, contacta con el equipo antes del reinicio.
+# El camino de vuelta
+Primero, copiar y comprobar cada bloque, y guardar copias en varios lugares.
+Segundo, poner en marcha nodos nuevos, un explorador y un monedero que cualquiera pueda usar.
+Tercero, preguntar a la comunidad por bloques posteriores y acordar desde qué bloque continuar.
+Cuarto, anunciar una fecha y comenzar la minería y el staking en público, para que nadie tenga una ventaja oculta.
+# Monedero y aplicaciones
+El nuevo monedero funciona en el navegador. Las claves se crean en tu dispositivo y nunca se envían a un servidor. Tus 12 palabras de siempre abren la misma dirección que antes.
+Los envíos se abrirán después del reinicio. Más adelante se prevé un espacio comunitario con tarjetas digitales, perfiles de mascotas, trabajo independiente y un mercado.
+No se promete ninguna fecha.
+# Riesgos
+Es posible que la cadena no se reinicie, o que lo haga con pocos usuarios.
+Hoy la moneda casi no se negocia, así que quizá no puedas venderla.
+El software puede contener errores, y las claves perdidas no se pueden recuperar.
+Este documento es informativo. No es una oferta de venta ni un consejo de inversión.

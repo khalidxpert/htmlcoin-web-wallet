@@ -1,42 +1,44 @@
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { desk } from './desk.mjs';
+import { t, errText, setLang, startLang, lang, NAMES } from './i18n.mjs';
 const KEY = 'htmlcoinWallet1', $main = document.getElementById('main');
-const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
+const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false).map(x => typeof x === 'string' ? t(x) : x)); return e; };
+const raw = x => document.createTextNode(x);   // text that must never be translated, such as recovery words
 const show = (...n) => $main.replaceChildren(...n.flat(9).filter(Boolean));
 const num = n => Number(n).toLocaleString('en-US');
 export function units(s, d) { s = String(s); const neg = s[0] === '-'; if (neg) s = s.slice(1); s = s.padStart(d + 1, '0'); const i = s.slice(0, s.length - d), f = d ? s.slice(-d).replace(/0+$/, '') : ''; return (neg ? '-' : '') + i.replace(/\B(?=(\d{3})+$)/g, ',') + (f ? '.' + f : ''); }
-const date = t => new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const date = s => new Date(s * 1000).toLocaleDateString(lang() === 'en' ? 'en-GB' : lang(), { calendar: 'gregory', day: 'numeric', month: 'long', year: 'numeric' });
 const load = () => { try { const w = JSON.parse(localStorage.getItem(KEY)); return w && w.address && w.box ? w : null; } catch { return null; } };
 const get = async u => { const r = await fetch(u), j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong'); return j; };
 let status = null, page = 'home', secret = null;   // secret: phrase while a new wallet is being made
-const busy = async (btn, err, f) => { err.textContent = ''; btn.disabled = true; try { await f(); } catch (e) { err.textContent = e.message; } btn.disabled = false; };
+const busy = async (btn, err, f) => { err.textContent = ''; btn.disabled = true; try { await f(); } catch (e) { err.textContent = errText(e.message); } btn.disabled = false; };
 const errBox = () => h('p', { class: 'err', role: 'alert' });
 
 /* ---------- home ---------- */
 const TXT = { syncing: ['Copying the chain', 'SYNCING'], paused: ['Chain is paused', 'PAUSED'], live: ['Chain is running', 'LIVE'], offline: ['Node is offline', 'OFFLINE'] };
 function statusCard() {
-  const s = status; if (!s) return h('div', { class: 'c' }, 'Loading network status…');
-  const [t, tag] = TXT[s.state] || TXT.offline, pct = s.height ? Math.min(100, s.height / s.target * 100) : 0, i = h('i'); i.style.width = pct + '%';
-  return h('div', { class: 'c' }, h('span', { class: 'tag' + (s.state === 'live' ? ' live' : '') }, tag), h('b', { class: 't' }, t),
-    s.height ? [h('div', { class: 'big' }, num(s.height)), h('div', { class: 'm' }, 'of ' + num(s.target) + ' blocks'), h('div', { class: 'bar', role: 'img', 'aria-label': pct.toFixed(1) + ' percent copied' }, i),
-      h('div', { class: 'm' }, pct.toFixed(1) + '% copied. Latest block here: ' + date(s.tipTime) + '. Connected nodes: ' + s.peers + '.')] : h('p', { class: 'm' }, 'We cannot reach the node right now.'),
+  const s = status; if (!s) return h('div', { class: 'c' }, 'Loading…');
+  const [name, tag] = TXT[s.state] || TXT.offline, pct = s.height ? Math.min(100, s.height / s.target * 100) : 0, i = h('i'); i.style.width = pct + '%';
+  return h('div', { class: 'c' }, h('span', { class: 'tag' + (s.state === 'live' ? ' live' : '') }, tag), h('b', { class: 't' }, name),
+    s.height ? [h('div', { class: 'big' }, num(s.height)), h('div', { class: 'm' }, t('of {0} blocks', num(s.target))), h('div', { class: 'bar', role: 'img', 'aria-label': pct.toFixed(1) + ' percent copied' }, i),
+      h('div', { class: 'm' }, t('{0}% copied. Latest block here: {1}. Connected nodes: {2}.', pct.toFixed(1), date(s.tipTime), s.peers))] : h('p', { class: 'm' }, 'We cannot reach the node right now.'),
     s.state === 'paused' && h('p', { class: 'm' }, 'No new blocks are arriving, so payments cannot be confirmed yet.'));
 }
 function home() {
   const inp = h('input', { id: 'look', autocomplete: 'off', spellcheck: 'false', placeholder: 'H…' }), err = errBox(), out = h('div'), btn = h('button', {}, 'Check balance');
   btn.onclick = () => busy(btn, err, async () => { out.replaceChildren(); const a = inp.value.trim(); if (!W.decodeAddress(a)) throw new Error('This is not an HTMLCOIN address.'); out.replaceChildren(await assets(a)); });
-  show(h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Open'),
+  show(h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
     h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new')),
     h('h2', {}, 'Check any address'), h('div', { class: 'c' }, h('label', { for: 'look' }, 'HTMLCOIN address'), inp, h('div', { class: 'row' }, btn), err, out));
 }
-const card = (href, t, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, t), h('div', { class: 'm' }, d));
-const partial = r => r.state === 'syncing' ? 'Not final. Our node has copied blocks up to ' + (r.tipTime ? date(r.tipTime) : 'an early date') + ', so newer coins are not counted yet.' : r.state === 'paused' ? 'Balance on ' + date(r.tipTime) + ', the latest block we have.' : r.state === 'offline' ? 'The node is offline, so this may be old.' : '';
+const card = (href, name, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, name), h('div', { class: 'm' }, d));
+const partial = r => r.state === 'syncing' ? t('Not final. Our node has copied blocks up to {0}, so newer coins are not counted yet.', r.tipTime ? date(r.tipTime) : '…') : r.state === 'paused' ? t('Balance on {0}, the latest block we have.', date(r.tipTime)) : r.state === 'offline' ? 'The node is offline, so this may be old.' : '';
 async function assets(a) {
   const r = await get('/api/address/' + a), d = W.decodeAddress(a);
   const tk = h('div');
-  if (d.kind === 'key') get('/api/tokens/' + d.hash).then(t => tk.replaceChildren(...t.tokens.filter(x => x.balance !== '0').map(x => h('div', { class: 'tok' }, h('span', {}, x.name), h('b', {}, units(x.balance, x.decimals) + ' ' + x.symbol))))).catch(() => tk.replaceChildren(h('p', { class: 'm' }, 'Token balances could not be loaded.')));
-  return h('div', {}, h('div', { class: 'big' }, units(r.balance, 8) + ' HTML'), r.immature !== '0' && h('div', { class: 'm' }, 'Still maturing from staking or mining: ' + units(r.immature, 8) + ' HTML'), partial(r) && h('p', { class: 'm' }, partial(r)), tk);
+  if (d.kind === 'key') get('/api/tokens/' + d.hash).then(j => tk.replaceChildren(...j.tokens.filter(x => x.balance !== '0').map(x => h('div', { class: 'tok' }, h('span', {}, raw(x.name)), h('b', {}, raw(units(x.balance, x.decimals) + ' ' + x.symbol)))))).catch(() => tk.replaceChildren(h('p', { class: 'm' }, 'Token balances could not be loaded.')));
+  return h('div', {}, h('div', { class: 'big' }, units(r.balance, 8) + ' HTML'), r.immature !== '0' && h('div', { class: 'm' }, t('Still maturing from staking or mining: {0} HTML', units(r.immature, 8))), partial(r) && h('p', { class: 'm' }, partial(r)), tk);
 }
 
 /* ---------- wallet ---------- */
@@ -51,13 +53,13 @@ function wallet() {
 function create() {
   secret = W.newWords(); const ws = secret.split(' ');
   show(h('h2', {}, 'Write down these 12 words'), h('div', { class: 'c' }, h('p', {}, 'Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back.'),
-    h('ol', { class: 'words' }, ws.map((x, i) => h('li', {}, h('span', {}, String(i + 1)), x))), h('div', { class: 'row' }, h('button', { onclick: check }, 'I wrote them down'), h('button', { class: 'b', onclick: wallet }, 'Cancel'))));
+    h('ol', { class: 'words' }, ws.map((x, i) => h('li', {}, h('span', {}, String(i + 1)), raw(x)))), h('div', { class: 'row' }, h('button', { onclick: check }, 'I wrote them down'), h('button', { class: 'b', onclick: wallet }, 'Cancel'))));
 }
 function check() {
   const ws = secret.split(' '), r = crypto.getRandomValues(new Uint32Array(12)), ask = [...ws.keys()].sort((a, b) => r[a] - r[b]).slice(0, 3).sort((a, b) => a - b), err = errBox();
   const f = ask.map(i => h('input', { id: 'w' + i, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' }));
-  const go = () => { if (ask.every((n, k) => W.cleanWords(f[k].value) === ws[n])) { const words = secret; password({ type: 'words', words, pass: '', index: 0 }, W.fromWords(words).address); } else err.textContent = 'One of the words does not match your paper. Check and try again.'; };
-  show(h('h2', {}, 'Check your words'), h('div', { class: 'c' }, ask.map((n, k) => [h('label', { for: 'w' + n }, 'Word number ' + (n + 1)), f[k]]), err, h('div', { class: 'row' }, h('button', { onclick: go }, 'Continue'), h('button', { class: 'b', onclick: create }, 'Start again'))));
+  const go = () => { if (ask.every((n, k) => W.cleanWords(f[k].value) === ws[n])) { const words = secret; password({ type: 'words', words, pass: '', index: 0 }, W.fromWords(words).address); } else err.textContent = t('One of the words does not match your paper. Check and try again.'); };
+  show(h('h2', {}, 'Check your words'), h('div', { class: 'c' }, ask.map((n, k) => [h('label', { for: 'w' + n }, t('Word number {0}', n + 1)), f[k]]), err, h('div', { class: 'row' }, h('button', { onclick: go }, 'Continue'), h('button', { class: 'b', onclick: create }, 'Start again'))));
 }
 function password(sec, address) {
   const a = h('input', { id: 'p1', type: 'password', autocomplete: 'new-password' }), b = h('input', { id: 'p2', type: 'password', autocomplete: 'new-password' }), err = errBox(), btn = h('button', {}, 'Save wallet');
@@ -70,9 +72,9 @@ function restore(wif) {
   if (wif) { const k = h('input', { id: 'k', type: 'password', autocomplete: 'off' });
     btn.onclick = () => busy(btn, err, async () => { let r; try { r = W.fromWif(k.value); } catch { throw new Error('This is not an HTMLCOIN private key.'); } password({ type: 'wif', wif: k.value.trim() }, r.address); });
     return show(h('h2', {}, 'Open with a private key'), h('div', { class: 'c' }, h('label', { for: 'k' }, 'Private key (WIF)'), k, err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: () => restore() }, 'Use 12 words')))); }
-  const t = h('textarea', { id: 'ph', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' }), p = h('input', { id: 'op', type: 'password', autocomplete: 'off' });
-  btn.onclick = () => busy(btn, err, async () => { const ws = W.cleanWords(t.value); if (!W.wordsOk(ws)) throw new Error('These words are not a valid phrase. Check the spelling and the order.'); await new Promise(r => setTimeout(r, 20)); pick(ws, p.value); });
-  show(h('h2', {}, 'Open your old wallet'), h('div', { class: 'c' }, h('label', { for: 'ph' }, 'Your 12 words'), t, h('label', { for: 'op' }, 'Old web wallet password'), p,
+  const ta = h('textarea', { id: 'ph', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' }), p = h('input', { id: 'op', type: 'password', autocomplete: 'off' });
+  btn.onclick = () => busy(btn, err, async () => { const ws = W.cleanWords(ta.value); if (!W.wordsOk(ws)) throw new Error('These words are not a valid phrase. Check the spelling and the order.'); await new Promise(r => setTimeout(r, 20)); pick(ws, p.value); });
+  show(h('h2', {}, 'Open your old wallet'), h('div', { class: 'c' }, h('label', { for: 'ph' }, 'Your 12 words'), ta, h('label', { for: 'op' }, 'Old web wallet password'), p,
     h('p', { class: 'm' }, 'Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens.'), err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: () => restore(true) }, 'Use a private key'), h('button', { class: 'b', onclick: wallet }, 'Cancel'))));
 }
 function pick(words, pass) {
@@ -86,7 +88,7 @@ function qr(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n
 function opened(w) {
   const box = h('div', {}, 'Loading balance…'), err = errBox(), re = h('button', { class: 'b' }, 'Refresh');
   const fill = () => busy(re, err, async () => box.replaceChildren(await assets(w.address))); re.onclick = fill;
-  const cp = h('button', { onclick: async () => { try { await navigator.clipboard.writeText(w.address); cp.textContent = 'Copied'; } catch { cp.textContent = 'Select and copy it by hand'; } setTimeout(() => { cp.textContent = 'Copy address'; }, 1800); } }, 'Copy address');
+  const cp = h('button', { onclick: async () => { try { await navigator.clipboard.writeText(w.address); cp.textContent = t('Copied'); } catch { cp.textContent = t('Select and copy it by hand'); } setTimeout(() => { cp.textContent = t('Copy address'); }, 1800); } }, 'Copy address');
   show(h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { disabled: true }, 'Send'))), h('p', { class: 'm' }, 'Sending opens after the chain is running again.'),
     h('h2', {}, 'Receive'), h('div', { class: 'c' }, qr(w.address), h('div', { class: 'addr' }, w.address), cp),
     h('h2', {}, 'Backup and safety'), h('div', { class: 'c' }, h('div', { class: 'row' }, h('button', { class: 'b', onclick: () => reveal(w) }, 'Show my backup'), h('button', { class: 'b', onclick: () => remove(w) }, 'Remove from this device'))));
@@ -97,20 +99,20 @@ function ask(title, text, action, f, extra) {
   show(h('h2', {}, title), h('div', { class: 'c warn' }, h('p', {}, text), extra, h('label', { for: 'pw' }, 'Password'), p, err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: wallet }, 'Back'))));
 }
 const reveal = w => ask('Show my backup', 'Make sure nobody can see your screen. Never type these words on another website or send them to anyone.', 'Show', async pw => {
-  const s = await W.unseal(w.box, pw); const t = setTimeout(() => { if (document.getElementById('bk')) wallet(); }, 60000);
-  show(h('h2', {}, 'Your backup'), h('div', { class: 'c', id: 'bk' }, s.type === 'wif' ? h('div', { class: 'addr' }, s.wif) : h('ol', { class: 'words' }, s.words.split(' ').map((x, i) => h('li', {}, h('span', {}, String(i + 1)), x))),
-    s.pass && h('p', {}, 'You also need the old web wallet password that you typed when you opened this wallet.'), s.index > 0 && h('p', {}, 'Address number ' + (s.index + 1) + ' in the list.'), h('p', { class: 'm' }, 'This closes by itself after one minute.'), h('div', { class: 'row' }, h('button', { onclick: () => { clearTimeout(t); wallet(); } }, 'Hide'))));
+  const s = await W.unseal(w.box, pw); const timer = setTimeout(() => { if (document.getElementById('bk')) wallet(); }, 60000);
+  show(h('h2', {}, 'Your backup'), h('div', { class: 'c', id: 'bk' }, s.type === 'wif' ? h('div', { class: 'addr' }, s.wif) : h('ol', { class: 'words' }, s.words.split(' ').map((x, i) => h('li', {}, h('span', {}, String(i + 1)), raw(x)))),
+    s.pass && h('p', {}, 'You also need the old web wallet password that you typed when you opened this wallet.'), s.index > 0 && h('p', {}, t('Address number {0} in the list.', s.index + 1)), h('p', { class: 'm' }, 'This closes by itself after one minute.'), h('div', { class: 'row' }, h('button', { onclick: () => { clearTimeout(timer); wallet(); } }, 'Hide'))));
 });
 const remove = w => { const ck = h('input', { type: 'checkbox', id: 'ck' }); ask('Remove from this device', 'The wallet is deleted from this browser. You can open it again only with your 12 words or private key.', 'Remove', async pw => { if (!ck.checked) throw new Error('Please confirm that you have your backup.'); await W.unseal(w.box, pw); localStorage.removeItem(KEY); wallet(); }, h('label', { class: 'ck', for: 'ck' }, ck, 'I have my backup on paper')); };
 
 /* ---------- spin demo ---------- */
 function spin() {
   const N = 10, c = h('canvas', { width: 680, height: 680, role: 'img', 'aria-label': 'Wheel with ten demo players' }), x = c.getContext('2d'), R = 340, col = ['#ffd034', '#3d4fae', '#cfe9f5', '#7b3f9e', '#0793b8'], ink = ['#231a00', '#fff', '#1c2350', '#fff', '#fff'];
-  for (let i = 0; i < N; i++) { const a = i * 2 * Math.PI / N - Math.PI / 2, b = a + 2 * Math.PI / N; x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 8, a, b); x.fillStyle = col[i % 5]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(); x.save(); x.translate(R, R); x.rotate((a + b) / 2); x.fillStyle = ink[i % 5]; x.font = '700 32px system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(i ? 'Player ' + (i + 1) : 'You', R - 36, 0); x.restore(); }
+  for (let i = 0; i < N; i++) { const a = i * 2 * Math.PI / N - Math.PI / 2, b = a + 2 * Math.PI / N; x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 8, a, b); x.fillStyle = col[i % 5]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(); x.save(); x.translate(R, R); x.rotate((a + b) / 2); x.fillStyle = ink[i % 5]; x.font = '700 32px system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(i ? String(i + 1) : t('You'), R - 36, 0); x.restore(); }
   x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = '#fff'; x.fill();
   let turn = 0; const out = h('p', { role: 'status' }, 'Ten demo players, one winner.'), btn = h('button', {}, 'Spin for free');
-  btn.onclick = () => { btn.disabled = true; out.textContent = 'Spinning…'; const u = new Uint32Array(1); do crypto.getRandomValues(u); while (u[0] >= 4294967290); const win = u[0] % N, target = 360 - (win + .5) * 36; turn += 360 * 5 + ((target - turn % 360) + 360) % 360; c.style.transform = 'rotate(' + turn + 'deg)';
-    setTimeout(() => { out.textContent = win ? 'Player ' + (win + 1) + ' wins this demo round.' : 'You win this demo round!'; btn.disabled = false; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 50 : 4600); };
+  btn.onclick = () => { btn.disabled = true; out.textContent = t('Spinning…'); const u = new Uint32Array(1); do crypto.getRandomValues(u); while (u[0] >= 4294967290); const win = u[0] % N, target = 360 - (win + .5) * 36; turn += 360 * 5 + ((target - turn % 360) + 360) % 360; c.style.transform = 'rotate(' + turn + 'deg)';
+    setTimeout(() => { out.textContent = win ? t('Player {0} wins this demo round.', win + 1) : t('You win this demo round!'); btn.disabled = false; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 50 : 4600); };
   show(h('h2', {}, 'Lucky Spin demo'), h('div', { class: 'c' }, h('div', { class: 'wheel' }, c), out, btn), h('p', { class: 'm' }, 'This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.'));
 }
 
@@ -118,4 +120,8 @@ const D = desk({ h, show, errBox, busy });
 const pages = { home, wallet, spin, news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === page; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
-addEventListener('hashchange', route); route(); tick(); setInterval(tick, 20000); D.poll(); setInterval(D.poll, 60000);
+const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));
+function words() { for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); sel.value = lang(); }
+// Changing the language redraws the page, so it is locked while a new phrase is on screen or something has been typed.
+sel.onchange = () => { if (secret || [...document.querySelectorAll('#main input:not([type=checkbox]),#main textarea')].some(e => e.value)) { sel.value = lang(); sel.classList.add('no'); setTimeout(() => sel.classList.remove('no'), 600); return; } setLang(sel.value); try { localStorage.setItem('hcLang', lang()); } catch {} words(); route(); };
+startLang(); words(); addEventListener('hashchange', route); route(); tick(); setInterval(tick, 20000); D.poll(); setInterval(D.poll, 60000);
