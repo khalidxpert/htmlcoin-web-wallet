@@ -4,6 +4,7 @@ const unlink = () => { link = null; try { sessionStorage.removeItem('hcLink'); }
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
+import { dao } from './dao.mjs';
 import { spinPage } from './spin.mjs';
 import { eyes } from './eye.mjs';
 import { desk } from './desk.mjs';
@@ -36,7 +37,7 @@ function home() {
   const inp = h('input', { id: 'look', autocomplete: 'off', spellcheck: 'false', placeholder: 'H…' }), err = errBox(), out = h('div'), btn = h('button', {}, 'Check balance');
   btn.onclick = () => busy(btn, err, async () => { out.replaceChildren(); const a = inp.value.trim(); if (!W.decodeAddress(a)) throw new Error('This is not an HTMLCOIN address.'); out.replaceChildren(await assets(a)); });
   show(h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
-    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#market', 'Market', 'Services, jobs and items for sale', 'NEW', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new')),
+    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#market', 'Market', 'Services, jobs and items for sale', 'NEW', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new'), card('#dao', 'Voting', 'Make proposals and vote with your wallet.', 'DAO', 'new')),
     h('h2', {}, 'Check any address'), h('div', { class: 'c' }, h('label', { for: 'look' }, 'HTMLCOIN address'), inp, h('div', { class: 'row' }, btn), err, out));
 }
 const card = (href, name, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, name), h('div', { class: 'm' }, d));
@@ -135,7 +136,8 @@ async function tokensPage() {
 }
 
 const M = members({ h, show, errBox, busy, load, qr });
-const pages = { home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
+const vote = dao({ h, show, errBox, busy, load, sign: M.sign, M });
+const pages = { dao: vote, home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === (/^order/.test(page) ? 'market' : page); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));

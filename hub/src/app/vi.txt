@@ -321,3 +321,37 @@ Vòng quay bắt đầu sau {0}
 Bạn đã thắng Lucky Spin vòng {0}!
 Đây là vòng miễn phí nên không có giải thưởng.
 Vòng tiếp theo
+Bỏ phiếu
+Đưa ra đề xuất và bỏ phiếu bằng ví của bạn.
+Đề xuất mới
+Đang mở bỏ phiếu
+Đã kết thúc bỏ phiếu
+Đội ngũ không chấp nhận
+Kết thúc vào {0}
+{0} ví đã bỏ phiếu
+Có
+Không
+Phiếu trắng
+Phiếu của bạn
+Ký và bỏ phiếu
+Hãy chọn một câu trả lời.
+Đã lưu phiếu của bạn. Bạn có thể đổi cho đến khi kết thúc.
+Địa chỉ, số dư và phiếu của bạn được công khai.
+Mỗi phiếu được tính theo số dư HTML tại khối {0}.
+Số dư sẽ được tính khi nút của chúng tôi đến khối này.
+Mỗi ví được tính tối đa {0} HTML. Cần ít nhất {1} ví có HTML bỏ phiếu.
+Kết quả: {0}
+Chưa đủ số ví bỏ phiếu.
+Kết quả hòa.
+Đội ngũ quyết định cách thực hiện kết quả. Việc bỏ phiếu không di chuyển coin nào.
+Cần quyết định điều gì?
+Các lựa chọn, mỗi dòng một mục. Để trống nếu dùng Có, Không và Phiếu trắng.
+Số ngày bỏ phiếu
+Gửi đề xuất
+Đội ngũ kiểm tra đề xuất trước khi mở bỏ phiếu.
+Chưa có đề xuất nào.
+Đã đóng bỏ phiếu cho đề xuất này.
+Bạn đã có 2 đề xuất đang chờ.
+Ai đã bỏ phiếu
+Dùng từ 2 đến 6 lựa chọn khác nhau.
+Tất cả phiếu kèm chữ ký

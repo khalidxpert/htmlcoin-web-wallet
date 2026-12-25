@@ -321,3 +321,37 @@ A roda gira em {0}
 Você ganhou a rodada {0} do Lucky Spin!
 Foi uma rodada grátis, então não há prêmio.
 Próxima rodada
+Votação
+Faça propostas e vote com sua carteira.
+Nova proposta
+Aberta para votação
+A votação terminou
+Não aceita pela equipe
+Termina em {0}
+{0} carteiras votaram
+Sim
+Não
+Abstenção
+Seu voto
+Assinar e votar
+Escolha uma resposta.
+Seu voto foi salvo. Você pode mudá-lo até o fim.
+Seu endereço, saldo e voto são públicos.
+Cada voto conta com o saldo de HTML no bloco {0}.
+Os saldos são contados quando nosso nó chegar a este bloco.
+Uma carteira conta no máximo {0} HTML. Pelo menos {1} carteiras com HTML precisam votar.
+Resultado: {0}
+Poucas carteiras votaram.
+A votação terminou empatada.
+A equipe decide como aplicar o resultado. O voto em si não move moedas.
+O que deve ser decidido?
+Opções, uma por linha. Deixe vazio para Sim, Não e Abstenção.
+Dias de votação
+Enviar proposta
+A equipe verifica a proposta antes de abrir a votação.
+Ainda não há propostas.
+A votação desta proposta está encerrada.
+Você já tem 2 propostas em espera.
+Quem votou
+Use de 2 a 6 opções diferentes.
+Todos os votos com assinaturas

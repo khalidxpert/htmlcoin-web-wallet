@@ -321,3 +321,37 @@ La rueda gira en {0}
 ¡Has ganado la ronda {0} de Lucky Spin!
 Fue una ronda gratis, así que no hay premio.
 Siguiente ronda
+Votación
+Haz propuestas y vota con tu monedero.
+Nueva propuesta
+Abierta a votación
+La votación ha terminado
+No aceptada por el equipo
+Termina el {0}
+Han votado {0} monederos
+Sí
+No
+Abstención
+Tu voto
+Firmar y votar
+Elige una respuesta.
+Tu voto está guardado. Puedes cambiarlo hasta el final.
+Tu dirección, saldo y voto son públicos.
+Cada voto cuenta con el saldo de HTML en el bloque {0}.
+Los saldos se cuentan cuando nuestro nodo llegue a este bloque.
+Un monedero cuenta como máximo {0} HTML. Deben votar al menos {1} monederos con HTML.
+Resultado: {0}
+No han votado suficientes monederos.
+La votación está empatada.
+El equipo decide cómo aplicar el resultado. El voto en sí no mueve monedas.
+¿Qué hay que decidir?
+Opciones, una por línea. Déjalo vacío para Sí, No y Abstención.
+Días de votación
+Enviar propuesta
+El equipo revisa la propuesta antes de abrir la votación.
+Aún no hay propuestas.
+La votación de esta propuesta está cerrada.
+Ya tienes 2 propuestas en espera.
+Quién ha votado
+Usa de 2 a 6 opciones distintas.
+Todos los votos con firmas

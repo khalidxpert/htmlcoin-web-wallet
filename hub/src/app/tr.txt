@@ -321,3 +321,37 @@ Tur açılmadan önce gizli bir sayıyı kilitler ve parmak izini gösteririz. K
 Lucky Spin {0}. turunu kazandınız!
 Bu ücretsiz bir turdu, bu yüzden ödül yok.
 Sonraki tur
+Oylama
+Öneri yapın ve cüzdanınızla oy verin.
+Yeni öneri
+Oylamaya açık
+Oylama sona erdi
+Ekip kabul etmedi
+Bitiş: {0}
+{0} cüzdan oy verdi
+Evet
+Hayır
+Çekimser
+Oyunuz
+İmzala ve oy ver
+Bir yanıt seçin.
+Oyunuz kaydedildi. Bitişe kadar değiştirebilirsiniz.
+Adresiniz, bakiyeniz ve oyunuz herkese açıktır.
+Her oy, {0}. bloktaki HTML bakiyesiyle sayılır.
+Bakiyeler, düğümümüz bu bloğa ulaştığında sayılır.
+Bir cüzdan en fazla {0} HTML olarak sayılır. HTML içeren en az {1} cüzdan oy vermelidir.
+Sonuç: {0}
+Yeterli sayıda cüzdan oy vermedi.
+Oylama berabere bitti.
+Sonucun nasıl uygulanacağına ekip karar verir. Oylamanın kendisi coin taşımaz.
+Neye karar verilmeli?
+Seçenekler, her satırda bir tane. Evet, Hayır ve Çekimser için boş bırakın.
+Oylama günü sayısı
+Öneriyi gönder
+Oylama açılmadan önce ekip öneriyi inceler.
+Henüz öneri yok.
+Bu önerinin oylaması kapalı.
+Zaten bekleyen 2 öneriniz var.
+Kimler oy verdi
+2 ile 6 arasında farklı seçenek yazın.
+İmzalarıyla birlikte tüm oylar

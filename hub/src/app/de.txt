@@ -321,3 +321,37 @@ Das Rad dreht sich in {0}
 Sie haben die Lucky-Spin-Runde {0} gewonnen!
 Das war eine kostenlose Runde, deshalb gibt es keinen Preis.
 Nächste Runde
+Abstimmung
+Machen Sie Vorschläge und stimmen Sie mit Ihrer Wallet ab.
+Neuer Vorschlag
+Abstimmung läuft
+Abstimmung beendet
+Vom Team nicht angenommen
+Endet am {0}
+{0} Wallets haben abgestimmt
+Ja
+Nein
+Enthaltung
+Ihre Stimme
+Signieren und abstimmen
+Wählen Sie eine Antwort.
+Ihre Stimme ist gespeichert. Sie können sie bis zum Ende ändern.
+Ihre Adresse, Ihr Guthaben und Ihre Stimme sind öffentlich.
+Jede Stimme zählt mit dem HTML-Guthaben bei Block {0}.
+Guthaben werden gezählt, sobald unser Node diesen Block erreicht.
+Eine Wallet zählt höchstens mit {0} HTML. Mindestens {1} Wallets mit HTML müssen abstimmen.
+Ergebnis: {0}
+Zu wenige Wallets haben abgestimmt.
+Die Abstimmung endet unentschieden.
+Das Team entscheidet, wie das Ergebnis umgesetzt wird. Die Abstimmung selbst bewegt keine Coins.
+Was soll entschieden werden?
+Antworten, eine pro Zeile. Leer lassen für Ja, Nein und Enthaltung.
+Tage für die Abstimmung
+Vorschlag senden
+Das Team prüft einen Vorschlag, bevor die Abstimmung beginnt.
+Noch keine Vorschläge.
+Die Abstimmung über diesen Vorschlag ist geschlossen.
+Sie haben bereits 2 wartende Vorschläge.
+Wer abgestimmt hat
+Verwenden Sie 2 bis 6 verschiedene Antworten.
+Alle Stimmen mit Signaturen

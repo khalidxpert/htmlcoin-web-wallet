@@ -64,7 +64,7 @@ async function link(req) {
   if (links.size > 3000) return [429, { error: 'Too many tries. Please wait and try again.' }];
   links.set(d.code, { a: d.address, t: now() + 600 }); return [200, {}];
 }
-const members = require('./members.js')({ rpc, Bad: desk.Bad, limit: desk.limit, admin: desk.admin });
+const members = require('./members.js')({ rpc, Bad: desk.Bad, limit: desk.limit, admin: desk.admin, chain: () => st });
 const hub = require('./tokens.js')({ rpc, tokens: TOKENS, state: () => st, log });
 const hits = new Map(); setInterval(() => hits.clear(), 60000).unref();
 const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); return c > n; };

@@ -1,6 +1,6 @@
-(()=>{try{let r=new URL(location.href),m=r.searchParams.get("lang");m&&(/^[a-z]{2}$/.test(m)&&localStorage.setItem("hcLang",m),r.searchParams.delete("lang"),history.replaceState(null,"",r))}catch{}var $=!1;try{$=sessionStorage.getItem("tg")==="1"}catch{}if(/tgWebApp/.test(location.hash)){$=!0;try{sessionStorage.setItem("tg","1")}catch{}let r=location.hash.replace(/^#?/,"").split(/[?&]?tgWebApp/)[0];history.replaceState(null,"",location.pathname+location.search+(r?"#"+r:""))}var G=(r,m={})=>{let g=JSON.stringify(m);window.TelegramWebviewProxy?window.TelegramWebviewProxy.postEvent(r,g):window.external&&"notify"in window.external?window.external.notify(JSON.stringify({eventType:r,eventData:m})):parent!==window&&parent.postMessage(JSON.stringify({eventType:r,eventData:m}),"https://web.telegram.org")};if($){G("web_app_ready"),G("web_app_expand"),G("web_app_setup_swipe_behavior",{allow_vertical_swipe:!1}),G("web_app_set_header_color",{color:"#0793b8"});let r=()=>location.pathname==="/"&&!location.hash,m=()=>G("web_app_setup_back_button",{is_visible:!r()});m(),addEventListener("hashchange",m);let g=t=>{t==="back_button_pressed"&&(history.length>1?history.back():location.href="/")};window.Telegram={WebView:{receiveEvent:g}},window.TelegramGameProxy={receiveEvent:g},window.TelegramGameProxy_receiveEvent=g,addEventListener("message",t=>{if(t.origin==="https://web.telegram.org")try{g(JSON.parse(t.data).eventType)}catch{}})}var V=function(r,m){let i=r,l=_[m],a=null,e=0,u=null,k=[],y={},p=function(o,c){e=i*4+17,a=(function(n){let d=new Array(n);for(let s=0;s<n;s+=1){d[s]=new Array(n);for(let b=0;b<n;b+=1)d[s][b]=null}return d})(e),h(0,0),h(e-7,0),h(0,e-7),I(),E(),P(o,c),i>=7&&B(o),u==null&&(u=Se(i,l,k)),D(u,c)},h=function(o,c){for(let n=-1;n<=7;n+=1)if(!(o+n<=-1||e<=o+n))for(let d=-1;d<=7;d+=1)c+d<=-1||e<=c+d||(0<=n&&n<=6&&(d==0||d==6)||0<=d&&d<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=d&&d<=4?a[o+n][c+d]=!0:a[o+n][c+d]=!1)},w=function(){let o=0,c=0;for(let n=0;n<8;n+=1){p(!0,n);let d=K.getLostPoint(y);(n==0||o>d)&&(o=d,c=n)}return c},E=function(){for(let o=8;o<e-8;o+=1)a[o][6]==null&&(a[o][6]=o%2==0);for(let o=8;o<e-8;o+=1)a[6][o]==null&&(a[6][o]=o%2==0)},I=function(){let o=K.getPatternPosition(i);for(let c=0;c<o.length;c+=1)for(let n=0;n<o.length;n+=1){let d=o[c],s=o[n];if(a[d][s]==null)for(let b=-2;b<=2;b+=1)for(let f=-2;f<=2;f+=1)b==-2||b==2||f==-2||f==2||b==0&&f==0?a[d+b][s+f]=!0:a[d+b][s+f]=!1}},B=function(o){let c=K.getBCHTypeNumber(i);for(let n=0;n<18;n+=1){let d=!o&&(c>>n&1)==1;a[Math.floor(n/3)][n%3+e-8-3]=d}for(let n=0;n<18;n+=1){let d=!o&&(c>>n&1)==1;a[n%3+e-8-3][Math.floor(n/3)]=d}},P=function(o,c){let n=l<<3|c,d=K.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let b=!o&&(d>>s&1)==1;s<6?a[s][8]=b:s<8?a[s+1][8]=b:a[e-15+s][8]=b}for(let s=0;s<15;s+=1){let b=!o&&(d>>s&1)==1;s<8?a[8][e-s-1]=b:s<9?a[8][15-s-1+1]=b:a[8][15-s-1]=b}a[e-8][8]=!o},D=function(o,c){let n=-1,d=e-1,s=7,b=0,f=K.getMaskFunction(c);for(let H=e-1;H>0;H-=2)for(H==6&&(H-=1);;){for(let M=0;M<2;M+=1)if(a[d][H-M]==null){let L=!1;b<o.length&&(L=(o[b]>>>s&1)==1),f(d,H-M)&&(L=!L),a[d][H-M]=L,s-=1,s==-1&&(b+=1,s=7)}if(d+=n,d<0||e<=d){d-=n,n=-n;break}}},ze=function(o,c){let n=0,d=0,s=0,b=new Array(c.length),f=new Array(c.length);for(let C=0;C<c.length;C+=1){let N=c[C].dataCount,S=c[C].totalCount-N;d=Math.max(d,N),s=Math.max(s,S),b[C]=new Array(N);for(let j=0;j<b[C].length;j+=1)b[C][j]=255&o.getBuffer()[j+n];n+=N;let Z=K.getErrorCorrectPolynomial(S),te=F(b[C],Z.getLength()-1).mod(Z);f[C]=new Array(Z.getLength()-1);for(let j=0;j<f[C].length;j+=1){let ie=j+te.getLength()-f[C].length;f[C][j]=ie>=0?te.getAt(ie):0}}let H=0;for(let C=0;C<c.length;C+=1)H+=c[C].totalCount;let M=new Array(H),L=0;for(let C=0;C<d;C+=1)for(let N=0;N<c.length;N+=1)C<b[N].length&&(M[L]=b[N][C],L+=1);for(let C=0;C<s;C+=1)for(let N=0;N<c.length;N+=1)C<f[N].length&&(M[L]=f[N][C],L+=1);return M},Se=function(o,c,n){let d=oe.getRSBlocks(o,c),s=re();for(let f=0;f<n.length;f+=1){let H=n[f];s.put(H.getMode(),4),s.put(H.getLength(),K.getLengthInBits(H.getMode(),o)),H.write(s)}let b=0;for(let f=0;f<d.length;f+=1)b+=d[f].dataCount;if(s.getLengthInBits()>b*8)throw"code length overflow. ("+s.getLengthInBits()+">"+b*8+")";for(s.getLengthInBits()+4<=b*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=b*8||(s.put(236,8),s.getLengthInBits()>=b*8));)s.put(17,8);return ze(s,d)};y.addData=function(o,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=De(o);break;case"Alphanumeric":n=Pe(o);break;case"Byte":n=je(o);break;case"Kanji":n=Re(o);break;default:throw"mode:"+c}k.push(n),u=null},y.isDark=function(o,c){if(o<0||e<=o||c<0||e<=c)throw o+","+c;return a[o][c]},y.getModuleCount=function(){return e},y.make=function(){if(i<1){let o=1;for(;o<40;o++){let c=oe.getRSBlocks(o,l),n=re();for(let s=0;s<k.length;s++){let b=k[s];n.put(b.getMode(),4),n.put(b.getLength(),K.getLengthInBits(b.getMode(),o)),b.write(n)}let d=0;for(let s=0;s<c.length;s++)d+=c[s].dataCount;if(n.getLengthInBits()<=d*8)break}i=o}p(!1,w())},y.createTableTag=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let d=0;d<y.getModuleCount();d+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+o+"px;",n+=" height: "+o+"px;",n+=" background-color: ",n+=y.isDark(d,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(o,c,n,d){let s={};typeof arguments[0]=="object"&&(s=arguments[0],o=s.cellSize,c=s.margin,n=s.alt,d=s.title),o=o||2,c=typeof c>"u"?o*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,d=typeof d=="string"?{text:d}:d||{},d.text=d.text||null,d.id=d.text?d.id||"qrcode-title":null;let b=y.getModuleCount()*o+c*2,f,H,M,L,C="",N;for(N="l"+o+",0 0,"+o+" -"+o+",0 0,-"+o+"z ",C+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',C+=s.scalable?"":' width="'+b+'px" height="'+b+'px"',C+=' viewBox="0 0 '+b+" "+b+'" ',C+=' preserveAspectRatio="xMinYMin meet"',C+=d.text||n.text?' role="img" aria-labelledby="'+q([d.id,n.id].join(" ").trim())+'"':"",C+=">",C+=d.text?'<title id="'+q(d.id)+'">'+q(d.text)+"</title>":"",C+=n.text?'<description id="'+q(n.id)+'">'+q(n.text)+"</description>":"",C+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',C+='<path d="',M=0;M<y.getModuleCount();M+=1)for(L=M*o+c,f=0;f<y.getModuleCount();f+=1)y.isDark(M,f)&&(H=f*o+c,C+="M"+H+","+L+N);return C+='" stroke="transparent" fill="black"/>',C+="</svg>",C},y.createDataURL=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n=y.getModuleCount()*o+c*2,d=c,s=n-c;return qe(n,n,function(b,f){if(d<=b&&b<s&&d<=f&&f<s){let H=Math.floor((b-d)/o),M=Math.floor((f-d)/o);return y.isDark(M,H)?0:1}else return 1})},y.createImgTag=function(o,c,n){o=o||2,c=typeof c>"u"?o*4:c;let d=y.getModuleCount()*o+c*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(o,c),s+='"',s+=' width="',s+=d,s+='"',s+=' height="',s+=d,s+='"',n&&(s+=' alt="',s+=q(n),s+='"'),s+="/>",s};let q=function(o){let c="";for(let n=0;n<o.length;n+=1){let d=o.charAt(n);switch(d){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=d;break}}return c},Ee=function(o){o=typeof o>"u"?2:o;let n=y.getModuleCount()*1+o*2,d=o,s=n-o,b,f,H,M,L,C={"██":"█","█ ":"▀"," █":"▄","  ":" "},N={"██":"▀","█ ":"▀"," █":" ","  ":" "},S="";for(b=0;b<n;b+=2){for(H=Math.floor((b-d)/1),M=Math.floor((b+1-d)/1),f=0;f<n;f+=1)L="█",d<=f&&f<s&&d<=b&&b<s&&y.isDark(H,Math.floor((f-d)/1))&&(L=" "),d<=f&&f<s&&d<=b+1&&b+1<s&&y.isDark(M,Math.floor((f-d)/1))?L+=" ":L+="█",S+=o<1&&b+1>=s?N[L]:C[L];S+=`
-`}return n%2&&o>0?S.substring(0,S.length-n-1)+Array(n+1).join("▀"):S.substring(0,S.length-1)};return y.createASCII=function(o,c){if(o=o||1,o<2)return Ee(c);o-=1,c=typeof c>"u"?o*2:c;let n=y.getModuleCount()*o+c*2,d=c,s=n-c,b,f,H,M,L=Array(o+1).join("██"),C=Array(o+1).join("  "),N="",S="";for(b=0;b<n;b+=1){for(H=Math.floor((b-d)/o),S="",f=0;f<n;f+=1)M=1,d<=f&&f<s&&d<=b&&b<s&&y.isDark(H,Math.floor((f-d)/o))&&(M=0),S+=M?L:C;for(H=0;H<o;H+=1)N+=S+`
-`}return N.substring(0,N.length-1)},y.renderTo2dContext=function(o,c){c=c||2;let n=y.getModuleCount();for(let d=0;d<n;d++)for(let s=0;s<n;s++)o.fillStyle=y.isDark(d,s)?"black":"white",o.fillRect(s*c,d*c,c,c)},y};V.stringToBytes=function(r){let m=[];for(let g=0;g<r.length;g+=1){let t=r.charCodeAt(g);m.push(t&255)}return m};V.createStringToBytes=function(r,m){let g=(function(){let i=xe(r),l=function(){let u=i.read();if(u==-1)throw"eof";return u},a=0,e={};for(;;){let u=i.read();if(u==-1)break;let k=l(),y=l(),p=l(),h=String.fromCharCode(u<<8|k),w=y<<8|p;e[h]=w,a+=1}if(a!=m)throw a+" != "+m;return e})(),t=63;return function(i){let l=[];for(let a=0;a<i.length;a+=1){let e=i.charCodeAt(a);if(e<128)l.push(e);else{let u=g[i.charAt(a)];typeof u=="number"?(u&255)==u?l.push(u):(l.push(u>>>8),l.push(u&255)):l.push(t)}}return l}};var O={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},_={L:1,M:0,Q:3,H:2},R={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},K=(function(){let r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],m=1335,g=7973,t=21522,i={},l=function(a){let e=0;for(;a!=0;)e+=1,a>>>=1;return e};return i.getBCHTypeInfo=function(a){let e=a<<10;for(;l(e)-l(m)>=0;)e^=m<<l(e)-l(m);return(a<<10|e)^t},i.getBCHTypeNumber=function(a){let e=a<<12;for(;l(e)-l(g)>=0;)e^=g<<l(e)-l(g);return a<<12|e},i.getPatternPosition=function(a){return r[a-1]},i.getMaskFunction=function(a){switch(a){case R.PATTERN000:return function(e,u){return(e+u)%2==0};case R.PATTERN001:return function(e,u){return e%2==0};case R.PATTERN010:return function(e,u){return u%3==0};case R.PATTERN011:return function(e,u){return(e+u)%3==0};case R.PATTERN100:return function(e,u){return(Math.floor(e/2)+Math.floor(u/3))%2==0};case R.PATTERN101:return function(e,u){return e*u%2+e*u%3==0};case R.PATTERN110:return function(e,u){return(e*u%2+e*u%3)%2==0};case R.PATTERN111:return function(e,u){return(e*u%3+(e+u)%2)%2==0};default:throw"bad maskPattern:"+a}},i.getErrorCorrectPolynomial=function(a){let e=F([1],0);for(let u=0;u<a;u+=1)e=e.multiply(F([1,x.gexp(u)],0));return e},i.getLengthInBits=function(a,e){if(1<=e&&e<10)switch(a){case O.MODE_NUMBER:return 10;case O.MODE_ALPHA_NUM:return 9;case O.MODE_8BIT_BYTE:return 8;case O.MODE_KANJI:return 8;default:throw"mode:"+a}else if(e<27)switch(a){case O.MODE_NUMBER:return 12;case O.MODE_ALPHA_NUM:return 11;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 10;default:throw"mode:"+a}else if(e<41)switch(a){case O.MODE_NUMBER:return 14;case O.MODE_ALPHA_NUM:return 13;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 12;default:throw"mode:"+a}else throw"type:"+e},i.getLostPoint=function(a){let e=a.getModuleCount(),u=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1){let w=0,E=a.isDark(p,h);for(let I=-1;I<=1;I+=1)if(!(p+I<0||e<=p+I))for(let B=-1;B<=1;B+=1)h+B<0||e<=h+B||I==0&&B==0||E==a.isDark(p+I,h+B)&&(w+=1);w>5&&(u+=3+w-5)}for(let p=0;p<e-1;p+=1)for(let h=0;h<e-1;h+=1){let w=0;a.isDark(p,h)&&(w+=1),a.isDark(p+1,h)&&(w+=1),a.isDark(p,h+1)&&(w+=1),a.isDark(p+1,h+1)&&(w+=1),(w==0||w==4)&&(u+=3)}for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(p,h)&&!a.isDark(p,h+1)&&a.isDark(p,h+2)&&a.isDark(p,h+3)&&a.isDark(p,h+4)&&!a.isDark(p,h+5)&&a.isDark(p,h+6)&&(u+=40);for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(h,p)&&!a.isDark(h+1,p)&&a.isDark(h+2,p)&&a.isDark(h+3,p)&&a.isDark(h+4,p)&&!a.isDark(h+5,p)&&a.isDark(h+6,p)&&(u+=40);let k=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1)a.isDark(h,p)&&(k+=1);let y=Math.abs(100*k/e/e-50)/5;return u+=y*10,u},i})(),x=(function(){let r=new Array(256),m=new Array(256);for(let t=0;t<8;t+=1)r[t]=1<<t;for(let t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(let t=0;t<255;t+=1)m[r[t]]=t;let g={};return g.glog=function(t){if(t<1)throw"glog("+t+")";return m[t]},g.gexp=function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return r[t]},g})(),F=function(r,m){if(typeof r.length>"u")throw r.length+"/"+m;let g=(function(){let i=0;for(;i<r.length&&r[i]==0;)i+=1;let l=new Array(r.length-i+m);for(let a=0;a<r.length-i;a+=1)l[a]=r[a+i];return l})(),t={};return t.getAt=function(i){return g[i]},t.getLength=function(){return g.length},t.multiply=function(i){let l=new Array(t.getLength()+i.getLength()-1);for(let a=0;a<t.getLength();a+=1)for(let e=0;e<i.getLength();e+=1)l[a+e]^=x.gexp(x.glog(t.getAt(a))+x.glog(i.getAt(e)));return F(l,0)},t.mod=function(i){if(t.getLength()-i.getLength()<0)return t;let l=x.glog(t.getAt(0))-x.glog(i.getAt(0)),a=new Array(t.getLength());for(let e=0;e<t.getLength();e+=1)a[e]=t.getAt(e);for(let e=0;e<i.getLength();e+=1)a[e]^=x.gexp(x.glog(i.getAt(e))+l);return F(a,0).mod(i)},t},oe=(function(){let r=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],m=function(i,l){let a={};return a.totalCount=i,a.dataCount=l,a},g={},t=function(i,l){switch(l){case _.L:return r[(i-1)*4+0];case _.M:return r[(i-1)*4+1];case _.Q:return r[(i-1)*4+2];case _.H:return r[(i-1)*4+3];default:return}};return g.getRSBlocks=function(i,l){let a=t(i,l);if(typeof a>"u")throw"bad rs block @ typeNumber:"+i+"/errorCorrectionLevel:"+l;let e=a.length/3,u=[];for(let k=0;k<e;k+=1){let y=a[k*3+0],p=a[k*3+1],h=a[k*3+2];for(let w=0;w<y;w+=1)u.push(m(p,h))}return u},g})(),re=function(){let r=[],m=0,g={};return g.getBuffer=function(){return r},g.getAt=function(t){let i=Math.floor(t/8);return(r[i]>>>7-t%8&1)==1},g.put=function(t,i){for(let l=0;l<i;l+=1)g.putBit((t>>>i-l-1&1)==1)},g.getLengthInBits=function(){return m},g.putBit=function(t){let i=Math.floor(m/8);r.length<=i&&r.push(0),t&&(r[i]|=128>>>m%8),m+=1},g},De=function(r){let m=O.MODE_NUMBER,g=r,t={};t.getMode=function(){return m},t.getLength=function(a){return g.length},t.write=function(a){let e=g,u=0;for(;u+2<e.length;)a.put(i(e.substring(u,u+3)),10),u+=3;u<e.length&&(e.length-u==1?a.put(i(e.substring(u,u+1)),4):e.length-u==2&&a.put(i(e.substring(u,u+2)),7))};let i=function(a){let e=0;for(let u=0;u<a.length;u+=1)e=e*10+l(a.charAt(u));return e},l=function(a){if("0"<=a&&a<="9")return a.charCodeAt(0)-48;throw"illegal char :"+a};return t},Pe=function(r){let m=O.MODE_ALPHA_NUM,g=r,t={};t.getMode=function(){return m},t.getLength=function(l){return g.length},t.write=function(l){let a=g,e=0;for(;e+1<a.length;)l.put(i(a.charAt(e))*45+i(a.charAt(e+1)),11),e+=2;e<a.length&&l.put(i(a.charAt(e)),6)};let i=function(l){if("0"<=l&&l<="9")return l.charCodeAt(0)-48;if("A"<=l&&l<="Z")return l.charCodeAt(0)-65+10;switch(l){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+l}};return t},je=function(r){let m=O.MODE_8BIT_BYTE,g=r,t=V.stringToBytes(r),i={};return i.getMode=function(){return m},i.getLength=function(l){return t.length},i.write=function(l){for(let a=0;a<t.length;a+=1)l.put(t[a],8)},i},Re=function(r){let m=O.MODE_KANJI,g=r,t=V.stringToBytes;(function(a,e){let u=t(a);if(u.length!=2||(u[0]<<8|u[1])!=e)throw"sjis not supported."})("友",38726);let i=t(r),l={};return l.getMode=function(){return m},l.getLength=function(a){return~~(i.length/2)},l.write=function(a){let e=i,u=0;for(;u+1<e.length;){let k=(255&e[u])<<8|255&e[u+1];if(33088<=k&&k<=40956)k-=33088;else if(57408<=k&&k<=60351)k-=49472;else throw"illegal char at "+(u+1)+"/"+k;k=(k>>>8&255)*192+(k&255),a.put(k,13),u+=2}if(u<e.length)throw"illegal char at "+(u+1)},l},se=function(){let r=[],m={};return m.writeByte=function(g){r.push(g&255)},m.writeShort=function(g){m.writeByte(g),m.writeByte(g>>>8)},m.writeBytes=function(g,t,i){t=t||0,i=i||g.length;for(let l=0;l<i;l+=1)m.writeByte(g[l+t])},m.writeString=function(g){for(let t=0;t<g.length;t+=1)m.writeByte(g.charCodeAt(t))},m.toByteArray=function(){return r},m.toString=function(){let g="";g+="[";for(let t=0;t<r.length;t+=1)t>0&&(g+=","),g+=r[t];return g+="]",g},m},Ke=function(){let r=0,m=0,g=0,t="",i={},l=function(e){t+=String.fromCharCode(a(e&63))},a=function(e){if(e<0)throw"n:"+e;if(e<26)return 65+e;if(e<52)return 97+(e-26);if(e<62)return 48+(e-52);if(e==62)return 43;if(e==63)return 47;throw"n:"+e};return i.writeByte=function(e){for(r=r<<8|e&255,m+=8,g+=1;m>=6;)l(r>>>m-6),m-=6},i.flush=function(){if(m>0&&(l(r<<6-m),r=0,m=0),g%3!=0){let e=3-g%3;for(let u=0;u<e;u+=1)t+="="}},i.toString=function(){return t},i},xe=function(r){let m=r,g=0,t=0,i=0,l={};l.read=function(){for(;i<8;){if(g>=m.length){if(i==0)return-1;throw"unexpected end of file./"+i}let u=m.charAt(g);if(g+=1,u=="=")return i=0,-1;if(u.match(/^\s$/))continue;t=t<<6|a(u.charCodeAt(0)),i+=6}let e=t>>>i-8&255;return i-=8,e};let a=function(e){if(65<=e&&e<=90)return e-65;if(97<=e&&e<=122)return e-97+26;if(48<=e&&e<=57)return e-48+52;if(e==43)return 62;if(e==47)return 63;throw"c:"+e};return l},We=function(r,m){let g=r,t=m,i=new Array(r*m),l={};l.setPixel=function(k,y,p){i[y*g+k]=p},l.write=function(k){k.writeString("GIF87a"),k.writeShort(g),k.writeShort(t),k.writeByte(128),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(255),k.writeByte(255),k.writeByte(255),k.writeString(","),k.writeShort(0),k.writeShort(0),k.writeShort(g),k.writeShort(t),k.writeByte(0);let y=2,p=e(y);k.writeByte(y);let h=0;for(;p.length-h>255;)k.writeByte(255),k.writeBytes(p,h,255),h+=255;k.writeByte(p.length-h),k.writeBytes(p,h,p.length-h),k.writeByte(0),k.writeString(";")};let a=function(k){let y=k,p=0,h=0,w={};return w.write=function(E,I){if(E>>>I)throw"length over";for(;p+I>=8;)y.writeByte(255&(E<<p|h)),I-=8-p,E>>>=8-p,h=0,p=0;h=E<<p|h,p=p+I},w.flush=function(){p>0&&y.writeByte(h)},w},e=function(k){let y=1<<k,p=(1<<k)+1,h=k+1,w=u();for(let D=0;D<y;D+=1)w.add(String.fromCharCode(D));w.add(String.fromCharCode(y)),w.add(String.fromCharCode(p));let E=se(),I=a(E);I.write(y,h);let B=0,P=String.fromCharCode(i[B]);for(B+=1;B<i.length;){let D=String.fromCharCode(i[B]);B+=1,w.contains(P+D)?P=P+D:(I.write(w.indexOf(P),h),w.size()<4095&&(w.size()==1<<h&&(h+=1),w.add(P+D)),P=D)}return I.write(w.indexOf(P),h),I.write(p,h),I.flush(),E.toByteArray()},u=function(){let k={},y=0,p={};return p.add=function(h){if(p.contains(h))throw"dup key:"+h;k[h]=y,y+=1},p.size=function(){return y},p.indexOf=function(h){return k[h]},p.contains=function(h){return typeof k[h]<"u"},p};return l},qe=function(r,m,g){let t=We(r,m);for(let e=0;e<m;e+=1)for(let u=0;u<r;u+=1)t.setPixel(u,e,g(u,e));let i=se();t.write(i);let l=Ke(),a=i.toByteArray();for(let e=0;e<a.length;e+=1)l.writeByte(a[e]);return l.flush(),"data:image/gif;base64,"+l},le=V,ga=V.stringToBytes;var J=`Home
+(()=>{try{let r=new URL(location.href),m=r.searchParams.get("lang");m&&(/^[a-z]{2}$/.test(m)&&localStorage.setItem("hcLang",m),r.searchParams.delete("lang"),history.replaceState(null,"",r))}catch{}var $=!1;try{$=sessionStorage.getItem("tg")==="1"}catch{}if(/tgWebApp/.test(location.hash)){$=!0;try{sessionStorage.setItem("tg","1")}catch{}let r=location.hash.replace(/^#?/,"").split(/[?&]?tgWebApp/)[0];history.replaceState(null,"",location.pathname+location.search+(r?"#"+r:""))}var G=(r,m={})=>{let g=JSON.stringify(m);window.TelegramWebviewProxy?window.TelegramWebviewProxy.postEvent(r,g):window.external&&"notify"in window.external?window.external.notify(JSON.stringify({eventType:r,eventData:m})):parent!==window&&parent.postMessage(JSON.stringify({eventType:r,eventData:m}),"https://web.telegram.org")};if($){G("web_app_ready"),G("web_app_expand"),G("web_app_setup_swipe_behavior",{allow_vertical_swipe:!1}),G("web_app_set_header_color",{color:"#0793b8"});let r=()=>location.pathname==="/"&&!location.hash,m=()=>G("web_app_setup_back_button",{is_visible:!r()});m(),addEventListener("hashchange",m);let g=t=>{t==="back_button_pressed"&&(history.length>1?history.back():location.href="/")};window.Telegram={WebView:{receiveEvent:g}},window.TelegramGameProxy={receiveEvent:g},window.TelegramGameProxy_receiveEvent=g,addEventListener("message",t=>{if(t.origin==="https://web.telegram.org")try{g(JSON.parse(t.data).eventType)}catch{}})}var V=function(r,m){let i=r,l=_[m],a=null,e=0,d=null,k=[],y={},p=function(o,c){e=i*4+17,a=(function(n){let u=new Array(n);for(let s=0;s<n;s+=1){u[s]=new Array(n);for(let b=0;b<n;b+=1)u[s][b]=null}return u})(e),h(0,0),h(e-7,0),h(0,e-7),I(),E(),P(o,c),i>=7&&z(o),d==null&&(d=Se(i,l,k)),D(d,c)},h=function(o,c){for(let n=-1;n<=7;n+=1)if(!(o+n<=-1||e<=o+n))for(let u=-1;u<=7;u+=1)c+u<=-1||e<=c+u||(0<=n&&n<=6&&(u==0||u==6)||0<=u&&u<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=u&&u<=4?a[o+n][c+u]=!0:a[o+n][c+u]=!1)},w=function(){let o=0,c=0;for(let n=0;n<8;n+=1){p(!0,n);let u=K.getLostPoint(y);(n==0||o>u)&&(o=u,c=n)}return c},E=function(){for(let o=8;o<e-8;o+=1)a[o][6]==null&&(a[o][6]=o%2==0);for(let o=8;o<e-8;o+=1)a[6][o]==null&&(a[6][o]=o%2==0)},I=function(){let o=K.getPatternPosition(i);for(let c=0;c<o.length;c+=1)for(let n=0;n<o.length;n+=1){let u=o[c],s=o[n];if(a[u][s]==null)for(let b=-2;b<=2;b+=1)for(let f=-2;f<=2;f+=1)b==-2||b==2||f==-2||f==2||b==0&&f==0?a[u+b][s+f]=!0:a[u+b][s+f]=!1}},z=function(o){let c=K.getBCHTypeNumber(i);for(let n=0;n<18;n+=1){let u=!o&&(c>>n&1)==1;a[Math.floor(n/3)][n%3+e-8-3]=u}for(let n=0;n<18;n+=1){let u=!o&&(c>>n&1)==1;a[n%3+e-8-3][Math.floor(n/3)]=u}},P=function(o,c){let n=l<<3|c,u=K.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let b=!o&&(u>>s&1)==1;s<6?a[s][8]=b:s<8?a[s+1][8]=b:a[e-15+s][8]=b}for(let s=0;s<15;s+=1){let b=!o&&(u>>s&1)==1;s<8?a[8][e-s-1]=b:s<9?a[8][15-s-1+1]=b:a[8][15-s-1]=b}a[e-8][8]=!o},D=function(o,c){let n=-1,u=e-1,s=7,b=0,f=K.getMaskFunction(c);for(let H=e-1;H>0;H-=2)for(H==6&&(H-=1);;){for(let M=0;M<2;M+=1)if(a[u][H-M]==null){let L=!1;b<o.length&&(L=(o[b]>>>s&1)==1),f(u,H-M)&&(L=!L),a[u][H-M]=L,s-=1,s==-1&&(b+=1,s=7)}if(u+=n,u<0||e<=u){u-=n,n=-n;break}}},Be=function(o,c){let n=0,u=0,s=0,b=new Array(c.length),f=new Array(c.length);for(let T=0;T<c.length;T+=1){let N=c[T].dataCount,S=c[T].totalCount-N;u=Math.max(u,N),s=Math.max(s,S),b[T]=new Array(N);for(let j=0;j<b[T].length;j+=1)b[T][j]=255&o.getBuffer()[j+n];n+=N;let X=K.getErrorCorrectPolynomial(S),te=J(b[T],X.getLength()-1).mod(X);f[T]=new Array(X.getLength()-1);for(let j=0;j<f[T].length;j+=1){let ie=j+te.getLength()-f[T].length;f[T][j]=ie>=0?te.getAt(ie):0}}let H=0;for(let T=0;T<c.length;T+=1)H+=c[T].totalCount;let M=new Array(H),L=0;for(let T=0;T<u;T+=1)for(let N=0;N<c.length;N+=1)T<b[N].length&&(M[L]=b[N][T],L+=1);for(let T=0;T<s;T+=1)for(let N=0;N<c.length;N+=1)T<f[N].length&&(M[L]=f[N][T],L+=1);return M},Se=function(o,c,n){let u=oe.getRSBlocks(o,c),s=re();for(let f=0;f<n.length;f+=1){let H=n[f];s.put(H.getMode(),4),s.put(H.getLength(),K.getLengthInBits(H.getMode(),o)),H.write(s)}let b=0;for(let f=0;f<u.length;f+=1)b+=u[f].dataCount;if(s.getLengthInBits()>b*8)throw"code length overflow. ("+s.getLengthInBits()+">"+b*8+")";for(s.getLengthInBits()+4<=b*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=b*8||(s.put(236,8),s.getLengthInBits()>=b*8));)s.put(17,8);return Be(s,u)};y.addData=function(o,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=De(o);break;case"Alphanumeric":n=Pe(o);break;case"Byte":n=je(o);break;case"Kanji":n=Re(o);break;default:throw"mode:"+c}k.push(n),d=null},y.isDark=function(o,c){if(o<0||e<=o||c<0||e<=c)throw o+","+c;return a[o][c]},y.getModuleCount=function(){return e},y.make=function(){if(i<1){let o=1;for(;o<40;o++){let c=oe.getRSBlocks(o,l),n=re();for(let s=0;s<k.length;s++){let b=k[s];n.put(b.getMode(),4),n.put(b.getLength(),K.getLengthInBits(b.getMode(),o)),b.write(n)}let u=0;for(let s=0;s<c.length;s++)u+=c[s].dataCount;if(n.getLengthInBits()<=u*8)break}i=o}p(!1,w())},y.createTableTag=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let u=0;u<y.getModuleCount();u+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+o+"px;",n+=" height: "+o+"px;",n+=" background-color: ",n+=y.isDark(u,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(o,c,n,u){let s={};typeof arguments[0]=="object"&&(s=arguments[0],o=s.cellSize,c=s.margin,n=s.alt,u=s.title),o=o||2,c=typeof c>"u"?o*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;let b=y.getModuleCount()*o+c*2,f,H,M,L,T="",N;for(N="l"+o+",0 0,"+o+" -"+o+",0 0,-"+o+"z ",T+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',T+=s.scalable?"":' width="'+b+'px" height="'+b+'px"',T+=' viewBox="0 0 '+b+" "+b+'" ',T+=' preserveAspectRatio="xMinYMin meet"',T+=u.text||n.text?' role="img" aria-labelledby="'+q([u.id,n.id].join(" ").trim())+'"':"",T+=">",T+=u.text?'<title id="'+q(u.id)+'">'+q(u.text)+"</title>":"",T+=n.text?'<description id="'+q(n.id)+'">'+q(n.text)+"</description>":"",T+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',T+='<path d="',M=0;M<y.getModuleCount();M+=1)for(L=M*o+c,f=0;f<y.getModuleCount();f+=1)y.isDark(M,f)&&(H=f*o+c,T+="M"+H+","+L+N);return T+='" stroke="transparent" fill="black"/>',T+="</svg>",T},y.createDataURL=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n=y.getModuleCount()*o+c*2,u=c,s=n-c;return qe(n,n,function(b,f){if(u<=b&&b<s&&u<=f&&f<s){let H=Math.floor((b-u)/o),M=Math.floor((f-u)/o);return y.isDark(M,H)?0:1}else return 1})},y.createImgTag=function(o,c,n){o=o||2,c=typeof c>"u"?o*4:c;let u=y.getModuleCount()*o+c*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(o,c),s+='"',s+=' width="',s+=u,s+='"',s+=' height="',s+=u,s+='"',n&&(s+=' alt="',s+=q(n),s+='"'),s+="/>",s};let q=function(o){let c="";for(let n=0;n<o.length;n+=1){let u=o.charAt(n);switch(u){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=u;break}}return c},Ee=function(o){o=typeof o>"u"?2:o;let n=y.getModuleCount()*1+o*2,u=o,s=n-o,b,f,H,M,L,T={"██":"█","█ ":"▀"," █":"▄","  ":" "},N={"██":"▀","█ ":"▀"," █":" ","  ":" "},S="";for(b=0;b<n;b+=2){for(H=Math.floor((b-u)/1),M=Math.floor((b+1-u)/1),f=0;f<n;f+=1)L="█",u<=f&&f<s&&u<=b&&b<s&&y.isDark(H,Math.floor((f-u)/1))&&(L=" "),u<=f&&f<s&&u<=b+1&&b+1<s&&y.isDark(M,Math.floor((f-u)/1))?L+=" ":L+="█",S+=o<1&&b+1>=s?N[L]:T[L];S+=`
+`}return n%2&&o>0?S.substring(0,S.length-n-1)+Array(n+1).join("▀"):S.substring(0,S.length-1)};return y.createASCII=function(o,c){if(o=o||1,o<2)return Ee(c);o-=1,c=typeof c>"u"?o*2:c;let n=y.getModuleCount()*o+c*2,u=c,s=n-c,b,f,H,M,L=Array(o+1).join("██"),T=Array(o+1).join("  "),N="",S="";for(b=0;b<n;b+=1){for(H=Math.floor((b-u)/o),S="",f=0;f<n;f+=1)M=1,u<=f&&f<s&&u<=b&&b<s&&y.isDark(H,Math.floor((f-u)/o))&&(M=0),S+=M?L:T;for(H=0;H<o;H+=1)N+=S+`
+`}return N.substring(0,N.length-1)},y.renderTo2dContext=function(o,c){c=c||2;let n=y.getModuleCount();for(let u=0;u<n;u++)for(let s=0;s<n;s++)o.fillStyle=y.isDark(u,s)?"black":"white",o.fillRect(s*c,u*c,c,c)},y};V.stringToBytes=function(r){let m=[];for(let g=0;g<r.length;g+=1){let t=r.charCodeAt(g);m.push(t&255)}return m};V.createStringToBytes=function(r,m){let g=(function(){let i=xe(r),l=function(){let d=i.read();if(d==-1)throw"eof";return d},a=0,e={};for(;;){let d=i.read();if(d==-1)break;let k=l(),y=l(),p=l(),h=String.fromCharCode(d<<8|k),w=y<<8|p;e[h]=w,a+=1}if(a!=m)throw a+" != "+m;return e})(),t=63;return function(i){let l=[];for(let a=0;a<i.length;a+=1){let e=i.charCodeAt(a);if(e<128)l.push(e);else{let d=g[i.charAt(a)];typeof d=="number"?(d&255)==d?l.push(d):(l.push(d>>>8),l.push(d&255)):l.push(t)}}return l}};var O={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},_={L:1,M:0,Q:3,H:2},R={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},K=(function(){let r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],m=1335,g=7973,t=21522,i={},l=function(a){let e=0;for(;a!=0;)e+=1,a>>>=1;return e};return i.getBCHTypeInfo=function(a){let e=a<<10;for(;l(e)-l(m)>=0;)e^=m<<l(e)-l(m);return(a<<10|e)^t},i.getBCHTypeNumber=function(a){let e=a<<12;for(;l(e)-l(g)>=0;)e^=g<<l(e)-l(g);return a<<12|e},i.getPatternPosition=function(a){return r[a-1]},i.getMaskFunction=function(a){switch(a){case R.PATTERN000:return function(e,d){return(e+d)%2==0};case R.PATTERN001:return function(e,d){return e%2==0};case R.PATTERN010:return function(e,d){return d%3==0};case R.PATTERN011:return function(e,d){return(e+d)%3==0};case R.PATTERN100:return function(e,d){return(Math.floor(e/2)+Math.floor(d/3))%2==0};case R.PATTERN101:return function(e,d){return e*d%2+e*d%3==0};case R.PATTERN110:return function(e,d){return(e*d%2+e*d%3)%2==0};case R.PATTERN111:return function(e,d){return(e*d%3+(e+d)%2)%2==0};default:throw"bad maskPattern:"+a}},i.getErrorCorrectPolynomial=function(a){let e=J([1],0);for(let d=0;d<a;d+=1)e=e.multiply(J([1,x.gexp(d)],0));return e},i.getLengthInBits=function(a,e){if(1<=e&&e<10)switch(a){case O.MODE_NUMBER:return 10;case O.MODE_ALPHA_NUM:return 9;case O.MODE_8BIT_BYTE:return 8;case O.MODE_KANJI:return 8;default:throw"mode:"+a}else if(e<27)switch(a){case O.MODE_NUMBER:return 12;case O.MODE_ALPHA_NUM:return 11;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 10;default:throw"mode:"+a}else if(e<41)switch(a){case O.MODE_NUMBER:return 14;case O.MODE_ALPHA_NUM:return 13;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 12;default:throw"mode:"+a}else throw"type:"+e},i.getLostPoint=function(a){let e=a.getModuleCount(),d=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1){let w=0,E=a.isDark(p,h);for(let I=-1;I<=1;I+=1)if(!(p+I<0||e<=p+I))for(let z=-1;z<=1;z+=1)h+z<0||e<=h+z||I==0&&z==0||E==a.isDark(p+I,h+z)&&(w+=1);w>5&&(d+=3+w-5)}for(let p=0;p<e-1;p+=1)for(let h=0;h<e-1;h+=1){let w=0;a.isDark(p,h)&&(w+=1),a.isDark(p+1,h)&&(w+=1),a.isDark(p,h+1)&&(w+=1),a.isDark(p+1,h+1)&&(w+=1),(w==0||w==4)&&(d+=3)}for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(p,h)&&!a.isDark(p,h+1)&&a.isDark(p,h+2)&&a.isDark(p,h+3)&&a.isDark(p,h+4)&&!a.isDark(p,h+5)&&a.isDark(p,h+6)&&(d+=40);for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(h,p)&&!a.isDark(h+1,p)&&a.isDark(h+2,p)&&a.isDark(h+3,p)&&a.isDark(h+4,p)&&!a.isDark(h+5,p)&&a.isDark(h+6,p)&&(d+=40);let k=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1)a.isDark(h,p)&&(k+=1);let y=Math.abs(100*k/e/e-50)/5;return d+=y*10,d},i})(),x=(function(){let r=new Array(256),m=new Array(256);for(let t=0;t<8;t+=1)r[t]=1<<t;for(let t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(let t=0;t<255;t+=1)m[r[t]]=t;let g={};return g.glog=function(t){if(t<1)throw"glog("+t+")";return m[t]},g.gexp=function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return r[t]},g})(),J=function(r,m){if(typeof r.length>"u")throw r.length+"/"+m;let g=(function(){let i=0;for(;i<r.length&&r[i]==0;)i+=1;let l=new Array(r.length-i+m);for(let a=0;a<r.length-i;a+=1)l[a]=r[a+i];return l})(),t={};return t.getAt=function(i){return g[i]},t.getLength=function(){return g.length},t.multiply=function(i){let l=new Array(t.getLength()+i.getLength()-1);for(let a=0;a<t.getLength();a+=1)for(let e=0;e<i.getLength();e+=1)l[a+e]^=x.gexp(x.glog(t.getAt(a))+x.glog(i.getAt(e)));return J(l,0)},t.mod=function(i){if(t.getLength()-i.getLength()<0)return t;let l=x.glog(t.getAt(0))-x.glog(i.getAt(0)),a=new Array(t.getLength());for(let e=0;e<t.getLength();e+=1)a[e]=t.getAt(e);for(let e=0;e<i.getLength();e+=1)a[e]^=x.gexp(x.glog(i.getAt(e))+l);return J(a,0).mod(i)},t},oe=(function(){let r=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],m=function(i,l){let a={};return a.totalCount=i,a.dataCount=l,a},g={},t=function(i,l){switch(l){case _.L:return r[(i-1)*4+0];case _.M:return r[(i-1)*4+1];case _.Q:return r[(i-1)*4+2];case _.H:return r[(i-1)*4+3];default:return}};return g.getRSBlocks=function(i,l){let a=t(i,l);if(typeof a>"u")throw"bad rs block @ typeNumber:"+i+"/errorCorrectionLevel:"+l;let e=a.length/3,d=[];for(let k=0;k<e;k+=1){let y=a[k*3+0],p=a[k*3+1],h=a[k*3+2];for(let w=0;w<y;w+=1)d.push(m(p,h))}return d},g})(),re=function(){let r=[],m=0,g={};return g.getBuffer=function(){return r},g.getAt=function(t){let i=Math.floor(t/8);return(r[i]>>>7-t%8&1)==1},g.put=function(t,i){for(let l=0;l<i;l+=1)g.putBit((t>>>i-l-1&1)==1)},g.getLengthInBits=function(){return m},g.putBit=function(t){let i=Math.floor(m/8);r.length<=i&&r.push(0),t&&(r[i]|=128>>>m%8),m+=1},g},De=function(r){let m=O.MODE_NUMBER,g=r,t={};t.getMode=function(){return m},t.getLength=function(a){return g.length},t.write=function(a){let e=g,d=0;for(;d+2<e.length;)a.put(i(e.substring(d,d+3)),10),d+=3;d<e.length&&(e.length-d==1?a.put(i(e.substring(d,d+1)),4):e.length-d==2&&a.put(i(e.substring(d,d+2)),7))};let i=function(a){let e=0;for(let d=0;d<a.length;d+=1)e=e*10+l(a.charAt(d));return e},l=function(a){if("0"<=a&&a<="9")return a.charCodeAt(0)-48;throw"illegal char :"+a};return t},Pe=function(r){let m=O.MODE_ALPHA_NUM,g=r,t={};t.getMode=function(){return m},t.getLength=function(l){return g.length},t.write=function(l){let a=g,e=0;for(;e+1<a.length;)l.put(i(a.charAt(e))*45+i(a.charAt(e+1)),11),e+=2;e<a.length&&l.put(i(a.charAt(e)),6)};let i=function(l){if("0"<=l&&l<="9")return l.charCodeAt(0)-48;if("A"<=l&&l<="Z")return l.charCodeAt(0)-65+10;switch(l){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+l}};return t},je=function(r){let m=O.MODE_8BIT_BYTE,g=r,t=V.stringToBytes(r),i={};return i.getMode=function(){return m},i.getLength=function(l){return t.length},i.write=function(l){for(let a=0;a<t.length;a+=1)l.put(t[a],8)},i},Re=function(r){let m=O.MODE_KANJI,g=r,t=V.stringToBytes;(function(a,e){let d=t(a);if(d.length!=2||(d[0]<<8|d[1])!=e)throw"sjis not supported."})("友",38726);let i=t(r),l={};return l.getMode=function(){return m},l.getLength=function(a){return~~(i.length/2)},l.write=function(a){let e=i,d=0;for(;d+1<e.length;){let k=(255&e[d])<<8|255&e[d+1];if(33088<=k&&k<=40956)k-=33088;else if(57408<=k&&k<=60351)k-=49472;else throw"illegal char at "+(d+1)+"/"+k;k=(k>>>8&255)*192+(k&255),a.put(k,13),d+=2}if(d<e.length)throw"illegal char at "+(d+1)},l},se=function(){let r=[],m={};return m.writeByte=function(g){r.push(g&255)},m.writeShort=function(g){m.writeByte(g),m.writeByte(g>>>8)},m.writeBytes=function(g,t,i){t=t||0,i=i||g.length;for(let l=0;l<i;l+=1)m.writeByte(g[l+t])},m.writeString=function(g){for(let t=0;t<g.length;t+=1)m.writeByte(g.charCodeAt(t))},m.toByteArray=function(){return r},m.toString=function(){let g="";g+="[";for(let t=0;t<r.length;t+=1)t>0&&(g+=","),g+=r[t];return g+="]",g},m},Ke=function(){let r=0,m=0,g=0,t="",i={},l=function(e){t+=String.fromCharCode(a(e&63))},a=function(e){if(e<0)throw"n:"+e;if(e<26)return 65+e;if(e<52)return 97+(e-26);if(e<62)return 48+(e-52);if(e==62)return 43;if(e==63)return 47;throw"n:"+e};return i.writeByte=function(e){for(r=r<<8|e&255,m+=8,g+=1;m>=6;)l(r>>>m-6),m-=6},i.flush=function(){if(m>0&&(l(r<<6-m),r=0,m=0),g%3!=0){let e=3-g%3;for(let d=0;d<e;d+=1)t+="="}},i.toString=function(){return t},i},xe=function(r){let m=r,g=0,t=0,i=0,l={};l.read=function(){for(;i<8;){if(g>=m.length){if(i==0)return-1;throw"unexpected end of file./"+i}let d=m.charAt(g);if(g+=1,d=="=")return i=0,-1;if(d.match(/^\s$/))continue;t=t<<6|a(d.charCodeAt(0)),i+=6}let e=t>>>i-8&255;return i-=8,e};let a=function(e){if(65<=e&&e<=90)return e-65;if(97<=e&&e<=122)return e-97+26;if(48<=e&&e<=57)return e-48+52;if(e==43)return 62;if(e==47)return 63;throw"c:"+e};return l},We=function(r,m){let g=r,t=m,i=new Array(r*m),l={};l.setPixel=function(k,y,p){i[y*g+k]=p},l.write=function(k){k.writeString("GIF87a"),k.writeShort(g),k.writeShort(t),k.writeByte(128),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(255),k.writeByte(255),k.writeByte(255),k.writeString(","),k.writeShort(0),k.writeShort(0),k.writeShort(g),k.writeShort(t),k.writeByte(0);let y=2,p=e(y);k.writeByte(y);let h=0;for(;p.length-h>255;)k.writeByte(255),k.writeBytes(p,h,255),h+=255;k.writeByte(p.length-h),k.writeBytes(p,h,p.length-h),k.writeByte(0),k.writeString(";")};let a=function(k){let y=k,p=0,h=0,w={};return w.write=function(E,I){if(E>>>I)throw"length over";for(;p+I>=8;)y.writeByte(255&(E<<p|h)),I-=8-p,E>>>=8-p,h=0,p=0;h=E<<p|h,p=p+I},w.flush=function(){p>0&&y.writeByte(h)},w},e=function(k){let y=1<<k,p=(1<<k)+1,h=k+1,w=d();for(let D=0;D<y;D+=1)w.add(String.fromCharCode(D));w.add(String.fromCharCode(y)),w.add(String.fromCharCode(p));let E=se(),I=a(E);I.write(y,h);let z=0,P=String.fromCharCode(i[z]);for(z+=1;z<i.length;){let D=String.fromCharCode(i[z]);z+=1,w.contains(P+D)?P=P+D:(I.write(w.indexOf(P),h),w.size()<4095&&(w.size()==1<<h&&(h+=1),w.add(P+D)),P=D)}return I.write(w.indexOf(P),h),I.write(p,h),I.flush(),E.toByteArray()},d=function(){let k={},y=0,p={};return p.add=function(h){if(p.contains(h))throw"dup key:"+h;k[h]=y,y+=1},p.size=function(){return y},p.indexOf=function(h){return k[h]},p.contains=function(h){return typeof k[h]<"u"},p};return l},qe=function(r,m,g){let t=We(r,m);for(let e=0;e<m;e+=1)for(let d=0;d<r;d+=1)t.setPixel(d,e,g(d,e));let i=se();t.write(i);let l=Ke(),a=i.toByteArray();for(let e=0;e<a.length;e+=1)l.writeByte(a[e]);return l.flush(),"data:image/gif;base64,"+l},le=V,ga=V.stringToBytes;var F=`Home
 Wallet
 Spin
 News
@@ -323,7 +323,41 @@ The wheel turns in {0}
 You won Lucky Spin round {0}!
 This was a free round, so there is no prize.
 Next round
-`;var de=`Simula
+Voting
+Make proposals and vote with your wallet.
+New proposal
+Open for voting
+Voting has ended
+Not accepted by the team
+Ends on {0}
+{0} wallets voted
+Yes
+No
+Abstain
+Your vote
+Sign and vote
+Choose one answer.
+Your vote is saved. You can change it until the end.
+Your address, balance and vote are public.
+Each vote counts with the HTML balance at block {0}.
+Balances are counted when our node reaches this block.
+One wallet counts for at most {0} HTML. At least {1} wallets with HTML must vote.
+Result: {0}
+Not enough wallets voted.
+The vote is a tie.
+The team decides how to carry out the result. The vote itself moves no coins.
+What should be decided?
+Choices, one per line. Leave it empty for Yes, No and Abstain.
+Days to vote
+Send proposal
+The team checks a proposal before voting opens.
+No proposals yet.
+Voting on this proposal is closed.
+You already have 2 proposals waiting.
+Who voted
+Use 2 to 6 different choices.
+All votes with signatures
+`;var ue=`Simula
 Wallet
 Spin
 Balita
@@ -646,7 +680,41 @@ Iikot ang gulong sa loob ng {0}
 Nanalo ka sa Lucky Spin round {0}!
 Libreng round ito, kaya walang premyo.
 Susunod na round
-`;var ue=`ہوم
+Botohan
+Gumawa ng mga panukala at bumoto gamit ang iyong wallet.
+Bagong panukala
+Bukas sa pagboto
+Tapos na ang botohan
+Hindi tinanggap ng team
+Magtatapos sa {0}
+{0} wallet ang bumoto
+Oo
+Hindi
+Walang pinapanigan
+Ang boto mo
+Pumirma at bumoto
+Pumili ng isang sagot.
+Naitala na ang boto mo. Puwede mo itong baguhin hanggang sa katapusan.
+Nakikita ng lahat ang address, balanse at boto mo.
+Bawat boto ay binibilang ayon sa balanse ng HTML sa block {0}.
+Bibilangin ang mga balanse kapag naabot ng node namin ang block na ito.
+Hanggang {0} HTML lang ang bilang ng isang wallet. Hindi bababa sa {1} wallet na may HTML ang dapat bumoto.
+Resulta: {0}
+Kulang ang mga wallet na bumoto.
+Tabla ang botohan.
+Ang team ang magpapasya kung paano isasagawa ang resulta. Walang coin na gagalaw sa pagboto.
+Ano ang dapat pagpasyahan?
+Mga pagpipilian, isa bawat linya. Iwanang blangko para sa Oo, Hindi at Walang pinapanigan.
+Mga araw ng pagboto
+Ipadala ang panukala
+Sinusuri ng team ang panukala bago buksan ang botohan.
+Wala pang panukala.
+Sarado na ang pagboto sa panukalang ito.
+May 2 ka nang panukalang naghihintay.
+Sino ang bumoto
+Gumamit ng 2 hanggang 6 na magkakaibang pagpipilian.
+Lahat ng boto na may pirma
+`;var de=`ہوم
 والٹ
 سپن
 خبریں
@@ -969,6 +1037,40 @@ HTMLCOIN ادائیگی نہیں رکھتا اور لسٹنگ چیک نہیں ک
 آپ لکی اسپن راؤنڈ {0} جیت گئے!
 یہ مفت راؤنڈ تھا، اس لیے کوئی انعام نہیں۔
 اگلا راؤنڈ
+ووٹنگ
+تجویز دیں اور اپنے والٹ سے ووٹ دیں۔
+نئی تجویز
+ووٹنگ کھلی ہے
+ووٹنگ ختم ہو گئی
+ٹیم نے منظور نہیں کی
+{0} کو ختم ہوگی
+{0} والٹس نے ووٹ دیا
+ہاں
+نہیں
+غیر جانبدار
+آپ کا ووٹ
+دستخط کریں اور ووٹ دیں
+ایک جواب چنیں۔
+آپ کا ووٹ محفوظ ہے۔ آپ اسے آخر تک بدل سکتے ہیں۔
+آپ کا ایڈریس، بیلنس اور ووٹ سب دیکھ سکتے ہیں۔
+ہر ووٹ کا وزن بلاک {0} پر HTML بیلنس سے ہوتا ہے۔
+بیلنس تب گنے جائیں گے جب ہمارا نوڈ اس بلاک تک پہنچے گا۔
+ایک والٹ زیادہ سے زیادہ {0} HTML تک گنا جاتا ہے۔ HTML والے کم از کم {1} والٹس کا ووٹ ضروری ہے۔
+نتیجہ: {0}
+کافی والٹس نے ووٹ نہیں دیا۔
+ووٹ برابر رہے۔
+نتیجے پر عمل کیسے ہو، یہ ٹیم طے کرتی ہے۔ ووٹ سے کوئی کوائن نہیں ہلتا۔
+کس بات کا فیصلہ ہونا چاہیے؟
+جوابات، ہر لائن میں ایک۔ ہاں، نہیں اور غیر جانبدار کے لیے خالی چھوڑ دیں۔
+ووٹنگ کے دن
+تجویز بھیجیں
+ووٹنگ کھلنے سے پہلے ٹیم تجویز دیکھتی ہے۔
+ابھی کوئی تجویز نہیں۔
+اس تجویز پر ووٹنگ بند ہے۔
+آپ کی 2 تجاویز پہلے سے انتظار میں ہیں۔
+کس نے ووٹ دیا
+2 سے 6 مختلف جوابات لکھیں۔
+دستخط کے ساتھ تمام ووٹ
 `;var ce=`होम
 वॉलेट
 स्पिन
@@ -1292,6 +1394,40 @@ HTMLCOIN भुगतान नहीं रखता और लिस्टि�
 आप लकी स्पिन राउंड {0} जीत गए!
 यह मुफ़्त राउंड था, इसलिए कोई इनाम नहीं है।
 अगला राउंड
+मतदान
+प्रस्ताव दें और अपने वॉलेट से वोट करें।
+नया प्रस्ताव
+मतदान खुला है
+मतदान समाप्त हो गया
+टीम ने स्वीकार नहीं किया
+{0} को समाप्त होगा
+{0} वॉलेट ने वोट दिया
+हाँ
+नहीं
+तटस्थ
+आपका वोट
+हस्ताक्षर करें और वोट दें
+एक जवाब चुनें।
+आपका वोट सहेज लिया गया है। आप इसे अंत तक बदल सकते हैं।
+आपका पता, बैलेंस और वोट सब देख सकते हैं।
+हर वोट का वज़न ब्लॉक {0} पर HTML बैलेंस से होता है।
+बैलेंस तब गिने जाएँगे जब हमारा नोड इस ब्लॉक तक पहुँचेगा।
+एक वॉलेट ज़्यादा से ज़्यादा {0} HTML तक गिना जाता है। HTML वाले कम से कम {1} वॉलेट का वोट ज़रूरी है।
+नतीजा: {0}
+पर्याप्त वॉलेट ने वोट नहीं दिया।
+वोट बराबर रहे।
+नतीजे पर अमल कैसे हो, यह टीम तय करती है। वोट से कोई कॉइन नहीं हिलता।
+किस बात का फ़ैसला होना चाहिए?
+विकल्प, हर लाइन में एक। हाँ, नहीं और तटस्थ के लिए खाली छोड़ दें।
+मतदान के दिन
+प्रस्ताव भेजें
+मतदान खुलने से पहले टीम प्रस्ताव देखती है।
+अभी कोई प्रस्ताव नहीं।
+इस प्रस्ताव पर मतदान बंद है।
+आपके 2 प्रस्ताव पहले से इंतज़ार में हैं।
+किसने वोट दिया
+2 से 6 अलग-अलग विकल्प लिखें।
+हस्ताक्षर के साथ सभी वोट
 `;var ge=`الرئيسية
 المحفظة
 العجلة
@@ -1615,6 +1751,40 @@ HTMLCOIN भुगतान नहीं रखता और लिस्टि�
 لقد فزت بجولة الدوران المحظوظ {0}!
 كانت هذه جولة مجانية، لذلك لا توجد جائزة.
 الجولة التالية
+التصويت
+قدّم مقترحات وصوّت بمحفظتك.
+مقترح جديد
+مفتوح للتصويت
+انتهى التصويت
+لم يقبله الفريق
+ينتهي في {0}
+عدد المحافظ المصوّتة: {0}
+نعم
+لا
+امتناع
+صوتك
+وقّع وصوّت
+اختر إجابة واحدة.
+تم حفظ صوتك. يمكنك تغييره حتى النهاية.
+عنوانك ورصيدك وصوتك ظاهرة للجميع.
+يُحتسب كل صوت حسب رصيد HTML عند الكتلة {0}.
+تُحتسب الأرصدة عندما تصل عقدتنا إلى هذه الكتلة.
+تُحتسب المحفظة الواحدة بحد أقصى {0} HTML. يجب أن تصوّت {1} محافظ على الأقل تملك HTML.
+النتيجة: {0}
+لم يصوّت عدد كافٍ من المحافظ.
+انتهى التصويت بالتعادل.
+يقرر الفريق كيفية تنفيذ النتيجة. التصويت نفسه لا ينقل أي عملات.
+ما الذي يجب اتخاذ قرار بشأنه؟
+الخيارات، واحد في كل سطر. اتركه فارغًا لنعم ولا وامتناع.
+أيام التصويت
+إرسال المقترح
+يراجع الفريق المقترح قبل فتح التصويت.
+لا توجد مقترحات بعد.
+التصويت على هذا المقترح مغلق.
+لديك مقترحان قيد الانتظار بالفعل.
+من صوّت
+استخدم من 2 إلى 6 خيارات مختلفة.
+كل الأصوات مع التوقيعات
 `;var me=`خانه
 کیف پول
 گردونه
@@ -1938,6 +2108,40 @@ HTMLCOIN پولی نگه نمی‌دارد و آگهی‌ها را بررسی ن
 شما برنده دور {0} چرخ شانس شدید!
 این دور رایگان بود، پس جایزه‌ای ندارد.
 دور بعد
+رأی‌گیری
+پیشنهاد بدهید و با کیف پول خود رأی دهید.
+پیشنهاد تازه
+باز برای رأی‌گیری
+رأی‌گیری پایان یافت
+تیم آن را نپذیرفت
+پایان در {0}
+{0} کیف پول رأی داده‌اند
+بله
+خیر
+ممتنع
+رأی شما
+امضا و رأی دادن
+یک پاسخ را انتخاب کنید.
+رأی شما ثبت شد. تا پایان می‌توانید آن را تغییر دهید.
+نشانی، موجودی و رأی شما برای همه دیده می‌شود.
+وزن هر رأی برابر موجودی HTML در بلوک {0} است.
+موجودی‌ها وقتی شمرده می‌شوند که گره ما به این بلوک برسد.
+هر کیف پول حداکثر {0} HTML شمرده می‌شود. دست‌کم {1} کیف پول دارای HTML باید رأی دهند.
+نتیجه: {0}
+تعداد کافی کیف پول رأی نداده‌اند.
+رأی‌ها برابر شد.
+تیم تصمیم می‌گیرد نتیجه چگونه اجرا شود. خود رأی هیچ کوینی را جابه‌جا نمی‌کند.
+درباره چه چیزی باید تصمیم گرفت؟
+گزینه‌ها، هر خط یکی. برای بله، خیر و ممتنع خالی بگذارید.
+روزهای رأی‌گیری
+ارسال پیشنهاد
+تیم پیش از باز شدن رأی‌گیری پیشنهاد را بررسی می‌کند.
+هنوز پیشنهادی نیست.
+رأی‌گیری درباره این پیشنهاد بسته است.
+شما 2 پیشنهاد در انتظار دارید.
+چه کسانی رأی دادند
+از 2 تا 6 گزینه متفاوت استفاده کنید.
+همه رأی‌ها با امضا
 `;var he=`Inicio
 Monedero
 Ruleta
@@ -2261,6 +2465,40 @@ La rueda gira en {0}
 ¡Has ganado la ronda {0} de Lucky Spin!
 Fue una ronda gratis, así que no hay premio.
 Siguiente ronda
+Votación
+Haz propuestas y vota con tu monedero.
+Nueva propuesta
+Abierta a votación
+La votación ha terminado
+No aceptada por el equipo
+Termina el {0}
+Han votado {0} monederos
+Sí
+No
+Abstención
+Tu voto
+Firmar y votar
+Elige una respuesta.
+Tu voto está guardado. Puedes cambiarlo hasta el final.
+Tu dirección, saldo y voto son públicos.
+Cada voto cuenta con el saldo de HTML en el bloque {0}.
+Los saldos se cuentan cuando nuestro nodo llegue a este bloque.
+Un monedero cuenta como máximo {0} HTML. Deben votar al menos {1} monederos con HTML.
+Resultado: {0}
+No han votado suficientes monederos.
+La votación está empatada.
+El equipo decide cómo aplicar el resultado. El voto en sí no mueve monedas.
+¿Qué hay que decidir?
+Opciones, una por línea. Déjalo vacío para Sí, No y Abstención.
+Días de votación
+Enviar propuesta
+El equipo revisa la propuesta antes de abrir la votación.
+Aún no hay propuestas.
+La votación de esta propuesta está cerrada.
+Ya tienes 2 propuestas en espera.
+Quién ha votado
+Usa de 2 a 6 opciones distintas.
+Todos los votos con firmas
 `;var pe=`Início
 Carteira
 Roleta
@@ -2584,6 +2822,40 @@ A roda gira em {0}
 Você ganhou a rodada {0} do Lucky Spin!
 Foi uma rodada grátis, então não há prêmio.
 Próxima rodada
+Votação
+Faça propostas e vote com sua carteira.
+Nova proposta
+Aberta para votação
+A votação terminou
+Não aceita pela equipe
+Termina em {0}
+{0} carteiras votaram
+Sim
+Não
+Abstenção
+Seu voto
+Assinar e votar
+Escolha uma resposta.
+Seu voto foi salvo. Você pode mudá-lo até o fim.
+Seu endereço, saldo e voto são públicos.
+Cada voto conta com o saldo de HTML no bloco {0}.
+Os saldos são contados quando nosso nó chegar a este bloco.
+Uma carteira conta no máximo {0} HTML. Pelo menos {1} carteiras com HTML precisam votar.
+Resultado: {0}
+Poucas carteiras votaram.
+A votação terminou empatada.
+A equipe decide como aplicar o resultado. O voto em si não move moedas.
+O que deve ser decidido?
+Opções, uma por linha. Deixe vazio para Sim, Não e Abstenção.
+Dias de votação
+Enviar proposta
+A equipe verifica a proposta antes de abrir a votação.
+Ainda não há propostas.
+A votação desta proposta está encerrada.
+Você já tem 2 propostas em espera.
+Quem votou
+Use de 2 a 6 opções diferentes.
+Todos os votos com assinaturas
 `;var ke=`Accueil
 Portefeuille
 Roue
@@ -2907,6 +3179,40 @@ La roue tourne dans {0}
 Vous avez gagné le tour {0} de Lucky Spin !
 C'était un tour gratuit, il n'y a donc pas de prix.
 Tour suivant
+Votes
+Faites des propositions et votez avec votre portefeuille.
+Nouvelle proposition
+Vote ouvert
+Le vote est terminé
+Refusée par l'équipe
+Se termine le {0}
+{0} portefeuilles ont voté
+Oui
+Non
+Abstention
+Votre vote
+Signer et voter
+Choisissez une réponse.
+Votre vote est enregistré. Vous pouvez le changer jusqu'à la fin.
+Votre adresse, votre solde et votre vote sont publics.
+Chaque vote compte avec le solde HTML au bloc {0}.
+Les soldes seront comptés quand notre nœud atteindra ce bloc.
+Un portefeuille compte pour {0} HTML au maximum. Au moins {1} portefeuilles avec des HTML doivent voter.
+Résultat : {0}
+Trop peu de portefeuilles ont voté.
+Le vote est à égalité.
+L'équipe décide comment appliquer le résultat. Le vote lui-même ne déplace aucune pièce.
+Que faut-il décider ?
+Choix, un par ligne. Laissez vide pour Oui, Non et Abstention.
+Jours de vote
+Envoyer la proposition
+L'équipe vérifie la proposition avant l'ouverture du vote.
+Pas encore de propositions.
+Le vote sur cette proposition est fermé.
+Vous avez déjà 2 propositions en attente.
+Qui a voté
+Indiquez de 2 à 6 choix différents.
+Tous les votes avec signatures
 `;var be=`Start
 Wallet
 Glücksrad
@@ -3230,6 +3536,40 @@ Das Rad dreht sich in {0}
 Sie haben die Lucky-Spin-Runde {0} gewonnen!
 Das war eine kostenlose Runde, deshalb gibt es keinen Preis.
 Nächste Runde
+Abstimmung
+Machen Sie Vorschläge und stimmen Sie mit Ihrer Wallet ab.
+Neuer Vorschlag
+Abstimmung läuft
+Abstimmung beendet
+Vom Team nicht angenommen
+Endet am {0}
+{0} Wallets haben abgestimmt
+Ja
+Nein
+Enthaltung
+Ihre Stimme
+Signieren und abstimmen
+Wählen Sie eine Antwort.
+Ihre Stimme ist gespeichert. Sie können sie bis zum Ende ändern.
+Ihre Adresse, Ihr Guthaben und Ihre Stimme sind öffentlich.
+Jede Stimme zählt mit dem HTML-Guthaben bei Block {0}.
+Guthaben werden gezählt, sobald unser Node diesen Block erreicht.
+Eine Wallet zählt höchstens mit {0} HTML. Mindestens {1} Wallets mit HTML müssen abstimmen.
+Ergebnis: {0}
+Zu wenige Wallets haben abgestimmt.
+Die Abstimmung endet unentschieden.
+Das Team entscheidet, wie das Ergebnis umgesetzt wird. Die Abstimmung selbst bewegt keine Coins.
+Was soll entschieden werden?
+Antworten, eine pro Zeile. Leer lassen für Ja, Nein und Enthaltung.
+Tage für die Abstimmung
+Vorschlag senden
+Das Team prüft einen Vorschlag, bevor die Abstimmung beginnt.
+Noch keine Vorschläge.
+Die Abstimmung über diesen Vorschlag ist geschlossen.
+Sie haben bereits 2 wartende Vorschläge.
+Wer abgestimmt hat
+Verwenden Sie 2 bis 6 verschiedene Antworten.
+Alle Stimmen mit Signaturen
 `;var ve=`Start
 Wallet
 Rad
@@ -3553,6 +3893,40 @@ Het rad draait over {0}
 Je hebt Lucky Spin-ronde {0} gewonnen!
 Dit was een gratis ronde, dus er is geen prijs.
 Volgende ronde
+Stemmen
+Doe voorstellen en stem met je wallet.
+Nieuw voorstel
+Open voor stemmen
+De stemming is afgelopen
+Niet geaccepteerd door het team
+Eindigt op {0}
+{0} wallets hebben gestemd
+Ja
+Nee
+Onthouding
+Jouw stem
+Ondertekenen en stemmen
+Kies één antwoord.
+Je stem is opgeslagen. Je kunt hem tot het einde wijzigen.
+Je adres, saldo en stem zijn openbaar.
+Elke stem telt met het HTML-saldo bij blok {0}.
+Saldi worden geteld zodra onze node dit blok bereikt.
+Eén wallet telt voor hoogstens {0} HTML. Minstens {1} wallets met HTML moeten stemmen.
+Uitslag: {0}
+Te weinig wallets hebben gestemd.
+De stemming is gelijk geëindigd.
+Het team beslist hoe de uitslag wordt uitgevoerd. De stemming zelf verplaatst geen munten.
+Wat moet er worden besloten?
+Keuzes, één per regel. Laat leeg voor Ja, Nee en Onthouding.
+Dagen om te stemmen
+Voorstel versturen
+Het team bekijkt een voorstel voordat de stemming opent.
+Nog geen voorstellen.
+De stemming over dit voorstel is gesloten.
+Je hebt al 2 voorstellen in de wacht.
+Wie heeft gestemd
+Gebruik 2 tot 6 verschillende keuzes.
+Alle stemmen met handtekeningen
 `;var ye=`Главная
 Кошелёк
 Колесо
@@ -3876,6 +4250,40 @@ HTMLCOIN не хранит платежи и не проверяет объяв�
 Вы выиграли раунд {0} в Lucky Spin!
 Это был бесплатный раунд, поэтому приза нет.
 Следующий раунд
+Голосование
+Вносите предложения и голосуйте своим кошельком.
+Новое предложение
+Идёт голосование
+Голосование завершено
+Не принято командой
+Завершится {0}
+Проголосовало кошельков: {0}
+Да
+Нет
+Воздержаться
+Ваш голос
+Подписать и проголосовать
+Выберите один ответ.
+Ваш голос сохранён. Его можно изменить до окончания.
+Ваш адрес, баланс и голос видны всем.
+Вес каждого голоса равен балансу HTML на блоке {0}.
+Балансы будут учтены, когда наш узел дойдёт до этого блока.
+Один кошелёк учитывается не более чем на {0} HTML. Должно проголосовать не менее {1} кошельков с HTML.
+Результат: {0}
+Проголосовало слишком мало кошельков.
+Голоса разделились поровну.
+Как исполнить результат, решает команда. Само голосование не перемещает монеты.
+Что нужно решить?
+Варианты, по одному в строке. Оставьте пустым для «Да», «Нет» и «Воздержаться».
+Дней на голосование
+Отправить предложение
+Команда проверяет предложение до начала голосования.
+Предложений пока нет.
+Голосование по этому предложению закрыто.
+У вас уже есть 2 предложения на рассмотрении.
+Кто голосовал
+Укажите от 2 до 6 разных вариантов.
+Все голоса с подписями
 `;var fe=`Ana sayfa
 Cüzdan
 Çark
@@ -4199,7 +4607,41 @@ Tur açılmadan önce gizli bir sayıyı kilitler ve parmak izini gösteririz. K
 Lucky Spin {0}. turunu kazandınız!
 Bu ücretsiz bir turdu, bu yüzden ödül yok.
 Sonraki tur
-`;var Ce=`Beranda
+Oylama
+Öneri yapın ve cüzdanınızla oy verin.
+Yeni öneri
+Oylamaya açık
+Oylama sona erdi
+Ekip kabul etmedi
+Bitiş: {0}
+{0} cüzdan oy verdi
+Evet
+Hayır
+Çekimser
+Oyunuz
+İmzala ve oy ver
+Bir yanıt seçin.
+Oyunuz kaydedildi. Bitişe kadar değiştirebilirsiniz.
+Adresiniz, bakiyeniz ve oyunuz herkese açıktır.
+Her oy, {0}. bloktaki HTML bakiyesiyle sayılır.
+Bakiyeler, düğümümüz bu bloğa ulaştığında sayılır.
+Bir cüzdan en fazla {0} HTML olarak sayılır. HTML içeren en az {1} cüzdan oy vermelidir.
+Sonuç: {0}
+Yeterli sayıda cüzdan oy vermedi.
+Oylama berabere bitti.
+Sonucun nasıl uygulanacağına ekip karar verir. Oylamanın kendisi coin taşımaz.
+Neye karar verilmeli?
+Seçenekler, her satırda bir tane. Evet, Hayır ve Çekimser için boş bırakın.
+Oylama günü sayısı
+Öneriyi gönder
+Oylama açılmadan önce ekip öneriyi inceler.
+Henüz öneri yok.
+Bu önerinin oylaması kapalı.
+Zaten bekleyen 2 öneriniz var.
+Kimler oy verdi
+2 ile 6 arasında farklı seçenek yazın.
+İmzalarıyla birlikte tüm oylar
+`;var Te=`Beranda
 Dompet
 Roda
 Berita
@@ -4522,7 +4964,41 @@ Roda berputar dalam {0}
 Anda memenangkan Lucky Spin babak {0}!
 Ini babak gratis, jadi tidak ada hadiah.
 Babak berikutnya
-`;var Te=`Trang chủ
+Pemungutan suara
+Buat usulan dan beri suara dengan dompet Anda.
+Usulan baru
+Terbuka untuk pemungutan suara
+Pemungutan suara selesai
+Tidak diterima oleh tim
+Berakhir pada {0}
+{0} dompet telah memilih
+Ya
+Tidak
+Abstain
+Suara Anda
+Tanda tangani dan pilih
+Pilih satu jawaban.
+Suara Anda tersimpan. Anda dapat mengubahnya sampai akhir.
+Alamat, saldo, dan suara Anda bersifat publik.
+Setiap suara dihitung dengan saldo HTML di blok {0}.
+Saldo dihitung saat node kami mencapai blok ini.
+Satu dompet dihitung paling banyak {0} HTML. Sedikitnya {1} dompet yang berisi HTML harus memilih.
+Hasil: {0}
+Dompet yang memilih belum cukup.
+Hasil suara seri.
+Tim memutuskan cara menjalankan hasilnya. Pemungutan suara ini tidak memindahkan koin.
+Apa yang harus diputuskan?
+Pilihan, satu per baris. Kosongkan untuk Ya, Tidak, dan Abstain.
+Lama pemungutan suara (hari)
+Kirim usulan
+Tim memeriksa usulan sebelum pemungutan suara dibuka.
+Belum ada usulan.
+Pemungutan suara untuk usulan ini sudah ditutup.
+Anda sudah punya 2 usulan yang menunggu.
+Siapa yang memilih
+Gunakan 2 sampai 6 pilihan yang berbeda.
+Semua suara beserta tanda tangan
+`;var Ce=`Trang chủ
 Ví
 Vòng quay
 Tin tức
@@ -4845,6 +5321,40 @@ Vòng quay bắt đầu sau {0}
 Bạn đã thắng Lucky Spin vòng {0}!
 Đây là vòng miễn phí nên không có giải thưởng.
 Vòng tiếp theo
+Bỏ phiếu
+Đưa ra đề xuất và bỏ phiếu bằng ví của bạn.
+Đề xuất mới
+Đang mở bỏ phiếu
+Đã kết thúc bỏ phiếu
+Đội ngũ không chấp nhận
+Kết thúc vào {0}
+{0} ví đã bỏ phiếu
+Có
+Không
+Phiếu trắng
+Phiếu của bạn
+Ký và bỏ phiếu
+Hãy chọn một câu trả lời.
+Đã lưu phiếu của bạn. Bạn có thể đổi cho đến khi kết thúc.
+Địa chỉ, số dư và phiếu của bạn được công khai.
+Mỗi phiếu được tính theo số dư HTML tại khối {0}.
+Số dư sẽ được tính khi nút của chúng tôi đến khối này.
+Mỗi ví được tính tối đa {0} HTML. Cần ít nhất {1} ví có HTML bỏ phiếu.
+Kết quả: {0}
+Chưa đủ số ví bỏ phiếu.
+Kết quả hòa.
+Đội ngũ quyết định cách thực hiện kết quả. Việc bỏ phiếu không di chuyển coin nào.
+Cần quyết định điều gì?
+Các lựa chọn, mỗi dòng một mục. Để trống nếu dùng Có, Không và Phiếu trắng.
+Số ngày bỏ phiếu
+Gửi đề xuất
+Đội ngũ kiểm tra đề xuất trước khi mở bỏ phiếu.
+Chưa có đề xuất nào.
+Đã đóng bỏ phiếu cho đề xuất này.
+Bạn đã có 2 đề xuất đang chờ.
+Ai đã bỏ phiếu
+Dùng từ 2 đến 6 lựa chọn khác nhau.
+Tất cả phiếu kèm chữ ký
 `;var we=`홈
 지갑
 룰렛
@@ -5168,6 +5678,40 @@ HTMLCOIN 주문에 새 소식이 있습니다.
 럭키 스핀 라운드 {0}에서 당첨되었습니다!
 무료 라운드라서 상금이 없습니다.
 다음 라운드
+투표
+제안을 올리고 지갑으로 투표하세요.
+새 제안
+투표 진행 중
+투표 종료
+팀에서 승인하지 않음
+{0}에 종료
+{0}개 지갑이 투표함
+찬성
+반대
+기권
+내 투표
+서명하고 투표하기
+답을 하나 선택하세요.
+투표가 저장되었습니다. 종료 전까지 바꿀 수 있습니다.
+내 주소, 잔액, 투표 내용은 공개됩니다.
+각 표는 블록 {0}의 HTML 잔액으로 계산됩니다.
+우리 노드가 이 블록에 도달하면 잔액이 계산됩니다.
+지갑 하나는 최대 {0} HTML까지 계산됩니다. HTML이 있는 지갑이 최소 {1}개 투표해야 합니다.
+결과: {0}
+투표한 지갑이 부족합니다.
+동률입니다.
+결과를 어떻게 실행할지는 팀이 결정합니다. 투표 자체로 코인이 이동하지는 않습니다.
+무엇을 결정해야 하나요?
+선택지를 한 줄에 하나씩 쓰세요. 찬성, 반대, 기권을 쓰려면 비워 두세요.
+투표 기간(일)
+제안 보내기
+투표를 열기 전에 팀이 제안을 확인합니다.
+아직 제안이 없습니다.
+이 제안의 투표는 종료되었습니다.
+이미 대기 중인 제안이 2개 있습니다.
+투표한 지갑
+서로 다른 선택지를 2~6개 입력하세요.
+서명이 포함된 전체 투표
 `;var He=`ホーム
 ウォレット
 ルーレット
@@ -5491,6 +6035,40 @@ HTMLCOINの注文に更新があります。
 ラッキースピンのラウンド{0}で当選しました!
 無料ラウンドのため、賞品はありません。
 次のラウンド
+投票
+提案を出し、ウォレットで投票できます。
+新しい提案
+投票受付中
+投票は終了しました
+チームは承認しませんでした
+{0}に終了
+{0}個のウォレットが投票
+賛成
+反対
+棄権
+あなたの投票
+署名して投票する
+答えを1つ選んでください。
+投票を保存しました。終了まで変更できます。
+アドレス、残高、投票内容は公開されます。
+各票はブロック{0}時点のHTML残高で数えます。
+残高は、当方のノードがこのブロックに届いた時点で数えます。
+1つのウォレットは最大{0} HTMLまで数えます。HTMLを持つウォレットが{1}個以上投票する必要があります。
+結果:{0}
+投票したウォレットが足りません。
+同数でした。
+結果の実行方法はチームが決めます。投票そのものでコインは動きません。
+何を決めますか?
+選択肢を1行に1つずつ書いてください。賛成・反対・棄権にする場合は空欄のままにします。
+投票の日数
+提案を送る
+投票を始める前にチームが提案を確認します。
+提案はまだありません。
+この提案の投票は締め切られました。
+確認待ちの提案がすでに2件あります。
+投票したウォレット
+異なる選択肢を2~6個書いてください。
+署名付きのすべての投票
 `;var Me=`首页
 钱包
 转盘
@@ -5814,6 +6392,40 @@ HTMLCOIN 不代管付款，也不审核信息。请勿向陌生人预付款。
 您赢得了幸运转盘第 {0} 轮!
 这是免费轮次,因此没有奖品。
 下一轮
-`;var za="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" ");var Ne=["ur","ar","fa"];var Le={en:J,tl:de,ur:ue,hi:ce,ar:ge,fa:me,es:he,pt:pe,fr:ke,de:be,nl:ve,ru:ye,tr:fe,id:Ce,vi:Te,ko:we,ja:He,zh:Me},ee=r=>r.trimEnd().split(`
-`),sa=new Map(ee(J).map((r,m)=>[r,m])),Y="en",Ae=ee(J);function la(r){Y=Le[r]?r:"en",Ae=ee(Le[Y]),document.documentElement.lang=Y,document.documentElement.dir=Ne.includes(Y)?"rtl":"ltr"}function Ie(){let r;try{r=localStorage.getItem("hcLang")}catch{}la(r)}var W=(r,...m)=>{let g=sa.get(r);return(g===void 0?r:Ae[g]).replace(/\{(\d)\}/g,(t,i)=>m[i])};function Oe(r,m){let g=r(0,"M");g.addData(m),g.make();let t=g.getModuleCount(),i=8,l=4,a=document.createElement("canvas");a.className="qr",a.setAttribute("role","img"),a.setAttribute("aria-label","QR code"),a.width=a.height=(t+l*2)*i;let e=a.getContext("2d");e.fillStyle="#fff",e.fillRect(0,0,a.width,a.height),e.fillStyle="#000";for(let u=0;u<t;u++)for(let k=0;k<t;k++)g.isDark(u,k)&&e.fillRect((k+l)*i,(u+l)*i,i,i);return a}var Be={telegram:"Telegram",x:"X",facebook:"Facebook",instagram:"Instagram",linkedin:"LinkedIn",youtube:"YouTube"};Ie();var{kind:ne,key:X,d:v}=JSON.parse(document.getElementById("data").textContent),A=r=>document.createTextNode(r),T=(r,m,...g)=>{let t=document.createElement(r);for(let[i,l]of Object.entries(m||{}))i==="class"?t.className=l:l!==!1&&l!=null&&t.setAttribute(i,l);return t.append(...g.flat(9).filter(i=>i!=null&&i!==!1&&i!=="").map(i=>typeof i=="string"?W(i):i)),t},z=(r,m,g="btn",t={})=>T("a",{class:g,href:r,...t},m),ae={target:"_blank",rel:"noopener nofollow ugc"},U=document.getElementById("main"),da=location.origin+"/"+ne+"/"+X,Q=T("p",{class:"m mid"},z("/",A("HTMLCOIN"),"")," ",z("/app#support","Report this page",""));if(!v)U.append(T("div",{class:"c mid"},T("p",{},"This page does not exist.")),Q);else if(ne==="c")U.append(T("article",{class:"bcard"},T("div",{class:"top2 th"+v.color},v.photo&&T("img",{src:v.photo,alt:""})),T("div",{class:"in"},T("h1",{},A(v.name)),T("p",{class:"m"},A([v.role,v.company].filter(Boolean).join(", "))),v.city&&T("p",{class:"m"},A(v.city)),v.bio&&T("p",{class:"txt"},A(v.bio)),T("div",{class:"row"},v.phone&&z("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call"),v.email&&z("mailto:"+v.email,"Email","btn b"),v.web&&z(v.web,"Website","btn b",ae),z("/c/"+X+".vcf","Save contact","btn b")),T("div",{class:"row"},Object.entries(Be).filter(([r])=>v[r]).map(([r,m])=>z(v[r],A(m),"btn b",ae))),v.address&&[T("p",{class:"lb"},"HTMLCOIN address"),T("div",{class:"addr"},A(v.address))],Oe(le,da))),Q);else if(ne==="l"){let r=T("div",{class:"row"}),m=T("p",{class:"err",role:"alert"}),g=T("button",{},"Contact"),t=null;try{t=JSON.parse(localStorage.getItem("hcMember"))}catch{}g.addEventListener("click",async()=>{g.disabled=!0,m.textContent="";try{let l=await fetch("/api/m/contact",{method:"POST",headers:{"Content-Type":"application/json","X-Member":t.key},body:JSON.stringify({tag:X})}),a=await l.json();l.ok?r.replaceChildren(...[a.telegram&&z(a.telegram,A("Telegram"),"btn",ae),a.email&&z("mailto:"+a.email,A(a.email),"btn b"),a.phone&&z("tel:"+a.phone.replace(/[^0-9+]/g,""),A(a.phone),"btn b")].filter(Boolean)):m.textContent=W(a.error)}catch{m.textContent=W("Something went wrong. Please try again.")}g.disabled=!1}),r.addEventListener("click",()=>{if(!t)try{sessionStorage.setItem("hcBack",location.pathname)}catch{}});let i=z("/app#order",{service:"Order this service",job:"Apply for this job",sale:"Ask to buy"}[v.type]);i.addEventListener("click",()=>{try{sessionStorage.setItem("hcOrder",JSON.stringify({tag:X,type:v.type,title:v.title}))}catch{}}),r.append(t?g:z("/app#signin","Sign in to see the contact details.","btn b")),U.append(T("article",{class:"bcard"},v.photo&&T("img",{class:"big2",src:v.photo,alt:""}),T("div",{class:"in"},T("p",{class:"m"},A([W({service:"Services",job:"Jobs",sale:"For sale"}[v.type]),W(v.cat),v.city].filter(Boolean).join(", "))),T("h1",{},A(v.title)),T("p",{class:"pr"},v.price?A(v.price):"Price to be agreed"),T("p",{class:"txt lft"},A(v.about)),v.seller&&T("p",{},z("/c/"+v.seller,"Digital card","")),T("div",{class:"row"},i),r,m,T("p",{class:"m"},"HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance."))),T("section",{class:"c"},T("h2",{},"Reviews"),v.rating.n>0&&T("p",{class:"pr"},A("★ "+v.rating.s+" ("+v.rating.n+")")),v.reviews.length?v.reviews.map(l=>T("p",{class:"txt lft"},A("★".repeat(l.stars)+"☆".repeat(5-l.stars)+(l.body?`
-`+l.body:"")))):T("p",{class:"m"},"No reviews yet."),T("p",{class:"m"},"Members write these reviews. HTMLCOIN does not check them.")),Q)}else U.append(T("article",{class:"bcard"},v.lost&&T("p",{class:"lost"},"LOST"),v.photo&&T("img",{class:"big2",src:v.photo,alt:""}),T("div",{class:"in"},T("h1",{},A(v.name)),T("p",{class:"m"},A([W(v.kind),v.breed,v.city].filter(Boolean).join(", "))),v.bio&&T("p",{class:"txt"},A(v.bio)),T("p",{},"If you found this pet, please contact the owner."),v.phone&&T("div",{class:"row"},z("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call")),v.phone&&T("div",{class:"addr"},A(v.phone)))),Q);})();
+投票
+提出提案并用您的钱包投票。
+新提案
+正在投票
+投票已结束
+团队未接受
+{0} 结束
+已有 {0} 个钱包投票
+赞成
+反对
+弃权
+您的投票
+签名并投票
+请选择一个答案。
+您的投票已保存,结束前可以更改。
+您的地址、余额和投票是公开的。
+每票按区块 {0} 时的 HTML 余额计算。
+当我们的节点到达该区块时才会计算余额。
+单个钱包最多按 {0} HTML 计算。至少需要 {1} 个持有 HTML 的钱包投票。
+结果:{0}
+投票的钱包数量不足。
+投票结果持平。
+如何执行结果由团队决定。投票本身不会转移任何币。
+需要决定什么?
+选项,每行一个。留空则使用赞成、反对和弃权。
+投票天数
+发送提案
+开放投票前,团队会先审核提案。
+还没有提案。
+此提案的投票已关闭。
+您已有 2 个提案在等待审核。
+谁投了票
+请填写 2 到 6 个不同的选项。
+所有投票及签名
+`;var Ba="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" ");var Ne=["ur","ar","fa"];var Le={en:F,tl:ue,ur:de,hi:ce,ar:ge,fa:me,es:he,pt:pe,fr:ke,de:be,nl:ve,ru:ye,tr:fe,id:Te,vi:Ce,ko:we,ja:He,zh:Me},ee=r=>r.trimEnd().split(`
+`),sa=new Map(ee(F).map((r,m)=>[r,m])),Y="en",Ae=ee(F);function la(r){Y=Le[r]?r:"en",Ae=ee(Le[Y]),document.documentElement.lang=Y,document.documentElement.dir=Ne.includes(Y)?"rtl":"ltr"}function Ie(){let r;try{r=localStorage.getItem("hcLang")}catch{}la(r)}var W=(r,...m)=>{let g=sa.get(r);return(g===void 0?r:Ae[g]).replace(/\{(\d)\}/g,(t,i)=>m[i])};function Oe(r,m){let g=r(0,"M");g.addData(m),g.make();let t=g.getModuleCount(),i=8,l=4,a=document.createElement("canvas");a.className="qr",a.setAttribute("role","img"),a.setAttribute("aria-label","QR code"),a.width=a.height=(t+l*2)*i;let e=a.getContext("2d");e.fillStyle="#fff",e.fillRect(0,0,a.width,a.height),e.fillStyle="#000";for(let d=0;d<t;d++)for(let k=0;k<t;k++)g.isDark(d,k)&&e.fillRect((k+l)*i,(d+l)*i,i,i);return a}var ze={telegram:"Telegram",x:"X",facebook:"Facebook",instagram:"Instagram",linkedin:"LinkedIn",youtube:"YouTube"};Ie();var{kind:ne,key:Z,d:v}=JSON.parse(document.getElementById("data").textContent),A=r=>document.createTextNode(r),C=(r,m,...g)=>{let t=document.createElement(r);for(let[i,l]of Object.entries(m||{}))i==="class"?t.className=l:l!==!1&&l!=null&&t.setAttribute(i,l);return t.append(...g.flat(9).filter(i=>i!=null&&i!==!1&&i!=="").map(i=>typeof i=="string"?W(i):i)),t},B=(r,m,g="btn",t={})=>C("a",{class:g,href:r,...t},m),ae={target:"_blank",rel:"noopener nofollow ugc"},U=document.getElementById("main"),ua=location.origin+"/"+ne+"/"+Z,Q=C("p",{class:"m mid"},B("/",A("HTMLCOIN"),"")," ",B("/app#support","Report this page",""));if(!v)U.append(C("div",{class:"c mid"},C("p",{},"This page does not exist.")),Q);else if(ne==="c")U.append(C("article",{class:"bcard"},C("div",{class:"top2 th"+v.color},v.photo&&C("img",{src:v.photo,alt:""})),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([v.role,v.company].filter(Boolean).join(", "))),v.city&&C("p",{class:"m"},A(v.city)),v.bio&&C("p",{class:"txt"},A(v.bio)),C("div",{class:"row"},v.phone&&B("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call"),v.email&&B("mailto:"+v.email,"Email","btn b"),v.web&&B(v.web,"Website","btn b",ae),B("/c/"+Z+".vcf","Save contact","btn b")),C("div",{class:"row"},Object.entries(ze).filter(([r])=>v[r]).map(([r,m])=>B(v[r],A(m),"btn b",ae))),v.address&&[C("p",{class:"lb"},"HTMLCOIN address"),C("div",{class:"addr"},A(v.address))],Oe(le,ua))),Q);else if(ne==="l"){let r=C("div",{class:"row"}),m=C("p",{class:"err",role:"alert"}),g=C("button",{},"Contact"),t=null;try{t=JSON.parse(localStorage.getItem("hcMember"))}catch{}g.addEventListener("click",async()=>{g.disabled=!0,m.textContent="";try{let l=await fetch("/api/m/contact",{method:"POST",headers:{"Content-Type":"application/json","X-Member":t.key},body:JSON.stringify({tag:Z})}),a=await l.json();l.ok?r.replaceChildren(...[a.telegram&&B(a.telegram,A("Telegram"),"btn",ae),a.email&&B("mailto:"+a.email,A(a.email),"btn b"),a.phone&&B("tel:"+a.phone.replace(/[^0-9+]/g,""),A(a.phone),"btn b")].filter(Boolean)):m.textContent=W(a.error)}catch{m.textContent=W("Something went wrong. Please try again.")}g.disabled=!1}),r.addEventListener("click",()=>{if(!t)try{sessionStorage.setItem("hcBack",location.pathname)}catch{}});let i=B("/app#order",{service:"Order this service",job:"Apply for this job",sale:"Ask to buy"}[v.type]);i.addEventListener("click",()=>{try{sessionStorage.setItem("hcOrder",JSON.stringify({tag:Z,type:v.type,title:v.title}))}catch{}}),r.append(t?g:B("/app#signin","Sign in to see the contact details.","btn b")),U.append(C("article",{class:"bcard"},v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("p",{class:"m"},A([W({service:"Services",job:"Jobs",sale:"For sale"}[v.type]),W(v.cat),v.city].filter(Boolean).join(", "))),C("h1",{},A(v.title)),C("p",{class:"pr"},v.price?A(v.price):"Price to be agreed"),C("p",{class:"txt lft"},A(v.about)),v.seller&&C("p",{},B("/c/"+v.seller,"Digital card","")),C("div",{class:"row"},i),r,m,C("p",{class:"m"},"HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance."))),C("section",{class:"c"},C("h2",{},"Reviews"),v.rating.n>0&&C("p",{class:"pr"},A("★ "+v.rating.s+" ("+v.rating.n+")")),v.reviews.length?v.reviews.map(l=>C("p",{class:"txt lft"},A("★".repeat(l.stars)+"☆".repeat(5-l.stars)+(l.body?`
+`+l.body:"")))):C("p",{class:"m"},"No reviews yet."),C("p",{class:"m"},"Members write these reviews. HTMLCOIN does not check them.")),Q)}else U.append(C("article",{class:"bcard"},v.lost&&C("p",{class:"lost"},"LOST"),v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([W(v.kind),v.breed,v.city].filter(Boolean).join(", "))),v.bio&&C("p",{class:"txt"},A(v.bio)),C("p",{},"If you found this pet, please contact the owner."),v.phone&&C("div",{class:"row"},B("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call")),v.phone&&C("div",{class:"addr"},A(v.phone)))),Q);})();

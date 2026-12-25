@@ -11,9 +11,10 @@
   "e_stk": "Staking",
   "e_node": "Our own node",
   "e_wal": "Wallet",
-  "e_spin": "Lucky Spin demo",
+  "e_spin": "Lucky Spin",
   "e_news": "News",
-  "e_tok": "HRC20 tokens"
+  "e_tok": "HRC20 tokens",
+  "e_vote": "Voting"
  },
  "tl": {
   "eco_h": "Ang ecosystem",
@@ -27,9 +28,10 @@
   "e_stk": "Staking",
   "e_node": "Sarili naming node",
   "e_wal": "Wallet",
-  "e_spin": "Demo ng Lucky Spin",
+  "e_spin": "Lucky Spin",
   "e_news": "Balita",
-  "e_tok": "Mga HRC20 token"
+  "e_tok": "Mga HRC20 token",
+  "e_vote": "Botohan"
  },
  "ur": {
   "eco_h": "ایکو سسٹم",
@@ -43,9 +45,10 @@
   "e_stk": "سٹیکنگ",
   "e_node": "ہمارا اپنا نوڈ",
   "e_wal": "والٹ",
-  "e_spin": "لکی سپن ڈیمو",
+  "e_spin": "لکی سپن",
   "e_news": "خبریں",
-  "e_tok": "HRC20 ٹوکن"
+  "e_tok": "HRC20 ٹوکن",
+  "e_vote": "ووٹنگ"
  },
  "hi": {
   "eco_h": "इकोसिस्टम",
@@ -59,9 +62,10 @@
   "e_stk": "स्टेकिंग",
   "e_node": "हमारा अपना नोड",
   "e_wal": "वॉलेट",
-  "e_spin": "लकी स्पिन डेमो",
+  "e_spin": "लकी स्पिन",
   "e_news": "समाचार",
-  "e_tok": "HRC20 टोकन"
+  "e_tok": "HRC20 टोकन",
+  "e_vote": "मतदान"
  },
  "ar": {
   "eco_h": "المنظومة",
@@ -75,9 +79,10 @@
   "e_stk": "التخزين",
   "e_node": "عقدتنا الخاصة",
   "e_wal": "المحفظة",
-  "e_spin": "تجربة عجلة الحظ",
+  "e_spin": "عجلة الحظ",
   "e_news": "الأخبار",
-  "e_tok": "رموز HRC20"
+  "e_tok": "رموز HRC20",
+  "e_vote": "التصويت"
  },
  "fa": {
   "eco_h": "اکوسیستم",
@@ -91,9 +96,10 @@
   "e_stk": "استیکینگ",
   "e_node": "نود خودمان",
   "e_wal": "کیف پول",
-  "e_spin": "نمونه گردونه شانس",
+  "e_spin": "گردونه شانس",
   "e_news": "خبرها",
-  "e_tok": "توکن‌های HRC20"
+  "e_tok": "توکن‌های HRC20",
+  "e_vote": "رأی‌گیری"
  },
  "es": {
   "eco_h": "El ecosistema",
@@ -107,9 +113,10 @@
   "e_stk": "Staking",
   "e_node": "Nuestro propio nodo",
   "e_wal": "Monedero",
-  "e_spin": "Demo de la ruleta",
+  "e_spin": "Ruleta de la suerte",
   "e_news": "Noticias",
-  "e_tok": "Tokens HRC20"
+  "e_tok": "Tokens HRC20",
+  "e_vote": "Votación"
  },
  "pt": {
   "eco_h": "O ecossistema",
@@ -123,9 +130,10 @@
   "e_stk": "Staking",
   "e_node": "Nosso próprio nó",
   "e_wal": "Carteira",
-  "e_spin": "Demonstração da roleta",
+  "e_spin": "Roleta da sorte",
   "e_news": "Notícias",
-  "e_tok": "Tokens HRC20"
+  "e_tok": "Tokens HRC20",
+  "e_vote": "Votação"
  },
  "fr": {
   "eco_h": "L'écosystème",
@@ -139,9 +147,10 @@
   "e_stk": "Staking",
   "e_node": "Notre propre nœud",
   "e_wal": "Portefeuille",
-  "e_spin": "Démo de la roue",
+  "e_spin": "Roue de la chance",
   "e_news": "Actualités",
-  "e_tok": "Jetons HRC20"
+  "e_tok": "Jetons HRC20",
+  "e_vote": "Votes"
  },
  "de": {
   "eco_h": "Das Ökosystem",
@@ -155,9 +164,10 @@
   "e_stk": "Staking",
   "e_node": "Unser eigener Node",
   "e_wal": "Wallet",
-  "e_spin": "Glücksrad-Demo",
+  "e_spin": "Glücksrad",
   "e_news": "Neuigkeiten",
-  "e_tok": "HRC20-Token"
+  "e_tok": "HRC20-Token",
+  "e_vote": "Abstimmung"
  },
  "nl": {
   "eco_h": "Het ecosysteem",
@@ -171,9 +181,10 @@
   "e_stk": "Staken",
   "e_node": "Onze eigen node",
   "e_wal": "Wallet",
-  "e_spin": "Demo van het geluksrad",
+  "e_spin": "Geluksrad",
   "e_news": "Nieuws",
-  "e_tok": "HRC20-tokens"
+  "e_tok": "HRC20-tokens",
+  "e_vote": "Stemmen"
  },
  "ru": {
   "eco_h": "Экосистема",
@@ -187,9 +198,10 @@
   "e_stk": "Стейкинг",
   "e_node": "Наш собственный узел",
   "e_wal": "Кошелёк",
-  "e_spin": "Демо колеса удачи",
+  "e_spin": "Колесо удачи",
   "e_news": "Новости",
-  "e_tok": "Токены HRC20"
+  "e_tok": "Токены HRC20",
+  "e_vote": "Голосование"
  },
  "tr": {
   "eco_h": "Ekosistem",
@@ -203,9 +215,10 @@
   "e_stk": "Staking",
   "e_node": "Kendi düğümümüz",
   "e_wal": "Cüzdan",
-  "e_spin": "Şans çarkı demosu",
+  "e_spin": "Şans çarkı",
   "e_news": "Haberler",
-  "e_tok": "HRC20 tokenları"
+  "e_tok": "HRC20 tokenları",
+  "e_vote": "Oylama"
  },
  "id": {
   "eco_h": "Ekosistem",
@@ -219,9 +232,10 @@
   "e_stk": "Staking",
   "e_node": "Node kami sendiri",
   "e_wal": "Dompet",
-  "e_spin": "Demo roda keberuntungan",
+  "e_spin": "Roda keberuntungan",
   "e_news": "Berita",
-  "e_tok": "Token HRC20"
+  "e_tok": "Token HRC20",
+  "e_vote": "Pemungutan suara"
  },
  "vi": {
   "eco_h": "Hệ sinh thái",
@@ -235,9 +249,10 @@
   "e_stk": "Staking",
   "e_node": "Nút riêng của chúng tôi",
   "e_wal": "Ví",
-  "e_spin": "Bản thử vòng quay may mắn",
+  "e_spin": "Vòng quay may mắn",
   "e_news": "Tin tức",
-  "e_tok": "Token HRC20"
+  "e_tok": "Token HRC20",
+  "e_vote": "Bỏ phiếu"
  },
  "ko": {
   "eco_h": "생태계",
@@ -251,9 +266,10 @@
   "e_stk": "스테이킹",
   "e_node": "자체 노드",
   "e_wal": "지갑",
-  "e_spin": "룰렛 데모",
+  "e_spin": "행운의 룰렛",
   "e_news": "소식",
-  "e_tok": "HRC20 토큰"
+  "e_tok": "HRC20 토큰",
+  "e_vote": "투표"
  },
  "ja": {
   "eco_h": "エコシステム",
@@ -267,9 +283,10 @@
   "e_stk": "ステーキング",
   "e_node": "自前のノード",
   "e_wal": "ウォレット",
-  "e_spin": "ルーレットのデモ",
+  "e_spin": "ラッキールーレット",
   "e_news": "お知らせ",
-  "e_tok": "HRC20トークン"
+  "e_tok": "HRC20トークン",
+  "e_vote": "投票"
  },
  "zh": {
   "eco_h": "生态系统",
@@ -283,8 +300,9 @@
   "e_stk": "质押",
   "e_node": "我们自己的节点",
   "e_wal": "钱包",
-  "e_spin": "幸运转盘演示",
+  "e_spin": "幸运转盘",
   "e_news": "消息",
-  "e_tok": "HRC20 代币"
+  "e_tok": "HRC20 代币",
+  "e_vote": "投票"
  }
 }

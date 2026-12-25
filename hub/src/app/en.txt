@@ -321,3 +321,37 @@ The wheel turns in {0}
 You won Lucky Spin round {0}!
 This was a free round, so there is no prize.
 Next round
+Voting
+Make proposals and vote with your wallet.
+New proposal
+Open for voting
+Voting has ended
+Not accepted by the team
+Ends on {0}
+{0} wallets voted
+Yes
+No
+Abstain
+Your vote
+Sign and vote
+Choose one answer.
+Your vote is saved. You can change it until the end.
+Your address, balance and vote are public.
+Each vote counts with the HTML balance at block {0}.
+Balances are counted when our node reaches this block.
+One wallet counts for at most {0} HTML. At least {1} wallets with HTML must vote.
+Result: {0}
+Not enough wallets voted.
+The vote is a tie.
+The team decides how to carry out the result. The vote itself moves no coins.
+What should be decided?
+Choices, one per line. Leave it empty for Yes, No and Abstain.
+Days to vote
+Send proposal
+The team checks a proposal before voting opens.
+No proposals yet.
+Voting on this proposal is closed.
+You already have 2 proposals waiting.
+Who voted
+Use 2 to 6 different choices.
+All votes with signatures

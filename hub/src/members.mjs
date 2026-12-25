@@ -125,5 +125,5 @@ export function members({ h, show, errBox, busy, load, qr }) {
   }
   // Opened from a public listing: sign in, then return to it.
   function signin() { const done = () => { let b = null; try { b = sessionStorage.getItem('hcBack'); sessionStorage.removeItem('hcBack'); } catch {} location.href = /^\/l\/[0-9a-f]{10}$/.test(b || '') ? b : '/app#market'; }; if (signed(done)) done(); }
-  return { card, pets, market, signin, orders, ask, unread, call: api, address: () => { const m = read(); return m ? m.address : ''; }, ready: () => { const m = read(), w = load(); return !!m && (!w || w.address === m.address); }, signInThen: page => signIn(() => { location.hash = '#' + page; dispatchEvent(new Event('hashchange')); }) };
+  return { card, pets, market, signin, orders, ask, unread, call: api, address: () => { const m = read(); return m ? m.address : ''; }, guard, sign: signMessage, ready: () => { const m = read(), w = load(); return !!m && (!w || w.address === m.address); }, signInThen: page => signIn(() => { location.hash = '#' + page; dispatchEvent(new Event('hashchange')); }) };
 }

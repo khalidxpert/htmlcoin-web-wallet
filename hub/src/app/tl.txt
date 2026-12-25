@@ -321,3 +321,37 @@ Iikot ang gulong sa loob ng {0}
 Nanalo ka sa Lucky Spin round {0}!
 Libreng round ito, kaya walang premyo.
 Susunod na round
+Botohan
+Gumawa ng mga panukala at bumoto gamit ang iyong wallet.
+Bagong panukala
+Bukas sa pagboto
+Tapos na ang botohan
+Hindi tinanggap ng team
+Magtatapos sa {0}
+{0} wallet ang bumoto
+Oo
+Hindi
+Walang pinapanigan
+Ang boto mo
+Pumirma at bumoto
+Pumili ng isang sagot.
+Naitala na ang boto mo. Puwede mo itong baguhin hanggang sa katapusan.
+Nakikita ng lahat ang address, balanse at boto mo.
+Bawat boto ay binibilang ayon sa balanse ng HTML sa block {0}.
+Bibilangin ang mga balanse kapag naabot ng node namin ang block na ito.
+Hanggang {0} HTML lang ang bilang ng isang wallet. Hindi bababa sa {1} wallet na may HTML ang dapat bumoto.
+Resulta: {0}
+Kulang ang mga wallet na bumoto.
+Tabla ang botohan.
+Ang team ang magpapasya kung paano isasagawa ang resulta. Walang coin na gagalaw sa pagboto.
+Ano ang dapat pagpasyahan?
+Mga pagpipilian, isa bawat linya. Iwanang blangko para sa Oo, Hindi at Walang pinapanigan.
+Mga araw ng pagboto
+Ipadala ang panukala
+Sinusuri ng team ang panukala bago buksan ang botohan.
+Wala pang panukala.
+Sarado na ang pagboto sa panukalang ito.
+May 2 ka nang panukalang naghihintay.
+Sino ang bumoto
+Gumamit ng 2 hanggang 6 na magkakaibang pagpipilian.
+Lahat ng boto na may pirma

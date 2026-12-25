@@ -321,3 +321,37 @@ La roue tourne dans {0}
 Vous avez gagné le tour {0} de Lucky Spin !
 C'était un tour gratuit, il n'y a donc pas de prix.
 Tour suivant
+Votes
+Faites des propositions et votez avec votre portefeuille.
+Nouvelle proposition
+Vote ouvert
+Le vote est terminé
+Refusée par l'équipe
+Se termine le {0}
+{0} portefeuilles ont voté
+Oui
+Non
+Abstention
+Votre vote
+Signer et voter
+Choisissez une réponse.
+Votre vote est enregistré. Vous pouvez le changer jusqu'à la fin.
+Votre adresse, votre solde et votre vote sont publics.
+Chaque vote compte avec le solde HTML au bloc {0}.
+Les soldes seront comptés quand notre nœud atteindra ce bloc.
+Un portefeuille compte pour {0} HTML au maximum. Au moins {1} portefeuilles avec des HTML doivent voter.
+Résultat : {0}
+Trop peu de portefeuilles ont voté.
+Le vote est à égalité.
+L'équipe décide comment appliquer le résultat. Le vote lui-même ne déplace aucune pièce.
+Que faut-il décider ?
+Choix, un par ligne. Laissez vide pour Oui, Non et Abstention.
+Jours de vote
+Envoyer la proposition
+L'équipe vérifie la proposition avant l'ouverture du vote.
+Pas encore de propositions.
+Le vote sur cette proposition est fermé.
+Vous avez déjà 2 propositions en attente.
+Qui a voté
+Indiquez de 2 à 6 choix différents.
+Tous les votes avec signatures

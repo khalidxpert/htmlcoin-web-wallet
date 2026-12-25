@@ -321,3 +321,37 @@ Het rad draait over {0}
 Je hebt Lucky Spin-ronde {0} gewonnen!
 Dit was een gratis ronde, dus er is geen prijs.
 Volgende ronde
+Stemmen
+Doe voorstellen en stem met je wallet.
+Nieuw voorstel
+Open voor stemmen
+De stemming is afgelopen
+Niet geaccepteerd door het team
+Eindigt op {0}
+{0} wallets hebben gestemd
+Ja
+Nee
+Onthouding
+Jouw stem
+Ondertekenen en stemmen
+Kies één antwoord.
+Je stem is opgeslagen. Je kunt hem tot het einde wijzigen.
+Je adres, saldo en stem zijn openbaar.
+Elke stem telt met het HTML-saldo bij blok {0}.
+Saldi worden geteld zodra onze node dit blok bereikt.
+Eén wallet telt voor hoogstens {0} HTML. Minstens {1} wallets met HTML moeten stemmen.
+Uitslag: {0}
+Te weinig wallets hebben gestemd.
+De stemming is gelijk geëindigd.
+Het team beslist hoe de uitslag wordt uitgevoerd. De stemming zelf verplaatst geen munten.
+Wat moet er worden besloten?
+Keuzes, één per regel. Laat leeg voor Ja, Nee en Onthouding.
+Dagen om te stemmen
+Voorstel versturen
+Het team bekijkt een voorstel voordat de stemming opent.
+Nog geen voorstellen.
+De stemming over dit voorstel is gesloten.
+Je hebt al 2 voorstellen in de wacht.
+Wie heeft gestemd
+Gebruik 2 tot 6 verschillende keuzes.
+Alle stemmen met handtekeningen

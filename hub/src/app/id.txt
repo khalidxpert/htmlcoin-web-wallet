@@ -321,3 +321,37 @@ Roda berputar dalam {0}
 Anda memenangkan Lucky Spin babak {0}!
 Ini babak gratis, jadi tidak ada hadiah.
 Babak berikutnya
+Pemungutan suara
+Buat usulan dan beri suara dengan dompet Anda.
+Usulan baru
+Terbuka untuk pemungutan suara
+Pemungutan suara selesai
+Tidak diterima oleh tim
+Berakhir pada {0}
+{0} dompet telah memilih
+Ya
+Tidak
+Abstain
+Suara Anda
+Tanda tangani dan pilih
+Pilih satu jawaban.
+Suara Anda tersimpan. Anda dapat mengubahnya sampai akhir.
+Alamat, saldo, dan suara Anda bersifat publik.
+Setiap suara dihitung dengan saldo HTML di blok {0}.
+Saldo dihitung saat node kami mencapai blok ini.
+Satu dompet dihitung paling banyak {0} HTML. Sedikitnya {1} dompet yang berisi HTML harus memilih.
+Hasil: {0}
+Dompet yang memilih belum cukup.
+Hasil suara seri.
+Tim memutuskan cara menjalankan hasilnya. Pemungutan suara ini tidak memindahkan koin.
+Apa yang harus diputuskan?
+Pilihan, satu per baris. Kosongkan untuk Ya, Tidak, dan Abstain.
+Lama pemungutan suara (hari)
+Kirim usulan
+Tim memeriksa usulan sebelum pemungutan suara dibuka.
+Belum ada usulan.
+Pemungutan suara untuk usulan ini sudah ditutup.
+Anda sudah punya 2 usulan yang menunggu.
+Siapa yang memilih
+Gunakan 2 sampai 6 pilihan yang berbeda.
+Semua suara beserta tanda tangan
