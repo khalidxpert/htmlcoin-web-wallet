@@ -62,7 +62,7 @@ Buka dompet lama Anda
 12 kata Anda
 Kata sandi dompet web lama
 Kosongkan jika kata Anda berasal dari dompet ponsel atau situs ini. Dompet web HTMLCOIN lama mencampurkan kata sandinya ke dalam kata-kata itu; tanpanya, dompet lain yang kosong akan terbuka.
-Gunakan kunci pribadi
+Gunakan kunci pribadi (WIF)
 Pilih alamat Anda
 Dompet web memakai alamat pertama. Dompet ponsel bisa memakai salah satu dari sepuluh ini.
 Saldo belum final sampai penyalinan rantai selesai.

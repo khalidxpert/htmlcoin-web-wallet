@@ -62,7 +62,7 @@ Eski cüzdanını aç
 12 kelimen
 Eski web cüzdanının parolası
 Kelimelerin mobil cüzdandan veya bu siteden geldiyse boş bırak. Eski HTMLCOIN web cüzdanı parolasını kelimelere katıyordu; parola olmadan başka, boş bir cüzdan açılır.
-Özel anahtar kullan
+Özel anahtar kullan (WIF)
 Adresini seç
 Web cüzdanı ilk adresi kullanıyordu. Mobil cüzdan bu on adresten herhangi birini kullanabiliyordu.
 Zincir kopyası bitene kadar bakiyeler kesin değildir.

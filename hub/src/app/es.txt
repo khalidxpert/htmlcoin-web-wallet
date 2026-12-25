@@ -62,7 +62,7 @@ Abre tu monedero antiguo
 Tus 12 palabras
 Contraseña del monedero web antiguo
 Déjalo vacío si tus palabras vienen del monedero móvil o de este sitio. El antiguo monedero web de HTMLCOIN mezclaba su contraseña con la frase; sin ella se abre otro monedero vacío.
-Usar una clave privada
+Usar una clave privada (WIF)
 Elige tu dirección
 El monedero web usaba la primera dirección. El móvil podía usar cualquiera de estas diez.
 Los saldos no son definitivos hasta que termine la copia de la cadena.

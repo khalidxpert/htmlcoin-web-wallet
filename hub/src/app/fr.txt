@@ -62,7 +62,7 @@ Ouvrez votre ancien portefeuille
 Vos 12 mots
 Mot de passe de l'ancien portefeuille web
 Laissez vide si vos mots viennent du portefeuille mobile ou de ce site. L'ancien portefeuille web HTMLCOIN mêlait son mot de passe à la phrase ; sans lui, un autre portefeuille vide s'ouvre.
-Utiliser une clé privée
+Utiliser une clé privée (WIF)
 Choisissez votre adresse
 Le portefeuille web utilisait la première adresse. Le portefeuille mobile pouvait utiliser l'une de ces dix.
 Les soldes ne sont pas définitifs tant que la copie de la chaîne n'est pas finie.

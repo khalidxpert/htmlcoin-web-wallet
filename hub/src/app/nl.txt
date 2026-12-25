@@ -62,7 +62,7 @@ Open je oude wallet
 Je 12 woorden
 Wachtwoord van de oude webwallet
 Laat dit leeg als je woorden uit de mobiele wallet of van deze site komen. De oude HTMLCOIN-webwallet mengde het wachtwoord met de woorden; zonder dat wachtwoord opent een andere, lege wallet.
-Een privésleutel gebruiken
+Een privésleutel gebruiken (WIF)
 Kies je adres
 De webwallet gebruikte het eerste adres. De mobiele wallet kon elk van deze tien gebruiken.
 Saldo's zijn pas definitief als de keten volledig is gekopieerd.

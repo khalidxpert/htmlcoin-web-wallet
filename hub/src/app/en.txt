@@ -62,7 +62,7 @@ Open your old wallet
 Your 12 words
 Old web wallet password
 Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens.
-Use a private key
+Use a private key (WIF)
 Choose your address
 The web wallet used the first address. The mobile wallet could use any of these ten.
 Balances are not final until the chain copy is finished.

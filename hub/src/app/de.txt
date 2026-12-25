@@ -62,7 +62,7 @@ Alte Wallet öffnen
 Deine 12 Wörter
 Passwort der alten Web-Wallet
 Lass das leer, wenn deine Wörter aus der mobilen Wallet oder von dieser Seite stammen. Die alte HTMLCOIN-Web-Wallet mischte ihr Passwort in die Wörter; ohne es öffnet sich eine andere, leere Wallet.
-Privaten Schlüssel verwenden
+Privaten Schlüssel verwenden (WIF)
 Wähle deine Adresse
 Die Web-Wallet nutzte die erste Adresse. Die mobile Wallet konnte jede dieser zehn nutzen.
 Guthaben sind erst endgültig, wenn die Chain fertig kopiert ist.

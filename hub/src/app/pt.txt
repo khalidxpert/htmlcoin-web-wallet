@@ -62,7 +62,7 @@ Abra sua carteira antiga
 Suas 12 palavras
 Senha da carteira web antiga
 Deixe vazio se suas palavras vieram da carteira do celular ou deste site. A antiga carteira web da HTMLCOIN misturava a senha com a frase; sem ela, abre-se outra carteira vazia.
-Usar uma chave privada
+Usar uma chave privada (WIF)
 Escolha seu endereço
 A carteira web usava o primeiro endereço. A do celular podia usar qualquer um destes dez.
 Os saldos não são definitivos até a cópia da rede terminar.

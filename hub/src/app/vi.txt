@@ -62,7 +62,7 @@ Mở ví cũ của bạn
 12 từ của bạn
 Mật khẩu ví web cũ
 Để trống nếu các từ đến từ ví di động hoặc trang này. Ví web HTMLCOIN cũ trộn mật khẩu vào cụm từ, nên thiếu mật khẩu thì một ví khác, trống sẽ mở ra.
-Dùng khóa riêng
+Dùng khóa riêng (WIF)
 Chọn địa chỉ của bạn
 Ví web dùng địa chỉ đầu tiên. Ví di động có thể dùng bất kỳ địa chỉ nào trong mười địa chỉ này.
 Số dư chưa phải con số cuối cho đến khi sao chép xong chuỗi.

@@ -1,7 +1,8 @@
 import { thread, when } from './desk.mjs';
+import { eyes } from './eye.mjs';
 const $main = document.getElementById('main');
 const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
-const show = (...n) => $main.replaceChildren(...n.flat(9).filter(Boolean));
+const show = (...n) => { $main.replaceChildren(...n.flat(9).filter(Boolean)); eyes($main); };
 let key = null; try { key = sessionStorage.getItem('hcAdmin'); } catch {}
 async function api(path, body) { const r = await fetch('/api/desk/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin': key || '' }, body: JSON.stringify(body) } : { headers: { 'X-Admin': key || '' } }), j = await r.json(); if (r.status === 401) { key = null; login(); } if (!r.ok) throw new Error(j.error); return j; }
 const act = (err, f) => async e => { const b = e.currentTarget; err.textContent = ''; b.disabled = true; try { await f(); } catch (x) { err.textContent = x.message; } b.disabled = false; };

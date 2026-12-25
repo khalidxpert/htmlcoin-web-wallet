@@ -62,7 +62,7 @@ Buksan ang luma mong wallet
 Ang iyong 12 salita
 Password ng lumang web wallet
 Iwanang blangko kung galing sa mobile wallet o sa site na ito ang iyong mga salita. Inihalo ng lumang HTMLCOIN web wallet ang password nito sa mga salita, kaya kung wala ito, ibang wallet na walang laman ang mabubuksan.
-Gumamit ng private key
+Gumamit ng private key (WIF)
 Piliin ang iyong address
 Ang unang address ang ginamit ng web wallet. Maaaring gamitin ng mobile wallet ang alinman sa sampung ito.
 Hindi pa pinal ang mga balanse hangga't hindi tapos ang pagkopya ng chain.

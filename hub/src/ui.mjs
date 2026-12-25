@@ -4,6 +4,7 @@ const unlink = () => { link = null; try { sessionStorage.removeItem('hcLink'); }
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
+import { eyes } from './eye.mjs';
 import { desk } from './desk.mjs';
 import { drawQr } from './qr.mjs';
 import { members } from './members.mjs';
@@ -11,7 +12,7 @@ import { t, errText, setLang, startLang, lang, NAMES } from './i18n.mjs';
 const KEY = 'htmlcoinWallet1', $main = document.getElementById('main');
 const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false).map(x => typeof x === 'string' ? t(x) : x)); return e; };
 const raw = x => document.createTextNode(x);   // text that must never be translated, such as recovery words
-const show = (...n) => $main.replaceChildren(...n.flat(9).filter(Boolean));
+const show = (...n) => { $main.replaceChildren(...n.flat(9).filter(Boolean)); eyes($main); };
 const num = n => Number(n).toLocaleString('en-US');
 const date = s => new Date(s * 1000).toLocaleDateString(lang() === 'en' ? 'en-GB' : lang(), { calendar: 'gregory', day: 'numeric', month: 'long', year: 'numeric' });
 const load = () => { try { const w = JSON.parse(localStorage.getItem(KEY)); return w && w.address && w.box ? w : null; } catch { return null; } };
@@ -80,7 +81,7 @@ function restore(wif) {
   const ta = h('textarea', { id: 'ph', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' }), p = h('input', { id: 'op', type: 'password', autocomplete: 'off' });
   btn.onclick = () => busy(btn, err, async () => { const ws = W.cleanWords(ta.value); if (!W.wordsOk(ws)) throw new Error('These words are not a valid phrase. Check the spelling and the order.'); await new Promise(r => setTimeout(r, 20)); pick(ws, p.value); });
   show(h('h2', {}, 'Open your old wallet'), h('div', { class: 'c' }, h('label', { for: 'ph' }, 'Your 12 words'), ta, h('label', { for: 'op' }, 'Old web wallet password'), p,
-    h('p', { class: 'm' }, 'Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens.'), err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: () => restore(true) }, 'Use a private key'), h('button', { class: 'b', onclick: wallet }, 'Cancel'))));
+    h('p', { class: 'm' }, 'Leave this empty if your words came from the mobile wallet or from this site. The old HTMLCOIN web wallet mixed its password into the phrase, so without it a different, empty wallet opens.'), err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: () => restore(true) }, 'Use a private key (WIF)'), h('button', { class: 'b', onclick: wallet }, 'Cancel'))));
 }
 function pick(words, pass) {
   const list = h('div');
