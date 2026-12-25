@@ -83,7 +83,7 @@ async function onMessage(m) {
 async function onChoice(q) {
   const l = String(q.data || '').slice(2), chat = q.message && q.message.chat; await tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
   if (!chat || chat.type !== 'private' || !NAMES[l]) return;
-  db.prepare('INSERT INTO lang VALUES(?,?) ON CONFLICT(id) DO UPDATE SET l=excluded.l').run(chat.id, l); await tg('sendMessage', { chat_id: chat.id, text: help(l), reply_markup: button(l) });
+  db.prepare('INSERT INTO lang VALUES(?,?) ON CONFLICT(id) DO UPDATE SET l=excluded.l').run(chat.id, l); await tg('sendMessage', { chat_id: chat.id, text: help(l), reply_markup: { inline_keyboard: [[{ text: BOT[l].open, web_app: { url: SITE + '/?tg=1&lang=' + l } }]] } });
 }
 async function setup() {
   const me = await tg('getMe'); log('bot @' + me.username);
