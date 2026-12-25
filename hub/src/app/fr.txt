@@ -290,3 +290,34 @@ Vous avez déjà une commande ouverte ici.
 Écrivez un message.
 La commande a changé. Ouvrez-la à nouveau.
 La commande a changé.
+Recevoir les alertes de commande sur Telegram
+Ouvrir Telegram
+L'alerte dit seulement qu'il y a du nouveau. Elle ne montre jamais le message.
+Les alertes de commande sont activées. Je vous écrirai quand une commande change ou qu'un message arrive. Envoyez /alerts pour les désactiver.
+Les alertes de commande sont désactivées.
+Il y a du nouveau dans vos commandes HTMLCOIN.
+Ce lien a expiré. Ouvrez « Commandes et discussions » et réessayez.
+Alertes de commande
+Rejoindre ce tour
+Vous êtes dans ce tour
+{0} joueurs sur 10
+La roue tourne quand 10 joueurs sont là, ou 10 minutes après le deuxième.
+Tour {0}
+Joueurs
+Place {0}
+Derniers gagnants
+Aucun tour n'est encore terminé.
+Félicitations !
+Vous avez gagné !
+{0} a gagné le tour {1}.
+Des tours gratuits pour s'amuser. Ni frais d'entrée ni prix. Les tours avec HTMLCOIN ne sont pas ouverts.
+Tout le monde voit l'adresse de votre portefeuille quand vous participez.
+Vérifier le résultat
+Le résultat est correct.
+Le résultat ne correspond pas. Prévenez l'assistance.
+Comment le gagnant est choisi
+Avant l'ouverture d'un tour, nous verrouillons un nombre secret et montrons son empreinte. Le gagnant vient de ce nombre et de la liste des joueurs ; votre navigateur peut donc vérifier le résultat ensuite.
+La roue tourne dans {0}
+Vous avez gagné le tour {0} de Lucky Spin !
+C'était un tour gratuit, il n'y a donc pas de prix.
+Tour suivant

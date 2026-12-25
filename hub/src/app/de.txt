@@ -290,3 +290,34 @@ Sie haben hier bereits einen offenen Auftrag.
 Schreiben Sie eine Nachricht.
 Der Auftrag hat sich geändert. Öffnen Sie ihn erneut.
 Der Auftrag hat sich geändert.
+Auftragshinweise auf Telegram erhalten
+Telegram öffnen
+Der Hinweis sagt nur, dass es etwas Neues gibt. Er zeigt nie die Nachricht.
+Auftragshinweise sind an. Ich schreibe Ihnen, wenn sich ein Auftrag ändert oder eine Nachricht eintrifft. Mit /alerts schalten Sie sie aus.
+Auftragshinweise sind aus.
+Es gibt Neues in Ihren HTMLCOIN-Aufträgen.
+Dieser Link ist abgelaufen. Öffnen Sie „Aufträge und Chats“ und versuchen Sie es erneut.
+Auftragshinweise
+An dieser Runde teilnehmen
+Sie sind in dieser Runde
+{0} von 10 Spielern
+Das Rad dreht sich bei 10 Spielern oder 10 Minuten nach dem zweiten Spieler.
+Runde {0}
+Spieler
+Platz {0}
+Letzte Gewinner
+Noch keine Runde beendet.
+Glückwunsch!
+Sie haben gewonnen!
+{0} hat Runde {1} gewonnen.
+Kostenlose Runden zum Spaß. Es gibt keine Teilnahmegebühr und keinen Preis. Runden mit HTMLCOIN sind nicht geöffnet.
+Alle können Ihre Wallet-Adresse sehen, wenn Sie teilnehmen.
+Ergebnis prüfen
+Das Ergebnis ist korrekt.
+Das Ergebnis stimmt nicht. Bitte melden Sie es dem Support.
+So wird der Gewinner bestimmt
+Vor Beginn einer Runde legen wir eine geheime Zahl fest und zeigen ihren Fingerabdruck. Der Gewinner ergibt sich aus dieser Zahl und der Spielerliste. So kann Ihr Browser das Ergebnis danach prüfen.
+Das Rad dreht sich in {0}
+Sie haben die Lucky-Spin-Runde {0} gewonnen!
+Das war eine kostenlose Runde, deshalb gibt es keinen Preis.
+Nächste Runde

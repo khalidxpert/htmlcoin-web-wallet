@@ -47,10 +47,12 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
   // Contact details leave this function only for the owner or a signed-in member.
   const listPublic = x => { const { telegram, email, phone: ph, ...o } = listOut(x), c = q('SELECT slug FROM card WHERE a=? AND hidden=0', x.a); return { ...o, seller: c ? c.slug : '', rating: O.rating(x.a) }; };
   const find = tag => q('SELECT * FROM listing WHERE tag=? AND ' + live + '?', tag, now() - DAYS);
-  const O = require('./orders.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, find, name: a => { const c = q('SELECT d FROM card WHERE hidden=0 AND a=?', a); return c ? JSON.parse(c.d).name : a.slice(0, 6) + '…' + a.slice(-4); } });
+  const G = require('./rounds.js')({ db, q, all, run, now, me, body, Bad, limit });
+  const O = require('./orders.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, find, won: a => G.won(a), name: a => { const c = q('SELECT d FROM card WHERE hidden=0 AND a=?', a); return c ? JSON.parse(c.d).name : a.slice(0, 6) + '…' + a.slice(-4); } });
   const RES = new Set(['admin', 'api', 'app', 'support', 'help', 'htmlcoin', 'althash', 'team', 'official', 'wallet', 'news', 'staff', 'amando', 'security']);
   const R = {
     ...O.R,
+    ...G.R,
     'GET code': (req, ip) => { limit('mc' + ip, 40, 600); const code = C.randomBytes(16).toString('hex'); if (codes.size > 5000) throw new Bad('Too many tries. Please wait and try again.', 429); codes.set(code, { t: now() + 300 }); return { code }; },
     'POST login': async (req, ip) => {
       const d = await body(req), a = s(d.address, 40), code = s(d.code, 40), sig = s(d.signature, 100); limit('ml' + ip, 20, 600);
@@ -109,7 +111,7 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
       return {};
     },
     'GET lost': () => ({ pets: all('SELECT * FROM pet WHERE ' + OK + 'lost=1 AND hidden=0 ORDER BY touched DESC LIMIT 60').map(petPublic) }),
-    'GET admin': req => { admin(req); return { blocked: all('SELECT a FROM member WHERE blocked=1').map(x => x.a), reviews: O.admin(), cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
+    'GET admin': req => { admin(req); return { company: require('./company.js'), blocked: all('SELECT a FROM member WHERE blocked=1').map(x => x.a), reviews: O.admin(), cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
     'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'member') run('UPDATE member SET blocked=? WHERE a=?', h, s(d.key, 40)); if (d.type === 'review') O.hide(d.key, h); if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'listing') run('UPDATE listing SET hidden=? WHERE tag=?', h, s(d.key, 12)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
   };
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), pubCard = k => cardOut(q('SELECT * FROM card WHERE ' + OK + 'slug=? AND hidden=0', k)), pubPet = k => { const p = q('SELECT * FROM pet WHERE ' + OK + 'tag=? AND hidden=0', k); return p && petPublic(p); };

@@ -290,3 +290,34 @@ Burada zaten açık bir siparişiniz var.
 Bir mesaj yazın.
 Sipariş değişti. Yeniden açın.
 Sipariş değişti.
+Sipariş bildirimlerini Telegram'da al
+Telegram'ı aç
+Bildirim yalnızca bir yenilik olduğunu söyler. Mesajı asla göstermez.
+Sipariş bildirimleri açık. Bir sipariş değiştiğinde veya mesaj geldiğinde size yazacağım. Kapatmak için /alerts gönderin.
+Sipariş bildirimleri kapalı.
+HTMLCOIN siparişlerinizde yenilik var.
+Bu bağlantının süresi doldu. "Siparişler ve sohbetler" bölümünü açıp yeniden deneyin.
+Sipariş bildirimleri
+Bu tura katıl
+Bu turdasınız
+10 oyuncudan {0} kişi
+Çark 10 oyuncu olunca veya ikinci oyuncudan 10 dakika sonra döner.
+Tur {0}
+Oyuncular
+Yer {0}
+Son kazananlar
+Henüz biten tur yok.
+Tebrikler!
+Kazandınız!
+{0}, {1}. turu kazandı.
+Eğlence için ücretsiz turlar. Katılım ücreti de ödül de yok. HTMLCOIN ile turlar açık değil.
+Katıldığınızda cüzdan adresinizi herkes görebilir.
+Sonucu kontrol et
+Sonuç doğru.
+Sonuç uyuşmuyor. Lütfen desteğe bildirin.
+Kazanan nasıl seçilir
+Tur açılmadan önce gizli bir sayıyı kilitler ve parmak izini gösteririz. Kazanan bu sayıdan ve oyuncu listesinden çıkar, böylece tarayıcınız sonucu sonradan kontrol edebilir.
+Çark {0} sonra dönecek
+Lucky Spin {0}. turunu kazandınız!
+Bu ücretsiz bir turdu, bu yüzden ödül yok.
+Sonraki tur

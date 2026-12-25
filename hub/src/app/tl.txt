@@ -290,3 +290,34 @@ May bukas ka nang order dito.
 Sumulat ng mensahe.
 Nagbago na ang order. Buksan itong muli.
 Nagbago na ang order.
+Tumanggap ng abiso ng order sa Telegram
+Buksan ang Telegram
+Sinasabi lang ng abiso na may bago. Hindi nito ipinapakita ang mensahe.
+Naka-on na ang mga abiso ng order. Susulatan kita kapag may nagbago sa order o may dumating na mensahe. Ipadala ang /alerts para i-off ito.
+Naka-off na ang mga abiso ng order.
+May bago sa iyong mga order sa HTMLCOIN.
+Expired na ang link na ito. Buksan ang "Mga order at chat" at subukang muli.
+Mga abiso ng order
+Sumali sa round na ito
+Kasali ka sa round na ito
+{0} sa 10 manlalaro
+Iikot ang gulong kapag may 10 manlalaro na, o 10 minuto pagkatapos ng ikalawang manlalaro.
+Round {0}
+Mga manlalaro
+Puwesto {0}
+Mga huling nanalo
+Wala pang natapos na round.
+Binabati kita!
+Nanalo ka!
+Nanalo si {0} sa round {1}.
+Libreng round para sa saya. Walang bayad sa pagsali at walang premyo. Hindi pa bukas ang mga round na may HTMLCOIN.
+Makikita ng lahat ang address ng wallet mo kapag sumali ka.
+Suriin ang resulta
+Tama ang resulta.
+Hindi tugma ang resulta. Pakisabi sa support.
+Paano pinipili ang nanalo
+Bago magbukas ang round, naka-lock na ang isang lihim na numero at ipinapakita ang fingerprint nito. Galing sa numerong iyon at sa listahan ng mga manlalaro ang nanalo, kaya masusuri ng browser mo ang resulta pagkatapos.
+Iikot ang gulong sa loob ng {0}
+Nanalo ka sa Lucky Spin round {0}!
+Libreng round ito, kaya walang premyo.
+Susunod na round

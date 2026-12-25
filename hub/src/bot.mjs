@@ -14,7 +14,7 @@ async function tg(method, body = {}, ms = 20000) {
 }
 if (process.argv[2] === 'check') { try { const me = await tg('getMe'); console.log('OK: bot @' + me.username); process.exit(0); } catch (e) { console.log('STOP: Telegram did not accept this token (' + hide(e.message) + ')'); process.exit(1); } }
 const db = new DatabaseSync((process.env.DATA_DIR || '/data') + '/bot.db');
-db.exec('PRAGMA journal_mode=WAL; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS chats(id INTEGER PRIMARY KEY, address TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL); CREATE TABLE IF NOT EXISTS lang(id INTEGER PRIMARY KEY, l TEXT NOT NULL);');
+db.exec('PRAGMA journal_mode=WAL; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS chats(id INTEGER PRIMARY KEY, address TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL); CREATE TABLE IF NOT EXISTS lang(id INTEGER PRIMARY KEY, l TEXT NOT NULL); CREATE TABLE IF NOT EXISTS watch(id INTEGER PRIMARY KEY, k TEXT NOT NULL, last INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS won(id INTEGER PRIMARY KEY, r INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS grp(id INTEGER PRIMARY KEY, r INTEGER NOT NULL);');
 const hub = async p => { const r = await fetch(HUB + p, { signal: AbortSignal.timeout(20000) }), j = await r.json(); if (!r.ok) throw new Error(j.error || 'hub'); return j; };
 const day = (l, t) => new Date(t * 1000).toLocaleDateString(l === 'en' ? 'en-GB' : l, { calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 const langOf = m => { const r = db.prepare('SELECT l FROM lang WHERE id=?').get(m.chat.id); return r && has(r.l) ? r.l : 'en'; };   // English unless the person chose another language
@@ -40,8 +40,8 @@ async function token(l, want, a) {
   if (k.supply === null) t.push(tr(l, 'Our node has not reached this token yet.')); else t.push(tr(l, 'Total supply') + ': ' + units(k.supply, k.decimals), tr(l, 'Holders') + ': ' + n(k.holders), tr(l, 'Transfers') + ': ' + n(k.transfers));
   t.push(tr(l, 'No market price')); const d = a && decodeAddress(a); if (d && d.kind === 'key' && k.supply !== null) { const m = (await hub('/api/tokens/' + d.hash)).tokens.find(x => x.contract === k.contract); if (m) t.push('', tr(l, 'Your assets') + ': ' + units(m.balance, m.decimals) + ' ' + m.symbol); } return t.join('\n');
 }
-const CMDS = [['login', 'Connect your wallet'], ['balance', 'HTML and token balances'], ['hrc20', 'All your HRC20 tokens'], ['token', 'Details of one token'], ['wallet', 'Show the connected address'], ['logout', 'Disconnect the wallet'], ['market', 'Services, jobs and items for sale'], ['card', 'Digital card'], ['pets', 'Pets'], ['language', 'Language'], ['status', 'Network'], ['news', 'News from the team'], ['support', 'Ask the team'], ['app', 'HTMLCOIN'], ['help', '?']];
-const help = l => CMDS.slice(0, 13).map(([c, d]) => '/' + c + '  ' + tr(l, d)).join('\n');
+const CMDS = [['login', 'Connect your wallet'], ['balance', 'HTML and token balances'], ['hrc20', 'All your HRC20 tokens'], ['token', 'Details of one token'], ['wallet', 'Show the connected address'], ['logout', 'Disconnect the wallet'], ['market', 'Services, jobs and items for sale'], ['alerts', 'Order alerts'], ['spin', 'Lucky Spin'], ['card', 'Digital card'], ['pets', 'Pets'], ['language', 'Language'], ['status', 'Network'], ['news', 'News from the team'], ['support', 'Ask the team'], ['app', 'HTMLCOIN'], ['help', '?']];
+const help = l => CMDS.slice(0, 15).map(([c, d]) => '/' + c + '  ' + tr(l, d)).join('\n');
 const remember = (chat, a) => db.prepare('INSERT INTO chats(id,address) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET address=excluded.address').run(chat, a);
 // Buttons from /login: the wallet page returns its address together with the one-time code.
 const wait = new Map();
@@ -50,16 +50,55 @@ async function login(l, chat) { for (const [k, v] of wait) if (v.chat === chat) 
   for (const [k, v] of wait) { if (v.t < Date.now()) { wait.delete(k); continue; } try { const { address } = await hub('/api/link/' + k); if (address && decodeAddress(address)) { wait.delete(k); remember(v.chat, address); let b = address; try { b = await balance(v.l, address); } catch (e) { log('login', e.message); } await tg('sendMessage', { chat_id: v.chat, text: tr(v.l, 'Wallet connected') + '\n\n' + b + '\n\n' + help(v.l) }); } } catch (e) { log('login', e.message); } }
   setTimeout(collect, wait.size ? 2500 : 1000).unref();
 })();
+// Order alerts. The hub answers only with the number of the newest unread message, so nothing private passes through Telegram.
+const hubPost = async (p, d) => { const r = await fetch(HUB + '/api/m/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: AbortSignal.timeout(20000) }), j = await r.json(); if (!r.ok) throw new Error(j.error || 'hub'); return j; };
+const alertOff = async chat => { const r = db.prepare('SELECT k FROM watch WHERE id=?').get(chat); if (!r) return false; db.prepare('DELETE FROM watch WHERE id=?').run(chat); await hubPost('watch-off', { key: r.k }).catch(e => log('alerts', e.message)); return true; };
+async function alertOn(l, chat, code) { const { key } = await hubPost('watch-take', { code }); if (!key) return tr(l, 'This link has expired. Open "Orders and chats" and try again.'); await alertOff(chat); db.prepare('INSERT INTO watch(id,k) VALUES(?,?)').run(chat, key); return tr(l, 'Order alerts are on. I will write to you when an order changes or a message arrives. Send /alerts to turn them off.'); }
+const orders = l => button(l, '/app#orders', tr(l, 'Orders and chats')), EVERY = Number(process.env.ALERT_MS) || 30000;
+// Groups: an admin sends /spin in the group to turn the winner messages on or off. Nothing else is posted there.
+const cut = a => a.slice(0, 6) + '…' + a.slice(-4);
+async function groupNews() {
+  const g = db.prepare('SELECT * FROM grp').all(); if (!g.length) return; const past = (await hub('/api/m/spin')).past.slice().reverse();
+  for (const x of g) for (const r of past) if (r.id > x.r) { db.prepare('UPDATE grp SET r=? WHERE id=?').run(r.id, x.id); try { await tg('sendMessage', { chat_id: x.id, text: `🏆 Lucky Spin round ${r.id}\nWinner: ${cut(r.players[r.win])}\nPlayers: ${r.players.length}\nFree round, no prize.`, reply_markup: { inline_keyboard: [[{ text: 'Join the next round', url: SITE + '/app#spin' }]] } }); } catch (e) { log('group', e.message); if (e.code === 403) db.prepare('DELETE FROM grp WHERE id=?').run(x.id); } }
+}
+async function onGroup(m) {
+  const c = (m.text || '').trim().split(/\s+/)[0].toLowerCase(); if (c !== '/spin' && c !== '/spin@' + NAME) return; const chat = m.chat.id;
+  let ok = !!(m.sender_chat && m.sender_chat.id === chat); if (!ok && m.from) ok = ['creator', 'administrator'].includes((await tg('getChatMember', { chat_id: chat, user_id: m.from.id })).status); if (!ok) return;
+  const on = db.prepare('SELECT 1 FROM grp WHERE id=?').get(chat); if (on) db.prepare('DELETE FROM grp WHERE id=?').run(chat); else { const p = (await hub('/api/m/spin')).past; db.prepare('INSERT INTO grp VALUES(?,?)').run(chat, p.length ? p[0].id : 0); }
+  await tg('sendMessage', { chat_id: chat, text: on ? 'Lucky Spin winner messages are off in this group.' : 'Lucky Spin winner messages are on in this group. An admin can send /spin again to turn them off.' });
+}
+let NAME = '';
+(async function alertLoop() {
+  try {
+    const all = db.prepare('SELECT * FROM watch').all(), now = Math.floor(Date.now() / 1000), set = db.prepare('UPDATE watch SET last=?, t=? WHERE id=? AND k=?');
+    for (let i = 0; i < all.length; i += 200) {
+      const part = all.slice(i, i + 200), { last, won = [] } = await hubPost('watch', { keys: part.map(x => x.k) });
+      for (const [n, x] of part.entries()) {
+        if (last[n] === null) { db.prepare('DELETE FROM watch WHERE id=? AND k=?').run(x.id, x.k); continue; }
+        const wl = langOf({ chat: { id: x.id } }), had = db.prepare('SELECT r FROM won WHERE id=?').get(x.id);
+        if (won[n] && won[n] > (had ? had.r : 0)) { db.prepare('INSERT INTO won VALUES(?,?) ON CONFLICT(id) DO UPDATE SET r=excluded.r').run(x.id, won[n]); try { await tg('sendMessage', { chat_id: x.id, text: '🏆 ' + tr(wl, 'You won Lucky Spin round {0}!', won[n]) + '\n' + tr(wl, 'This was a free round, so there is no prize.'), reply_markup: button(wl, '/app#spin', tr(wl, 'Lucky Spin')) }); } catch (e) { log('won', e.message); } }
+        if (!last[n]) { if (x.t) set.run(x.last, 0, x.id, x.k); continue; }           // everything was read, so the next message may alert at once
+        if (last[n] <= x.last || now - x.t < 600) continue;                          // at most one alert in ten minutes while unread
+        const l = langOf({ chat: { id: x.id } });
+        try { await tg('sendMessage', { chat_id: x.id, text: tr(l, 'There is news in your HTMLCOIN orders.'), reply_markup: orders(l) }); set.run(last[n], now, x.id, x.k); await sleep(50); } catch (e) { log('alert', e.message); if (e.code === 403) await alertOff(x.id); else if (e.wait) await sleep(e.wait * 1000); }
+      }
+    }
+  } catch (e) { log('alerts', e.message); }
+  try { await groupNews(); } catch (e) { log('group', e.message); }
+  setTimeout(alertLoop, EVERY).unref();
+})();
 const last = new Map(); setInterval(() => last.clear(), 60000).unref();
 async function onMessage(m) {
   const text = (m.text || m.caption || '').trim(), chat = m.chat.id; if (!text) return;
   const l = langOf(m), say = (t, kb) => tg('sendMessage', { chat_id: chat, text: t, reply_markup: kb, link_preview_options: { is_disabled: true } });
   if (hasSecret(text)) { let gone = true; try { await tg('deleteMessage', { chat_id: chat, message_id: m.message_id }); } catch { gone = false; } if (gone) await say(BOT[l].bad); return; }
-  if (m.chat.type !== 'private') return;   // the bot stays quiet in groups
+  if (m.chat.type !== 'private') return await onGroup(m);   // quiet in groups except for the admin command
   const n = (last.get(chat) || 0) + 1; last.set(chat, n); if (n > 20) { if (n === 21) await say(tr(l, 'Too many tries. Please wait and try again.')); return; }
   const [cmd, arg] = text.split(/\s+/), c = cmd.startsWith('/') ? cmd.slice(1).split('@')[0].toLowerCase() : '';
   try {
     if (c === 'login') return await say(tr(l, 'Press the button, open your wallet and tap "Connect to the bot". Your keys stay on your device.'), await login(l, chat));
+    if (c === 'start' && /^n_[0-9a-f]{32}$/.test(arg || '')) return await say(await alertOn(l, chat, arg.slice(2)), orders(l));
+    if (c === 'alerts') return await alertOff(chat) ? await say(tr(l, 'Order alerts are off.')) : await say(tr(l, 'Get order alerts on Telegram'), orders(l));
     if (c === 'start') return await say(BOT[l].hi + '\n\n' + help(l) + '\n\n' + tr(l, 'Never send your 12 words, private key or password.'), { inline_keyboard: [...button(l).inline_keyboard, ...(await login(l, chat)).inline_keyboard] });
     if (c === 'help') return await say(help(l) + '\n\n' + tr(l, 'Never send your 12 words, private key or password.'), button(l));
     if (c === 'language') return await say('Choose your language', { inline_keyboard: Object.entries(NAMES).reduce((r, [k, n], i) => { if (i % 3 === 0) r.push([]); r[r.length - 1].push({ text: n, callback_data: 'l:' + k }); return r; }, []) });
@@ -67,6 +106,7 @@ async function onMessage(m) {
     if (c === 'status') return await say(await status(l), button(l, '/app#home'));
     if (c === 'card' || c === 'pets') return await say(tr(l, c === 'card' ? 'Share your contact details with one link or QR code.' : 'Keep health records and make a page that helps if a pet gets lost.'), button(l, '/app#' + c, tr(l, c === 'card' ? 'Digital card' : 'Pets')));
     if (c === 'market') return await say(tr(l, 'Services, jobs and items for sale'), button(l, '/app#market', tr(l, 'Market')));
+    if (c === 'spin') return await say(tr(l, 'The wheel turns when 10 players join, or 10 minutes after the second player.'), button(l, '/app#spin', tr(l, 'Lucky Spin')));
     if (c === 'support') return await say(tr(l, 'Ask the team'), button(l, '/app#support', tr(l, 'Support')));
     if (c === 'news') { const x = (await hub('/api/desk/news')).news.slice(0, 3); return await say(x.length ? x.map(i => i.title + '\n' + i.body.slice(0, 900)).join('\n\n') : tr(l, 'No news yet. Updates about the restart will appear here.'), button(l, '/app#news', tr(l, 'News'))); }
     if (c === 'logout' || c === 'forget') { db.prepare('DELETE FROM chats WHERE id=?').run(chat); return await say(BOT[l].forgot); }
@@ -88,7 +128,7 @@ async function onChoice(q) {
   db.prepare('INSERT INTO lang VALUES(?,?) ON CONFLICT(id) DO UPDATE SET l=excluded.l').run(chat.id, l); await tg('sendMessage', { chat_id: chat.id, text: help(l), reply_markup: { inline_keyboard: [[{ text: BOT[l].open, web_app: { url: SITE + '/?tg=1&lang=' + l } }]] } });
 }
 async function setup() {
-  const me = await tg('getMe'); log('bot @' + me.username);
+  const me = await tg('getMe'); log('bot @' + me.username); NAME = String(me.username).toLowerCase();
   await tg('deleteWebhook', { drop_pending_updates: false });
   await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'HTMLCOIN', web_app: { url: SITE + '/?tg=1' } } });
 const list = l => CMDS.map(([command, d]) => ({ command, description: command === 'help' ? tr(l, 'Start here') : tr(l, d) }));

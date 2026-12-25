@@ -290,3 +290,34 @@ Anda sudah punya pesanan terbuka di sini.
 Tulis pesan.
 Pesanan telah berubah. Buka lagi.
 Pesanan telah berubah.
+Terima kabar pesanan di Telegram
+Buka Telegram
+Kabar ini hanya memberi tahu bahwa ada hal baru. Isi pesannya tidak pernah ditampilkan.
+Kabar pesanan aktif. Saya akan menulis saat pesanan berubah atau ada pesan masuk. Kirim /alerts untuk mematikannya.
+Kabar pesanan nonaktif.
+Ada kabar baru di pesanan HTMLCOIN Anda.
+Tautan ini sudah kedaluwarsa. Buka "Pesanan dan obrolan" lalu coba lagi.
+Kabar pesanan
+Ikut babak ini
+Anda ada di babak ini
+{0} dari 10 pemain
+Roda berputar saat ada 10 pemain, atau 10 menit setelah pemain kedua.
+Babak {0}
+Pemain
+Tempat {0}
+Pemenang terakhir
+Belum ada babak yang selesai.
+Selamat!
+Anda menang!
+{0} memenangkan babak {1}.
+Babak gratis untuk bersenang-senang. Tidak ada biaya ikut dan tidak ada hadiah. Babak dengan HTMLCOIN belum dibuka.
+Semua orang dapat melihat alamat dompet Anda saat Anda ikut.
+Periksa hasilnya
+Hasilnya benar.
+Hasilnya tidak cocok. Harap beri tahu dukungan.
+Cara pemenang dipilih
+Sebelum babak dibuka, kami mengunci sebuah angka rahasia dan menampilkan sidik jarinya. Pemenang berasal dari angka itu dan daftar pemain, sehingga browser Anda dapat memeriksa hasilnya setelah itu.
+Roda berputar dalam {0}
+Anda memenangkan Lucky Spin babak {0}!
+Ini babak gratis, jadi tidak ada hadiah.
+Babak berikutnya

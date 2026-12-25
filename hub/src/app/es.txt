@@ -290,3 +290,34 @@ Ya tienes un pedido abierto aquí.
 Escribe un mensaje.
 El pedido ha cambiado. Ábrelo de nuevo.
 El pedido ha cambiado.
+Recibir avisos de pedidos en Telegram
+Abrir Telegram
+El aviso solo dice que hay novedades. Nunca muestra el mensaje.
+Los avisos de pedidos están activados. Te escribiré cuando cambie un pedido o llegue un mensaje. Envía /alerts para desactivarlos.
+Los avisos de pedidos están desactivados.
+Hay novedades en tus pedidos de HTMLCOIN.
+Este enlace ha caducado. Abre "Pedidos y chats" e inténtalo de nuevo.
+Avisos de pedidos
+Unirme a esta ronda
+Estás en esta ronda
+{0} de 10 jugadores
+La rueda gira cuando hay 10 jugadores, o 10 minutos después del segundo.
+Ronda {0}
+Jugadores
+Lugar {0}
+Últimos ganadores
+Aún no ha terminado ninguna ronda.
+¡Felicidades!
+¡Has ganado!
+{0} ganó la ronda {1}.
+Rondas gratis para divertirse. No hay entrada que pagar ni premio. Las rondas con HTMLCOIN no están abiertas.
+Todos pueden ver la dirección de tu monedero cuando te unes.
+Comprobar el resultado
+El resultado es correcto.
+El resultado no coincide. Avisa a soporte.
+Cómo se elige al ganador
+Antes de abrir una ronda fijamos un número secreto y mostramos su huella. El ganador sale de ese número y de la lista de jugadores, así tu navegador puede comprobar el resultado después.
+La rueda gira en {0}
+¡Has ganado la ronda {0} de Lucky Spin!
+Fue una ronda gratis, así que no hay premio.
+Siguiente ronda

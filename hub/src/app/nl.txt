@@ -290,3 +290,34 @@ Je hebt hier al een open bestelling.
 Schrijf een bericht.
 De bestelling is gewijzigd. Open haar opnieuw.
 De bestelling is gewijzigd.
+Bestelmeldingen op Telegram ontvangen
+Telegram openen
+De melding zegt alleen dat er iets nieuws is. Het bericht zelf staat er nooit in.
+Bestelmeldingen staan aan. Ik schrijf je als een bestelling verandert of er een bericht komt. Stuur /alerts om ze uit te zetten.
+Bestelmeldingen staan uit.
+Er is nieuws in je HTMLCOIN-bestellingen.
+Deze link is verlopen. Open "Bestellingen en chats" en probeer het opnieuw.
+Bestelmeldingen
+Doe mee aan deze ronde
+Je zit in deze ronde
+{0} van 10 spelers
+Het rad draait bij 10 spelers, of 10 minuten na de tweede speler.
+Ronde {0}
+Spelers
+Plek {0}
+Laatste winnaars
+Er is nog geen ronde klaar.
+Gefeliciteerd!
+Je hebt gewonnen!
+{0} won ronde {1}.
+Gratis rondes voor de lol. Er is geen inleg en geen prijs. Rondes met HTMLCOIN zijn niet open.
+Iedereen kan je walletadres zien als je meedoet.
+Controleer de uitslag
+De uitslag klopt.
+De uitslag klopt niet. Meld dit bij support.
+Hoe de winnaar wordt gekozen
+Voordat een ronde opent, leggen we een geheim getal vast en tonen we de vingerafdruk ervan. De winnaar volgt uit dat getal en de lijst met spelers, dus je browser kan de uitslag daarna controleren.
+Het rad draait over {0}
+Je hebt Lucky Spin-ronde {0} gewonnen!
+Dit was een gratis ronde, dus er is geen prijs.
+Volgende ronde

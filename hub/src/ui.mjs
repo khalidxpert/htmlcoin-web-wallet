@@ -4,6 +4,7 @@ const unlink = () => { link = null; try { sessionStorage.removeItem('hcLink'); }
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
+import { spinPage } from './spin.mjs';
 import { eyes } from './eye.mjs';
 import { desk } from './desk.mjs';
 import { drawQr } from './qr.mjs';
@@ -120,17 +121,6 @@ const reveal = w => ask('Show my backup', 'Make sure nobody can see your screen.
 });
 const remove = w => { const ck = h('input', { type: 'checkbox', id: 'ck' }); ask('Remove from this device', 'The wallet is deleted from this browser. You can open it again only with your 12 words or private key.', 'Remove', async pw => { if (!ck.checked) throw new Error('Please confirm that you have your backup.'); await W.unseal(w.box, pw); localStorage.removeItem(KEY); wallet(); }, h('label', { class: 'ck', for: 'ck' }, ck, 'I have my backup on paper')); };
 
-/* ---------- spin demo ---------- */
-function spin() {
-  const N = 10, c = h('canvas', { width: 680, height: 680, role: 'img', 'aria-label': 'Wheel with ten demo players' }), x = c.getContext('2d'), R = 340, col = ['#ffd034', '#3d4fae', '#cfe9f5', '#7b3f9e', '#0793b8'], ink = ['#231a00', '#fff', '#1c2350', '#fff', '#fff'];
-  for (let i = 0; i < N; i++) { const a = i * 2 * Math.PI / N - Math.PI / 2, b = a + 2 * Math.PI / N; x.beginPath(); x.moveTo(R, R); x.arc(R, R, R - 8, a, b); x.fillStyle = col[i % 5]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(); x.save(); x.translate(R, R); x.rotate((a + b) / 2); x.fillStyle = ink[i % 5]; x.font = '700 32px system-ui,sans-serif'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText(i ? String(i + 1) : t('You'), R - 36, 0); x.restore(); }
-  x.beginPath(); x.arc(R, R, 46, 0, 7); x.fillStyle = '#fff'; x.fill();
-  let turn = 0; const out = h('p', { role: 'status' }, 'Ten demo players, one winner.'), btn = h('button', {}, 'Spin for free');
-  btn.onclick = () => { btn.disabled = true; out.textContent = t('Spinning…'); const u = new Uint32Array(1); do crypto.getRandomValues(u); while (u[0] >= 4294967290); const win = u[0] % N, target = 360 - (win + .5) * 36; turn += 360 * 5 + ((target - turn % 360) + 360) % 360; c.style.transform = 'rotate(' + turn + 'deg)';
-    setTimeout(() => { out.textContent = win ? t('Player {0} wins this demo round.', win + 1) : t('You win this demo round!'); btn.disabled = false; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 50 : 4600); };
-  show(h('h2', {}, 'Lucky Spin demo'), h('div', { class: 'c' }, h('div', { class: 'wheel' }, c), out, btn), h('p', { class: 'm' }, 'This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.'));
-}
-
 const D = desk({ h, show, errBox, busy });
 /* ---------- HRC20 tokens ---------- */
 async function tokensPage() {
@@ -145,7 +135,7 @@ async function tokensPage() {
 }
 
 const M = members({ h, show, errBox, busy, load, qr });
-const pages = { home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin, news: D.news, support: D.support };
+const pages = { home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === (/^order/.test(page) ? 'market' : page); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));

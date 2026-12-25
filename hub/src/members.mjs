@@ -4,6 +4,7 @@ import { sha256 } from '@noble/hashes/sha2.js';
 import * as W from './wallet.mjs';
 import { hasSecret, when } from './desk.mjs';
 import { t, errText, lang } from './i18n.mjs';
+import { post, inTelegram } from './tg.mjs';
 import { NETS } from './nets.mjs';
 const raw = x => document.createTextNode(x), KEY = 'hcMember', enc = new TextEncoder();
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -94,7 +95,12 @@ export function members({ h, show, errBox, busy, load, qr }) {
   async function unread() { const m = read(), e = document.getElementById('b-market'); let n = 0; if (m) try { const r = await fetch('/api/m/unread', { headers: { 'X-Member': m.key } }); if (r.ok) n = (await r.json()).n; } catch {} e.textContent = n || ''; e.hidden = !n; }
   async function orders() {
     if (!signed(orders)) return; let l; try { l = (await api('orders')).items; } catch (e) { return read() ? wrong(e) : null; } unread();
-    show(h('h2', {}, 'Orders and chats'), l.length ? l.map(i => h('button', { class: 'b pick', onclick: () => open(i.id) }, h('b', {}, raw(i.title)), h('span', {}, raw(i.peer + ', ' + t(STATE[i.state]))), i.fresh > 0 && h('span', { class: 'tag new' }, 'NEW'))) : h('div', { class: 'c' }, 'Nothing here yet.'), h('div', { class: 'row' }, h('button', { class: 'b', onclick: market }, 'Back')), out(market));
+    show(h('h2', {}, 'Orders and chats'), l.length ? l.map(i => h('button', { class: 'b pick', onclick: () => open(i.id) }, h('b', {}, raw(i.title)), h('span', {}, raw(i.peer + ', ' + t(STATE[i.state]))), i.fresh > 0 && h('span', { class: 'tag new' }, 'NEW'))) : h('div', { class: 'c' }, 'Nothing here yet.'), alerts(), h('div', { class: 'row' }, h('button', { class: 'b', onclick: market }, 'Back')), out(market));
+  }
+  function alerts() {
+    const err = errBox(), btn = h('button', { class: 'b' }, 'Get order alerts on Telegram'), row = h('div', { class: 'row' }, btn);
+    btn.onclick = () => busy(btn, err, async () => { const { url } = await api('watch-code', {}); row.replaceChildren(h('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener', onclick: e => { if (inTelegram()) { e.preventDefault(); post('web_app_open_tg_link', { path_full: url.slice(12) }); } } }, 'Open Telegram')); });
+    return h('div', { class: 'c' }, row, err, h('p', { class: 'm' }, 'The alert only says that there is news. It never shows the message.'));
   }
   async function open(id) { try { order(await api('order', { id })); } catch (e) { if (read()) wrong(e); } }
   // The chat refreshes by itself. The text box is left alone while someone is writing.
@@ -119,5 +125,5 @@ export function members({ h, show, errBox, busy, load, qr }) {
   }
   // Opened from a public listing: sign in, then return to it.
   function signin() { const done = () => { let b = null; try { b = sessionStorage.getItem('hcBack'); sessionStorage.removeItem('hcBack'); } catch {} location.href = /^\/l\/[0-9a-f]{10}$/.test(b || '') ? b : '/app#market'; }; if (signed(done)) done(); }
-  return { card, pets, market, signin, orders, ask, unread };
+  return { card, pets, market, signin, orders, ask, unread, call: api, address: () => { const m = read(); return m ? m.address : ''; }, ready: () => { const m = read(), w = load(); return !!m && (!w || w.address === m.address); }, signInThen: page => signIn(() => { location.hash = '#' + page; dispatchEvent(new Event('hashchange')); }) };
 }

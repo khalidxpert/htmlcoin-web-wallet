@@ -1,10 +1,16 @@
 'use strict';
 // Orders on listings: a private chat between two members, the state of the work, and reviews. No money passes through here.
-module.exports = ({ db, q, all, run, now, me, body, Bad, limit, s, line, name, find }) => {
+const C = require('node:crypto');
+module.exports = ({ db, q, all, run, now, me, body, Bad, limit, s, line, name, find, won }) => {
   db.exec(`CREATE TABLE IF NOT EXISTS deal(id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT NOT NULL, title TEXT NOT NULL, type TEXT NOT NULL, o TEXT NOT NULL, b TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'new', acc INTEGER NOT NULL DEFAULT 0, touched INTEGER NOT NULL, os INTEGER NOT NULL DEFAULT 0, bs INTEGER NOT NULL DEFAULT 0);
     CREATE INDEX IF NOT EXISTS deal_o ON deal(o); CREATE INDEX IF NOT EXISTS deal_b ON deal(b); CREATE UNIQUE INDEX IF NOT EXISTS deal_one ON deal(tag,b) WHERE state IN ('new','work','fin');
     CREATE TABLE IF NOT EXISTS dmsg(id INTEGER PRIMARY KEY AUTOINCREMENT, deal INTEGER NOT NULL REFERENCES deal(id) ON DELETE CASCADE, w TEXT NOT NULL, ev TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, at INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS dmsg_d ON dmsg(deal);
     CREATE TABLE IF NOT EXISTS review(id INTEGER PRIMARY KEY AUTOINCREMENT, deal INTEGER NOT NULL, writer TEXT NOT NULL, about TEXT NOT NULL, stars INTEGER NOT NULL, body TEXT NOT NULL, at INTEGER NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, UNIQUE(deal,writer)); CREATE INDEX IF NOT EXISTS review_a ON review(about);`);
+  // Telegram alerts: the bot holds a random key per chat. It only learns that something is unread, never what or from whom.
+  db.exec('CREATE TABLE IF NOT EXISTS watch(k TEXT PRIMARY KEY, a TEXT NOT NULL, made INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS watch_a ON watch(a);');
+  const BOT = /^\w{5,32}$/.test(process.env.BOT_NAME || '') ? process.env.BOT_NAME : 'Htmlcoinofficialbot', codes = new Map(), hash = x => C.createHash('sha256').update(x).digest('hex');
+  setInterval(() => { for (const [k, v] of codes) if (v.t < now()) codes.delete(k); }, 60000).unref();
+  const unseen = a => { const r = q("SELECT max(m.id) i FROM dmsg m JOIN deal d ON d.id=m.deal WHERE (d.o=?1 AND m.w='b' AND m.id>d.os) OR (d.b=?1 AND m.w='o' AND m.id>d.bs)", a); return r.i || 0; };
   const OPEN = ['new', 'work', 'fin'], other = (d, w) => w === 'o' ? d.b : d.o;
   const own = (a, id) => { const d = q('SELECT * FROM deal WHERE id=? AND (o=? OR b=?)', Number(id) || 0, a, a); if (!d) throw new Bad('This page does not exist.', 404); return [d, d.o === a ? 'o' : 'b']; };
   // Who does the work: the owner of a service or item, or the person who applied for a job.
@@ -24,6 +30,11 @@ module.exports = ({ db, q, all, run, now, me, body, Bad, limit, s, line, name, f
     R: {
       'GET orders': req => { const a = me(req); return { items: all('SELECT * FROM deal WHERE o=? OR b=? ORDER BY touched DESC LIMIT 200', a, a).map(d => { const w = d.o === a ? 'o' : 'b'; return { id: d.id, title: d.title, state: d.state, peer: name(other(d, w)), fresh: news(d, w) }; }) }; },
       'GET unread': req => { const a = me(req); return { n: all('SELECT * FROM deal WHERE (o=? OR b=?) AND touched>?', a, a, now() - 90 * 86400).filter(d => news(d, d.o === a ? 'o' : 'b')).length }; },
+      'POST watch-code': async req => { const a = me(req); await body(req); limit('wc' + a, 20, 3600); if (codes.size > 5000) throw new Bad('Too many tries. Please wait and try again.', 429); const c = C.randomBytes(16).toString('hex'); codes.set(c, { a, t: now() + 600 }); return { url: 'https://t.me/' + BOT + '?start=n_' + c }; },
+      'POST watch-take': async (req, ip) => { limit('wt' + ip, 120, 60); const c = s((await body(req)).code, 40), v = codes.get(c); codes.delete(c); if (!v || v.t < now()) return { key: null }; const key = C.randomBytes(32).toString('hex'); run('INSERT INTO watch VALUES(?,?,?)', hash(key), v.a, now());
+        run('DELETE FROM watch WHERE a=? AND rowid NOT IN (SELECT rowid FROM watch WHERE a=? ORDER BY rowid DESC LIMIT 3)', v.a, v.a); return { key }; },
+      'POST watch': async (req, ip) => { limit('wa' + ip, 200, 60); const k = (await body(req)).keys; if (!Array.isArray(k) || k.length > 200) throw new Bad('Bad request'); const w = k.map(x => q('SELECT a FROM watch JOIN member USING(a) WHERE k=? AND blocked=0', hash(String(x)))); return { last: w.map(r => r ? unseen(r.a) : null), won: w.map(r => r ? won(r.a) : 0) }; },
+      'POST watch-off': async (req, ip) => { limit('wt' + ip, 120, 60); run('DELETE FROM watch WHERE k=?', hash(String((await body(req)).key))); return {}; },
       'POST order': async req => { const a = me(req), d = await body(req); return fresh(d.id, a); },
       'POST order-new': async req => {
         const a = me(req), d = await body(req), text = s(d.text, 2000), x = find(s(d.tag, 12)); if (!x) throw new Bad('This page does not exist.', 404); if (x.a === a) throw new Bad('You cannot order your own listing.'); if (!text) throw new Bad('Write a message.');

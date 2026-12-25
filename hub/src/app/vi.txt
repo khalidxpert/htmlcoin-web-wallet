@@ -290,3 +290,34 @@ Bạn đã có một đơn hàng đang mở ở đây.
 Hãy viết tin nhắn.
 Đơn hàng đã thay đổi. Hãy mở lại.
 Đơn hàng đã thay đổi.
+Nhận thông báo đơn hàng trên Telegram
+Mở Telegram
+Thông báo chỉ cho biết có tin mới. Nội dung tin nhắn không bao giờ hiện ra.
+Đã bật thông báo đơn hàng. Tôi sẽ nhắn bạn khi đơn hàng thay đổi hoặc có tin nhắn. Gửi /alerts để tắt.
+Đã tắt thông báo đơn hàng.
+Có tin mới trong đơn hàng HTMLCOIN của bạn.
+Liên kết này đã hết hạn. Hãy mở "Đơn hàng và trò chuyện" rồi thử lại.
+Thông báo đơn hàng
+Tham gia vòng này
+Bạn đang ở trong vòng này
+{0} trên 10 người chơi
+Vòng quay bắt đầu khi đủ 10 người chơi, hoặc 10 phút sau người thứ hai.
+Vòng {0}
+Người chơi
+Chỗ {0}
+Người thắng gần đây
+Chưa có vòng nào kết thúc.
+Chúc mừng!
+Bạn đã thắng!
+{0} đã thắng vòng {1}.
+Các vòng miễn phí để giải trí. Không có phí tham gia và không có giải thưởng. Các vòng dùng HTMLCOIN chưa mở.
+Mọi người có thể thấy địa chỉ ví của bạn khi bạn tham gia.
+Kiểm tra kết quả
+Kết quả đúng.
+Kết quả không khớp. Vui lòng báo cho bộ phận hỗ trợ.
+Cách chọn người thắng
+Trước khi mở một vòng, chúng tôi khóa một số bí mật và hiển thị dấu vân tay của nó. Người thắng được tính từ số đó và danh sách người chơi, nên trình duyệt của bạn có thể kiểm tra kết quả sau đó.
+Vòng quay bắt đầu sau {0}
+Bạn đã thắng Lucky Spin vòng {0}!
+Đây là vòng miễn phí nên không có giải thưởng.
+Vòng tiếp theo

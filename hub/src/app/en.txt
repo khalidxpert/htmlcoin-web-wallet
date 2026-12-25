@@ -290,3 +290,34 @@ You already have an open order here.
 Write a message.
 The order has changed. Open it again.
 The order has changed.
+Get order alerts on Telegram
+Open Telegram
+The alert only says that there is news. It never shows the message.
+Order alerts are on. I will write to you when an order changes or a message arrives. Send /alerts to turn them off.
+Order alerts are off.
+There is news in your HTMLCOIN orders.
+This link has expired. Open "Orders and chats" and try again.
+Order alerts
+Join this round
+You are in this round
+{0} of 10 players
+The wheel turns when 10 players join, or 10 minutes after the second player.
+Round {0}
+Players
+Spot {0}
+Recent winners
+No rounds have finished yet.
+Congratulations!
+You won!
+{0} won round {1}.
+Free rounds for fun. There is no entry fee and no prize. Rounds with HTMLCOIN are not open.
+Everyone can see your wallet address when you join.
+Check the result
+The result is correct.
+The result does not match. Please tell support.
+How the winner is chosen
+Before a round opens we lock a secret number and show its fingerprint. The winner comes from that number and the list of players, so your browser can check the result afterwards.
+The wheel turns in {0}
+You won Lucky Spin round {0}!
+This was a free round, so there is no prize.
+Next round
