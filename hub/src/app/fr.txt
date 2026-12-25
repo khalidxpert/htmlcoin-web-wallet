@@ -355,3 +355,58 @@ Vous avez déjà 2 propositions en attente.
 Qui a voté
 Indiquez de 2 à 6 choix différents.
 Tous les votes avec signatures
+Lancements
+Créez votre propre jeton HRC20 une fois votre projet vérifié par l'équipe.
+Nouveau jeton
+Mes jetons
+Nom du jeton
+Symbole
+Décimales
+Tous les jetons vont dans votre portefeuille. L'offre est fixe : personne ne peut en créer d'autres, bloquer les transferts ou reprendre des jetons.
+Envoyer pour vérification
+N'achetez pas un jeton seulement parce qu'il figure ici. Les jetons peuvent perdre toute leur valeur.
+Pas encore créé
+Jeton créé
+En attente du réseau
+Créer le jeton
+La création de jetons ouvrira quand la chaîne fonctionnera à nouveau.
+Frais de l'équipe
+Frais de réseau, au maximum
+Vous payez
+Le gaz non utilisé revient dans votre portefeuille après quelques blocs.
+Votre portefeuille n'a pas assez de HTML.
+Vous pouvez avoir jusqu'à 3 projets ouverts.
+Utilisez de 3 à 30 lettres anglaises ou chiffres pour le nom.
+Utilisez de 2 à 8 lettres anglaises ou chiffres pour le symbole.
+Ce symbole est déjà utilisé.
+Écrivez l'offre en nombre entier.
+Le dernier essai a échoué. Aucun jeton n'a été créé, mais les frais de réseau ont été dépensés.
+Pas encore de jetons ici.
+Code source du contrat
+Créateur
+Le réseau n'a pas accepté ceci. Aucun jeton n'a été créé.
+Après un changement, l'équipe vérifie à nouveau le projet.
+Modifier
+Bientôt
+Nous préparons une plateforme de lancement pour HTMLCOIN. Les nouveaux jetons HRC20 débuteront ici.
+Chacun peut décrire un jeton : son nom, son symbole, son offre et son but.
+L'équipe vérifie chaque projet avant qu'il n'apparaisse.
+Avec les lancements, nous ouvrirons une DAO, une organisation autonome décentralisée. La communauté décidera ensemble de HTMLCOIN.
+Les membres font des propositions sur l'avenir de HTMLCOIN.
+Vous votez avec votre portefeuille. C'est gratuit et aucune pièce ne bouge.
+Plus de HTML donne plus de poids au vote, avec une limite par portefeuille.
+Chaque vote est signé et public, chacun peut donc vérifier le résultat.
+La date d'ouverture sera annoncée dans les actualités.
+Bientôt : les lancements et la DAO de HTMLCOIN
+Ce qui est prêt dans le HTMLCOIN Hub
+Portefeuille : ouvrez l'ancien ou créez-en un, et voyez vos soldes HTML et HRC20.
+Marché : proposez des services, trouvez du travail et vendez, avec commandes, discussion privée et avis.
+Carte numérique et profils d'animaux avec lien et code QR.
+Lucky Spin : des tours gratuits avec d'autres membres.
+Bot Telegram : tout le hub comme une application, avec soldes et alertes de commande.
+Un livre d'aide, une recherche, un livre blanc et une assistance, en 18 langues.
+Notre nœud copie encore la chaîne. L'envoi de pièces ouvrira quand la chaîne fonctionnera à nouveau.
+Livre d'aide
+Chercher dans l'aide, les pages, les jetons et les annonces
+Rien trouvé. Essayez un autre mot ou demandez à l'assistance.
+Lire la suite

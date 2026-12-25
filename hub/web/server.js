@@ -4,7 +4,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const PORT = +(process.env.PORT || 8799), HOST = process.env.HOST || '0.0.0.0';
 const RPC = process.env.RPC_URL || 'http://htmlcoin-node:4889/';
 const AUTH = 'Basic ' + Buffer.from((process.env.RPC_USER || '') + ':' + (process.env.RPC_PASS || '')).toString('base64');
-const KNOWN = 3758979, PUB = path.join(__dirname, 'public');
+const KNOWN = Number(process.env.KNOWN_HEIGHT) || 3758979, PUB = path.join(__dirname, 'public');
 const TOKENS = [['SVM', 'Sovereign Money', '87125f3510cb8bb56fb5177f05f91327bd488ecc', 8], ['CDEX', 'Codex', '911106d88ae972bd06d68dc627c2997a6fe8205f', 8]];
 const desk = require('./desk.js'), visits = require('./visits.js');
 const now = () => Math.floor(Date.now() / 1000);
@@ -71,9 +71,10 @@ const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); ret
 const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Strict-Transport-Security': 'max-age=31536000',
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors https://web.telegram.org" };
-const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
-const FILES = { '/': 'landing.html', '/app': 'app.html', '/whitepaper': 'book.html', '/admin': 'admin.html' };
-for (const f of ['landing.js', 'app.js', 'book.js', 'admin.js', 'pub.js', 'style.css', 'site.css', 'logo.png', 'map.svg', 'b3.woff2', 'b6.woff2']) FILES['/' + f] = f;
+const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', sol: 'text/plain; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', json: 'application/json' };
+const FILES = { '/': 'landing.html', '/app': 'app.html', '/whitepaper': 'book.html', '/help': 'help.html', '/admin': 'admin.html' };
+for (const f of ['landing.js', 'app.js', 'book.js', 'admin.js', 'pub.js', 'help.js', 'style.css', 'site.css', 'token.sol', 'logo.png', 'map.svg', 'b3.woff2', 'b6.woff2']) FILES['/' + f] = f;
+for (const f of fs.readdirSync(path.join(PUB, 'faq'))) FILES['/faq/' + f] = 'faq/' + f;
 const json = (res, c, o) => { res.writeHead(c, { ...HEAD, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
 http.createServer(async (req, res) => {
   try {
@@ -96,7 +97,7 @@ http.createServer(async (req, res) => {
       if (g.d && req.method === 'GET') try { visits.count(ip, req.headers['user-agent'], false); } catch {}
       res.writeHead(g.d ? 200 : 404, { ...HEAD, 'Content-Type': T.html, 'Cache-Control': 'no-cache' }); return res.end(fs.readFileSync(path.join(PUB, 'pub.html'), 'utf8').replace(/%([A-Z]+)%/g, (m, k) => fill[k] ?? m));
     }
-    if (p === '/api/status') return json(res, 200, st);
+    if (p === '/api/status') return json(res, 200, { ...st, open: members.open() });
     if (p.startsWith('/api/link/')) { const k = p.slice(10), v = links.get(k); if (v) links.delete(k); return json(res, 200, { address: v && v.t > now() ? v.a : null }); }
     if (p === '/api/hrc20') return json(res, 200, hub.list());
     const m = /^\/api\/(address|tokens)\/([A-Za-z0-9]{26,64})$/.exec(p); if (!m) return json(res, 404, { error: 'Not found' });

@@ -1,0 +1,49 @@
+HTMLCOIN Yardım Kitabı
+Hub'ın her bölümü için sorular ve yanıtlar
+# Başlarken
+? HTMLCOIN Hub nedir?
+Cüzdan, tokenler, pazar, oyunlar ve destek için tek yer. @Htmlcoinofficialbot ile Telegram içinde de açılır.
+? Hesaba ihtiyacım var mı?
+Hayır. Cüzdanınız hesabınızdır. Onunla ücretsiz bir mesaj imzalarsınız ve hiçbir coin hareket etmez.
+# {Wallet}
+? Eski cüzdanımı nasıl açarım?
+"{Wallet}" bölümünü açın, "{I already have a wallet}" seçeneğini seçin ve 12 kelimenizi veya özel anahtarınızı (WIF) yazın. Eski web cüzdanı kullananların eski parolası da gerekir.
+? 12 kelimemi kaybedersem ne olur?
+Onları kimse geri getiremez, ekip bile. Kâğıda yazın ve kâğıdı güvenli yerde saklayın.
+? Şimdi coin gönderebilir miyim?
+Henüz değil. Gönderim, zincir yeniden çalışınca açılır.
+? Bakiyem neden kesin değil?
+Düğümümüz hâlâ eski blokları kopyalıyor. Daha yeni coinler kopyalama bitince görünür.
+# {HRC20 tokens}
+? HRC20 tokenlerimi nasıl görürüm?
+Cüzdanınızı açın. Adresinizdeki tüm HRC20 tokenler HTML bakiyenizin altında listelenir.
+# {Market}
+? Nasıl hizmet sunar veya iş bulurum?
+"{Market}" bölümünü, ardından "{My listings}" bölümünü açın ve bir hizmet, iş veya satılık ürün ekleyin.
+? Sipariş nasıl işler?
+İlandan mesaj gönderin. Diğer üye kabul eder, işi bitti olarak işaretler ve siz onaylarsınız. Sonra ikiniz de yorum yazabilirsiniz.
+? HTMLCOIN ödemeyi tutar mı?
+Hayır. Üyeler ödeme konusunda kendi aralarında anlaşır. Tanımadığınız birine önceden ödeme yapmayın.
+# {Digital card} / {Pets}
+? Dijital kart nedir?
+İletişim bilgilerinizi, bir bağlantı ve QR kod içeren sayfa. Kâğıt kart yerine bunu paylaşın.
+? Evcil hayvan profili ne işe yarar?
+Sağlık kayıtlarını tutar ve hayvanınıza QR kodlu bir sayfa verir. Kaybolursa bulan kişi size ulaşabilir.
+# {Lucky Spin}
+? Ücretli mi?
+Hayır. Turlar ücretsizdir ve ödül yoktur.
+? Kazanan adil seçiliyor mu?
+"{Check the result}" düğmesine basın. Tarayıcınız hesabı tekrarlar ve uyuşup uyuşmadığını gösterir.
+# Telegram
+? Bot neler yapabilir?
+Bakiyeleri ve tokenleri gösterir, tüm hub'ı açar ve sipariş bildirimi gönderir. Komutları görmek için /help gönderin.
+# {Launchpad} / DAO
+? Lansman bölümü nedir?
+Yeni bir HRC20 token başlatma yeri. Ekip önce her projeyi inceler. Henüz açık değilse tarihi haberlerde duyurulur.
+? DAO nedir?
+Topluluk oylaması. Üyeler öneri yapar ve cüzdanlarıyla ücretsiz oy verir. Henüz açık değilse tarihi haberlerde duyurulur.
+# Güvenlik
+? Sahte bir ekip üyesini nasıl anlarım?
+Ekip 12 kelimenizi, özel anahtarınızı veya parolanızı asla istemez. İsteyen kişi sizi soymaya çalışıyordur.
+? Nereden yardım alırım?
+"{Support}" bölümünü açın ve bir talep gönderin. Yanıtı sonra okumak için kodu saklayın.

@@ -13,5 +13,6 @@ function paint() {
   $('st').textContent = k ? s[k] : ''; $('hb').textContent = st && st.height ? nf.format(st.height) + (st.state === 'syncing' ? ' / ' + nf.format(st.target) : '') + ' ' + s.blocks : '';
 }
 sel.onchange = () => { L = sel.value; ls.set('hcLang', L); paint(); };
-async function tick() { try { st = await (await fetch('/api/status')).json(); } catch { st = { state: 'offline' }; } paint(); }
+const opened = () => { const o = st && st.open; if (!o) return; for (const k of ['launch', 'dao']) if (o[k]) $('on').append($('i_' + k)); $('soon').hidden = o.launch && o.dao; };
+async function tick() { try { st = await (await fetch('/api/status')).json(); opened(); } catch { st = { state: 'offline' }; } paint(); }
 paint(); tick(); setInterval(tick, 30000);

@@ -4,6 +4,8 @@ const unlink = () => { link = null; try { sessionStorage.removeItem('hcLink'); }
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
+import { searchPage, soon, box as findBox } from './search.mjs';
+import { launch } from './launch.mjs';
 import { dao } from './dao.mjs';
 import { spinPage } from './spin.mjs';
 import { eyes } from './eye.mjs';
@@ -33,11 +35,14 @@ function statusCard() {
       h('div', { class: 'm' }, t('{0}% copied. Latest block here: {1}. Connected nodes: {2}.', pct.toFixed(1), date(s.tipTime), s.peers))] : h('p', { class: 'm' }, 'We cannot reach the node right now.'),
     s.state === 'paused' && h('p', { class: 'm' }, 'No new blocks are arriving, so payments cannot be confirmed yet.'));
 }
+const isSoon = k => !(status && status.open && status.open[k]);
+const banner = () => status && status.open && (!status.open.dao || !status.open.launch) ? h('a', { class: 'c soonb', href: '#news' }, h('span', { class: 'tag new' }, 'Coming soon'), h('b', { class: 't' }, 'Coming soon: the HTMLCOIN launchpad and DAO'), h('p', {}, 'We are bringing a launchpad to HTMLCOIN. New HRC20 tokens will start here.'), h('p', {}, 'Together with the launchpad we will start a DAO, a decentralised autonomous organisation. The community will decide on HTMLCOIN together.'), h('u', {}, 'Read more')) : '';
 function home() {
   const inp = h('input', { id: 'look', autocomplete: 'off', spellcheck: 'false', placeholder: 'H…' }), err = errBox(), out = h('div'), btn = h('button', {}, 'Check balance');
   btn.onclick = () => busy(btn, err, async () => { out.replaceChildren(); const a = inp.value.trim(); if (!W.decodeAddress(a)) throw new Error('This is not an HTMLCOIN address.'); out.replaceChildren(await assets(a)); });
-  show(h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
-    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#market', 'Market', 'Services, jobs and items for sale', 'NEW', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new'), card('#dao', 'Voting', 'Make proposals and vote with your wallet.', 'DAO', 'new')),
+  const find = findBox(h); find.onkeydown = e => { if (e.key === 'Enter') location.hash = 'search'; };
+  show(h('div', { class: 'findrow' }, find, h('button', { onclick: () => { location.hash = 'search'; } }, 'Search')), h('div', { id: 'soon' }, banner()), h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
+    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#market', 'Market', 'Services, jobs and items for sale', 'NEW', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new'), card('#launch', 'Launchpad', 'Make your own HRC20 token after the team has checked your project.', isSoon('launch') ? 'Coming soon' : 'HRC20', 'new'), card('#dao', 'Voting', 'Make proposals and vote with your wallet.', isSoon('dao') ? 'Coming soon' : 'DAO', 'new'), card('/help', 'Help book', 'Search help, pages, tokens and listings', 'FAQ', 'new')),
     h('h2', {}, 'Check any address'), h('div', { class: 'c' }, h('label', { for: 'look' }, 'HTMLCOIN address'), inp, h('div', { class: 'row' }, btn), err, out));
 }
 const card = (href, name, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, name), h('div', { class: 'm' }, d));
@@ -137,9 +142,10 @@ async function tokensPage() {
 
 const M = members({ h, show, errBox, busy, load, qr });
 const vote = dao({ h, show, errBox, busy, load, sign: M.sign, M });
-const pages = { dao: vote, home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
+const lp = launch({ h, show, errBox, busy, load, M }), when_open = (k, f) => () => status && status.open && !status.open[k] ? show(soon(h, k)) : status && status.open ? f() : (show(h('p', {}, 'Loading…')), tick().then(() => { if (location.hash === '#' + k) status.open && status.open[k] ? f() : show(soon(h, k)); }));
+const pages = { search: () => searchPage({ h, show, assets }), dao: when_open('dao', vote), launch: when_open('launch', lp), home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === (/^order/.test(page) ? 'market' : page); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
-async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
+async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); const b = document.getElementById('soon'); if (b) b.replaceChildren(banner()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));
 function words() { for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); sel.value = lang(); }
 // Changing the language redraws the page, so it is locked while a new phrase is on screen or something has been typed.

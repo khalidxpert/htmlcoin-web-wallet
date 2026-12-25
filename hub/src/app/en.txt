@@ -355,3 +355,58 @@ You already have 2 proposals waiting.
 Who voted
 Use 2 to 6 different choices.
 All votes with signatures
+Launchpad
+Make your own HRC20 token after the team has checked your project.
+New token
+My tokens
+Token name
+Symbol
+Decimals
+All tokens go to your wallet. The supply is fixed: nobody can make more, stop transfers or take tokens back.
+Send for review
+Do not buy a token only because it is listed here. Tokens can lose all their value.
+Not created yet
+Token created
+Waiting for the network
+Create the token
+Token creation opens after the chain is running again.
+Team fee
+Network fee, at most
+You pay
+Unused gas comes back to your wallet after some blocks.
+Your wallet does not have enough HTML.
+You can have up to 3 open projects.
+Use 3 to 30 English letters or numbers for the name.
+Use 2 to 8 English letters or numbers for the symbol.
+This symbol is already used.
+Write the supply as a whole number.
+The last try failed. No token was made, but the network fee was used.
+No tokens here yet.
+Contract source code
+Creator
+The network did not accept this. No token was made.
+After a change the team checks the project again.
+Edit
+Coming soon
+We are bringing a launchpad to HTMLCOIN. New HRC20 tokens will start here.
+Anyone can describe a token: its name, symbol, supply and purpose.
+The team checks each project before it appears.
+Together with the launchpad we will start a DAO, a decentralised autonomous organisation. The community will decide on HTMLCOIN together.
+Members make proposals about the future of HTMLCOIN.
+You vote with your wallet. It is free and no coins move.
+More HTML gives a vote more weight, with a limit for each wallet.
+Every vote is signed and public, so anyone can check the result.
+The opening date will be announced in the news.
+Coming soon: the HTMLCOIN launchpad and DAO
+What is ready in the HTMLCOIN Hub
+Wallet: open your old wallet or make a new one, and see your HTML and HRC20 balances.
+Market: offer services, find jobs and sell items, with orders, private chat and reviews.
+Digital card and pet profiles with a link and QR code.
+Lucky Spin: free rounds with other members.
+Telegram bot: the whole hub as an app, with balances and order alerts.
+A help book, site search, a white paper and support, in 18 languages.
+Our node is still copying the chain. Sending coins opens after the chain is running again.
+Help book
+Search help, pages, tokens and listings
+Nothing found. Try another word or ask support.
+Read more

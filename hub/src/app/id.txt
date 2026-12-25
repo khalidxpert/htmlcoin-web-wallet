@@ -355,3 +355,58 @@ Anda sudah punya 2 usulan yang menunggu.
 Siapa yang memilih
 Gunakan 2 sampai 6 pilihan yang berbeda.
 Semua suara beserta tanda tangan
+Peluncuran
+Buat token HRC20 Anda sendiri setelah tim memeriksa proyek Anda.
+Token baru
+Token saya
+Nama token
+Simbol
+Angka desimal
+Semua token masuk ke dompet Anda. Jumlahnya tetap: tidak ada yang bisa membuat lebih banyak, menghentikan transfer, atau mengambil token kembali.
+Kirim untuk diperiksa
+Jangan membeli token hanya karena terdaftar di sini. Token bisa kehilangan seluruh nilainya.
+Belum dibuat
+Token sudah dibuat
+Menunggu jaringan
+Buat tokennya
+Pembuatan token dibuka setelah chain berjalan lagi.
+Biaya tim
+Biaya jaringan, paling banyak
+Anda membayar
+Gas yang tidak terpakai kembali ke dompet Anda setelah beberapa blok.
+HTML di dompet Anda tidak cukup.
+Anda dapat memiliki hingga 3 proyek terbuka.
+Gunakan 3 sampai 30 huruf Inggris atau angka untuk nama.
+Gunakan 2 sampai 8 huruf Inggris atau angka untuk simbol.
+Simbol ini sudah dipakai.
+Tulis jumlahnya sebagai bilangan bulat.
+Percobaan terakhir gagal. Tidak ada token yang dibuat, tetapi biaya jaringan terpakai.
+Belum ada token di sini.
+Kode sumber kontrak
+Pembuat
+Jaringan tidak menerima ini. Tidak ada token yang dibuat.
+Setelah perubahan, tim memeriksa proyek lagi.
+Ubah
+Segera hadir
+Kami menghadirkan halaman peluncuran untuk HTMLCOIN. Token HRC20 baru akan dimulai di sini.
+Siapa pun dapat menjelaskan token: nama, simbol, jumlah, dan tujuannya.
+Tim memeriksa setiap proyek sebelum ditampilkan.
+Bersama halaman peluncuran, kami akan memulai DAO, organisasi otonom terdesentralisasi. Komunitas akan memutuskan HTMLCOIN bersama-sama.
+Anggota membuat usulan tentang masa depan HTMLCOIN.
+Anda memilih dengan dompet Anda. Gratis dan tidak ada koin yang berpindah.
+Makin banyak HTML, makin besar bobot suara, dengan batas untuk setiap dompet.
+Setiap suara ditandatangani dan bersifat publik, sehingga siapa pun dapat memeriksa hasilnya.
+Tanggal pembukaan akan diumumkan di berita.
+Segera hadir: peluncuran token dan DAO HTMLCOIN
+Apa yang sudah siap di HTMLCOIN Hub
+Dompet: buka yang lama atau buat baru, dan lihat saldo HTML dan HRC20 Anda.
+Pasar: tawarkan jasa, cari kerja, dan jual barang, dengan pesanan, obrolan pribadi, dan ulasan.
+Kartu digital dan profil hewan dengan tautan dan kode QR.
+Lucky Spin: babak gratis bersama anggota lain.
+Bot Telegram: seluruh hub sebagai aplikasi, dengan saldo dan kabar pesanan.
+Buku bantuan, pencarian situs, white paper, dan dukungan, dalam 18 bahasa.
+Node kami masih menyalin chain. Pengiriman koin dibuka setelah chain berjalan lagi.
+Buku bantuan
+Cari di bantuan, halaman, token, dan iklan
+Tidak ada hasil. Coba kata lain atau tanya dukungan.
+Baca selengkapnya

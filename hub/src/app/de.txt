@@ -355,3 +355,58 @@ Sie haben bereits 2 wartende Vorschläge.
 Wer abgestimmt hat
 Verwenden Sie 2 bis 6 verschiedene Antworten.
 Alle Stimmen mit Signaturen
+Startrampe
+Erstellen Sie Ihren eigenen HRC20-Token, nachdem das Team Ihr Projekt geprüft hat.
+Neuer Token
+Meine Tokens
+Name des Tokens
+Kürzel
+Nachkommastellen
+Alle Tokens gehen in Ihre Wallet. Die Menge ist fest: Niemand kann mehr erzeugen, Übertragungen stoppen oder Tokens zurückholen.
+Zur Prüfung senden
+Kaufen Sie keinen Token nur, weil er hier steht. Tokens können ihren ganzen Wert verlieren.
+Noch nicht erstellt
+Token erstellt
+Wartet auf das Netzwerk
+Den Token erstellen
+Tokens können erstellt werden, sobald die Chain wieder läuft.
+Teamgebühr
+Netzwerkgebühr, höchstens
+Sie zahlen
+Nicht verbrauchtes Gas kommt nach einigen Blöcken in Ihre Wallet zurück.
+Ihre Wallet hat nicht genug HTML.
+Sie können bis zu 3 offene Projekte haben.
+Verwenden Sie 3 bis 30 englische Buchstaben oder Ziffern für den Namen.
+Verwenden Sie 2 bis 8 englische Buchstaben oder Ziffern für das Kürzel.
+Dieses Kürzel ist bereits vergeben.
+Schreiben Sie die Menge als ganze Zahl.
+Der letzte Versuch ist fehlgeschlagen. Es wurde kein Token erstellt, aber die Netzwerkgebühr wurde verbraucht.
+Hier gibt es noch keine Tokens.
+Quellcode des Vertrags
+Ersteller
+Das Netzwerk hat dies nicht angenommen. Es wurde kein Token erstellt.
+Nach einer Änderung prüft das Team das Projekt erneut.
+Bearbeiten
+Demnächst
+Wir bringen eine Startrampe zu HTMLCOIN. Neue HRC20-Tokens werden hier starten.
+Jeder kann einen Token beschreiben: Name, Kürzel, Menge und Zweck.
+Das Team prüft jedes Projekt, bevor es erscheint.
+Zusammen mit der Startrampe starten wir eine DAO, eine dezentrale autonome Organisation. Die Community entscheidet gemeinsam über HTMLCOIN.
+Mitglieder machen Vorschläge zur Zukunft von HTMLCOIN.
+Sie stimmen mit Ihrer Wallet ab. Das ist kostenlos, und keine Coins bewegen sich.
+Mehr HTML gibt einer Stimme mehr Gewicht, mit einer Grenze pro Wallet.
+Jede Stimme ist signiert und öffentlich, also kann jeder das Ergebnis prüfen.
+Das Startdatum wird in den Neuigkeiten bekannt gegeben.
+Demnächst: Startrampe und DAO von HTMLCOIN
+Was im HTMLCOIN Hub fertig ist
+Wallet: alte Wallet öffnen oder neue erstellen und HTML- und HRC20-Guthaben sehen.
+Markt: Leistungen anbieten, Jobs finden und Artikel verkaufen, mit Aufträgen, privatem Chat und Bewertungen.
+Digitale Karte und Haustierprofile mit Link und QR-Code.
+Lucky Spin: kostenlose Runden mit anderen Mitgliedern.
+Telegram-Bot: der ganze Hub als App, mit Guthaben und Auftragshinweisen.
+Hilfebuch, Suche, Whitepaper und Support in 18 Sprachen.
+Unser Node kopiert noch die Chain. Das Senden von Coins öffnet, sobald die Chain wieder läuft.
+Hilfebuch
+Hilfe, Seiten, Tokens und Anzeigen durchsuchen
+Nichts gefunden. Versuchen Sie ein anderes Wort oder fragen Sie den Support.
+Mehr lesen

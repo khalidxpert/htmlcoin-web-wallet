@@ -1,0 +1,49 @@
+Sách trợ giúp HTMLCOIN
+Hỏi và đáp về từng phần của hub
+# Bắt đầu
+? HTMLCOIN Hub là gì?
+Một nơi cho ví, token, chợ, trò chơi và hỗ trợ. Hub cũng mở được trong Telegram qua @Htmlcoinofficialbot.
+? Tôi có cần tài khoản không?
+Không. Ví của bạn chính là tài khoản. Bạn dùng ví ký một tin nhắn miễn phí và không có coin nào di chuyển.
+# {Wallet}
+? Làm sao mở ví cũ của tôi?
+Mở "{Wallet}", chọn "{I already have a wallet}" rồi nhập 12 từ hoặc khóa riêng (WIF). Người dùng ví web cũ còn cần mật khẩu cũ.
+? Nếu mất 12 từ thì sao?
+Không ai lấy lại được, kể cả đội ngũ. Hãy viết ra giấy và cất kỹ.
+? Bây giờ tôi gửi coin được chưa?
+Chưa. Việc gửi sẽ mở khi chuỗi hoạt động trở lại.
+? Vì sao số dư của tôi chưa phải số cuối cùng?
+Nút của chúng tôi vẫn đang sao chép các khối cũ. Coin mới hơn sẽ hiện khi sao chép xong.
+# {HRC20 tokens}
+? Làm sao xem token HRC20 của tôi?
+Mở ví của bạn. Mọi token HRC20 ở địa chỉ của bạn nằm dưới số dư HTML.
+# {Market}
+? Làm sao để cung cấp dịch vụ hoặc tìm việc?
+Mở "{Market}", rồi "{My listings}", và thêm dịch vụ, công việc hoặc món hàng.
+? Đơn hàng hoạt động thế nào?
+Gửi tin nhắn từ tin đăng. Thành viên kia chấp nhận, đánh dấu đã xong, rồi bạn xác nhận. Sau đó cả hai có thể viết đánh giá.
+? HTMLCOIN có giữ tiền thanh toán không?
+Không. Các thành viên tự thỏa thuận thanh toán. Đừng trả trước cho người lạ.
+# {Digital card} / {Pets}
+? Danh thiếp số là gì?
+Một trang có thông tin liên hệ, liên kết và mã QR của bạn. Hãy chia sẻ thay cho danh thiếp giấy.
+? Hồ sơ thú cưng dùng để làm gì?
+Hồ sơ lưu sức khỏe và cho thú cưng một trang có mã QR. Nếu bị lạc, người tìm thấy có thể liên hệ với bạn.
+# {Lucky Spin}
+? Có mất phí không?
+Không. Các vòng miễn phí và không có giải thưởng.
+? Người thắng có được chọn công bằng không?
+Nhấn "{Check the result}". Trình duyệt của bạn tính lại và cho biết có khớp không.
+# Telegram
+? Bot làm được gì?
+Bot hiện số dư và token, mở toàn bộ hub và gửi thông báo đơn hàng. Gửi /help để xem các lệnh.
+# {Launchpad} / DAO
+? Bệ phóng là gì?
+Nơi khởi tạo token HRC20 mới. Đội ngũ kiểm tra từng dự án trước. Nếu chưa mở, ngày mở sẽ có trong mục tin tức.
+? DAO là gì?
+Bỏ phiếu cộng đồng. Thành viên đưa ra đề xuất và bỏ phiếu miễn phí bằng ví. Nếu chưa mở, ngày mở sẽ có trong mục tin tức.
+# An toàn
+? Làm sao nhận ra người giả làm đội ngũ?
+Đội ngũ không bao giờ hỏi 12 từ, khóa riêng hay mật khẩu của bạn. Ai hỏi là đang muốn lấy cắp.
+? Tôi nhận trợ giúp ở đâu?
+Mở "{Support}" và gửi yêu cầu. Giữ mã để đọc câu trả lời sau.

@@ -355,3 +355,58 @@ Ya tienes 2 propuestas en espera.
 Quién ha votado
 Usa de 2 a 6 opciones distintas.
 Todos los votos con firmas
+Lanzamientos
+Crea tu propio token HRC20 cuando el equipo haya revisado tu proyecto.
+Nuevo token
+Mis tokens
+Nombre del token
+Símbolo
+Decimales
+Todos los tokens van a tu monedero. El suministro es fijo: nadie puede crear más, parar las transferencias ni recuperar tokens.
+Enviar a revisión
+No compres un token solo porque aparece aquí. Los tokens pueden perder todo su valor.
+Aún sin crear
+Token creado
+Esperando a la red
+Crear el token
+La creación de tokens se abre cuando la cadena vuelva a funcionar.
+Comisión del equipo
+Comisión de red, como máximo
+Pagas
+El gas no usado vuelve a tu monedero tras algunos bloques.
+Tu monedero no tiene suficiente HTML.
+Puedes tener hasta 3 proyectos abiertos.
+Usa de 3 a 30 letras inglesas o números para el nombre.
+Usa de 2 a 8 letras inglesas o números para el símbolo.
+Este símbolo ya está en uso.
+Escribe el suministro como número entero.
+El último intento falló. No se creó ningún token, pero se gastó la comisión de red.
+Aún no hay tokens aquí.
+Código fuente del contrato
+Creador
+La red no aceptó esto. No se creó ningún token.
+Tras un cambio, el equipo revisa el proyecto de nuevo.
+Editar
+Próximamente
+Traemos una plataforma de lanzamientos a HTMLCOIN. Los nuevos tokens HRC20 empezarán aquí.
+Cualquiera puede describir un token: nombre, símbolo, suministro y propósito.
+El equipo revisa cada proyecto antes de que aparezca.
+Junto con los lanzamientos iniciaremos una DAO, una organización autónoma descentralizada. La comunidad decidirá unida sobre HTMLCOIN.
+Los miembros hacen propuestas sobre el futuro de HTMLCOIN.
+Votas con tu monedero. Es gratis y no se mueve ninguna moneda.
+Más HTML da más peso al voto, con un límite por monedero.
+Cada voto está firmado y es público, así que cualquiera puede comprobar el resultado.
+La fecha de apertura se anunciará en las noticias.
+Próximamente: lanzamientos y DAO de HTMLCOIN
+Qué está listo en el HTMLCOIN Hub
+Monedero: abre el antiguo o crea uno nuevo, y mira tus saldos de HTML y HRC20.
+Mercado: ofrece servicios, busca trabajo y vende artículos, con pedidos, chat privado y reseñas.
+Tarjeta digital y perfiles de mascotas con enlace y código QR.
+Lucky Spin: rondas gratis con otros miembros.
+Bot de Telegram: todo el hub como una app, con saldos y avisos de pedidos.
+Un libro de ayuda, buscador, libro blanco y soporte, en 18 idiomas.
+Nuestro nodo aún copia la cadena. El envío de monedas se abre cuando la cadena vuelva a funcionar.
+Libro de ayuda
+Busca en ayuda, páginas, tokens y anuncios
+No se encontró nada. Prueba otra palabra o pregunta a soporte.
+Leer más

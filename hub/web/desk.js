@@ -9,6 +9,13 @@ CREATE TABLE IF NOT EXISTS tickets(id INTEGER PRIMARY KEY AUTOINCREMENT, code TE
 CREATE TABLE IF NOT EXISTS msgs(id INTEGER PRIMARY KEY AUTOINCREMENT, ticket INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE, team INTEGER NOT NULL, body TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS msgs_t ON msgs(ticket);
 CREATE TABLE IF NOT EXISTS news(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, body TEXT NOT NULL, at INTEGER NOT NULL);`);
+// Written once. The site shows these lines in the reader's language, because the same lines are in the translation files.
+db.exec('CREATE TABLE IF NOT EXISTS once(k TEXT PRIMARY KEY)');
+if (db.prepare("INSERT OR IGNORE INTO once VALUES('news1')").run().changes) {
+  const add = db.prepare('INSERT INTO news(title,body,at) VALUES(?,?,?)'), at = Math.floor(Date.now() / 1000);
+  add.run('What is ready in the HTMLCOIN Hub', ['Wallet: open your old wallet or make a new one, and see your HTML and HRC20 balances.', 'Market: offer services, find jobs and sell items, with orders, private chat and reviews.', 'Digital card and pet profiles with a link and QR code.', 'Lucky Spin: free rounds with other members.', 'Telegram bot: the whole hub as an app, with balances and order alerts.', 'A help book, site search, a white paper and support, in 18 languages.', 'Our node is still copying the chain. Sending coins opens after the chain is running again.'].join('\n\n'), at - 60);
+  add.run('Coming soon: the HTMLCOIN launchpad and DAO', ['We are bringing a launchpad to HTMLCOIN. New HRC20 tokens will start here.', 'Anyone can describe a token: its name, symbol, supply and purpose.', 'The team checks each project before it appears.', 'All tokens go to your wallet. The supply is fixed: nobody can make more, stop transfers or take tokens back.', 'Together with the launchpad we will start a DAO, a decentralised autonomous organisation. The community will decide on HTMLCOIN together.', 'Members make proposals about the future of HTMLCOIN.', 'You vote with your wallet. It is free and no coins move.', 'More HTML gives a vote more weight, with a limit for each wallet.', 'Every vote is signed and public, so anyone can check the result.', 'The opening date will be announced in the news.'].join('\n\n'), at);
+}
 const now = () => Math.floor(Date.now() / 1000), hash = c => C.createHash('sha256').update(c).digest('hex');
 class Bad extends Error { constructor(m, c = 400) { super(m); this.code = c; } }
 const used = new Map(), sess = new Map();

@@ -355,3 +355,58 @@ Bạn đã có 2 đề xuất đang chờ.
 Ai đã bỏ phiếu
 Dùng từ 2 đến 6 lựa chọn khác nhau.
 Tất cả phiếu kèm chữ ký
+Bệ phóng
+Tạo token HRC20 của riêng bạn sau khi đội ngũ kiểm tra dự án.
+Token mới
+Token của tôi
+Tên token
+Ký hiệu
+Số chữ số thập phân
+Tất cả token vào ví của bạn. Tổng cung cố định: không ai có thể tạo thêm, chặn chuyển token hoặc lấy lại token.
+Gửi để kiểm tra
+Đừng mua token chỉ vì nó có trong danh sách này. Token có thể mất toàn bộ giá trị.
+Chưa được tạo
+Đã tạo token
+Đang chờ mạng
+Tạo token này
+Việc tạo token sẽ mở khi chuỗi hoạt động trở lại.
+Phí của đội ngũ
+Phí mạng, tối đa
+Bạn trả
+Gas chưa dùng sẽ trở về ví của bạn sau một số khối.
+Ví của bạn không đủ HTML.
+Bạn có thể có tối đa 3 dự án đang mở.
+Dùng từ 3 đến 30 chữ cái tiếng Anh hoặc chữ số cho tên.
+Dùng từ 2 đến 8 chữ cái tiếng Anh hoặc chữ số cho ký hiệu.
+Ký hiệu này đã được dùng.
+Viết tổng cung bằng số nguyên.
+Lần thử trước thất bại. Không có token nào được tạo, nhưng phí mạng đã bị dùng.
+Chưa có token nào ở đây.
+Mã nguồn hợp đồng
+Người tạo
+Mạng không chấp nhận. Không có token nào được tạo.
+Sau khi thay đổi, đội ngũ sẽ kiểm tra lại dự án.
+Sửa
+Sắp ra mắt
+Chúng tôi mang bệ phóng đến HTMLCOIN. Các token HRC20 mới sẽ bắt đầu tại đây.
+Ai cũng có thể mô tả một token: tên, ký hiệu, tổng cung và mục đích.
+Đội ngũ kiểm tra từng dự án trước khi hiển thị.
+Cùng với bệ phóng, chúng tôi sẽ mở DAO, tổ chức tự trị phi tập trung. Cộng đồng sẽ cùng nhau quyết định về HTMLCOIN.
+Thành viên đưa ra đề xuất về tương lai của HTMLCOIN.
+Bạn bỏ phiếu bằng ví. Miễn phí và không có coin nào di chuyển.
+Càng nhiều HTML thì phiếu càng nặng, có giới hạn cho mỗi ví.
+Mỗi phiếu đều có chữ ký và công khai, nên ai cũng kiểm tra được kết quả.
+Ngày mở sẽ được thông báo trong mục tin tức.
+Sắp ra mắt: bệ phóng và DAO của HTMLCOIN
+Những gì đã sẵn sàng trong HTMLCOIN Hub
+Ví: mở ví cũ hoặc tạo ví mới, xem số dư HTML và HRC20.
+Chợ: cung cấp dịch vụ, tìm việc và bán hàng, có đơn hàng, trò chuyện riêng và đánh giá.
+Danh thiếp số và hồ sơ thú cưng có liên kết và mã QR.
+Lucky Spin: các vòng miễn phí cùng thành viên khác.
+Bot Telegram: toàn bộ hub như một ứng dụng, có số dư và thông báo đơn hàng.
+Sách trợ giúp, tìm kiếm, sách trắng và hỗ trợ bằng 18 ngôn ngữ.
+Nút của chúng tôi vẫn đang sao chép chuỗi. Việc gửi coin sẽ mở khi chuỗi hoạt động trở lại.
+Sách trợ giúp
+Tìm trong trợ giúp, trang, token và tin đăng
+Không tìm thấy gì. Hãy thử từ khác hoặc hỏi bộ phận hỗ trợ.
+Đọc thêm

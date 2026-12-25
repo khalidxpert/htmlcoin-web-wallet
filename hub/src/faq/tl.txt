@@ -1,0 +1,49 @@
+Aklat ng Tulong ng HTMLCOIN
+Mga tanong at sagot tungkol sa bawat bahagi ng hub
+# Pagsisimula
+? Ano ang HTMLCOIN Hub?
+Isang lugar para sa wallet, token, market, laro at tulong. Bumubukas din ito sa loob ng Telegram sa @Htmlcoinofficialbot.
+? Kailangan ko ba ng account?
+Hindi. Ang wallet mo ang account mo. Pipirma ka ng libreng mensahe at walang coin na gagalaw.
+# {Wallet}
+? Paano ko bubuksan ang luma kong wallet?
+Buksan ang "{Wallet}", piliin ang "{I already have a wallet}" at ilagay ang iyong 12 salita o private key (WIF). Kailangan din ng dating gumagamit ng web wallet ang lumang password.
+? Paano kung mawala ang 12 salita ko?
+Walang makapagbabalik nito, kahit ang team. Isulat ito sa papel at itago nang mabuti.
+? Puwede na ba akong magpadala ng coin?
+Hindi pa. Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain.
+? Bakit hindi pa pinal ang balanse ko?
+Kinokopya pa ng node namin ang mga lumang block. Lalabas ang mas bagong coin kapag tapos na ang pagkopya.
+# {HRC20 tokens}
+? Paano ko makikita ang mga HRC20 token ko?
+Buksan ang wallet mo. Nakalista sa ilalim ng balanse mong HTML ang lahat ng HRC20 token sa address mo.
+# {Market}
+? Paano ako mag-aalok ng serbisyo o hahanap ng trabaho?
+Buksan ang "{Market}", saka ang "{My listings}", at magdagdag ng serbisyo, trabaho o ibinebentang gamit.
+? Paano gumagana ang order?
+Magpadala ng mensahe mula sa listing. Tatanggapin ito ng kabilang miyembro, mamarkahang tapos ang gawa, at kukumpirmahin mo. Pagkatapos, puwedeng mag-review ang dalawa.
+? Hawak ba ng HTMLCOIN ang bayad?
+Hindi. Ang mga miyembro ang nag-uusap tungkol sa bayad. Huwag magbayad nang pauna sa hindi mo kilala.
+# {Digital card} / {Pets}
+? Ano ang digital card?
+Isang pahina na may contact mo, link at QR code. Ibahagi ito sa halip na papel na card.
+? Para saan ang profile ng alaga?
+Nagtatago ito ng health record at may pahina at QR code ang alaga mo. Kung mawala ito, makokontak ka ng nakakita.
+# {Lucky Spin}
+? May bayad ba ito?
+Wala. Libre ang mga round at walang premyo.
+? Patas ba ang pagpili ng nanalo?
+Pindutin ang "{Check the result}". Uulitin ng browser mo ang kuwenta at ipapakita kung tugma.
+# Telegram
+? Ano ang magagawa ng bot?
+Ipinapakita nito ang balanse at token, binubuksan ang buong hub at nagpapadala ng abiso ng order. Ipadala ang /help para makita ang mga command.
+# {Launchpad} / DAO
+? Ano ang launchpad?
+Lugar para magsimula ng bagong HRC20 token. Sinusuri muna ng team ang bawat proyekto. Kung hindi pa ito bukas, lalabas ang petsa sa balita.
+? Ano ang DAO?
+Botohan ng komunidad. Gumagawa ng panukala ang mga miyembro at bumoboto gamit ang wallet, nang libre. Kung hindi pa ito bukas, lalabas ang petsa sa balita.
+# Kaligtasan
+? Paano ko makikilala ang pekeng miyembro ng team?
+Hindi kailanman hihingin ng team ang 12 salita, private key o password mo. Ang humihingi nito ay gustong magnakaw sa iyo.
+? Saan ako hihingi ng tulong?
+Buksan ang "{Support}" at magpadala ng ticket. Itago ang ticket code para mabasa ang sagot mamaya.

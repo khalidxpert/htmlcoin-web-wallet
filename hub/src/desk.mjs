@@ -18,7 +18,7 @@ export function desk({ h, show, errBox, busy }) {
   const guard = t => { if (hasSecret(t)) throw new Error('Your message contains a wallet phrase or private key. Remove it. Support never needs it.'); };
   function newsPage() {
     const before = read(SEEN, 0), box = h('div', {}, h('p', {}, 'Loading…')); show(h('h2', {}, 'News from the team'), box);
-    poll().then(() => { box.replaceChildren(...(news.length ? news.map(n => h('article', { class: 'c' }, n.id > before && h('span', { class: 'tag new' }, 'NEW'), h('b', { class: 't' }, raw(n.title)), h('div', { class: 'm' }, when(n.at)), h('p', { class: 'txt' }, raw(n.body)))) : [h('div', { class: 'c' }, h('p', {}, 'No news yet. Updates about the restart will appear here.'))])); if (news.length) save(SEEN, news[0].id); badge(); });
+    poll().then(() => { box.replaceChildren(...(news.length ? news.map(n => h('article', { class: 'c' }, n.id > before && h('span', { class: 'tag new' }, 'NEW'), h('b', { class: 't' }, raw(t(n.title))), h('div', { class: 'm' }, when(n.at)), h('p', { class: 'txt' }, raw(n.body.split('\n').map(x => t(x)).join('\n'))))) : [h('div', { class: 'c' }, h('p', {}, 'No news yet. Updates about the restart will appear here.'))])); if (news.length) save(SEEN, news[0].id); badge(); });
   }
   function supportPage() {
     const topic = h('select', { id: 'tp' }, ['Wallet', 'Node and mining', 'Tokens', 'Other'].map(x => h('option', { value: x }, x))), sub = h('input', { id: 'sj', maxlength: 120 }), msg = h('textarea', { id: 'ms', maxlength: 4000 }), err = errBox(), btn = h('button', {}, 'Send ticket');

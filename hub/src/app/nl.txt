@@ -355,3 +355,58 @@ Je hebt al 2 voorstellen in de wacht.
 Wie heeft gestemd
 Gebruik 2 tot 6 verschillende keuzes.
 Alle stemmen met handtekeningen
+Lanceerplatform
+Maak je eigen HRC20-token nadat het team je project heeft bekeken.
+Nieuwe token
+Mijn tokens
+Naam van de token
+Symbool
+Decimalen
+Alle tokens gaan naar je wallet. Het aantal staat vast: niemand kan er meer maken, overdrachten stoppen of tokens terughalen.
+Versturen ter controle
+Koop een token niet alleen omdat hij hier staat. Tokens kunnen al hun waarde verliezen.
+Nog niet gemaakt
+Token gemaakt
+Wacht op het netwerk
+De token maken
+Tokens maken kan zodra de chain weer draait.
+Teamkosten
+Netwerkkosten, hoogstens
+Je betaalt
+Ongebruikt gas komt na een aantal blokken terug in je wallet.
+Je wallet heeft niet genoeg HTML.
+Je kunt hoogstens 3 open projecten hebben.
+Gebruik 3 tot 30 Engelse letters of cijfers voor de naam.
+Gebruik 2 tot 8 Engelse letters of cijfers voor het symbool.
+Dit symbool is al in gebruik.
+Schrijf het aantal als een geheel getal.
+De laatste poging is mislukt. Er is geen token gemaakt, maar de netwerkkosten zijn wel gebruikt.
+Hier staan nog geen tokens.
+Broncode van het contract
+Maker
+Het netwerk accepteerde dit niet. Er is geen token gemaakt.
+Na een wijziging bekijkt het team het project opnieuw.
+Bewerken
+Binnenkort
+We brengen een lanceerplatform naar HTMLCOIN. Nieuwe HRC20-tokens beginnen hier.
+Iedereen kan een token beschrijven: naam, symbool, aantal en doel.
+Het team bekijkt elk project voordat het verschijnt.
+Samen met het lanceerplatform starten we een DAO, een gedecentraliseerde autonome organisatie. De community beslist samen over HTMLCOIN.
+Leden doen voorstellen over de toekomst van HTMLCOIN.
+Je stemt met je wallet. Het is gratis en er bewegen geen munten.
+Meer HTML geeft een stem meer gewicht, met een grens per wallet.
+Elke stem is ondertekend en openbaar, dus iedereen kan de uitslag controleren.
+De openingsdatum wordt in het nieuws bekendgemaakt.
+Binnenkort: het lanceerplatform en de DAO van HTMLCOIN
+Wat klaar is in de HTMLCOIN Hub
+Wallet: open je oude of maak een nieuwe, en bekijk je HTML- en HRC20-saldi.
+Markt: bied diensten aan, vind werk en verkoop spullen, met bestellingen, privéchat en beoordelingen.
+Digitale kaart en dierenprofielen met link en QR-code.
+Lucky Spin: gratis rondes met andere leden.
+Telegram-bot: de hele hub als app, met saldi en bestelmeldingen.
+Een hulpboek, zoeken op de site, een whitepaper en support, in 18 talen.
+Onze node kopieert nog de chain. Munten versturen kan zodra de chain weer draait.
+Hulpboek
+Zoek in hulp, pagina's, tokens en advertenties
+Niets gevonden. Probeer een ander woord of vraag support.
+Lees meer

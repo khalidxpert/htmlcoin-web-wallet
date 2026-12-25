@@ -1,0 +1,49 @@
+Livro de ajuda da HTMLCOIN
+Perguntas e respostas sobre cada parte do hub
+# Primeiros passos
+? O que é o HTMLCOIN Hub?
+Um só lugar para carteira, tokens, mercado, jogos e suporte. Também abre dentro do Telegram com @Htmlcoinofficialbot.
+? Preciso de uma conta?
+Não. Sua carteira é sua conta. Você assina com ela uma mensagem grátis e nenhuma moeda se move.
+# {Wallet}
+? Como abro minha carteira antiga?
+Abra "{Wallet}", escolha "{I already have a wallet}" e digite suas 12 palavras ou sua chave privada (WIF). Quem usava a antiga carteira web também precisa da senha antiga.
+? E se eu perder minhas 12 palavras?
+Ninguém consegue recuperá-las, nem a equipe. Escreva em papel e guarde bem.
+? Posso enviar moedas agora?
+Ainda não. O envio abre quando a cadeia voltar a funcionar.
+? Por que meu saldo não é final?
+Nosso nó ainda copia blocos antigos. As moedas mais novas aparecem quando a cópia terminar.
+# {HRC20 tokens}
+? Como vejo meus tokens HRC20?
+Abra sua carteira. Todos os tokens HRC20 do seu endereço aparecem abaixo do saldo de HTML.
+# {Market}
+? Como ofereço um serviço ou encontro trabalho?
+Abra "{Market}", depois "{My listings}", e adicione um serviço, um trabalho ou um item à venda.
+? Como funciona um pedido?
+Envie uma mensagem pelo anúncio. O outro membro aceita, marca o trabalho como terminado e você confirma. Depois os dois podem deixar uma avaliação.
+? A HTMLCOIN guarda o pagamento?
+Não. Os membros combinam o pagamento entre si. Não pague adiantado a um desconhecido.
+# {Digital card} / {Pets}
+? O que é o cartão digital?
+Uma página com seus contatos, um link e um código QR. Compartilhe no lugar do cartão de papel.
+? Para que serve o perfil do pet?
+Guarda registros de saúde e dá ao seu pet uma página com código QR. Se ele se perder, quem achar pode falar com você.
+# {Lucky Spin}
+? Custa alguma coisa?
+Não. As rodadas são grátis e não há prêmio.
+? O vencedor é escolhido de forma justa?
+Toque em "{Check the result}". Seu navegador repete o cálculo e mostra se confere.
+# Telegram
+? O que o bot pode fazer?
+Mostra saldos e tokens, abre todo o hub e envia avisos de pedidos. Envie /help para ver os comandos.
+# {Launchpad} / DAO
+? O que é a plataforma de lançamentos?
+Um lugar para iniciar um novo token HRC20. A equipe verifica cada projeto antes. Se ainda não estiver aberta, a data sairá nas notícias.
+? O que é a DAO?
+A votação da comunidade. Os membros fazem propostas e votam de graça com a carteira. Se ainda não estiver aberta, a data sairá nas notícias.
+# Segurança
+? Como reconheço um falso membro da equipe?
+A equipe nunca pede suas 12 palavras, chave privada ou senha. Quem pede está tentando roubar você.
+? Onde consigo ajuda?
+Abra "{Support}" e envie um ticket. Guarde o código para ler a resposta depois.

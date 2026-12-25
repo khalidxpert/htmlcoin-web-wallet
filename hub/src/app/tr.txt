@@ -355,3 +355,58 @@ Zaten bekleyen 2 öneriniz var.
 Kimler oy verdi
 2 ile 6 arasında farklı seçenek yazın.
 İmzalarıyla birlikte tüm oylar
+Lansman
+Ekip projenizi inceledikten sonra kendi HRC20 tokeninizi oluşturun.
+Yeni token
+Tokenlerim
+Token adı
+Sembol
+Ondalık basamak
+Tüm tokenler cüzdanınıza gider. Arz sabittir: kimse yenisini üretemez, transferleri durduramaz veya tokenleri geri alamaz.
+İncelemeye gönder
+Bir tokeni yalnızca burada listelendiği için satın almayın. Tokenler tüm değerini kaybedebilir.
+Henüz oluşturulmadı
+Token oluşturuldu
+Ağ bekleniyor
+Tokeni oluştur
+Token oluşturma, zincir yeniden çalışınca açılır.
+Ekip ücreti
+Ağ ücreti, en fazla
+Ödeyeceğiniz
+Kullanılmayan gaz birkaç blok sonra cüzdanınıza döner.
+Cüzdanınızda yeterli HTML yok.
+En fazla 3 açık projeniz olabilir.
+Ad için 3 ile 30 arasında İngilizce harf veya rakam kullanın.
+Sembol için 2 ile 8 arasında İngilizce harf veya rakam kullanın.
+Bu sembol zaten kullanılıyor.
+Arzı tam sayı olarak yazın.
+Son deneme başarısız oldu. Token oluşturulmadı, ancak ağ ücreti harcandı.
+Burada henüz token yok.
+Sözleşme kaynak kodu
+Oluşturan
+Ağ bunu kabul etmedi. Token oluşturulmadı.
+Bir değişiklikten sonra ekip projeyi yeniden inceler.
+Düzenle
+Yakında
+HTMLCOIN'e bir lansman platformu getiriyoruz. Yeni HRC20 tokenler burada başlayacak.
+Herkes bir tokeni tanımlayabilir: adı, sembolü, arzı ve amacı.
+Ekip, yayınlanmadan önce her projeyi inceler.
+Lansman platformuyla birlikte bir DAO, yani merkeziyetsiz özerk organizasyon başlatacağız. HTMLCOIN hakkında topluluk birlikte karar verecek.
+Üyeler HTMLCOIN'in geleceği için öneriler yapar.
+Cüzdanınızla oy verirsiniz. Ücretsizdir ve hiçbir coin hareket etmez.
+Daha çok HTML oya daha çok ağırlık verir, her cüzdan için bir sınır vardır.
+Her oy imzalı ve herkese açıktır, böylece sonucu herkes kontrol edebilir.
+Açılış tarihi haberlerde duyurulacak.
+Yakında: HTMLCOIN lansman platformu ve DAO
+HTMLCOIN Hub'da neler hazır
+Cüzdan: eskisini açın veya yenisini oluşturun, HTML ve HRC20 bakiyelerinizi görün.
+Pazar: hizmet sunun, iş bulun ve ürün satın; sipariş, özel sohbet ve yorumlarla.
+Bağlantı ve QR kodlu dijital kart ve evcil hayvan profilleri.
+Lucky Spin: diğer üyelerle ücretsiz turlar.
+Telegram botu: tüm hub bir uygulama gibi, bakiyeler ve sipariş bildirimleriyle.
+18 dilde yardım kitabı, site araması, teknik belge ve destek.
+Düğümümüz hâlâ zinciri kopyalıyor. Coin gönderimi, zincir yeniden çalışınca açılır.
+Yardım kitabı
+Yardım, sayfa, token ve ilanlarda ara
+Hiçbir şey bulunamadı. Başka bir kelime deneyin veya desteğe sorun.
+Devamını oku

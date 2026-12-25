@@ -14,7 +14,15 @@
   "e_spin": "Lucky Spin",
   "e_news": "News",
   "e_tok": "HRC20 tokens",
-  "e_vote": "Voting"
+  "e_vote": "Voting",
+  "e_launch": "Launchpad",
+  "e_soon": "Coming soon",
+  "e_soonh": "Coming soon: the HTMLCOIN launchpad and DAO",
+  "e_soon1": "We are bringing a launchpad to HTMLCOIN. New HRC20 tokens will start here.",
+  "e_soon2": "Together with the launchpad we will start a DAO, a decentralised autonomous organisation. The community will decide on HTMLCOIN together.",
+  "e_help": "Help book",
+  "e_find": "Search",
+  "e_more": "Read more"
  },
  "tl": {
   "eco_h": "Ang ecosystem",
@@ -31,7 +39,15 @@
   "e_spin": "Lucky Spin",
   "e_news": "Balita",
   "e_tok": "Mga HRC20 token",
-  "e_vote": "Botohan"
+  "e_vote": "Botohan",
+  "e_launch": "Launchpad",
+  "e_soon": "Malapit na",
+  "e_soonh": "Malapit na: ang launchpad at DAO ng HTMLCOIN",
+  "e_soon1": "Magdadala kami ng launchpad sa HTMLCOIN. Dito magsisimula ang mga bagong HRC20 token.",
+  "e_soon2": "Kasabay ng launchpad, magsisimula kami ng DAO, isang decentralised autonomous organisation. Sama-samang magpapasya ang komunidad tungkol sa HTMLCOIN.",
+  "e_help": "Aklat ng tulong",
+  "e_find": "Maghanap",
+  "e_more": "Magbasa pa"
  },
  "ur": {
   "eco_h": "ایکو سسٹم",
@@ -48,7 +64,15 @@
   "e_spin": "لکی سپن",
   "e_news": "خبریں",
   "e_tok": "HRC20 ٹوکن",
-  "e_vote": "ووٹنگ"
+  "e_vote": "ووٹنگ",
+  "e_launch": "لانچ پیڈ",
+  "e_soon": "جلد آ رہا ہے",
+  "e_soonh": "جلد آ رہا ہے: HTMLCOIN کا لانچ پیڈ اور DAO",
+  "e_soon1": "ہم HTMLCOIN پر لانچ پیڈ لا رہے ہیں۔ نئے HRC20 ٹوکن یہیں سے شروع ہوں گے۔",
+  "e_soon2": "لانچ پیڈ کے ساتھ ہم DAO شروع کریں گے، یعنی ڈی سنٹرلائزڈ آٹونومس آرگنائزیشن۔ HTMLCOIN کے فیصلے کمیونٹی مل کر کرے گی۔",
+  "e_help": "مدد کی کتاب",
+  "e_find": "تلاش",
+  "e_more": "مزید پڑھیں"
  },
  "hi": {
   "eco_h": "इकोसिस्टम",
@@ -65,7 +89,15 @@
   "e_spin": "लकी स्पिन",
   "e_news": "समाचार",
   "e_tok": "HRC20 टोकन",
-  "e_vote": "मतदान"
+  "e_vote": "मतदान",
+  "e_launch": "लॉन्चपैड",
+  "e_soon": "जल्द आ रहा है",
+  "e_soonh": "जल्द आ रहा है: HTMLCOIN का लॉन्चपैड और DAO",
+  "e_soon1": "हम HTMLCOIN पर लॉन्चपैड ला रहे हैं। नए HRC20 टोकन यहीं से शुरू होंगे।",
+  "e_soon2": "लॉन्चपैड के साथ हम DAO शुरू करेंगे, यानी विकेंद्रीकृत स्वायत्त संगठन। HTMLCOIN के फ़ैसले समुदाय मिलकर करेगा।",
+  "e_help": "सहायता पुस्तक",
+  "e_find": "खोजें",
+  "e_more": "और पढ़ें"
  },
  "ar": {
   "eco_h": "المنظومة",
@@ -82,7 +114,15 @@
   "e_spin": "عجلة الحظ",
   "e_news": "الأخبار",
   "e_tok": "رموز HRC20",
-  "e_vote": "التصويت"
+  "e_vote": "التصويت",
+  "e_launch": "منصة الإطلاق",
+  "e_soon": "قريبًا",
+  "e_soonh": "قريبًا: منصة الإطلاق وDAO من HTMLCOIN",
+  "e_soon1": "نُحضر منصة إطلاق إلى HTMLCOIN. ستبدأ رموز HRC20 الجديدة من هنا.",
+  "e_soon2": "مع منصة الإطلاق سنبدأ DAO، أي منظمة لامركزية ذاتية الإدارة. سيقرر المجتمع معًا بشأن HTMLCOIN.",
+  "e_help": "كتاب المساعدة",
+  "e_find": "بحث",
+  "e_more": "اقرأ المزيد"
  },
  "fa": {
   "eco_h": "اکوسیستم",
@@ -99,7 +139,15 @@
   "e_spin": "گردونه شانس",
   "e_news": "خبرها",
   "e_tok": "توکن‌های HRC20",
-  "e_vote": "رأی‌گیری"
+  "e_vote": "رأی‌گیری",
+  "e_launch": "سکوی عرضه",
+  "e_soon": "به‌زودی",
+  "e_soonh": "به‌زودی: سکوی عرضه و DAO در HTMLCOIN",
+  "e_soon1": "سکوی عرضه را به HTMLCOIN می‌آوریم. توکن‌های HRC20 تازه از اینجا آغاز می‌شوند.",
+  "e_soon2": "همراه سکوی عرضه یک DAO آغاز می‌کنیم، یعنی سازمان خودگردان غیرمتمرکز. جامعه با هم درباره HTMLCOIN تصمیم می‌گیرد.",
+  "e_help": "کتاب راهنما",
+  "e_find": "جستجو",
+  "e_more": "بیشتر بخوانید"
  },
  "es": {
   "eco_h": "El ecosistema",
@@ -116,7 +164,15 @@
   "e_spin": "Ruleta de la suerte",
   "e_news": "Noticias",
   "e_tok": "Tokens HRC20",
-  "e_vote": "Votación"
+  "e_vote": "Votación",
+  "e_launch": "Lanzamientos",
+  "e_soon": "Próximamente",
+  "e_soonh": "Próximamente: lanzamientos y DAO de HTMLCOIN",
+  "e_soon1": "Traemos una plataforma de lanzamientos a HTMLCOIN. Los nuevos tokens HRC20 empezarán aquí.",
+  "e_soon2": "Junto con los lanzamientos iniciaremos una DAO, una organización autónoma descentralizada. La comunidad decidirá unida sobre HTMLCOIN.",
+  "e_help": "Libro de ayuda",
+  "e_find": "Buscar",
+  "e_more": "Leer más"
  },
  "pt": {
   "eco_h": "O ecossistema",
@@ -133,7 +189,15 @@
   "e_spin": "Roleta da sorte",
   "e_news": "Notícias",
   "e_tok": "Tokens HRC20",
-  "e_vote": "Votação"
+  "e_vote": "Votação",
+  "e_launch": "Lançamentos",
+  "e_soon": "Em breve",
+  "e_soonh": "Em breve: lançamentos e DAO da HTMLCOIN",
+  "e_soon1": "Vamos trazer uma plataforma de lançamentos para a HTMLCOIN. Novos tokens HRC20 começarão aqui.",
+  "e_soon2": "Junto com os lançamentos, vamos iniciar uma DAO, uma organização autônoma descentralizada. A comunidade decidirá unida sobre a HTMLCOIN.",
+  "e_help": "Livro de ajuda",
+  "e_find": "Buscar",
+  "e_more": "Ler mais"
  },
  "fr": {
   "eco_h": "L'écosystème",
@@ -150,7 +214,15 @@
   "e_spin": "Roue de la chance",
   "e_news": "Actualités",
   "e_tok": "Jetons HRC20",
-  "e_vote": "Votes"
+  "e_vote": "Votes",
+  "e_launch": "Lancements",
+  "e_soon": "Bientôt",
+  "e_soonh": "Bientôt : les lancements et la DAO de HTMLCOIN",
+  "e_soon1": "Nous préparons une plateforme de lancement pour HTMLCOIN. Les nouveaux jetons HRC20 débuteront ici.",
+  "e_soon2": "Avec les lancements, nous ouvrirons une DAO, une organisation autonome décentralisée. La communauté décidera ensemble de HTMLCOIN.",
+  "e_help": "Livre d'aide",
+  "e_find": "Rechercher",
+  "e_more": "Lire la suite"
  },
  "de": {
   "eco_h": "Das Ökosystem",
@@ -167,7 +239,15 @@
   "e_spin": "Glücksrad",
   "e_news": "Neuigkeiten",
   "e_tok": "HRC20-Token",
-  "e_vote": "Abstimmung"
+  "e_vote": "Abstimmung",
+  "e_launch": "Startrampe",
+  "e_soon": "Demnächst",
+  "e_soonh": "Demnächst: Startrampe und DAO von HTMLCOIN",
+  "e_soon1": "Wir bringen eine Startrampe zu HTMLCOIN. Neue HRC20-Tokens werden hier starten.",
+  "e_soon2": "Zusammen mit der Startrampe starten wir eine DAO, eine dezentrale autonome Organisation. Die Community entscheidet gemeinsam über HTMLCOIN.",
+  "e_help": "Hilfebuch",
+  "e_find": "Suchen",
+  "e_more": "Mehr lesen"
  },
  "nl": {
   "eco_h": "Het ecosysteem",
@@ -184,7 +264,15 @@
   "e_spin": "Geluksrad",
   "e_news": "Nieuws",
   "e_tok": "HRC20-tokens",
-  "e_vote": "Stemmen"
+  "e_vote": "Stemmen",
+  "e_launch": "Lanceerplatform",
+  "e_soon": "Binnenkort",
+  "e_soonh": "Binnenkort: het lanceerplatform en de DAO van HTMLCOIN",
+  "e_soon1": "We brengen een lanceerplatform naar HTMLCOIN. Nieuwe HRC20-tokens beginnen hier.",
+  "e_soon2": "Samen met het lanceerplatform starten we een DAO, een gedecentraliseerde autonome organisatie. De community beslist samen over HTMLCOIN.",
+  "e_help": "Hulpboek",
+  "e_find": "Zoeken",
+  "e_more": "Lees meer"
  },
  "ru": {
   "eco_h": "Экосистема",
@@ -201,7 +289,15 @@
   "e_spin": "Колесо удачи",
   "e_news": "Новости",
   "e_tok": "Токены HRC20",
-  "e_vote": "Голосование"
+  "e_vote": "Голосование",
+  "e_launch": "Лаунчпад",
+  "e_soon": "Скоро",
+  "e_soonh": "Скоро: лаунчпад и DAO HTMLCOIN",
+  "e_soon1": "Мы готовим лаунчпад для HTMLCOIN. Новые токены HRC20 будут стартовать здесь.",
+  "e_soon2": "Вместе с лаунчпадом мы запустим DAO, децентрализованную автономную организацию. Сообщество будет вместе решать судьбу HTMLCOIN.",
+  "e_help": "Книга помощи",
+  "e_find": "Поиск",
+  "e_more": "Подробнее"
  },
  "tr": {
   "eco_h": "Ekosistem",
@@ -218,7 +314,15 @@
   "e_spin": "Şans çarkı",
   "e_news": "Haberler",
   "e_tok": "HRC20 tokenları",
-  "e_vote": "Oylama"
+  "e_vote": "Oylama",
+  "e_launch": "Lansman",
+  "e_soon": "Yakında",
+  "e_soonh": "Yakında: HTMLCOIN lansman platformu ve DAO",
+  "e_soon1": "HTMLCOIN'e bir lansman platformu getiriyoruz. Yeni HRC20 tokenler burada başlayacak.",
+  "e_soon2": "Lansman platformuyla birlikte bir DAO, yani merkeziyetsiz özerk organizasyon başlatacağız. HTMLCOIN hakkında topluluk birlikte karar verecek.",
+  "e_help": "Yardım kitabı",
+  "e_find": "Ara ve bul",
+  "e_more": "Devamını oku"
  },
  "id": {
   "eco_h": "Ekosistem",
@@ -235,7 +339,15 @@
   "e_spin": "Roda keberuntungan",
   "e_news": "Berita",
   "e_tok": "Token HRC20",
-  "e_vote": "Pemungutan suara"
+  "e_vote": "Pemungutan suara",
+  "e_launch": "Peluncuran",
+  "e_soon": "Segera hadir",
+  "e_soonh": "Segera hadir: peluncuran token dan DAO HTMLCOIN",
+  "e_soon1": "Kami menghadirkan halaman peluncuran untuk HTMLCOIN. Token HRC20 baru akan dimulai di sini.",
+  "e_soon2": "Bersama halaman peluncuran, kami akan memulai DAO, organisasi otonom terdesentralisasi. Komunitas akan memutuskan HTMLCOIN bersama-sama.",
+  "e_help": "Buku bantuan",
+  "e_find": "Cari",
+  "e_more": "Baca selengkapnya"
  },
  "vi": {
   "eco_h": "Hệ sinh thái",
@@ -252,7 +364,15 @@
   "e_spin": "Vòng quay may mắn",
   "e_news": "Tin tức",
   "e_tok": "Token HRC20",
-  "e_vote": "Bỏ phiếu"
+  "e_vote": "Bỏ phiếu",
+  "e_launch": "Bệ phóng",
+  "e_soon": "Sắp ra mắt",
+  "e_soonh": "Sắp ra mắt: bệ phóng và DAO của HTMLCOIN",
+  "e_soon1": "Chúng tôi mang bệ phóng đến HTMLCOIN. Các token HRC20 mới sẽ bắt đầu tại đây.",
+  "e_soon2": "Cùng với bệ phóng, chúng tôi sẽ mở DAO, tổ chức tự trị phi tập trung. Cộng đồng sẽ cùng nhau quyết định về HTMLCOIN.",
+  "e_help": "Sách trợ giúp",
+  "e_find": "Tìm",
+  "e_more": "Đọc thêm"
  },
  "ko": {
   "eco_h": "생태계",
@@ -269,7 +389,15 @@
   "e_spin": "행운의 룰렛",
   "e_news": "소식",
   "e_tok": "HRC20 토큰",
-  "e_vote": "투표"
+  "e_vote": "투표",
+  "e_launch": "런치패드",
+  "e_soon": "곧 공개",
+  "e_soonh": "곧 공개: HTMLCOIN 런치패드와 DAO",
+  "e_soon1": "HTMLCOIN에 런치패드를 선보입니다. 새로운 HRC20 토큰이 여기서 시작됩니다.",
+  "e_soon2": "런치패드와 함께 탈중앙화 자율 조직인 DAO를 시작합니다. HTMLCOIN의 일을 커뮤니티가 함께 결정합니다.",
+  "e_help": "도움말 책",
+  "e_find": "검색",
+  "e_more": "더 읽기"
  },
  "ja": {
   "eco_h": "エコシステム",
@@ -286,7 +414,15 @@
   "e_spin": "ラッキールーレット",
   "e_news": "お知らせ",
   "e_tok": "HRC20トークン",
-  "e_vote": "投票"
+  "e_vote": "投票",
+  "e_launch": "ローンチパッド",
+  "e_soon": "近日公開",
+  "e_soonh": "近日公開:HTMLCOINのローンチパッドとDAO",
+  "e_soon1": "HTMLCOINにローンチパッドを用意しています。新しいHRC20トークンはここから始まります。",
+  "e_soon2": "ローンチパッドと一緒に、分散型自律組織であるDAOを始めます。HTMLCOINのことはコミュニティが一緒に決めます。",
+  "e_help": "ヘルプブック",
+  "e_find": "検索",
+  "e_more": "続きを読む"
  },
  "zh": {
   "eco_h": "生态系统",
@@ -303,6 +439,14 @@
   "e_spin": "幸运转盘",
   "e_news": "消息",
   "e_tok": "HRC20 代币",
-  "e_vote": "投票"
+  "e_vote": "投票",
+  "e_launch": "发射台",
+  "e_soon": "即将推出",
+  "e_soonh": "即将推出:HTMLCOIN 发射台和 DAO",
+  "e_soon1": "我们将为 HTMLCOIN 带来发射台。新的 HRC20 代币将从这里开始。",
+  "e_soon2": "与发射台一起,我们将启动 DAO,即去中心化自治组织。社区将共同决定 HTMLCOIN 的事务。",
+  "e_help": "帮助手册",
+  "e_find": "搜索",
+  "e_more": "阅读更多"
  }
 }

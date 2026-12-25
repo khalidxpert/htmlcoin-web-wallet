@@ -355,3 +355,58 @@ May 2 ka nang panukalang naghihintay.
 Sino ang bumoto
 Gumamit ng 2 hanggang 6 na magkakaibang pagpipilian.
 Lahat ng boto na may pirma
+Launchpad
+Gumawa ng sarili mong HRC20 token pagkatapos suriin ng team ang proyekto mo.
+Bagong token
+Mga token ko
+Pangalan ng token
+Simbolo
+Mga decimal
+Mapupunta sa wallet mo ang lahat ng token. Hindi nagbabago ang supply: walang makakadagdag, makakapigil ng paglilipat o makakabawi ng token.
+Ipadala para suriin
+Huwag bumili ng token dahil lang nakalista ito rito. Puwedeng mawala ang buong halaga ng mga token.
+Hindi pa nagagawa
+Nagawa na ang token
+Naghihintay sa network
+Gawin ang token
+Magbubukas ang paggawa ng token kapag tumatakbo na ulit ang chain.
+Bayad sa team
+Bayad sa network, hanggang
+Babayaran mo
+Babalik sa wallet mo ang hindi nagamit na gas pagkalipas ng ilang block.
+Kulang ang HTML sa wallet mo.
+Hanggang 3 bukas na proyekto lang ang puwede.
+Gumamit ng 3 hanggang 30 letrang Ingles o numero para sa pangalan.
+Gumamit ng 2 hanggang 8 letrang Ingles o numero para sa simbolo.
+May gumagamit na ng simbolong ito.
+Isulat ang supply bilang buong numero.
+Hindi nagtagumpay ang huling subok. Walang nagawang token, pero nagamit ang bayad sa network.
+Wala pang token dito.
+Source code ng contract
+Gumawa
+Hindi ito tinanggap ng network. Walang nagawang token.
+Susuriin muli ng team ang proyekto pagkatapos ng pagbabago.
+I-edit
+Malapit na
+Magdadala kami ng launchpad sa HTMLCOIN. Dito magsisimula ang mga bagong HRC20 token.
+Puwedeng ilarawan ng sinuman ang isang token: pangalan, simbolo, supply at layunin.
+Sinusuri ng team ang bawat proyekto bago ito lumabas.
+Kasabay ng launchpad, magsisimula kami ng DAO, isang decentralised autonomous organisation. Sama-samang magpapasya ang komunidad tungkol sa HTMLCOIN.
+Gumagawa ang mga miyembro ng panukala tungkol sa kinabukasan ng HTMLCOIN.
+Bumoboto ka gamit ang wallet mo. Libre ito at walang coin na gagalaw.
+Mas mabigat ang boto kapag mas maraming HTML, na may hangganan sa bawat wallet.
+May pirma at nakikita ng lahat ang bawat boto, kaya masusuri ng sinuman ang resulta.
+Iaanunsyo sa balita ang petsa ng pagbubukas.
+Malapit na: ang launchpad at DAO ng HTMLCOIN
+Ano ang handa na sa HTMLCOIN Hub
+Wallet: buksan ang luma o gumawa ng bago, at tingnan ang balanse mong HTML at HRC20.
+Market: mag-alok ng serbisyo, maghanap ng trabaho at magbenta, na may order, pribadong chat at review.
+Digital card at profile ng alaga na may link at QR code.
+Lucky Spin: libreng round kasama ang ibang miyembro.
+Telegram bot: ang buong hub bilang app, na may balanse at abiso ng order.
+Aklat ng tulong, paghahanap sa site, white paper at suporta, sa 18 wika.
+Kinokopya pa ng node namin ang chain. Magbubukas ang pagpapadala ng coin kapag tumatakbo na ulit ang chain.
+Aklat ng tulong
+Maghanap sa tulong, mga pahina, token at listing
+Walang nakita. Sumubok ng ibang salita o magtanong sa support.
+Magbasa pa

@@ -355,3 +355,58 @@ Você já tem 2 propostas em espera.
 Quem votou
 Use de 2 a 6 opções diferentes.
 Todos os votos com assinaturas
+Lançamentos
+Crie seu próprio token HRC20 depois que a equipe verificar seu projeto.
+Novo token
+Meus tokens
+Nome do token
+Símbolo
+Casas decimais
+Todos os tokens vão para a sua carteira. A oferta é fixa: ninguém pode criar mais, parar transferências ou tomar tokens de volta.
+Enviar para análise
+Não compre um token só porque ele está listado aqui. Tokens podem perder todo o valor.
+Ainda não criado
+Token criado
+Aguardando a rede
+Criar o token
+A criação de tokens abre quando a cadeia voltar a funcionar.
+Taxa da equipe
+Taxa de rede, no máximo
+Você paga
+O gás não usado volta para a sua carteira após alguns blocos.
+Sua carteira não tem HTML suficiente.
+Você pode ter até 3 projetos abertos.
+Use de 3 a 30 letras inglesas ou números no nome.
+Use de 2 a 8 letras inglesas ou números no símbolo.
+Este símbolo já está em uso.
+Escreva a oferta como número inteiro.
+A última tentativa falhou. Nenhum token foi criado, mas a taxa de rede foi gasta.
+Ainda não há tokens aqui.
+Código-fonte do contrato
+Criador
+A rede não aceitou isto. Nenhum token foi criado.
+Depois de uma mudança, a equipe verifica o projeto de novo.
+Editar
+Em breve
+Vamos trazer uma plataforma de lançamentos para a HTMLCOIN. Novos tokens HRC20 começarão aqui.
+Qualquer pessoa pode descrever um token: nome, símbolo, oferta e finalidade.
+A equipe verifica cada projeto antes de ele aparecer.
+Junto com os lançamentos, vamos iniciar uma DAO, uma organização autônoma descentralizada. A comunidade decidirá unida sobre a HTMLCOIN.
+Os membros fazem propostas sobre o futuro da HTMLCOIN.
+Você vota com sua carteira. É grátis e nenhuma moeda se move.
+Mais HTML dá mais peso ao voto, com um limite por carteira.
+Cada voto é assinado e público, então qualquer pessoa pode conferir o resultado.
+A data de abertura será anunciada nas notícias.
+Em breve: lançamentos e DAO da HTMLCOIN
+O que está pronto no HTMLCOIN Hub
+Carteira: abra a antiga ou crie uma nova e veja seus saldos de HTML e HRC20.
+Mercado: ofereça serviços, encontre trabalho e venda itens, com pedidos, conversa privada e avaliações.
+Cartão digital e perfis de pets com link e código QR.
+Lucky Spin: rodadas grátis com outros membros.
+Bot do Telegram: todo o hub como um app, com saldos e avisos de pedidos.
+Um livro de ajuda, busca no site, white paper e suporte, em 18 idiomas.
+Nosso nó ainda copia a cadeia. O envio de moedas abre quando a cadeia voltar a funcionar.
+Livro de ajuda
+Busque em ajuda, páginas, tokens e anúncios
+Nada encontrado. Tente outra palavra ou pergunte ao suporte.
+Ler mais
