@@ -2,7 +2,7 @@ Sách trắng HTMLCOIN|Bản nháp, tháng 12 năm 2026|KhalidXpert soạn cho �
 # Tóm tắt
 HTMLCOIN là đồng coin của mạng Althash. Nó lưu số dư giống Bitcoin và chạy hợp đồng thông minh giống Ethereum.
 Chuỗi bắt đầu ngày 24 tháng 9 năm 2017. Khối được tạo bằng cả đào và staking.
-Khối mới nhất chúng tôi tìm thấy được tạo ngày 21 tháng 5 năm 2025. Tài liệu này giải thích cách chuỗi hoạt động và kế hoạch khởi động lại của đội ngũ.
+Chuỗi đang hoạt động. Tài liệu này giải thích cách chuỗi vận hành, tình trạng hiện nay và những gì đội ngũ đang xây dựng.
 # Nguồn gốc
 Amando Boncales ra mắt đồng coin vào tháng 3 năm 2014.
 Năm 2017, dự án chuyển sang chuỗi mới xây trên Bitcoin Core, với hợp đồng dựa trên thiết kế của Qtum. Người giữ coin cũ có thể đổi sang coin mới.
@@ -29,20 +29,20 @@ Mỗi nút tự kiểm tra từng khối.
 Phần mềm cũng hỗ trợ điểm kiểm tra có chữ ký. Chúng bảo vệ chuỗi khi còn ít người đào hoặc staking, nhưng trao ảnh hưởng đặc biệt cho người giữ khóa ký. Đội ngũ nên cho biết ai giữ khóa và khóa được bảo vệ ra sao.
 Phần mềm lõi phát hành lần cuối năm 2022. Cần đánh giá bảo mật trước khi chuỗi mang giá trị thật trở lại.
 # Tình trạng chuỗi hôm nay
-Tháng 12 năm 2026, bốn máy chủ cũ vẫn trả lời, mỗi máy dừng ở một khối khác nhau. Cả bốn đều giữ các phần của cùng một chuỗi.
-Khối cao nhất trong số đó là 3.758.979, tạo ngày 21 tháng 5 năm 2025.
-Chúng tôi chưa biết có ai giữ khối mới hơn không. Nếu bạn có, hãy liên hệ đội ngũ trước khi khởi động lại.
-# Con đường trở lại
+Bốn máy chủ hạt giống cũ dừng ở các khối khác nhau, máy cuối cùng vào tháng 5 năm 2025. Vì vậy chuỗi trông như đã dừng.
+Các nút khác vẫn hoạt động. Ngày 25 tháng 12 năm 2026, mạng đã vượt khối 4,357,620 và khoảng mỗi phút vẫn có một khối mới.
+Chúng tôi chỉ biết vài nút đang cập nhật. Chuỗi cần thêm nút, thợ đào và người stake độc lập.
+# Bước tiếp theo
 Thứ nhất, sao chép và kiểm tra từng khối, đồng thời giữ bản sao lưu ở nhiều nơi.
 Thứ hai, chạy các nút mới, trình khám phá và ví mà ai cũng dùng được.
-Thứ ba, hỏi cộng đồng về các khối mới hơn và thống nhất sẽ tiếp tục từ khối nào.
-Thứ tư, công bố ngày và bắt đầu đào, staking công khai để không ai có lợi thế ngầm.
+Thứ ba, tìm hiểu ai đang vận hành các nút hiện nay và cùng lên kế hoạch cập nhật phần mềm.
+Thứ tư, mời thêm thợ đào và người stake để chuỗi không phụ thuộc vào một người.
 # Ví và ứng dụng
 Ví mới chạy trong trình duyệt. Khóa được tạo trên thiết bị của bạn và không bao giờ gửi tới máy chủ. 12 từ cũ của bạn mở đúng địa chỉ như trước.
-Chức năng gửi sẽ mở sau khi khởi động lại. Tiếp theo là kế hoạch cho không gian cộng đồng với thẻ số, hồ sơ thú cưng, việc tự do và chợ.
+Việc gửi sẽ mở sau khi thử nghiệm. Hub đã có danh thiếp số, hồ sơ thú cưng, việc tự do và chợ.
 Không có ngày nào được hứa hẹn cho các mục này.
 # Rủi ro
-Chuỗi có thể không khởi động lại, hoặc khởi động lại với ít người dùng.
+Hiện có ít nút và thợ đào bảo vệ chuỗi, nên chuỗi có thể bị tấn công hoặc dừng lại.
 Hiện đồng coin gần như không được giao dịch, nên bạn có thể không bán được.
 Phần mềm có thể có lỗi, và khóa đã mất không thể khôi phục.
 Tài liệu này để cung cấp thông tin. Đây không phải lời chào bán và không phải lời khuyên đầu tư.

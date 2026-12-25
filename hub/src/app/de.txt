@@ -36,7 +36,7 @@ Die Wallet entsteht auf diesem Gerät. Deine Wörter und Schlüssel werden nie a
 Neue Wallet erstellen
 Ich habe schon eine Wallet
 Testversion
-Du kannst Coins empfangen und ansehen. Das Senden öffnet, wenn die Chain wieder läuft. Bringe noch keine großen Beträge hierher.
+Sie können Coins empfangen und ansehen. Das Senden ist noch nicht offen. Bringen Sie noch keine großen Beträge hierher.
 Schreibe diese 12 Wörter auf
 Schreibe sie in dieser Reihenfolge auf Papier. Wer diese Wörter hat, kann deine Coins nehmen. Gehen sie verloren, kann niemand die Wallet zurückholen.
 Ich habe sie notiert
@@ -73,7 +73,7 @@ Bitte von Hand markieren und kopieren
 Adresse kopieren
 Dein Guthaben
 Senden
-Das Senden öffnet, wenn die Chain wieder läuft.
+Das Senden ist noch nicht offen. Wir testen es zuerst.
 Empfangen
 Backup und Sicherheit
 Mein Backup zeigen
@@ -102,7 +102,7 @@ Du gewinnst diese Demo-Runde!
 Das ist nur eine Demo. Es werden keine Coins gezahlt oder gewonnen. Runden mit HTMLCOIN sind nicht offen.
 Neuigkeiten vom Team
 NEU
-Noch keine Neuigkeiten. Meldungen zum Neustart erscheinen hier.
+Noch keine Neuigkeiten.
 Deine Tickets
 Vom Team entfernt
 Neue Antwort
@@ -369,7 +369,7 @@ Noch nicht erstellt
 Token erstellt
 Wartet auf das Netzwerk
 Den Token erstellen
-Tokens können erstellt werden, sobald die Chain wieder läuft.
+Tokens können erstellt werden, sobald unser Node die Chain fertig kopiert hat.
 Teamgebühr
 Netzwerkgebühr, höchstens
 Sie zahlen
@@ -405,8 +405,11 @@ Digitale Karte und Haustierprofile mit Link und QR-Code.
 Lucky Spin: kostenlose Runden mit anderen Mitgliedern.
 Telegram-Bot: der ganze Hub als App, mit Guthaben und Auftragshinweisen.
 Hilfebuch, Suche, Whitepaper und Support in 18 Sprachen.
-Unser Node kopiert noch die Chain. Das Senden von Coins öffnet, sobald die Chain wieder läuft.
+Unser Node kopiert die Chain. Das Senden von Coins öffnet, sobald wir es getestet haben.
 Hilfebuch
 Hilfe, Seiten, Tokens und Anzeigen durchsuchen
 Nichts gefunden. Versuchen Sie ein anderes Wort oder fragen Sie den Support.
 Mehr lesen
+Gute Nachricht: Die HTMLCOIN-Chain läuft
+Andere Nodes liefen weiter. Am 25. Dezember 2026 lag das Netzwerk über Block 4,357,620, und noch immer kommt etwa jede Minute ein neuer Block.
+Wir kennen nur wenige aktuelle Nodes. Die Chain braucht mehr unabhängige Nodes, Miner und Staker.

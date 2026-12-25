@@ -2,7 +2,7 @@ HTMLCOIN Whitepaper|Entwurf, Dezember 2026|Erstellt von KhalidXpert für das HTM
 # Zusammenfassung
 HTMLCOIN ist der Coin des Althash-Netzwerks. Guthaben werden wie bei Bitcoin geführt, Smart Contracts laufen wie bei Ethereum.
 Die Chain startete am 24. September 2017. Ihre Blöcke entstehen durch Mining und durch Staking.
-Der neueste Block, den wir gefunden haben, stammt vom 21. Mai 2025. Dieses Papier erklärt, wie die Chain funktioniert und wie das Team sie wieder in Gang bringen will.
+Die Chain läuft heute. Dieses Papier erklärt, wie sie funktioniert, wo sie steht und was das Team baut.
 # Die Anfänge
 Amando Boncales startete den Coin im März 2014.
 2017 zog das Projekt auf eine neue Chain um, die auf Bitcoin Core aufbaut und deren Verträge auf dem Entwurf von Qtum beruhen. Wer den alten Coin besaß, konnte ihn gegen den neuen tauschen.
@@ -29,20 +29,20 @@ Jeder Node prüft jeden Block selbst.
 Die Software unterstützt auch signierte Checkpoints. Sie schützen die Chain, solange wenige Menschen minen oder staken, geben aber dem Besitzer des Signaturschlüssels besonderen Einfluss. Das Team sollte sagen, wer ihn hat und wie er geschützt ist.
 Die Kernsoftware erschien zuletzt 2022. Sie braucht eine Sicherheitsprüfung, bevor die Chain wieder echte Werte trägt.
 # Wo die Chain heute steht
-Im Dezember 2026 antworteten die vier alten Seed-Server noch, jeder bei einem anderen Block stehen geblieben. Alle vier haben Teile derselben Chain.
-Der höchste Block unter ihnen ist 3.758.979 vom 21. Mai 2025.
-Wir wissen noch nicht, ob jemand einen späteren Block hat. Falls du einen hast, melde dich vor dem Neustart beim Team.
-# Der Weg zurück
+Die vier alten Seed-Server blieben bei verschiedenen Blöcken stehen, der letzte im Mai 2025. Dadurch wirkte die Chain angehalten.
+Andere Nodes liefen weiter. Am 25. Dezember 2026 lag das Netzwerk über Block 4,357,620, und noch immer kommt etwa jede Minute ein neuer Block.
+Wir kennen nur wenige aktuelle Nodes. Die Chain braucht mehr unabhängige Nodes, Miner und Staker.
+# Wie es weitergeht
 Erstens: jeden Block kopieren und prüfen und Sicherungen an mehreren Orten aufbewahren.
 Zweitens: neue Nodes, einen Explorer und eine Wallet für alle betreiben.
-Drittens: die Community nach späteren Blöcken fragen und festlegen, ab welchem Block es weitergeht.
-Viertens: ein Datum ankündigen und Mining und Staking öffentlich beginnen, damit niemand einen heimlichen Vorsprung hat.
+Drittens: herausfinden, wer die heutigen Nodes betreibt, und Software-Updates gemeinsam planen.
+Viertens: mehr Miner und Staker einladen, damit die Chain nicht an einer einzigen Person hängt.
 # Wallet und Apps
 Die neue Wallet läuft im Browser. Die Schlüssel entstehen auf deinem Gerät und werden nie an einen Server geschickt. Deine alten 12 Wörter öffnen dieselbe Adresse wie früher.
-Das Senden öffnet nach dem Neustart. Danach ist ein Bereich für die Community mit digitalen Karten, Haustierprofilen, freiberuflicher Arbeit und einem Marktplatz geplant.
+Das Senden öffnet nach den Tests. Der Hub bietet bereits digitale Karten, Haustierprofile, freie Arbeit und einen Marktplatz.
 Für nichts davon wird ein Datum versprochen.
 # Risiken
-Es kann sein, dass die Chain nicht wieder startet oder nur mit wenigen Nutzern.
+Heute schützen nur wenige Nodes und Miner die Chain. Sie könnte daher angegriffen werden oder stehen bleiben.
 Der Coin wird heute kaum gehandelt, deshalb kannst du ihn vielleicht nicht verkaufen.
 Software kann Fehler enthalten, und verlorene Schlüssel lassen sich nicht wiederherstellen.
 Dieses Papier dient der Information. Es ist kein Verkaufsangebot und keine Anlageberatung.

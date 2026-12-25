@@ -2,7 +2,7 @@ White paper da HTMLCOIN|Rascunho, dezembro de 2026|Preparado por KhalidXpert par
 # Resumo
 A HTMLCOIN é a moeda da rede Althash. Ela guarda os saldos como o Bitcoin e executa contratos inteligentes como o Ethereum.
 A rede começou em 24 de setembro de 2017. Seus blocos são criados por mineração e por staking.
-O bloco mais recente que encontramos é de 21 de maio de 2025. Este documento explica como a rede funciona e como a equipe pretende colocá-la no ar novamente.
+A cadeia está funcionando hoje. Este documento explica como ela funciona, em que ponto está e o que a equipe está construindo.
 # De onde veio
 Amando Boncales lançou a moeda em março de 2014.
 Em 2017 o projeto passou para uma nova rede construída sobre o Bitcoin Core, com contratos baseados no projeto da Qtum. Quem tinha a moeda anterior podia trocá-la pela nova.
@@ -29,20 +29,20 @@ Cada nó verifica cada bloco por conta própria.
 O software também aceita pontos de verificação assinados. Eles protegem a rede quando há poucos mineradores ou participantes de staking, mas dão influência especial a quem tem a chave de assinatura. A equipe deve dizer quem a guarda e como ela é protegida.
 O software principal foi lançado pela última vez em 2022. Ele precisa de uma revisão de segurança antes que a rede volte a carregar valor real.
 # Como a rede está hoje
-Em dezembro de 2026 os quatro servidores antigos ainda respondiam, cada um parado em um bloco diferente. Os quatro guardam partes da mesma rede.
-O bloco mais alto entre eles é o 3.758.979, criado em 21 de maio de 2025.
-Ainda não sabemos se alguém tem um bloco posterior. Se você tiver, fale com a equipe antes do reinício.
-# O caminho de volta
+Os quatro antigos servidores semente pararam em blocos diferentes, o último em maio de 2025. Por isso a cadeia parecia parada.
+Outros nós continuaram trabalhando. Em 25 de dezembro de 2026 a rede passou do bloco 4,357,620, e um novo bloco ainda chega a cada minuto, mais ou menos.
+Conhecemos apenas alguns nós atualizados. A cadeia precisa de mais nós, mineradores e stakers independentes.
+# O que vem a seguir
 Primeiro, copiar e verificar cada bloco e manter cópias em vários lugares.
 Segundo, colocar no ar novos nós, um explorador e uma carteira que qualquer pessoa possa usar.
-Terceiro, perguntar à comunidade sobre blocos posteriores e combinar de qual bloco continuar.
-Quarto, anunciar uma data e começar a mineração e o staking em público, para que ninguém tenha vantagem escondida.
+Terceiro, descobrir quem mantém os nós atuais e planejar juntos as atualizações do software.
+Quarto, convidar mais mineradores e stakers, para que a cadeia não dependa de uma só pessoa.
 # Carteira e aplicativos
 A nova carteira funciona no navegador. As chaves são criadas no seu aparelho e nunca são enviadas a um servidor. Suas 12 palavras antigas abrem o mesmo endereço de antes.
-Os envios serão abertos depois do reinício. Em seguida está previsto um espaço da comunidade com cartões digitais, perfis de animais de estimação, trabalho freelance e um mercado.
+O envio abrirá depois dos testes. O hub já oferece cartões digitais, perfis de pets, trabalho freelance e um mercado.
 Nenhuma data é prometida para isso.
 # Riscos
-A rede pode não voltar a funcionar, ou pode voltar com poucos usuários.
+Hoje poucos nós e mineradores protegem a cadeia, então ela pode ser atacada ou parar.
 Hoje a moeda quase não é negociada, então talvez você não consiga vendê-la.
 O software pode conter erros, e chaves perdidas não podem ser recuperadas.
 Este documento é informativo. Não é uma oferta de venda nem um conselho de investimento.

@@ -36,7 +36,7 @@ The wallet is made on this device. Your phrase and keys are never sent to us.
 Create new wallet
 I already have a wallet
 Test version
-You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.
+You can receive and view coins. Sending is not open yet. Do not move large amounts here yet.
 Write down these 12 words
 Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back.
 I wrote them down
@@ -73,7 +73,7 @@ Select and copy it by hand
 Copy address
 Your assets
 Send
-Sending opens after the chain is running again.
+Sending is not open yet. We are testing it first.
 Receive
 Backup and safety
 Show my backup
@@ -102,7 +102,7 @@ You win this demo round!
 This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.
 News from the team
 NEW
-No news yet. Updates about the restart will appear here.
+No news yet.
 Your tickets
 Removed by the team
 New reply
@@ -369,7 +369,7 @@ Not created yet
 Token created
 Waiting for the network
 Create the token
-Token creation opens after the chain is running again.
+Token creation opens when our node has finished copying the chain.
 Team fee
 Network fee, at most
 You pay
@@ -405,8 +405,11 @@ Digital card and pet profiles with a link and QR code.
 Lucky Spin: free rounds with other members.
 Telegram bot: the whole hub as an app, with balances and order alerts.
 A help book, site search, a white paper and support, in 18 languages.
-Our node is still copying the chain. Sending coins opens after the chain is running again.
+Our node is copying the chain. Sending coins opens after we have tested it.
 Help book
 Search help, pages, tokens and listings
 Nothing found. Try another word or ask support.
 Read more
+Good news: the HTMLCOIN chain is running
+Other nodes kept working. On 25 December 2026 the network passed block 4,357,620, and a new block still arrives about once a minute.
+We know of only a few nodes that are up to date. The chain needs more independent nodes, miners and stakers.

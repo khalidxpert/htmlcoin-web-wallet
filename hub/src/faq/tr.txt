@@ -11,7 +11,7 @@ Hayır. Cüzdanınız hesabınızdır. Onunla ücretsiz bir mesaj imzalarsınız
 ? 12 kelimemi kaybedersem ne olur?
 Onları kimse geri getiremez, ekip bile. Kâğıda yazın ve kâğıdı güvenli yerde saklayın.
 ? Şimdi coin gönderebilir miyim?
-Henüz değil. Gönderim, zincir yeniden çalışınca açılır.
+Henüz değil. Önce test ediyoruz. Tarihi haberlerde duyurulur.
 ? Bakiyem neden kesin değil?
 Düğümümüz hâlâ eski blokları kopyalıyor. Daha yeni coinler kopyalama bitince görünür.
 # {HRC20 tokens}

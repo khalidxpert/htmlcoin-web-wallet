@@ -11,7 +11,7 @@ Ouvrez « {Wallet} », choisissez « {I already have a wallet} » et saisissez v
 ? Et si je perds mes 12 mots ?
 Personne ne peut les retrouver, pas même l'équipe. Écrivez-les sur papier et gardez-le en lieu sûr.
 ? Puis-je envoyer des pièces maintenant ?
-Pas encore. L'envoi ouvrira quand la chaîne fonctionnera à nouveau.
+Pas encore. Nous le testons d'abord. La date paraîtra dans les actualités.
 ? Pourquoi mon solde n'est-il pas définitif ?
 Notre nœud copie encore d'anciens blocs. Les pièces plus récentes apparaîtront à la fin de la copie.
 # {HRC20 tokens}

@@ -11,7 +11,7 @@ Mở "{Wallet}", chọn "{I already have a wallet}" rồi nhập 12 từ hoặc 
 ? Nếu mất 12 từ thì sao?
 Không ai lấy lại được, kể cả đội ngũ. Hãy viết ra giấy và cất kỹ.
 ? Bây giờ tôi gửi coin được chưa?
-Chưa. Việc gửi sẽ mở khi chuỗi hoạt động trở lại.
+Chưa. Chúng tôi đang thử nghiệm trước. Ngày mở sẽ có trong mục tin tức.
 ? Vì sao số dư của tôi chưa phải số cuối cùng?
 Nút của chúng tôi vẫn đang sao chép các khối cũ. Coin mới hơn sẽ hiện khi sao chép xong.
 # {HRC20 tokens}

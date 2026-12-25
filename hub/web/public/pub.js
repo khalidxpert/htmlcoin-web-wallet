@@ -1,6 +1,6 @@
-(()=>{try{let r=new URL(location.href),m=r.searchParams.get("lang");m&&(/^[a-z]{2}$/.test(m)&&localStorage.setItem("hcLang",m),r.searchParams.delete("lang"),history.replaceState(null,"",r))}catch{}var $=!1;try{$=sessionStorage.getItem("tg")==="1"}catch{}if(/tgWebApp/.test(location.hash)){$=!0;try{sessionStorage.setItem("tg","1")}catch{}let r=location.hash.replace(/^#?/,"").split(/[?&]?tgWebApp/)[0];history.replaceState(null,"",location.pathname+location.search+(r?"#"+r:""))}var G=(r,m={})=>{let g=JSON.stringify(m);window.TelegramWebviewProxy?window.TelegramWebviewProxy.postEvent(r,g):window.external&&"notify"in window.external?window.external.notify(JSON.stringify({eventType:r,eventData:m})):parent!==window&&parent.postMessage(JSON.stringify({eventType:r,eventData:m}),"https://web.telegram.org")};if($){G("web_app_ready"),G("web_app_expand"),G("web_app_setup_swipe_behavior",{allow_vertical_swipe:!1}),G("web_app_set_header_color",{color:"#0793b8"});let r=()=>location.pathname==="/"&&!location.hash,m=()=>G("web_app_setup_back_button",{is_visible:!r()});m(),addEventListener("hashchange",m);let g=t=>{t==="back_button_pressed"&&(history.length>1?history.back():location.href="/")};window.Telegram={WebView:{receiveEvent:g}},window.TelegramGameProxy={receiveEvent:g},window.TelegramGameProxy_receiveEvent=g,addEventListener("message",t=>{if(t.origin==="https://web.telegram.org")try{g(JSON.parse(t.data).eventType)}catch{}})}var V=function(r,m){let i=r,l=_[m],a=null,e=0,d=null,k=[],y={},p=function(o,c){e=i*4+17,a=(function(n){let u=new Array(n);for(let s=0;s<n;s+=1){u[s]=new Array(n);for(let b=0;b<n;b+=1)u[s][b]=null}return u})(e),h(0,0),h(e-7,0),h(0,e-7),I(),D(),j(o,c),i>=7&&z(o),d==null&&(d=Be(i,l,k)),E(d,c)},h=function(o,c){for(let n=-1;n<=7;n+=1)if(!(o+n<=-1||e<=o+n))for(let u=-1;u<=7;u+=1)c+u<=-1||e<=c+u||(0<=n&&n<=6&&(u==0||u==6)||0<=u&&u<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=u&&u<=4?a[o+n][c+u]=!0:a[o+n][c+u]=!1)},w=function(){let o=0,c=0;for(let n=0;n<8;n+=1){p(!0,n);let u=q.getLostPoint(y);(n==0||o>u)&&(o=u,c=n)}return c},D=function(){for(let o=8;o<e-8;o+=1)a[o][6]==null&&(a[o][6]=o%2==0);for(let o=8;o<e-8;o+=1)a[6][o]==null&&(a[6][o]=o%2==0)},I=function(){let o=q.getPatternPosition(i);for(let c=0;c<o.length;c+=1)for(let n=0;n<o.length;n+=1){let u=o[c],s=o[n];if(a[u][s]==null)for(let b=-2;b<=2;b+=1)for(let f=-2;f<=2;f+=1)b==-2||b==2||f==-2||f==2||b==0&&f==0?a[u+b][s+f]=!0:a[u+b][s+f]=!1}},z=function(o){let c=q.getBCHTypeNumber(i);for(let n=0;n<18;n+=1){let u=!o&&(c>>n&1)==1;a[Math.floor(n/3)][n%3+e-8-3]=u}for(let n=0;n<18;n+=1){let u=!o&&(c>>n&1)==1;a[n%3+e-8-3][Math.floor(n/3)]=u}},j=function(o,c){let n=l<<3|c,u=q.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let b=!o&&(u>>s&1)==1;s<6?a[s][8]=b:s<8?a[s+1][8]=b:a[e-15+s][8]=b}for(let s=0;s<15;s+=1){let b=!o&&(u>>s&1)==1;s<8?a[8][e-s-1]=b:s<9?a[8][15-s-1+1]=b:a[8][15-s-1]=b}a[e-8][8]=!o},E=function(o,c){let n=-1,u=e-1,s=7,b=0,f=q.getMaskFunction(c);for(let H=e-1;H>0;H-=2)for(H==6&&(H-=1);;){for(let M=0;M<2;M+=1)if(a[u][H-M]==null){let N=!1;b<o.length&&(N=(o[b]>>>s&1)==1),f(u,H-M)&&(N=!N),a[u][H-M]=N,s-=1,s==-1&&(b+=1,s=7)}if(u+=n,u<0||e<=u){u-=n,n=-n;break}}},Se=function(o,c){let n=0,u=0,s=0,b=new Array(c.length),f=new Array(c.length);for(let T=0;T<c.length;T+=1){let L=c[T].dataCount,B=c[T].totalCount-L;u=Math.max(u,L),s=Math.max(s,B),b[T]=new Array(L);for(let R=0;R<b[T].length;R+=1)b[T][R]=255&o.getBuffer()[R+n];n+=L;let X=q.getErrorCorrectPolynomial(B),te=J(b[T],X.getLength()-1).mod(X);f[T]=new Array(X.getLength()-1);for(let R=0;R<f[T].length;R+=1){let ie=R+te.getLength()-f[T].length;f[T][R]=ie>=0?te.getAt(ie):0}}let H=0;for(let T=0;T<c.length;T+=1)H+=c[T].totalCount;let M=new Array(H),N=0;for(let T=0;T<u;T+=1)for(let L=0;L<c.length;L+=1)T<b[L].length&&(M[N]=b[L][T],N+=1);for(let T=0;T<s;T+=1)for(let L=0;L<c.length;L+=1)T<f[L].length&&(M[N]=f[L][T],N+=1);return M},Be=function(o,c,n){let u=oe.getRSBlocks(o,c),s=re();for(let f=0;f<n.length;f+=1){let H=n[f];s.put(H.getMode(),4),s.put(H.getLength(),q.getLengthInBits(H.getMode(),o)),H.write(s)}let b=0;for(let f=0;f<u.length;f+=1)b+=u[f].dataCount;if(s.getLengthInBits()>b*8)throw"code length overflow. ("+s.getLengthInBits()+">"+b*8+")";for(s.getLengthInBits()+4<=b*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=b*8||(s.put(236,8),s.getLengthInBits()>=b*8));)s.put(17,8);return Se(s,u)};y.addData=function(o,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=Ee(o);break;case"Alphanumeric":n=je(o);break;case"Byte":n=Re(o);break;case"Kanji":n=Pe(o);break;default:throw"mode:"+c}k.push(n),d=null},y.isDark=function(o,c){if(o<0||e<=o||c<0||e<=c)throw o+","+c;return a[o][c]},y.getModuleCount=function(){return e},y.make=function(){if(i<1){let o=1;for(;o<40;o++){let c=oe.getRSBlocks(o,l),n=re();for(let s=0;s<k.length;s++){let b=k[s];n.put(b.getMode(),4),n.put(b.getLength(),q.getLengthInBits(b.getMode(),o)),b.write(n)}let u=0;for(let s=0;s<c.length;s++)u+=c[s].dataCount;if(n.getLengthInBits()<=u*8)break}i=o}p(!1,w())},y.createTableTag=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let u=0;u<y.getModuleCount();u+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+o+"px;",n+=" height: "+o+"px;",n+=" background-color: ",n+=y.isDark(u,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(o,c,n,u){let s={};typeof arguments[0]=="object"&&(s=arguments[0],o=s.cellSize,c=s.margin,n=s.alt,u=s.title),o=o||2,c=typeof c>"u"?o*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;let b=y.getModuleCount()*o+c*2,f,H,M,N,T="",L;for(L="l"+o+",0 0,"+o+" -"+o+",0 0,-"+o+"z ",T+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',T+=s.scalable?"":' width="'+b+'px" height="'+b+'px"',T+=' viewBox="0 0 '+b+" "+b+'" ',T+=' preserveAspectRatio="xMinYMin meet"',T+=u.text||n.text?' role="img" aria-labelledby="'+W([u.id,n.id].join(" ").trim())+'"':"",T+=">",T+=u.text?'<title id="'+W(u.id)+'">'+W(u.text)+"</title>":"",T+=n.text?'<description id="'+W(n.id)+'">'+W(n.text)+"</description>":"",T+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',T+='<path d="',M=0;M<y.getModuleCount();M+=1)for(N=M*o+c,f=0;f<y.getModuleCount();f+=1)y.isDark(M,f)&&(H=f*o+c,T+="M"+H+","+N+L);return T+='" stroke="transparent" fill="black"/>',T+="</svg>",T},y.createDataURL=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n=y.getModuleCount()*o+c*2,u=c,s=n-c;return We(n,n,function(b,f){if(u<=b&&b<s&&u<=f&&f<s){let H=Math.floor((b-u)/o),M=Math.floor((f-u)/o);return y.isDark(M,H)?0:1}else return 1})},y.createImgTag=function(o,c,n){o=o||2,c=typeof c>"u"?o*4:c;let u=y.getModuleCount()*o+c*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(o,c),s+='"',s+=' width="',s+=u,s+='"',s+=' height="',s+=u,s+='"',n&&(s+=' alt="',s+=W(n),s+='"'),s+="/>",s};let W=function(o){let c="";for(let n=0;n<o.length;n+=1){let u=o.charAt(n);switch(u){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=u;break}}return c},De=function(o){o=typeof o>"u"?2:o;let n=y.getModuleCount()*1+o*2,u=o,s=n-o,b,f,H,M,N,T={"██":"█","█ ":"▀"," █":"▄","  ":" "},L={"██":"▀","█ ":"▀"," █":" ","  ":" "},B="";for(b=0;b<n;b+=2){for(H=Math.floor((b-u)/1),M=Math.floor((b+1-u)/1),f=0;f<n;f+=1)N="█",u<=f&&f<s&&u<=b&&b<s&&y.isDark(H,Math.floor((f-u)/1))&&(N=" "),u<=f&&f<s&&u<=b+1&&b+1<s&&y.isDark(M,Math.floor((f-u)/1))?N+=" ":N+="█",B+=o<1&&b+1>=s?L[N]:T[N];B+=`
+(()=>{try{let r=new URL(location.href),m=r.searchParams.get("lang");m&&(/^[a-z]{2}$/.test(m)&&localStorage.setItem("hcLang",m),r.searchParams.delete("lang"),history.replaceState(null,"",r))}catch{}var $=!1;try{$=sessionStorage.getItem("tg")==="1"}catch{}if(/tgWebApp/.test(location.hash)){$=!0;try{sessionStorage.setItem("tg","1")}catch{}let r=location.hash.replace(/^#?/,"").split(/[?&]?tgWebApp/)[0];history.replaceState(null,"",location.pathname+location.search+(r?"#"+r:""))}var G=(r,m={})=>{let g=JSON.stringify(m);window.TelegramWebviewProxy?window.TelegramWebviewProxy.postEvent(r,g):window.external&&"notify"in window.external?window.external.notify(JSON.stringify({eventType:r,eventData:m})):parent!==window&&parent.postMessage(JSON.stringify({eventType:r,eventData:m}),"https://web.telegram.org")};if($){G("web_app_ready"),G("web_app_expand"),G("web_app_setup_swipe_behavior",{allow_vertical_swipe:!1}),G("web_app_set_header_color",{color:"#0793b8"});let r=()=>location.pathname==="/"&&!location.hash,m=()=>G("web_app_setup_back_button",{is_visible:!r()});m(),addEventListener("hashchange",m);let g=t=>{t==="back_button_pressed"&&(history.length>1?history.back():location.href="/")};window.Telegram={WebView:{receiveEvent:g}},window.TelegramGameProxy={receiveEvent:g},window.TelegramGameProxy_receiveEvent=g,addEventListener("message",t=>{if(t.origin==="https://web.telegram.org")try{g(JSON.parse(t.data).eventType)}catch{}})}var V=function(r,m){let i=r,l=_[m],a=null,e=0,d=null,k=[],y={},p=function(o,c){e=i*4+17,a=(function(n){let u=new Array(n);for(let s=0;s<n;s+=1){u[s]=new Array(n);for(let b=0;b<n;b+=1)u[s][b]=null}return u})(e),h(0,0),h(e-7,0),h(0,e-7),I(),D(),j(o,c),i>=7&&z(o),d==null&&(d=Be(i,l,k)),E(d,c)},h=function(o,c){for(let n=-1;n<=7;n+=1)if(!(o+n<=-1||e<=o+n))for(let u=-1;u<=7;u+=1)c+u<=-1||e<=c+u||(0<=n&&n<=6&&(u==0||u==6)||0<=u&&u<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=u&&u<=4?a[o+n][c+u]=!0:a[o+n][c+u]=!1)},w=function(){let o=0,c=0;for(let n=0;n<8;n+=1){p(!0,n);let u=K.getLostPoint(y);(n==0||o>u)&&(o=u,c=n)}return c},D=function(){for(let o=8;o<e-8;o+=1)a[o][6]==null&&(a[o][6]=o%2==0);for(let o=8;o<e-8;o+=1)a[6][o]==null&&(a[6][o]=o%2==0)},I=function(){let o=K.getPatternPosition(i);for(let c=0;c<o.length;c+=1)for(let n=0;n<o.length;n+=1){let u=o[c],s=o[n];if(a[u][s]==null)for(let b=-2;b<=2;b+=1)for(let f=-2;f<=2;f+=1)b==-2||b==2||f==-2||f==2||b==0&&f==0?a[u+b][s+f]=!0:a[u+b][s+f]=!1}},z=function(o){let c=K.getBCHTypeNumber(i);for(let n=0;n<18;n+=1){let u=!o&&(c>>n&1)==1;a[Math.floor(n/3)][n%3+e-8-3]=u}for(let n=0;n<18;n+=1){let u=!o&&(c>>n&1)==1;a[n%3+e-8-3][Math.floor(n/3)]=u}},j=function(o,c){let n=l<<3|c,u=K.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let b=!o&&(u>>s&1)==1;s<6?a[s][8]=b:s<8?a[s+1][8]=b:a[e-15+s][8]=b}for(let s=0;s<15;s+=1){let b=!o&&(u>>s&1)==1;s<8?a[8][e-s-1]=b:s<9?a[8][15-s-1+1]=b:a[8][15-s-1]=b}a[e-8][8]=!o},E=function(o,c){let n=-1,u=e-1,s=7,b=0,f=K.getMaskFunction(c);for(let H=e-1;H>0;H-=2)for(H==6&&(H-=1);;){for(let M=0;M<2;M+=1)if(a[u][H-M]==null){let N=!1;b<o.length&&(N=(o[b]>>>s&1)==1),f(u,H-M)&&(N=!N),a[u][H-M]=N,s-=1,s==-1&&(b+=1,s=7)}if(u+=n,u<0||e<=u){u-=n,n=-n;break}}},Se=function(o,c){let n=0,u=0,s=0,b=new Array(c.length),f=new Array(c.length);for(let T=0;T<c.length;T+=1){let L=c[T].dataCount,B=c[T].totalCount-L;u=Math.max(u,L),s=Math.max(s,B),b[T]=new Array(L);for(let R=0;R<b[T].length;R+=1)b[T][R]=255&o.getBuffer()[R+n];n+=L;let X=K.getErrorCorrectPolynomial(B),te=J(b[T],X.getLength()-1).mod(X);f[T]=new Array(X.getLength()-1);for(let R=0;R<f[T].length;R+=1){let ie=R+te.getLength()-f[T].length;f[T][R]=ie>=0?te.getAt(ie):0}}let H=0;for(let T=0;T<c.length;T+=1)H+=c[T].totalCount;let M=new Array(H),N=0;for(let T=0;T<u;T+=1)for(let L=0;L<c.length;L+=1)T<b[L].length&&(M[N]=b[L][T],N+=1);for(let T=0;T<s;T+=1)for(let L=0;L<c.length;L+=1)T<f[L].length&&(M[N]=f[L][T],N+=1);return M},Be=function(o,c,n){let u=oe.getRSBlocks(o,c),s=re();for(let f=0;f<n.length;f+=1){let H=n[f];s.put(H.getMode(),4),s.put(H.getLength(),K.getLengthInBits(H.getMode(),o)),H.write(s)}let b=0;for(let f=0;f<u.length;f+=1)b+=u[f].dataCount;if(s.getLengthInBits()>b*8)throw"code length overflow. ("+s.getLengthInBits()+">"+b*8+")";for(s.getLengthInBits()+4<=b*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=b*8||(s.put(236,8),s.getLengthInBits()>=b*8));)s.put(17,8);return Se(s,u)};y.addData=function(o,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=Ee(o);break;case"Alphanumeric":n=je(o);break;case"Byte":n=Re(o);break;case"Kanji":n=Pe(o);break;default:throw"mode:"+c}k.push(n),d=null},y.isDark=function(o,c){if(o<0||e<=o||c<0||e<=c)throw o+","+c;return a[o][c]},y.getModuleCount=function(){return e},y.make=function(){if(i<1){let o=1;for(;o<40;o++){let c=oe.getRSBlocks(o,l),n=re();for(let s=0;s<k.length;s++){let b=k[s];n.put(b.getMode(),4),n.put(b.getLength(),K.getLengthInBits(b.getMode(),o)),b.write(n)}let u=0;for(let s=0;s<c.length;s++)u+=c[s].dataCount;if(n.getLengthInBits()<=u*8)break}i=o}p(!1,w())},y.createTableTag=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let u=0;u<y.getModuleCount();u+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+o+"px;",n+=" height: "+o+"px;",n+=" background-color: ",n+=y.isDark(u,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(o,c,n,u){let s={};typeof arguments[0]=="object"&&(s=arguments[0],o=s.cellSize,c=s.margin,n=s.alt,u=s.title),o=o||2,c=typeof c>"u"?o*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;let b=y.getModuleCount()*o+c*2,f,H,M,N,T="",L;for(L="l"+o+",0 0,"+o+" -"+o+",0 0,-"+o+"z ",T+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',T+=s.scalable?"":' width="'+b+'px" height="'+b+'px"',T+=' viewBox="0 0 '+b+" "+b+'" ',T+=' preserveAspectRatio="xMinYMin meet"',T+=u.text||n.text?' role="img" aria-labelledby="'+W([u.id,n.id].join(" ").trim())+'"':"",T+=">",T+=u.text?'<title id="'+W(u.id)+'">'+W(u.text)+"</title>":"",T+=n.text?'<description id="'+W(n.id)+'">'+W(n.text)+"</description>":"",T+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',T+='<path d="',M=0;M<y.getModuleCount();M+=1)for(N=M*o+c,f=0;f<y.getModuleCount();f+=1)y.isDark(M,f)&&(H=f*o+c,T+="M"+H+","+N+L);return T+='" stroke="transparent" fill="black"/>',T+="</svg>",T},y.createDataURL=function(o,c){o=o||2,c=typeof c>"u"?o*4:c;let n=y.getModuleCount()*o+c*2,u=c,s=n-c;return We(n,n,function(b,f){if(u<=b&&b<s&&u<=f&&f<s){let H=Math.floor((b-u)/o),M=Math.floor((f-u)/o);return y.isDark(M,H)?0:1}else return 1})},y.createImgTag=function(o,c,n){o=o||2,c=typeof c>"u"?o*4:c;let u=y.getModuleCount()*o+c*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(o,c),s+='"',s+=' width="',s+=u,s+='"',s+=' height="',s+=u,s+='"',n&&(s+=' alt="',s+=W(n),s+='"'),s+="/>",s};let W=function(o){let c="";for(let n=0;n<o.length;n+=1){let u=o.charAt(n);switch(u){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=u;break}}return c},De=function(o){o=typeof o>"u"?2:o;let n=y.getModuleCount()*1+o*2,u=o,s=n-o,b,f,H,M,N,T={"██":"█","█ ":"▀"," █":"▄","  ":" "},L={"██":"▀","█ ":"▀"," █":" ","  ":" "},B="";for(b=0;b<n;b+=2){for(H=Math.floor((b-u)/1),M=Math.floor((b+1-u)/1),f=0;f<n;f+=1)N="█",u<=f&&f<s&&u<=b&&b<s&&y.isDark(H,Math.floor((f-u)/1))&&(N=" "),u<=f&&f<s&&u<=b+1&&b+1<s&&y.isDark(M,Math.floor((f-u)/1))?N+=" ":N+="█",B+=o<1&&b+1>=s?L[N]:T[N];B+=`
 `}return n%2&&o>0?B.substring(0,B.length-n-1)+Array(n+1).join("▀"):B.substring(0,B.length-1)};return y.createASCII=function(o,c){if(o=o||1,o<2)return De(c);o-=1,c=typeof c>"u"?o*2:c;let n=y.getModuleCount()*o+c*2,u=c,s=n-c,b,f,H,M,N=Array(o+1).join("██"),T=Array(o+1).join("  "),L="",B="";for(b=0;b<n;b+=1){for(H=Math.floor((b-u)/o),B="",f=0;f<n;f+=1)M=1,u<=f&&f<s&&u<=b&&b<s&&y.isDark(H,Math.floor((f-u)/o))&&(M=0),B+=M?N:T;for(H=0;H<o;H+=1)L+=B+`
-`}return L.substring(0,L.length-1)},y.renderTo2dContext=function(o,c){c=c||2;let n=y.getModuleCount();for(let u=0;u<n;u++)for(let s=0;s<n;s++)o.fillStyle=y.isDark(u,s)?"black":"white",o.fillRect(s*c,u*c,c,c)},y};V.stringToBytes=function(r){let m=[];for(let g=0;g<r.length;g+=1){let t=r.charCodeAt(g);m.push(t&255)}return m};V.createStringToBytes=function(r,m){let g=(function(){let i=Ke(r),l=function(){let d=i.read();if(d==-1)throw"eof";return d},a=0,e={};for(;;){let d=i.read();if(d==-1)break;let k=l(),y=l(),p=l(),h=String.fromCharCode(d<<8|k),w=y<<8|p;e[h]=w,a+=1}if(a!=m)throw a+" != "+m;return e})(),t=63;return function(i){let l=[];for(let a=0;a<i.length;a+=1){let e=i.charCodeAt(a);if(e<128)l.push(e);else{let d=g[i.charAt(a)];typeof d=="number"?(d&255)==d?l.push(d):(l.push(d>>>8),l.push(d&255)):l.push(t)}}return l}};var O={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},_={L:1,M:0,Q:3,H:2},P={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},q=(function(){let r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],m=1335,g=7973,t=21522,i={},l=function(a){let e=0;for(;a!=0;)e+=1,a>>>=1;return e};return i.getBCHTypeInfo=function(a){let e=a<<10;for(;l(e)-l(m)>=0;)e^=m<<l(e)-l(m);return(a<<10|e)^t},i.getBCHTypeNumber=function(a){let e=a<<12;for(;l(e)-l(g)>=0;)e^=g<<l(e)-l(g);return a<<12|e},i.getPatternPosition=function(a){return r[a-1]},i.getMaskFunction=function(a){switch(a){case P.PATTERN000:return function(e,d){return(e+d)%2==0};case P.PATTERN001:return function(e,d){return e%2==0};case P.PATTERN010:return function(e,d){return d%3==0};case P.PATTERN011:return function(e,d){return(e+d)%3==0};case P.PATTERN100:return function(e,d){return(Math.floor(e/2)+Math.floor(d/3))%2==0};case P.PATTERN101:return function(e,d){return e*d%2+e*d%3==0};case P.PATTERN110:return function(e,d){return(e*d%2+e*d%3)%2==0};case P.PATTERN111:return function(e,d){return(e*d%3+(e+d)%2)%2==0};default:throw"bad maskPattern:"+a}},i.getErrorCorrectPolynomial=function(a){let e=J([1],0);for(let d=0;d<a;d+=1)e=e.multiply(J([1,K.gexp(d)],0));return e},i.getLengthInBits=function(a,e){if(1<=e&&e<10)switch(a){case O.MODE_NUMBER:return 10;case O.MODE_ALPHA_NUM:return 9;case O.MODE_8BIT_BYTE:return 8;case O.MODE_KANJI:return 8;default:throw"mode:"+a}else if(e<27)switch(a){case O.MODE_NUMBER:return 12;case O.MODE_ALPHA_NUM:return 11;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 10;default:throw"mode:"+a}else if(e<41)switch(a){case O.MODE_NUMBER:return 14;case O.MODE_ALPHA_NUM:return 13;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 12;default:throw"mode:"+a}else throw"type:"+e},i.getLostPoint=function(a){let e=a.getModuleCount(),d=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1){let w=0,D=a.isDark(p,h);for(let I=-1;I<=1;I+=1)if(!(p+I<0||e<=p+I))for(let z=-1;z<=1;z+=1)h+z<0||e<=h+z||I==0&&z==0||D==a.isDark(p+I,h+z)&&(w+=1);w>5&&(d+=3+w-5)}for(let p=0;p<e-1;p+=1)for(let h=0;h<e-1;h+=1){let w=0;a.isDark(p,h)&&(w+=1),a.isDark(p+1,h)&&(w+=1),a.isDark(p,h+1)&&(w+=1),a.isDark(p+1,h+1)&&(w+=1),(w==0||w==4)&&(d+=3)}for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(p,h)&&!a.isDark(p,h+1)&&a.isDark(p,h+2)&&a.isDark(p,h+3)&&a.isDark(p,h+4)&&!a.isDark(p,h+5)&&a.isDark(p,h+6)&&(d+=40);for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(h,p)&&!a.isDark(h+1,p)&&a.isDark(h+2,p)&&a.isDark(h+3,p)&&a.isDark(h+4,p)&&!a.isDark(h+5,p)&&a.isDark(h+6,p)&&(d+=40);let k=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1)a.isDark(h,p)&&(k+=1);let y=Math.abs(100*k/e/e-50)/5;return d+=y*10,d},i})(),K=(function(){let r=new Array(256),m=new Array(256);for(let t=0;t<8;t+=1)r[t]=1<<t;for(let t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(let t=0;t<255;t+=1)m[r[t]]=t;let g={};return g.glog=function(t){if(t<1)throw"glog("+t+")";return m[t]},g.gexp=function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return r[t]},g})(),J=function(r,m){if(typeof r.length>"u")throw r.length+"/"+m;let g=(function(){let i=0;for(;i<r.length&&r[i]==0;)i+=1;let l=new Array(r.length-i+m);for(let a=0;a<r.length-i;a+=1)l[a]=r[a+i];return l})(),t={};return t.getAt=function(i){return g[i]},t.getLength=function(){return g.length},t.multiply=function(i){let l=new Array(t.getLength()+i.getLength()-1);for(let a=0;a<t.getLength();a+=1)for(let e=0;e<i.getLength();e+=1)l[a+e]^=K.gexp(K.glog(t.getAt(a))+K.glog(i.getAt(e)));return J(l,0)},t.mod=function(i){if(t.getLength()-i.getLength()<0)return t;let l=K.glog(t.getAt(0))-K.glog(i.getAt(0)),a=new Array(t.getLength());for(let e=0;e<t.getLength();e+=1)a[e]=t.getAt(e);for(let e=0;e<i.getLength();e+=1)a[e]^=K.gexp(K.glog(i.getAt(e))+l);return J(a,0).mod(i)},t},oe=(function(){let r=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],m=function(i,l){let a={};return a.totalCount=i,a.dataCount=l,a},g={},t=function(i,l){switch(l){case _.L:return r[(i-1)*4+0];case _.M:return r[(i-1)*4+1];case _.Q:return r[(i-1)*4+2];case _.H:return r[(i-1)*4+3];default:return}};return g.getRSBlocks=function(i,l){let a=t(i,l);if(typeof a>"u")throw"bad rs block @ typeNumber:"+i+"/errorCorrectionLevel:"+l;let e=a.length/3,d=[];for(let k=0;k<e;k+=1){let y=a[k*3+0],p=a[k*3+1],h=a[k*3+2];for(let w=0;w<y;w+=1)d.push(m(p,h))}return d},g})(),re=function(){let r=[],m=0,g={};return g.getBuffer=function(){return r},g.getAt=function(t){let i=Math.floor(t/8);return(r[i]>>>7-t%8&1)==1},g.put=function(t,i){for(let l=0;l<i;l+=1)g.putBit((t>>>i-l-1&1)==1)},g.getLengthInBits=function(){return m},g.putBit=function(t){let i=Math.floor(m/8);r.length<=i&&r.push(0),t&&(r[i]|=128>>>m%8),m+=1},g},Ee=function(r){let m=O.MODE_NUMBER,g=r,t={};t.getMode=function(){return m},t.getLength=function(a){return g.length},t.write=function(a){let e=g,d=0;for(;d+2<e.length;)a.put(i(e.substring(d,d+3)),10),d+=3;d<e.length&&(e.length-d==1?a.put(i(e.substring(d,d+1)),4):e.length-d==2&&a.put(i(e.substring(d,d+2)),7))};let i=function(a){let e=0;for(let d=0;d<a.length;d+=1)e=e*10+l(a.charAt(d));return e},l=function(a){if("0"<=a&&a<="9")return a.charCodeAt(0)-48;throw"illegal char :"+a};return t},je=function(r){let m=O.MODE_ALPHA_NUM,g=r,t={};t.getMode=function(){return m},t.getLength=function(l){return g.length},t.write=function(l){let a=g,e=0;for(;e+1<a.length;)l.put(i(a.charAt(e))*45+i(a.charAt(e+1)),11),e+=2;e<a.length&&l.put(i(a.charAt(e)),6)};let i=function(l){if("0"<=l&&l<="9")return l.charCodeAt(0)-48;if("A"<=l&&l<="Z")return l.charCodeAt(0)-65+10;switch(l){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+l}};return t},Re=function(r){let m=O.MODE_8BIT_BYTE,g=r,t=V.stringToBytes(r),i={};return i.getMode=function(){return m},i.getLength=function(l){return t.length},i.write=function(l){for(let a=0;a<t.length;a+=1)l.put(t[a],8)},i},Pe=function(r){let m=O.MODE_KANJI,g=r,t=V.stringToBytes;(function(a,e){let d=t(a);if(d.length!=2||(d[0]<<8|d[1])!=e)throw"sjis not supported."})("友",38726);let i=t(r),l={};return l.getMode=function(){return m},l.getLength=function(a){return~~(i.length/2)},l.write=function(a){let e=i,d=0;for(;d+1<e.length;){let k=(255&e[d])<<8|255&e[d+1];if(33088<=k&&k<=40956)k-=33088;else if(57408<=k&&k<=60351)k-=49472;else throw"illegal char at "+(d+1)+"/"+k;k=(k>>>8&255)*192+(k&255),a.put(k,13),d+=2}if(d<e.length)throw"illegal char at "+(d+1)},l},se=function(){let r=[],m={};return m.writeByte=function(g){r.push(g&255)},m.writeShort=function(g){m.writeByte(g),m.writeByte(g>>>8)},m.writeBytes=function(g,t,i){t=t||0,i=i||g.length;for(let l=0;l<i;l+=1)m.writeByte(g[l+t])},m.writeString=function(g){for(let t=0;t<g.length;t+=1)m.writeByte(g.charCodeAt(t))},m.toByteArray=function(){return r},m.toString=function(){let g="";g+="[";for(let t=0;t<r.length;t+=1)t>0&&(g+=","),g+=r[t];return g+="]",g},m},qe=function(){let r=0,m=0,g=0,t="",i={},l=function(e){t+=String.fromCharCode(a(e&63))},a=function(e){if(e<0)throw"n:"+e;if(e<26)return 65+e;if(e<52)return 97+(e-26);if(e<62)return 48+(e-52);if(e==62)return 43;if(e==63)return 47;throw"n:"+e};return i.writeByte=function(e){for(r=r<<8|e&255,m+=8,g+=1;m>=6;)l(r>>>m-6),m-=6},i.flush=function(){if(m>0&&(l(r<<6-m),r=0,m=0),g%3!=0){let e=3-g%3;for(let d=0;d<e;d+=1)t+="="}},i.toString=function(){return t},i},Ke=function(r){let m=r,g=0,t=0,i=0,l={};l.read=function(){for(;i<8;){if(g>=m.length){if(i==0)return-1;throw"unexpected end of file./"+i}let d=m.charAt(g);if(g+=1,d=="=")return i=0,-1;if(d.match(/^\s$/))continue;t=t<<6|a(d.charCodeAt(0)),i+=6}let e=t>>>i-8&255;return i-=8,e};let a=function(e){if(65<=e&&e<=90)return e-65;if(97<=e&&e<=122)return e-97+26;if(48<=e&&e<=57)return e-48+52;if(e==43)return 62;if(e==47)return 63;throw"c:"+e};return l},xe=function(r,m){let g=r,t=m,i=new Array(r*m),l={};l.setPixel=function(k,y,p){i[y*g+k]=p},l.write=function(k){k.writeString("GIF87a"),k.writeShort(g),k.writeShort(t),k.writeByte(128),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(255),k.writeByte(255),k.writeByte(255),k.writeString(","),k.writeShort(0),k.writeShort(0),k.writeShort(g),k.writeShort(t),k.writeByte(0);let y=2,p=e(y);k.writeByte(y);let h=0;for(;p.length-h>255;)k.writeByte(255),k.writeBytes(p,h,255),h+=255;k.writeByte(p.length-h),k.writeBytes(p,h,p.length-h),k.writeByte(0),k.writeString(";")};let a=function(k){let y=k,p=0,h=0,w={};return w.write=function(D,I){if(D>>>I)throw"length over";for(;p+I>=8;)y.writeByte(255&(D<<p|h)),I-=8-p,D>>>=8-p,h=0,p=0;h=D<<p|h,p=p+I},w.flush=function(){p>0&&y.writeByte(h)},w},e=function(k){let y=1<<k,p=(1<<k)+1,h=k+1,w=d();for(let E=0;E<y;E+=1)w.add(String.fromCharCode(E));w.add(String.fromCharCode(y)),w.add(String.fromCharCode(p));let D=se(),I=a(D);I.write(y,h);let z=0,j=String.fromCharCode(i[z]);for(z+=1;z<i.length;){let E=String.fromCharCode(i[z]);z+=1,w.contains(j+E)?j=j+E:(I.write(w.indexOf(j),h),w.size()<4095&&(w.size()==1<<h&&(h+=1),w.add(j+E)),j=E)}return I.write(w.indexOf(j),h),I.write(p,h),I.flush(),D.toByteArray()},d=function(){let k={},y=0,p={};return p.add=function(h){if(p.contains(h))throw"dup key:"+h;k[h]=y,y+=1},p.size=function(){return y},p.indexOf=function(h){return k[h]},p.contains=function(h){return typeof k[h]<"u"},p};return l},We=function(r,m,g){let t=xe(r,m);for(let e=0;e<m;e+=1)for(let d=0;d<r;d+=1)t.setPixel(d,e,g(d,e));let i=se();t.write(i);let l=qe(),a=i.toByteArray();for(let e=0;e<a.length;e+=1)l.writeByte(a[e]);return l.flush(),"data:image/gif;base64,"+l},le=V,ga=V.stringToBytes;var Y=`Home
+`}return L.substring(0,L.length-1)},y.renderTo2dContext=function(o,c){c=c||2;let n=y.getModuleCount();for(let u=0;u<n;u++)for(let s=0;s<n;s++)o.fillStyle=y.isDark(u,s)?"black":"white",o.fillRect(s*c,u*c,c,c)},y};V.stringToBytes=function(r){let m=[];for(let g=0;g<r.length;g+=1){let t=r.charCodeAt(g);m.push(t&255)}return m};V.createStringToBytes=function(r,m){let g=(function(){let i=qe(r),l=function(){let d=i.read();if(d==-1)throw"eof";return d},a=0,e={};for(;;){let d=i.read();if(d==-1)break;let k=l(),y=l(),p=l(),h=String.fromCharCode(d<<8|k),w=y<<8|p;e[h]=w,a+=1}if(a!=m)throw a+" != "+m;return e})(),t=63;return function(i){let l=[];for(let a=0;a<i.length;a+=1){let e=i.charCodeAt(a);if(e<128)l.push(e);else{let d=g[i.charAt(a)];typeof d=="number"?(d&255)==d?l.push(d):(l.push(d>>>8),l.push(d&255)):l.push(t)}}return l}};var O={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},_={L:1,M:0,Q:3,H:2},P={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},K=(function(){let r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],m=1335,g=7973,t=21522,i={},l=function(a){let e=0;for(;a!=0;)e+=1,a>>>=1;return e};return i.getBCHTypeInfo=function(a){let e=a<<10;for(;l(e)-l(m)>=0;)e^=m<<l(e)-l(m);return(a<<10|e)^t},i.getBCHTypeNumber=function(a){let e=a<<12;for(;l(e)-l(g)>=0;)e^=g<<l(e)-l(g);return a<<12|e},i.getPatternPosition=function(a){return r[a-1]},i.getMaskFunction=function(a){switch(a){case P.PATTERN000:return function(e,d){return(e+d)%2==0};case P.PATTERN001:return function(e,d){return e%2==0};case P.PATTERN010:return function(e,d){return d%3==0};case P.PATTERN011:return function(e,d){return(e+d)%3==0};case P.PATTERN100:return function(e,d){return(Math.floor(e/2)+Math.floor(d/3))%2==0};case P.PATTERN101:return function(e,d){return e*d%2+e*d%3==0};case P.PATTERN110:return function(e,d){return(e*d%2+e*d%3)%2==0};case P.PATTERN111:return function(e,d){return(e*d%3+(e+d)%2)%2==0};default:throw"bad maskPattern:"+a}},i.getErrorCorrectPolynomial=function(a){let e=J([1],0);for(let d=0;d<a;d+=1)e=e.multiply(J([1,q.gexp(d)],0));return e},i.getLengthInBits=function(a,e){if(1<=e&&e<10)switch(a){case O.MODE_NUMBER:return 10;case O.MODE_ALPHA_NUM:return 9;case O.MODE_8BIT_BYTE:return 8;case O.MODE_KANJI:return 8;default:throw"mode:"+a}else if(e<27)switch(a){case O.MODE_NUMBER:return 12;case O.MODE_ALPHA_NUM:return 11;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 10;default:throw"mode:"+a}else if(e<41)switch(a){case O.MODE_NUMBER:return 14;case O.MODE_ALPHA_NUM:return 13;case O.MODE_8BIT_BYTE:return 16;case O.MODE_KANJI:return 12;default:throw"mode:"+a}else throw"type:"+e},i.getLostPoint=function(a){let e=a.getModuleCount(),d=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1){let w=0,D=a.isDark(p,h);for(let I=-1;I<=1;I+=1)if(!(p+I<0||e<=p+I))for(let z=-1;z<=1;z+=1)h+z<0||e<=h+z||I==0&&z==0||D==a.isDark(p+I,h+z)&&(w+=1);w>5&&(d+=3+w-5)}for(let p=0;p<e-1;p+=1)for(let h=0;h<e-1;h+=1){let w=0;a.isDark(p,h)&&(w+=1),a.isDark(p+1,h)&&(w+=1),a.isDark(p,h+1)&&(w+=1),a.isDark(p+1,h+1)&&(w+=1),(w==0||w==4)&&(d+=3)}for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(p,h)&&!a.isDark(p,h+1)&&a.isDark(p,h+2)&&a.isDark(p,h+3)&&a.isDark(p,h+4)&&!a.isDark(p,h+5)&&a.isDark(p,h+6)&&(d+=40);for(let p=0;p<e;p+=1)for(let h=0;h<e-6;h+=1)a.isDark(h,p)&&!a.isDark(h+1,p)&&a.isDark(h+2,p)&&a.isDark(h+3,p)&&a.isDark(h+4,p)&&!a.isDark(h+5,p)&&a.isDark(h+6,p)&&(d+=40);let k=0;for(let p=0;p<e;p+=1)for(let h=0;h<e;h+=1)a.isDark(h,p)&&(k+=1);let y=Math.abs(100*k/e/e-50)/5;return d+=y*10,d},i})(),q=(function(){let r=new Array(256),m=new Array(256);for(let t=0;t<8;t+=1)r[t]=1<<t;for(let t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(let t=0;t<255;t+=1)m[r[t]]=t;let g={};return g.glog=function(t){if(t<1)throw"glog("+t+")";return m[t]},g.gexp=function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return r[t]},g})(),J=function(r,m){if(typeof r.length>"u")throw r.length+"/"+m;let g=(function(){let i=0;for(;i<r.length&&r[i]==0;)i+=1;let l=new Array(r.length-i+m);for(let a=0;a<r.length-i;a+=1)l[a]=r[a+i];return l})(),t={};return t.getAt=function(i){return g[i]},t.getLength=function(){return g.length},t.multiply=function(i){let l=new Array(t.getLength()+i.getLength()-1);for(let a=0;a<t.getLength();a+=1)for(let e=0;e<i.getLength();e+=1)l[a+e]^=q.gexp(q.glog(t.getAt(a))+q.glog(i.getAt(e)));return J(l,0)},t.mod=function(i){if(t.getLength()-i.getLength()<0)return t;let l=q.glog(t.getAt(0))-q.glog(i.getAt(0)),a=new Array(t.getLength());for(let e=0;e<t.getLength();e+=1)a[e]=t.getAt(e);for(let e=0;e<i.getLength();e+=1)a[e]^=q.gexp(q.glog(i.getAt(e))+l);return J(a,0).mod(i)},t},oe=(function(){let r=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],m=function(i,l){let a={};return a.totalCount=i,a.dataCount=l,a},g={},t=function(i,l){switch(l){case _.L:return r[(i-1)*4+0];case _.M:return r[(i-1)*4+1];case _.Q:return r[(i-1)*4+2];case _.H:return r[(i-1)*4+3];default:return}};return g.getRSBlocks=function(i,l){let a=t(i,l);if(typeof a>"u")throw"bad rs block @ typeNumber:"+i+"/errorCorrectionLevel:"+l;let e=a.length/3,d=[];for(let k=0;k<e;k+=1){let y=a[k*3+0],p=a[k*3+1],h=a[k*3+2];for(let w=0;w<y;w+=1)d.push(m(p,h))}return d},g})(),re=function(){let r=[],m=0,g={};return g.getBuffer=function(){return r},g.getAt=function(t){let i=Math.floor(t/8);return(r[i]>>>7-t%8&1)==1},g.put=function(t,i){for(let l=0;l<i;l+=1)g.putBit((t>>>i-l-1&1)==1)},g.getLengthInBits=function(){return m},g.putBit=function(t){let i=Math.floor(m/8);r.length<=i&&r.push(0),t&&(r[i]|=128>>>m%8),m+=1},g},Ee=function(r){let m=O.MODE_NUMBER,g=r,t={};t.getMode=function(){return m},t.getLength=function(a){return g.length},t.write=function(a){let e=g,d=0;for(;d+2<e.length;)a.put(i(e.substring(d,d+3)),10),d+=3;d<e.length&&(e.length-d==1?a.put(i(e.substring(d,d+1)),4):e.length-d==2&&a.put(i(e.substring(d,d+2)),7))};let i=function(a){let e=0;for(let d=0;d<a.length;d+=1)e=e*10+l(a.charAt(d));return e},l=function(a){if("0"<=a&&a<="9")return a.charCodeAt(0)-48;throw"illegal char :"+a};return t},je=function(r){let m=O.MODE_ALPHA_NUM,g=r,t={};t.getMode=function(){return m},t.getLength=function(l){return g.length},t.write=function(l){let a=g,e=0;for(;e+1<a.length;)l.put(i(a.charAt(e))*45+i(a.charAt(e+1)),11),e+=2;e<a.length&&l.put(i(a.charAt(e)),6)};let i=function(l){if("0"<=l&&l<="9")return l.charCodeAt(0)-48;if("A"<=l&&l<="Z")return l.charCodeAt(0)-65+10;switch(l){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+l}};return t},Re=function(r){let m=O.MODE_8BIT_BYTE,g=r,t=V.stringToBytes(r),i={};return i.getMode=function(){return m},i.getLength=function(l){return t.length},i.write=function(l){for(let a=0;a<t.length;a+=1)l.put(t[a],8)},i},Pe=function(r){let m=O.MODE_KANJI,g=r,t=V.stringToBytes;(function(a,e){let d=t(a);if(d.length!=2||(d[0]<<8|d[1])!=e)throw"sjis not supported."})("友",38726);let i=t(r),l={};return l.getMode=function(){return m},l.getLength=function(a){return~~(i.length/2)},l.write=function(a){let e=i,d=0;for(;d+1<e.length;){let k=(255&e[d])<<8|255&e[d+1];if(33088<=k&&k<=40956)k-=33088;else if(57408<=k&&k<=60351)k-=49472;else throw"illegal char at "+(d+1)+"/"+k;k=(k>>>8&255)*192+(k&255),a.put(k,13),d+=2}if(d<e.length)throw"illegal char at "+(d+1)},l},se=function(){let r=[],m={};return m.writeByte=function(g){r.push(g&255)},m.writeShort=function(g){m.writeByte(g),m.writeByte(g>>>8)},m.writeBytes=function(g,t,i){t=t||0,i=i||g.length;for(let l=0;l<i;l+=1)m.writeByte(g[l+t])},m.writeString=function(g){for(let t=0;t<g.length;t+=1)m.writeByte(g.charCodeAt(t))},m.toByteArray=function(){return r},m.toString=function(){let g="";g+="[";for(let t=0;t<r.length;t+=1)t>0&&(g+=","),g+=r[t];return g+="]",g},m},Ke=function(){let r=0,m=0,g=0,t="",i={},l=function(e){t+=String.fromCharCode(a(e&63))},a=function(e){if(e<0)throw"n:"+e;if(e<26)return 65+e;if(e<52)return 97+(e-26);if(e<62)return 48+(e-52);if(e==62)return 43;if(e==63)return 47;throw"n:"+e};return i.writeByte=function(e){for(r=r<<8|e&255,m+=8,g+=1;m>=6;)l(r>>>m-6),m-=6},i.flush=function(){if(m>0&&(l(r<<6-m),r=0,m=0),g%3!=0){let e=3-g%3;for(let d=0;d<e;d+=1)t+="="}},i.toString=function(){return t},i},qe=function(r){let m=r,g=0,t=0,i=0,l={};l.read=function(){for(;i<8;){if(g>=m.length){if(i==0)return-1;throw"unexpected end of file./"+i}let d=m.charAt(g);if(g+=1,d=="=")return i=0,-1;if(d.match(/^\s$/))continue;t=t<<6|a(d.charCodeAt(0)),i+=6}let e=t>>>i-8&255;return i-=8,e};let a=function(e){if(65<=e&&e<=90)return e-65;if(97<=e&&e<=122)return e-97+26;if(48<=e&&e<=57)return e-48+52;if(e==43)return 62;if(e==47)return 63;throw"c:"+e};return l},xe=function(r,m){let g=r,t=m,i=new Array(r*m),l={};l.setPixel=function(k,y,p){i[y*g+k]=p},l.write=function(k){k.writeString("GIF87a"),k.writeShort(g),k.writeShort(t),k.writeByte(128),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(0),k.writeByte(255),k.writeByte(255),k.writeByte(255),k.writeString(","),k.writeShort(0),k.writeShort(0),k.writeShort(g),k.writeShort(t),k.writeByte(0);let y=2,p=e(y);k.writeByte(y);let h=0;for(;p.length-h>255;)k.writeByte(255),k.writeBytes(p,h,255),h+=255;k.writeByte(p.length-h),k.writeBytes(p,h,p.length-h),k.writeByte(0),k.writeString(";")};let a=function(k){let y=k,p=0,h=0,w={};return w.write=function(D,I){if(D>>>I)throw"length over";for(;p+I>=8;)y.writeByte(255&(D<<p|h)),I-=8-p,D>>>=8-p,h=0,p=0;h=D<<p|h,p=p+I},w.flush=function(){p>0&&y.writeByte(h)},w},e=function(k){let y=1<<k,p=(1<<k)+1,h=k+1,w=d();for(let E=0;E<y;E+=1)w.add(String.fromCharCode(E));w.add(String.fromCharCode(y)),w.add(String.fromCharCode(p));let D=se(),I=a(D);I.write(y,h);let z=0,j=String.fromCharCode(i[z]);for(z+=1;z<i.length;){let E=String.fromCharCode(i[z]);z+=1,w.contains(j+E)?j=j+E:(I.write(w.indexOf(j),h),w.size()<4095&&(w.size()==1<<h&&(h+=1),w.add(j+E)),j=E)}return I.write(w.indexOf(j),h),I.write(p,h),I.flush(),D.toByteArray()},d=function(){let k={},y=0,p={};return p.add=function(h){if(p.contains(h))throw"dup key:"+h;k[h]=y,y+=1},p.size=function(){return y},p.indexOf=function(h){return k[h]},p.contains=function(h){return typeof k[h]<"u"},p};return l},We=function(r,m,g){let t=xe(r,m);for(let e=0;e<m;e+=1)for(let d=0;d<r;d+=1)t.setPixel(d,e,g(d,e));let i=se();t.write(i);let l=Ke(),a=i.toByteArray();for(let e=0;e<a.length;e+=1)l.writeByte(a[e]);return l.flush(),"data:image/gif;base64,"+l},le=V,ga=V.stringToBytes;var F=`Home
 Wallet
 Spin
 News
@@ -38,7 +38,7 @@ The wallet is made on this device. Your phrase and keys are never sent to us.
 Create new wallet
 I already have a wallet
 Test version
-You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.
+You can receive and view coins. Sending is not open yet. Do not move large amounts here yet.
 Write down these 12 words
 Write them on paper, in this order. Anyone with these words can take your coins. If you lose them, nobody can bring the wallet back.
 I wrote them down
@@ -75,7 +75,7 @@ Select and copy it by hand
 Copy address
 Your assets
 Send
-Sending opens after the chain is running again.
+Sending is not open yet. We are testing it first.
 Receive
 Backup and safety
 Show my backup
@@ -104,7 +104,7 @@ You win this demo round!
 This is only a demo. No coins are paid or won. Rounds with HTMLCOIN are not open.
 News from the team
 NEW
-No news yet. Updates about the restart will appear here.
+No news yet.
 Your tickets
 Removed by the team
 New reply
@@ -371,7 +371,7 @@ Not created yet
 Token created
 Waiting for the network
 Create the token
-Token creation opens after the chain is running again.
+Token creation opens when our node has finished copying the chain.
 Team fee
 Network fee, at most
 You pay
@@ -407,11 +407,14 @@ Digital card and pet profiles with a link and QR code.
 Lucky Spin: free rounds with other members.
 Telegram bot: the whole hub as an app, with balances and order alerts.
 A help book, site search, a white paper and support, in 18 languages.
-Our node is still copying the chain. Sending coins opens after the chain is running again.
+Our node is copying the chain. Sending coins opens after we have tested it.
 Help book
 Search help, pages, tokens and listings
 Nothing found. Try another word or ask support.
 Read more
+Good news: the HTMLCOIN chain is running
+Other nodes kept working. On 25 December 2026 the network passed block 4,357,620, and a new block still arrives about once a minute.
+We know of only a few nodes that are up to date. The chain needs more independent nodes, miners and stakers.
 `;var ue=`Simula
 Wallet
 Spin
@@ -450,7 +453,7 @@ Sa device na ito ginagawa ang wallet. Hindi kailanman ipinapadala sa amin ang iy
 Gumawa ng bagong wallet
 Mayroon na akong wallet
 Pansubok na bersyon
-Maaari kang tumanggap at tumingin ng mga coin. Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain. Huwag munang maglipat ng malalaking halaga rito.
+Puwede kang tumanggap at tumingin ng coin. Hindi pa bukas ang pagpapadala. Huwag munang maglipat ng malaking halaga rito.
 Isulat ang 12 salitang ito
 Isulat ang mga ito sa papel, ayon sa pagkakasunod-sunod. Makukuha ng sinumang may hawak ng mga salitang ito ang iyong mga coin. Kapag nawala mo ang mga ito, walang makapagbabalik ng wallet.
 Naisulat ko na
@@ -487,7 +490,7 @@ Piliin at kopyahin nang mano-mano
 Kopyahin ang address
 Ang iyong mga asset
 Magpadala
-Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain.
+Hindi pa bukas ang pagpapadala. Sinusubukan muna namin ito.
 Tumanggap
 Backup at kaligtasan
 Ipakita ang aking backup
@@ -516,7 +519,7 @@ Panalo ka sa demo na ito!
 Demo lamang ito. Walang coin na ibinabayad o napapanalunan. Hindi pa bukas ang mga round na may HTMLCOIN.
 Balita mula sa team
 BAGO
-Wala pang balita. Dito lalabas ang mga update tungkol sa muling pagsisimula.
+Wala pang balita.
 Ang iyong mga ticket
 Inalis ng team
 Bagong sagot
@@ -783,7 +786,7 @@ Hindi pa nagagawa
 Nagawa na ang token
 Naghihintay sa network
 Gawin ang token
-Magbubukas ang paggawa ng token kapag tumatakbo na ulit ang chain.
+Magbubukas ang paggawa ng token kapag natapos ng node namin ang pagkopya ng chain.
 Bayad sa team
 Bayad sa network, hanggang
 Babayaran mo
@@ -819,11 +822,14 @@ Digital card at profile ng alaga na may link at QR code.
 Lucky Spin: libreng round kasama ang ibang miyembro.
 Telegram bot: ang buong hub bilang app, na may balanse at abiso ng order.
 Aklat ng tulong, paghahanap sa site, white paper at suporta, sa 18 wika.
-Kinokopya pa ng node namin ang chain. Magbubukas ang pagpapadala ng coin kapag tumatakbo na ulit ang chain.
+Kinokopya ng node namin ang chain. Magbubukas ang pagpapadala ng coin kapag nasubukan na namin ito.
 Aklat ng tulong
 Maghanap sa tulong, mga pahina, token at listing
 Walang nakita. Sumubok ng ibang salita o magtanong sa support.
 Magbasa pa
+Magandang balita: tumatakbo ang chain ng HTMLCOIN
+Nagpatuloy ang ibang node. Noong Disyembre 25, 2026, lumampas ang network sa block 4,357,620, at may dumarating pa ring bagong block halos bawat minuto.
+Iilang node lang ang alam naming napapanahon. Kailangan ng chain ng mas maraming hiwalay na node, miner at staker.
 `;var de=`ہوم
 والٹ
 سپن
@@ -862,7 +868,7 @@ HTMLCOIN ایڈریس
 نیا والٹ بنائیں
 میرے پاس پہلے سے والٹ ہے
 آزمائشی ورژن
-آپ کوائن وصول کر سکتے اور دیکھ سکتے ہیں۔ بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔ ابھی یہاں بڑی رقم نہ لائیں۔
+آپ کوائن وصول کر سکتے اور دیکھ سکتے ہیں۔ بھیجنا ابھی نہیں کھلا۔ ابھی یہاں بڑی رقم نہ لائیں۔
 یہ 12 الفاظ لکھ لیں
 انہیں اسی ترتیب سے کاغذ پر لکھیں۔ جس کے پاس یہ الفاظ ہوں وہ آپ کے کوائن لے سکتا ہے۔ اگر یہ کھو گئے تو کوئی والٹ واپس نہیں لا سکتا۔
 میں نے لکھ لیے
@@ -899,7 +905,7 @@ HTMLCOIN ایڈریس
 ایڈریس کاپی کریں
 آپ کے اثاثے
 بھیجیں
-بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔
+بھیجنا ابھی نہیں کھلا۔ ہم پہلے اسے آزما رہے ہیں۔
 وصول کریں
 بیک اپ اور حفاظت
 میرا بیک اپ دکھائیں
@@ -928,7 +934,7 @@ HTMLCOIN ایڈریس
 یہ صرف ڈیمو ہے۔ کوئی کوائن ادا نہیں ہوتا اور نہ جیتا جاتا ہے۔ HTMLCOIN والے راؤنڈ ابھی نہیں کھلے۔
 ٹیم کی خبریں
 نیا
-ابھی کوئی خبر نہیں۔ چین دوبارہ چلانے کی خبریں یہاں آئیں گی۔
+ابھی کوئی خبر نہیں۔
 آپ کے ٹکٹ
 ٹیم نے ہٹا دیا
 نیا جواب
@@ -1195,7 +1201,7 @@ HTMLCOIN ادائیگی نہیں رکھتا اور لسٹنگ چیک نہیں ک
 ٹوکن بن گیا
 نیٹ ورک کا انتظار ہے
 ٹوکن بنائیں
-ٹوکن بنانا چین دوبارہ چلنے کے بعد کھلے گا۔
+ٹوکن بنانا تب کھلے گا جب ہمارا نوڈ چین کی کاپی مکمل کر لے گا۔
 ٹیم کی فیس
 نیٹ ورک فیس، زیادہ سے زیادہ
 آپ ادا کریں گے
@@ -1231,11 +1237,14 @@ HTMLCOIN ہب میں کیا تیار ہے
 لکی اسپن: دوسرے ممبرز کے ساتھ مفت راؤنڈ۔
 ٹیلیگرام بوٹ: پورا ہب ایک ایپ کی طرح، بیلنس اور آرڈر کی اطلاع کے ساتھ۔
 مدد کی کتاب، سائٹ میں تلاش، وائٹ پیپر اور سپورٹ، 18 زبانوں میں۔
-ہمارا نوڈ ابھی چین کاپی کر رہا ہے۔ کوائن بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔
+ہمارا نوڈ چین کاپی کر رہا ہے۔ کوائن بھیجنا آزمائش کے بعد کھلے گا۔
 مدد کی کتاب
 مدد، صفحات، ٹوکن اور لسٹنگ میں تلاش کریں
 کچھ نہیں ملا۔ کوئی اور لفظ آزمائیں یا سپورٹ سے پوچھیں۔
 مزید پڑھیں
+اچھی خبر: HTMLCOIN چین چل رہی ہے
+دوسرے نوڈ چلتے رہے۔ 25 دسمبر 2026 کو نیٹ ورک بلاک 4,357,620 سے آگے نکل چکا تھا، اور اب بھی تقریباً ہر منٹ نیا بلاک آتا ہے۔
+ہمیں صرف چند تازہ نوڈز کا علم ہے۔ چین کو مزید آزاد نوڈز، مائنرز اور سٹیکرز چاہییں۔
 `;var ce=`होम
 वॉलेट
 स्पिन
@@ -1274,7 +1283,7 @@ HTMLCOIN पता
 नया वॉलेट बनाएँ
 मेरे पास पहले से वॉलेट है
 परीक्षण संस्करण
-आप कॉइन प्राप्त कर सकते हैं और देख सकते हैं। भेजना चेन दोबारा चलने के बाद खुलेगा। अभी यहाँ बड़ी रकम न लाएँ।
+आप कॉइन पा सकते और देख सकते हैं। भेजना अभी नहीं खुला है। अभी यहाँ बड़ी रकम न लाएँ।
 ये 12 शब्द लिख लें
 इन्हें इसी क्रम में कागज़ पर लिखें। जिसके पास ये शब्द हों, वह आपके कॉइन ले सकता है। खो जाने पर कोई भी वॉलेट वापस नहीं ला सकता।
 मैंने लिख लिए
@@ -1311,7 +1320,7 @@ HTMLCOIN पता
 पता कॉपी करें
 आपकी संपत्ति
 भेजें
-भेजना चेन दोबारा चलने के बाद खुलेगा।
+भेजना अभी नहीं खुला है। हम पहले इसे परख रहे हैं।
 प्राप्त करें
 बैकअप और सुरक्षा
 मेरा बैकअप दिखाएँ
@@ -1340,7 +1349,7 @@ HTMLCOIN पता
 यह केवल डेमो है। कोई कॉइन न दिया जाता है, न जीता जाता है। HTMLCOIN वाले राउंड अभी खुले नहीं हैं।
 टीम के समाचार
 नया
-अभी कोई समाचार नहीं। चेन दोबारा चलाने की जानकारी यहाँ आएगी।
+अभी कोई समाचार नहीं।
 आपके टिकट
 टीम ने हटा दिया
 नया जवाब
@@ -1607,7 +1616,7 @@ HTMLCOIN भुगतान नहीं रखता और लिस्टि�
 टोकन बन गया
 नेटवर्क का इंतज़ार है
 टोकन बनाएँ
-टोकन बनाना चेन दोबारा चलने के बाद खुलेगा।
+टोकन बनाना तब खुलेगा जब हमारा नोड चेन की कॉपी पूरी कर लेगा।
 टीम की फ़ीस
 नेटवर्क फ़ीस, अधिकतम
 आप भुगतान करेंगे
@@ -1643,11 +1652,14 @@ HTMLCOIN हब में क्या तैयार है
 लकी स्पिन: दूसरे सदस्यों के साथ मुफ़्त राउंड।
 टेलीग्राम बॉट: पूरा हब एक ऐप की तरह, बैलेंस और ऑर्डर सूचना के साथ।
 सहायता पुस्तक, साइट में खोज, व्हाइट पेपर और सहायता, 18 भाषाओं में।
-हमारा नोड अभी चेन कॉपी कर रहा है। कॉइन भेजना चेन दोबारा चलने के बाद खुलेगा।
+हमारा नोड चेन कॉपी कर रहा है। कॉइन भेजना परखने के बाद खुलेगा।
 सहायता पुस्तक
 सहायता, पेज, टोकन और लिस्टिंग में खोजें
 कुछ नहीं मिला। कोई और शब्द आज़माएँ या सहायता से पूछें।
 और पढ़ें
+अच्छी ख़बर: HTMLCOIN चेन चल रही है
+दूसरे नोड चलते रहे। 25 दिसंबर 2026 को नेटवर्क ब्लॉक 4,357,620 से आगे निकल चुका था, और अब भी लगभग हर मिनट नया ब्लॉक आता है।
+हमें सिर्फ़ कुछ ही ताज़ा नोड पता हैं। चेन को और स्वतंत्र नोड, माइनर और स्टेकर चाहिए।
 `;var ge=`الرئيسية
 المحفظة
 العجلة
@@ -1686,7 +1698,7 @@ HTMLCOIN हब में क्या तैयार है
 إنشاء محفظة جديدة
 لدي محفظة بالفعل
 نسخة تجريبية
-يمكنك استلام العملات وعرضها. يُفتح الإرسال بعد عودة السلسلة إلى العمل. لا تنقل مبالغ كبيرة إلى هنا الآن.
+يمكنك استلام العملات وعرضها. الإرسال غير مفتوح بعد. لا تنقل مبالغ كبيرة إلى هنا الآن.
 اكتب هذه الكلمات الـ 12
 اكتبها على ورقة بهذا الترتيب. من يملك هذه الكلمات يستطيع أخذ عملاتك. إن فقدتها فلن يستطيع أحد استعادة المحفظة.
 كتبتها
@@ -1723,7 +1735,7 @@ HTMLCOIN हब में क्या तैयार है
 نسخ العنوان
 أصولك
 إرسال
-يُفتح الإرسال بعد عودة السلسلة إلى العمل.
+الإرسال غير مفتوح بعد. نحن نختبره أولًا.
 استلام
 النسخة الاحتياطية والأمان
 عرض نسختي الاحتياطية
@@ -1752,7 +1764,7 @@ HTMLCOIN हब में क्या तैयार है
 هذه تجربة فقط. لا تُدفع عملات ولا تُربح. جولات HTMLCOIN غير مفتوحة.
 أخبار الفريق
 جديد
-لا أخبار بعد. ستظهر هنا مستجدات إعادة التشغيل.
+لا توجد أخبار بعد.
 تذاكرك
 أزالها الفريق
 رد جديد
@@ -2019,7 +2031,7 @@ HTMLCOIN हब में क्या तैयार है
 تم إنشاء الرمز
 في انتظار الشبكة
 إنشاء الرمز
-يُفتح إنشاء الرموز بعد عودة السلسلة إلى العمل.
+يُفتح إنشاء الرموز عندما تنتهي عقدتنا من نسخ السلسلة.
 رسوم الفريق
 رسوم الشبكة كحد أقصى
 ستدفع
@@ -2055,11 +2067,14 @@ HTMLCOIN हब में क्या तैयार है
 الدوران المحظوظ: جولات مجانية مع أعضاء آخرين.
 بوت تيليجرام: المركز كله كتطبيق، مع الأرصدة وتنبيهات الطلبات.
 كتاب مساعدة وبحث في الموقع وورقة بيضاء ودعم، بـ18 لغة.
-ما زالت عقدتنا تنسخ السلسلة. يُفتح إرسال العملات بعد عودة السلسلة إلى العمل.
+عقدتنا تنسخ السلسلة. يُفتح إرسال العملات بعد أن نختبره.
 كتاب المساعدة
 ابحث في المساعدة والصفحات والرموز والإعلانات
 لم يُعثر على شيء. جرّب كلمة أخرى أو اسأل الدعم.
 اقرأ المزيد
+خبر سار: سلسلة HTMLCOIN تعمل
+واصلت عقد أخرى العمل. في 25 ديسمبر 2026 تجاوزت الشبكة الكتلة 4,357,620، وما زالت كتلة جديدة تصل كل دقيقة تقريبًا.
+لا نعرف سوى عدد قليل من العقد المحدّثة. تحتاج السلسلة إلى المزيد من العقد والمعدّنين والمشاركين المستقلين.
 `;var me=`خانه
 کیف پول
 گردونه
@@ -2098,7 +2113,7 @@ HTMLCOIN हब में क्या तैयार है
 ساخت کیف پول جدید
 از قبل کیف پول دارم
 نسخه آزمایشی
-می‌توانید کوین دریافت کنید و ببینید. ارسال پس از کار کردن دوباره زنجیره باز می‌شود. فعلاً مبلغ زیاد به اینجا منتقل نکنید.
+می‌توانید کوین دریافت کنید و ببینید. ارسال هنوز باز نیست. فعلاً مبلغ زیادی به اینجا منتقل نکنید.
 این 12 کلمه را بنویسید
 آنها را به همین ترتیب روی کاغذ بنویسید. هر کس این کلمات را داشته باشد می‌تواند کوین‌های شما را بردارد. اگر گم شوند، هیچ‌کس نمی‌تواند کیف پول را بازگرداند.
 نوشتم
@@ -2135,7 +2150,7 @@ HTMLCOIN हब में क्या तैयार है
 کپی آدرس
 دارایی‌های شما
 ارسال
-ارسال پس از کار کردن دوباره زنجیره باز می‌شود.
+ارسال هنوز باز نیست. نخست آن را آزمایش می‌کنیم.
 دریافت
 پشتیبان و ایمنی
 نمایش نسخه پشتیبان
@@ -2164,7 +2179,7 @@ HTMLCOIN हब में क्या तैयार है
 این فقط نمونه است. کوینی پرداخت یا برنده نمی‌شود. دورهای HTMLCOIN باز نیستند.
 خبرهای تیم
 جدید
-هنوز خبری نیست. خبرهای راه‌اندازی دوباره اینجا می‌آید.
+هنوز خبری نیست.
 تیکت‌های شما
 تیم آن را حذف کرد
 پاسخ جدید
@@ -2431,7 +2446,7 @@ HTMLCOIN پولی نگه نمی‌دارد و آگهی‌ها را بررسی ن
 توکن ساخته شد
 در انتظار شبکه
 ساخت توکن
-ساخت توکن پس از راه افتادن دوباره زنجیره باز می‌شود.
+ساخت توکن وقتی باز می‌شود که گره ما کپی زنجیره را تمام کند.
 کارمزد تیم
 کارمزد شبکه، حداکثر
 پرداخت شما
@@ -2467,11 +2482,14 @@ HTML بیشتر به رأی وزن بیشتری می‌دهد، با سقفی ب
 چرخ شانس: دورهای رایگان با اعضای دیگر.
 ربات تلگرام: کل هاب مانند یک برنامه، با موجودی و هشدار سفارش.
 کتاب راهنما، جستجو در سایت، سپیدنامه و پشتیبانی، به 18 زبان.
-گره ما هنوز زنجیره را کپی می‌کند. ارسال کوین پس از راه افتادن دوباره زنجیره باز می‌شود.
+گره ما زنجیره را کپی می‌کند. ارسال کوین پس از آزمایش باز می‌شود.
 کتاب راهنما
 جستجو در راهنما، صفحه‌ها، توکن‌ها و آگهی‌ها
 چیزی پیدا نشد. واژه دیگری را امتحان کنید یا از پشتیبانی بپرسید.
 بیشتر بخوانید
+خبر خوب: زنجیره HTMLCOIN در حال کار است
+گره‌های دیگر به کار ادامه دادند. در 25 دسامبر 2026 شبکه از بلوک 4,357,620 گذشت و هنوز تقریباً هر دقیقه بلوک تازه‌ای می‌رسد.
+ما فقط چند گره به‌روز را می‌شناسیم. زنجیره به گره‌ها، ماینرها و سهام‌گذاران مستقل بیشتری نیاز دارد.
 `;var he=`Inicio
 Monedero
 Ruleta
@@ -2510,7 +2528,7 @@ El monedero se crea en este dispositivo. Tu frase y tus claves nunca se nos env�
 Crear monedero nuevo
 Ya tengo un monedero
 Versión de prueba
-Puedes recibir y ver monedas. Los envíos se abrirán cuando la cadena vuelva a funcionar. No traigas aquí grandes cantidades todavía.
+Puedes recibir y ver monedas. El envío aún no está abierto. No traigas grandes cantidades todavía.
 Escribe estas 12 palabras
 Escríbelas en papel, en este orden. Quien tenga estas palabras puede llevarse tus monedas. Si las pierdes, nadie puede recuperar el monedero.
 Ya las escribí
@@ -2547,7 +2565,7 @@ Selecciónala y cópiala a mano
 Copiar dirección
 Tus activos
 Enviar
-Los envíos se abrirán cuando la cadena vuelva a funcionar.
+El envío aún no está abierto. Primero lo estamos probando.
 Recibir
 Copia de seguridad y protección
 Mostrar mi copia
@@ -2576,7 +2594,7 @@ El jugador {0} gana esta ronda de prueba.
 Es solo una demo. No se pagan ni se ganan monedas. Las rondas con HTMLCOIN no están abiertas.
 Noticias del equipo
 NUEVO
-Aún no hay noticias. Aquí aparecerán las novedades del reinicio.
+Aún no hay noticias.
 Tus consultas
 Eliminada por el equipo
 Respuesta nueva
@@ -2843,7 +2861,7 @@ Aún sin crear
 Token creado
 Esperando a la red
 Crear el token
-La creación de tokens se abre cuando la cadena vuelva a funcionar.
+La creación de tokens se abre cuando nuestro nodo termine de copiar la cadena.
 Comisión del equipo
 Comisión de red, como máximo
 Pagas
@@ -2879,11 +2897,14 @@ Tarjeta digital y perfiles de mascotas con enlace y código QR.
 Lucky Spin: rondas gratis con otros miembros.
 Bot de Telegram: todo el hub como una app, con saldos y avisos de pedidos.
 Un libro de ayuda, buscador, libro blanco y soporte, en 18 idiomas.
-Nuestro nodo aún copia la cadena. El envío de monedas se abre cuando la cadena vuelva a funcionar.
+Nuestro nodo está copiando la cadena. El envío de monedas se abre cuando lo hayamos probado.
 Libro de ayuda
 Busca en ayuda, páginas, tokens y anuncios
 No se encontró nada. Prueba otra palabra o pregunta a soporte.
 Leer más
+Buenas noticias: la cadena de HTMLCOIN funciona
+Otros nodos siguieron trabajando. El 25 de diciembre de 2026 la red pasó del bloque 4,357,620, y sigue llegando un bloque nuevo cada minuto más o menos.
+Solo conocemos unos pocos nodos al día. La cadena necesita más nodos, mineros y stakers independientes.
 `;var pe=`Início
 Carteira
 Roleta
@@ -2922,7 +2943,7 @@ A carteira é criada neste aparelho. Sua frase e suas chaves nunca são enviadas
 Criar carteira nova
 Já tenho uma carteira
 Versão de teste
-Você pode receber e ver moedas. O envio será aberto quando a rede voltar a funcionar. Não traga valores altos para cá ainda.
+Você pode receber e ver moedas. O envio ainda não está aberto. Não traga grandes quantias por enquanto.
 Anote estas 12 palavras
 Escreva-as em papel, nesta ordem. Quem tiver estas palavras pode levar suas moedas. Se você perdê-las, ninguém consegue recuperar a carteira.
 Já anotei
@@ -2959,7 +2980,7 @@ Selecione e copie manualmente
 Copiar endereço
 Seus ativos
 Enviar
-O envio será aberto quando a rede voltar a funcionar.
+O envio ainda não está aberto. Estamos testando primeiro.
 Receber
 Backup e segurança
 Mostrar meu backup
@@ -2988,7 +3009,7 @@ Você venceu esta rodada de teste!
 É só uma demonstração. Nenhuma moeda é paga ou ganha. As rodadas com HTMLCOIN não estão abertas.
 Notícias da equipe
 NOVO
-Ainda não há notícias. As novidades sobre o reinício aparecerão aqui.
+Ainda não há notícias.
 Seus chamados
 Removido pela equipe
 Nova resposta
@@ -3255,7 +3276,7 @@ Ainda não criado
 Token criado
 Aguardando a rede
 Criar o token
-A criação de tokens abre quando a cadeia voltar a funcionar.
+A criação de tokens abre quando nosso nó terminar de copiar a cadeia.
 Taxa da equipe
 Taxa de rede, no máximo
 Você paga
@@ -3291,11 +3312,14 @@ Cartão digital e perfis de pets com link e código QR.
 Lucky Spin: rodadas grátis com outros membros.
 Bot do Telegram: todo o hub como um app, com saldos e avisos de pedidos.
 Um livro de ajuda, busca no site, white paper e suporte, em 18 idiomas.
-Nosso nó ainda copia a cadeia. O envio de moedas abre quando a cadeia voltar a funcionar.
+Nosso nó está copiando a cadeia. O envio de moedas abre depois que testarmos.
 Livro de ajuda
 Busque em ajuda, páginas, tokens e anúncios
 Nada encontrado. Tente outra palavra ou pergunte ao suporte.
 Ler mais
+Boa notícia: a cadeia da HTMLCOIN está funcionando
+Outros nós continuaram trabalhando. Em 25 de dezembro de 2026 a rede passou do bloco 4,357,620, e um novo bloco ainda chega a cada minuto, mais ou menos.
+Conhecemos apenas alguns nós atualizados. A cadeia precisa de mais nós, mineradores e stakers independentes.
 `;var ke=`Accueil
 Portefeuille
 Roue
@@ -3334,7 +3358,7 @@ Le portefeuille est créé sur cet appareil. Votre phrase et vos clés ne nous s
 Créer un portefeuille
 J'ai déjà un portefeuille
 Version de test
-Vous pouvez recevoir et voir des pièces. L'envoi ouvrira quand la chaîne fonctionnera à nouveau. N'apportez pas encore de grosses sommes ici.
+Vous pouvez recevoir et voir des pièces. L'envoi n'est pas encore ouvert. N'apportez pas encore de gros montants ici.
 Notez ces 12 mots
 Écrivez-les sur papier, dans cet ordre. Toute personne qui a ces mots peut prendre vos pièces. Si vous les perdez, personne ne peut récupérer le portefeuille.
 Je les ai notés
@@ -3371,7 +3395,7 @@ Sélectionnez-la et copiez-la à la main
 Copier l'adresse
 Vos avoirs
 Envoyer
-L'envoi ouvrira quand la chaîne fonctionnera à nouveau.
+L'envoi n'est pas encore ouvert. Nous le testons d'abord.
 Recevoir
 Sauvegarde et sécurité
 Afficher ma sauvegarde
@@ -3400,7 +3424,7 @@ Vous gagnez cette manche de démonstration !
 Ce n'est qu'une démo. Aucune pièce n'est payée ni gagnée. Les manches avec HTMLCOIN ne sont pas ouvertes.
 Actualités de l'équipe
 NOUVEAU
-Pas encore d'actualités. Les nouvelles de la relance paraîtront ici.
+Pas encore d'actualités.
 Vos tickets
 Supprimé par l'équipe
 Nouvelle réponse
@@ -3667,7 +3691,7 @@ Pas encore créé
 Jeton créé
 En attente du réseau
 Créer le jeton
-La création de jetons ouvrira quand la chaîne fonctionnera à nouveau.
+La création de jetons ouvrira quand notre nœud aura fini de copier la chaîne.
 Frais de l'équipe
 Frais de réseau, au maximum
 Vous payez
@@ -3703,11 +3727,14 @@ Carte numérique et profils d'animaux avec lien et code QR.
 Lucky Spin : des tours gratuits avec d'autres membres.
 Bot Telegram : tout le hub comme une application, avec soldes et alertes de commande.
 Un livre d'aide, une recherche, un livre blanc et une assistance, en 18 langues.
-Notre nœud copie encore la chaîne. L'envoi de pièces ouvrira quand la chaîne fonctionnera à nouveau.
+Notre nœud copie la chaîne. L'envoi de pièces ouvrira une fois testé.
 Livre d'aide
 Chercher dans l'aide, les pages, les jetons et les annonces
 Rien trouvé. Essayez un autre mot ou demandez à l'assistance.
 Lire la suite
+Bonne nouvelle : la chaîne HTMLCOIN fonctionne
+D'autres nœuds ont continué. Le 25 décembre 2026, le réseau a dépassé le bloc 4,357,620, et un nouveau bloc arrive encore environ chaque minute.
+Nous ne connaissons que quelques nœuds à jour. La chaîne a besoin de plus de nœuds, de mineurs et de stakers indépendants.
 `;var be=`Start
 Wallet
 Glücksrad
@@ -3746,7 +3773,7 @@ Die Wallet entsteht auf diesem Gerät. Deine Wörter und Schlüssel werden nie a
 Neue Wallet erstellen
 Ich habe schon eine Wallet
 Testversion
-Du kannst Coins empfangen und ansehen. Das Senden öffnet, wenn die Chain wieder läuft. Bringe noch keine großen Beträge hierher.
+Sie können Coins empfangen und ansehen. Das Senden ist noch nicht offen. Bringen Sie noch keine großen Beträge hierher.
 Schreibe diese 12 Wörter auf
 Schreibe sie in dieser Reihenfolge auf Papier. Wer diese Wörter hat, kann deine Coins nehmen. Gehen sie verloren, kann niemand die Wallet zurückholen.
 Ich habe sie notiert
@@ -3783,7 +3810,7 @@ Bitte von Hand markieren und kopieren
 Adresse kopieren
 Dein Guthaben
 Senden
-Das Senden öffnet, wenn die Chain wieder läuft.
+Das Senden ist noch nicht offen. Wir testen es zuerst.
 Empfangen
 Backup und Sicherheit
 Mein Backup zeigen
@@ -3812,7 +3839,7 @@ Du gewinnst diese Demo-Runde!
 Das ist nur eine Demo. Es werden keine Coins gezahlt oder gewonnen. Runden mit HTMLCOIN sind nicht offen.
 Neuigkeiten vom Team
 NEU
-Noch keine Neuigkeiten. Meldungen zum Neustart erscheinen hier.
+Noch keine Neuigkeiten.
 Deine Tickets
 Vom Team entfernt
 Neue Antwort
@@ -4079,7 +4106,7 @@ Noch nicht erstellt
 Token erstellt
 Wartet auf das Netzwerk
 Den Token erstellen
-Tokens können erstellt werden, sobald die Chain wieder läuft.
+Tokens können erstellt werden, sobald unser Node die Chain fertig kopiert hat.
 Teamgebühr
 Netzwerkgebühr, höchstens
 Sie zahlen
@@ -4115,11 +4142,14 @@ Digitale Karte und Haustierprofile mit Link und QR-Code.
 Lucky Spin: kostenlose Runden mit anderen Mitgliedern.
 Telegram-Bot: der ganze Hub als App, mit Guthaben und Auftragshinweisen.
 Hilfebuch, Suche, Whitepaper und Support in 18 Sprachen.
-Unser Node kopiert noch die Chain. Das Senden von Coins öffnet, sobald die Chain wieder läuft.
+Unser Node kopiert die Chain. Das Senden von Coins öffnet, sobald wir es getestet haben.
 Hilfebuch
 Hilfe, Seiten, Tokens und Anzeigen durchsuchen
 Nichts gefunden. Versuchen Sie ein anderes Wort oder fragen Sie den Support.
 Mehr lesen
+Gute Nachricht: Die HTMLCOIN-Chain läuft
+Andere Nodes liefen weiter. Am 25. Dezember 2026 lag das Netzwerk über Block 4,357,620, und noch immer kommt etwa jede Minute ein neuer Block.
+Wir kennen nur wenige aktuelle Nodes. Die Chain braucht mehr unabhängige Nodes, Miner und Staker.
 `;var ve=`Start
 Wallet
 Rad
@@ -4158,7 +4188,7 @@ De wallet wordt op dit apparaat gemaakt. Je woorden en sleutels worden nooit naa
 Nieuwe wallet maken
 Ik heb al een wallet
 Testversie
-Je kunt munten ontvangen en bekijken. Verzenden gaat open als de keten weer draait. Breng hier nog geen grote bedragen naartoe.
+Je kunt munten ontvangen en bekijken. Versturen is nog niet open. Breng hier nog geen grote bedragen heen.
 Schrijf deze 12 woorden op
 Schrijf ze in deze volgorde op papier. Wie deze woorden heeft, kan je munten nemen. Raak je ze kwijt, dan kan niemand de wallet terughalen.
 Ik heb ze opgeschreven
@@ -4195,7 +4225,7 @@ Selecteer en kopieer het zelf
 Adres kopiëren
 Je tegoeden
 Verzenden
-Verzenden gaat open als de keten weer draait.
+Versturen is nog niet open. We testen het eerst.
 Ontvangen
 Back-up en veiligheid
 Mijn back-up tonen
@@ -4224,7 +4254,7 @@ Jij wint deze demoronde!
 Dit is alleen een demo. Er worden geen munten betaald of gewonnen. Rondes met HTMLCOIN zijn niet open.
 Nieuws van het team
 NIEUW
-Nog geen nieuws. Berichten over de herstart verschijnen hier.
+Nog geen nieuws.
 Je tickets
 Verwijderd door het team
 Nieuw antwoord
@@ -4491,7 +4521,7 @@ Nog niet gemaakt
 Token gemaakt
 Wacht op het netwerk
 De token maken
-Tokens maken kan zodra de chain weer draait.
+Tokens maken kan zodra onze node de chain helemaal heeft gekopieerd.
 Teamkosten
 Netwerkkosten, hoogstens
 Je betaalt
@@ -4527,11 +4557,14 @@ Digitale kaart en dierenprofielen met link en QR-code.
 Lucky Spin: gratis rondes met andere leden.
 Telegram-bot: de hele hub als app, met saldi en bestelmeldingen.
 Een hulpboek, zoeken op de site, een whitepaper en support, in 18 talen.
-Onze node kopieert nog de chain. Munten versturen kan zodra de chain weer draait.
+Onze node kopieert de chain. Munten versturen kan nadat we het hebben getest.
 Hulpboek
 Zoek in hulp, pagina's, tokens en advertenties
 Niets gevonden. Probeer een ander woord of vraag support.
 Lees meer
+Goed nieuws: de HTMLCOIN-chain draait
+Andere nodes werkten door. Op 25 december 2026 was het netwerk voorbij blok 4,357,620, en er komt nog steeds ongeveer elke minuut een nieuw blok.
+We kennen maar enkele nodes die bij zijn. De chain heeft meer onafhankelijke nodes, miners en stakers nodig.
 `;var ye=`Главная
 Кошелёк
 Колесо
@@ -4570,7 +4603,7 @@ Lees meer
 Создать новый кошелёк
 У меня уже есть кошелёк
 Тестовая версия
-Можно получать и просматривать монеты. Отправка откроется, когда сеть снова заработает. Пока не переводите сюда крупные суммы.
+Вы можете получать и видеть монеты. Отправка ещё не открыта. Пока не переводите сюда крупные суммы.
 Запишите эти 12 слов
 Запишите их на бумаге в этом порядке. Любой, у кого есть эти слова, может забрать ваши монеты. Если вы их потеряете, никто не вернёт кошелёк.
 Я записал слова
@@ -4607,7 +4640,7 @@ Lees meer
 Копировать адрес
 Ваши активы
 Отправить
-Отправка откроется, когда сеть снова заработает.
+Отправка ещё не открыта. Сначала мы её тестируем.
 Получить
 Резервная копия и защита
 Показать резервную копию
@@ -4636,7 +4669,7 @@ Lees meer
 Это только демо. Монеты не платятся и не выигрываются. Раунды с HTMLCOIN не открыты.
 Новости команды
 НОВОЕ
-Новостей пока нет. Здесь появятся сообщения о перезапуске.
+Новостей пока нет.
 Ваши обращения
 Удалено командой
 Новый ответ
@@ -4903,7 +4936,7 @@ HTMLCOIN не хранит платежи и не проверяет объяв�
 Токен создан
 Ожидает сеть
 Создать токен
-Создание токенов откроется, когда сеть снова заработает.
+Создание токенов откроется, когда наш узел закончит копировать сеть.
 Комиссия команды
 Комиссия сети, не более
 Вы платите
@@ -4939,11 +4972,14 @@ HTMLCOIN не хранит платежи и не проверяет объяв�
 Lucky Spin: бесплатные раунды с другими участниками.
 Telegram-бот: весь хаб как приложение, с балансами и уведомлениями о заказах.
 Книга помощи, поиск по сайту, белая книга и поддержка на 18 языках.
-Наш узел ещё копирует сеть. Отправка монет откроется, когда сеть снова заработает.
+Наш узел копирует сеть. Отправка монет откроется, когда мы её проверим.
 Книга помощи
 Искать в помощи, страницах, токенах и объявлениях
 Ничего не найдено. Попробуйте другое слово или спросите поддержку.
 Подробнее
+Хорошая новость: сеть HTMLCOIN работает
+Другие узлы продолжали работать. 25 декабря 2026 года сеть прошла блок 4,357,620, и новый блок по-прежнему появляется примерно раз в минуту.
+Мы знаем лишь несколько актуальных узлов. Сети нужно больше независимых узлов, майнеров и стейкеров.
 `;var fe=`Ana sayfa
 Cüzdan
 Çark
@@ -4982,7 +5018,7 @@ Cüzdan bu cihazda oluşturulur. Kelimelerin ve anahtarların bize asla gönderi
 Yeni cüzdan oluştur
 Zaten cüzdanım var
 Test sürümü
-Coin alabilir ve görebilirsin. Gönderim, zincir yeniden çalışınca açılacak. Buraya henüz büyük miktar taşıma.
+Coin alabilir ve görebilirsiniz. Gönderim henüz açık değil. Şimdilik buraya büyük tutarlar taşımayın.
 Bu 12 kelimeyi yaz
 Bu sırayla kâğıda yaz. Bu kelimelere sahip olan herkes coinlerini alabilir. Kaybedersen cüzdanı kimse geri getiremez.
 Yazdım
@@ -5019,7 +5055,7 @@ Seçip elle kopyala
 Adresi kopyala
 Varlıkların
 Gönder
-Gönderim, zincir yeniden çalışınca açılacak.
+Gönderim henüz açık değil. Önce test ediyoruz.
 Al
 Yedek ve güvenlik
 Yedeğimi göster
@@ -5048,7 +5084,7 @@ Bu demo turunu sen kazandın!
 Bu yalnızca bir demo. Coin ödenmez ve kazanılmaz. HTMLCOIN'li turlar açık değil.
 Ekipten haberler
 YENİ
-Henüz haber yok. Yeniden başlatma haberleri burada çıkacak.
+Henüz haber yok.
 Destek taleplerin
 Ekip kaldırdı
 Yeni yanıt
@@ -5315,7 +5351,7 @@ Henüz oluşturulmadı
 Token oluşturuldu
 Ağ bekleniyor
 Tokeni oluştur
-Token oluşturma, zincir yeniden çalışınca açılır.
+Token oluşturma, düğümümüz zinciri kopyalamayı bitirince açılır.
 Ekip ücreti
 Ağ ücreti, en fazla
 Ödeyeceğiniz
@@ -5351,11 +5387,14 @@ Bağlantı ve QR kodlu dijital kart ve evcil hayvan profilleri.
 Lucky Spin: diğer üyelerle ücretsiz turlar.
 Telegram botu: tüm hub bir uygulama gibi, bakiyeler ve sipariş bildirimleriyle.
 18 dilde yardım kitabı, site araması, teknik belge ve destek.
-Düğümümüz hâlâ zinciri kopyalıyor. Coin gönderimi, zincir yeniden çalışınca açılır.
+Düğümümüz zinciri kopyalıyor. Coin gönderimi, biz test ettikten sonra açılır.
 Yardım kitabı
 Yardım, sayfa, token ve ilanlarda ara
 Hiçbir şey bulunamadı. Başka bir kelime deneyin veya desteğe sorun.
 Devamını oku
+İyi haber: HTMLCOIN zinciri çalışıyor
+Diğer düğümler çalışmaya devam etti. 25 Aralık 2026'da ağ 4,357,620. bloğu geçti ve hâlâ yaklaşık her dakika yeni bir blok geliyor.
+Güncel olan yalnızca birkaç düğüm biliyoruz. Zincirin daha çok bağımsız düğüme, madenciye ve stakera ihtiyacı var.
 `;var Te=`Beranda
 Dompet
 Roda
@@ -5394,7 +5433,7 @@ Dompet dibuat di perangkat ini. Kata dan kunci Anda tidak pernah dikirim kepada 
 Buat dompet baru
 Saya sudah punya dompet
 Versi uji coba
-Anda bisa menerima dan melihat koin. Pengiriman dibuka setelah rantai berjalan lagi. Jangan pindahkan jumlah besar ke sini dulu.
+Anda dapat menerima dan melihat koin. Pengiriman belum dibuka. Jangan pindahkan jumlah besar ke sini dulu.
 Catat 12 kata ini
 Tulis di kertas sesuai urutan ini. Siapa pun yang punya kata ini bisa mengambil koin Anda. Jika hilang, tidak ada yang bisa mengembalikan dompet.
 Sudah saya catat
@@ -5431,7 +5470,7 @@ Pilih dan salin sendiri
 Salin alamat
 Aset Anda
 Kirim
-Pengiriman dibuka setelah rantai berjalan lagi.
+Pengiriman belum dibuka. Kami mengujinya dulu.
 Terima
 Cadangan dan keamanan
 Tampilkan cadangan saya
@@ -5460,7 +5499,7 @@ Anda memenangkan putaran demo ini!
 Ini hanya demo. Tidak ada koin yang dibayar atau dimenangkan. Putaran dengan HTMLCOIN belum dibuka.
 Berita dari tim
 BARU
-Belum ada berita. Kabar tentang menjalankan kembali rantai akan muncul di sini.
+Belum ada berita.
 Tiket Anda
 Dihapus oleh tim
 Balasan baru
@@ -5727,7 +5766,7 @@ Belum dibuat
 Token sudah dibuat
 Menunggu jaringan
 Buat tokennya
-Pembuatan token dibuka setelah chain berjalan lagi.
+Pembuatan token dibuka saat node kami selesai menyalin chain.
 Biaya tim
 Biaya jaringan, paling banyak
 Anda membayar
@@ -5763,11 +5802,14 @@ Kartu digital dan profil hewan dengan tautan dan kode QR.
 Lucky Spin: babak gratis bersama anggota lain.
 Bot Telegram: seluruh hub sebagai aplikasi, dengan saldo dan kabar pesanan.
 Buku bantuan, pencarian situs, white paper, dan dukungan, dalam 18 bahasa.
-Node kami masih menyalin chain. Pengiriman koin dibuka setelah chain berjalan lagi.
+Node kami sedang menyalin chain. Pengiriman koin dibuka setelah kami mengujinya.
 Buku bantuan
 Cari di bantuan, halaman, token, dan iklan
 Tidak ada hasil. Coba kata lain atau tanya dukungan.
 Baca selengkapnya
+Kabar baik: chain HTMLCOIN berjalan
+Node lain tetap bekerja. Pada 25 Desember 2026 jaringan melewati blok 4,357,620, dan blok baru masih datang kira-kira setiap menit.
+Kami hanya mengetahui beberapa node yang mutakhir. Chain memerlukan lebih banyak node, penambang, dan staker independen.
 `;var Ce=`Trang chủ
 Ví
 Vòng quay
@@ -5806,7 +5848,7 @@ Ví được tạo trên thiết bị này. Cụm từ và khóa của bạn kh�
 Tạo ví mới
 Tôi đã có ví
 Bản thử nghiệm
-Bạn có thể nhận và xem coin. Chức năng gửi mở khi chuỗi chạy trở lại. Chưa nên chuyển số tiền lớn vào đây.
+Bạn có thể nhận và xem coin. Chưa mở gửi coin. Đừng chuyển số tiền lớn vào đây lúc này.
 Hãy ghi lại 12 từ này
 Viết ra giấy theo đúng thứ tự. Ai có những từ này đều có thể lấy coin của bạn. Nếu bạn làm mất, không ai khôi phục được ví.
 Tôi đã ghi lại
@@ -5843,7 +5885,7 @@ Hãy chọn và tự sao chép
 Sao chép địa chỉ
 Tài sản của bạn
 Gửi
-Chức năng gửi mở khi chuỗi chạy trở lại.
+Chưa mở gửi coin. Chúng tôi đang thử nghiệm trước.
 Nhận
 Sao lưu và an toàn
 Hiện bản sao lưu
@@ -5872,7 +5914,7 @@ Bạn thắng lượt thử này!
 Đây chỉ là bản thử. Không trả hay thắng coin nào. Các lượt dùng HTMLCOIN chưa mở.
 Tin từ đội ngũ
 MỚI
-Chưa có tin. Thông tin về việc khởi động lại sẽ xuất hiện ở đây.
+Chưa có tin tức.
 Yêu cầu của bạn
 Đội ngũ đã xóa
 Trả lời mới
@@ -6139,7 +6181,7 @@ Chưa được tạo
 Đã tạo token
 Đang chờ mạng
 Tạo token này
-Việc tạo token sẽ mở khi chuỗi hoạt động trở lại.
+Việc tạo token sẽ mở khi nút của chúng tôi sao chép xong chuỗi.
 Phí của đội ngũ
 Phí mạng, tối đa
 Bạn trả
@@ -6175,11 +6217,14 @@ Danh thiếp số và hồ sơ thú cưng có liên kết và mã QR.
 Lucky Spin: các vòng miễn phí cùng thành viên khác.
 Bot Telegram: toàn bộ hub như một ứng dụng, có số dư và thông báo đơn hàng.
 Sách trợ giúp, tìm kiếm, sách trắng và hỗ trợ bằng 18 ngôn ngữ.
-Nút của chúng tôi vẫn đang sao chép chuỗi. Việc gửi coin sẽ mở khi chuỗi hoạt động trở lại.
+Nút của chúng tôi đang sao chép chuỗi. Việc gửi coin sẽ mở sau khi chúng tôi thử nghiệm xong.
 Sách trợ giúp
 Tìm trong trợ giúp, trang, token và tin đăng
 Không tìm thấy gì. Hãy thử từ khác hoặc hỏi bộ phận hỗ trợ.
 Đọc thêm
+Tin vui: chuỗi HTMLCOIN đang hoạt động
+Các nút khác vẫn hoạt động. Ngày 25 tháng 12 năm 2026, mạng đã vượt khối 4,357,620 và khoảng mỗi phút vẫn có một khối mới.
+Chúng tôi chỉ biết vài nút đang cập nhật. Chuỗi cần thêm nút, thợ đào và người stake độc lập.
 `;var we=`홈
 지갑
 룰렛
@@ -6218,7 +6263,7 @@ https로 이 페이지를 여세요
 새 지갑 만들기
 이미 지갑이 있습니다
 시험 버전
-코인을 받고 볼 수 있습니다. 전송은 체인이 다시 작동하면 열립니다. 아직 큰 금액을 옮기지 마세요.
+코인을 받고 볼 수 있습니다. 전송은 아직 열리지 않았습니다. 아직 큰 금액을 옮기지 마세요.
 이 12개 단어를 적으세요
 이 순서대로 종이에 적으세요. 이 단어를 가진 사람은 누구나 코인을 가져갈 수 있습니다. 잃어버리면 아무도 지갑을 되찾아 줄 수 없습니다.
 적었습니다
@@ -6255,7 +6300,7 @@ HTMLCOIN 개인 키가 아닙니다.
 주소 복사
 내 자산
 보내기
-전송은 체인이 다시 작동하면 열립니다.
+전송은 아직 열리지 않았습니다. 먼저 시험하고 있습니다.
 받기
 백업과 안전
 백업 보기
@@ -6284,7 +6329,7 @@ HTMLCOIN 개인 키가 아닙니다.
 데모일 뿐입니다. 코인을 내거나 따지 않습니다. HTMLCOIN을 쓰는 라운드는 열려 있지 않습니다.
 팀 소식
 새 글
-아직 소식이 없습니다. 재가동 소식이 여기에 올라옵니다.
+아직 소식이 없습니다.
 내 문의
 팀이 삭제함
 새 답변
@@ -6551,7 +6596,7 @@ HTMLCOIN 주문에 새 소식이 있습니다.
 토큰 생성됨
 네트워크 대기 중
 토큰 만들기
-토큰 생성은 체인이 다시 작동한 후 열립니다.
+토큰 생성은 우리 노드가 체인 복사를 마치면 열립니다.
 팀 수수료
 네트워크 수수료(최대)
 지불 금액
@@ -6587,11 +6632,14 @@ HTMLCOIN 허브에 준비된 기능
 럭키 스핀: 다른 회원과 함께하는 무료 라운드.
 텔레그램 봇: 허브 전체를 앱처럼, 잔액과 주문 알림까지.
 도움말 책, 사이트 검색, 백서, 지원을 18개 언어로 제공합니다.
-우리 노드가 아직 체인을 복사하고 있습니다. 코인 전송은 체인이 다시 작동한 후 열립니다.
+우리 노드가 체인을 복사하고 있습니다. 코인 전송은 시험을 마친 후 열립니다.
 도움말 책
 도움말, 페이지, 토큰, 게시글 검색
 찾은 결과가 없습니다. 다른 단어로 찾거나 지원팀에 문의하세요.
 더 읽기
+좋은 소식: HTMLCOIN 체인이 작동하고 있습니다
+다른 노드들은 계속 작동했습니다. 2026년 12월 25일 네트워크는 블록 4,357,620을 넘었으며 지금도 약 1분마다 새 블록이 나옵니다.
+최신 상태인 노드는 몇 개만 알고 있습니다. 체인에는 더 많은 독립 노드, 채굴자, 스테이커가 필요합니다.
 `;var He=`ホーム
 ウォレット
 ルーレット
@@ -6630,7 +6678,7 @@ httpsでこのページを開いてください
 新しいウォレットを作る
 すでにウォレットがあります
 テスト版
-コインの受け取りと確認ができます。送金はチェーンが再び動いてから使えます。まだ大きな金額を移さないでください。
+コインの受け取りと確認ができます。送付はまだ開いていません。まだ大きな金額を移さないでください。
 この12個の単語を書き留めてください
 この順番で紙に書いてください。この単語を持つ人は誰でもコインを取り出せます。失うと、誰もウォレットを元に戻せません。
 書き留めました
@@ -6667,7 +6715,7 @@ HTMLCOINの秘密鍵ではありません。
 アドレスをコピー
 あなたの資産
 送る
-送金はチェーンが再び動いてから使えます。
+送付はまだ開いていません。先にテストしています。
 受け取る
 バックアップと安全
 バックアップを表示
@@ -6696,7 +6744,7 @@ HTMLCOINの秘密鍵ではありません。
 これはデモです。コインの支払いも獲得もありません。HTMLCOINを使う回は開いていません。
 チームからのお知らせ
 新着
-まだお知らせはありません。再始動の情報はここに載ります。
+お知らせはまだありません。
 あなたの問い合わせ
 チームが削除しました
 新しい返信
@@ -6963,7 +7011,7 @@ HTMLCOINの注文に更新があります。
 トークン作成済み
 ネットワーク待ち
 トークンを作成する
-トークンの作成は、チェーンが再び動き始めてから開きます。
+トークンの作成は、ノードがチェーンのコピーを終えると開きます。
 チーム手数料
 ネットワーク手数料(最大)
 支払額
@@ -6999,11 +7047,14 @@ HTMLCOINハブで使えるもの
 ラッキースピン:ほかのメンバーと遊ぶ無料ラウンド。
 Telegramボット:ハブ全体をアプリのように使え、残高と注文のお知らせも届きます。
 ヘルプブック、サイト内検索、ホワイトペーパー、サポートを18言語で用意しています。
-ノードはまだチェーンをコピーしています。コインの送付は、チェーンが再び動き始めてから開きます。
+ノードがチェーンをコピーしています。コインの送付は、テストが終わってから開きます。
 ヘルプブック
 ヘルプ、ページ、トークン、掲載を検索
 見つかりませんでした。別の言葉を試すか、サポートに聞いてください。
 続きを読む
+良いお知らせ:HTMLCOINのチェーンは動いています
+ほかのノードは動き続けていました。2026年12月25日にネットワークはブロック4,357,620を超え、今も約1分ごとに新しいブロックが届きます。
+最新の状態にあるノードは、わずかしか確認できていません。独立したノード、マイナー、ステーカーがもっと必要です。
 `;var Me=`首页
 钱包
 转盘
@@ -7042,7 +7093,7 @@ HTMLCOIN 地址
 创建新钱包
 我已有钱包
 测试版
-你可以接收和查看币。区块链恢复运行后才开放转账。现在请不要转入大额资金。
+您可以接收和查看币。发送尚未开放。请暂时不要把大额资金转到这里。
 请抄下这 12 个单词
 按此顺序写在纸上。任何拿到这些单词的人都能取走你的币。如果丢失，没有人能恢复钱包。
 我已抄好
@@ -7079,7 +7130,7 @@ HTMLCOIN 地址
 复制地址
 你的资产
 发送
-区块链恢复运行后才开放转账。
+发送尚未开放。我们正在先行测试。
 接收
 备份与安全
 显示我的备份
@@ -7108,7 +7159,7 @@ HTMLCOIN 地址
 这只是演示。不支付也不赢取任何币。使用 HTMLCOIN 的回合尚未开放。
 团队消息
 新
-暂无消息。重启的最新情况会显示在这里。
+还没有新闻。
 你的工单
 已被团队删除
 新回复
@@ -7375,7 +7426,7 @@ HTMLCOIN 不代管付款，也不审核信息。请勿向陌生人预付款。
 代币已创建
 等待网络确认
 创建该代币
-链重新运行后才会开放代币创建。
+我们的节点复制完链后,将开放代币创建。
 团队费用
 网络费用上限
 您支付
@@ -7411,11 +7462,14 @@ HTMLCOIN 中心已有的功能
 幸运转盘:与其他会员一起参加免费轮次。
 Telegram 机器人:像应用一样使用整个中心,并有余额和订单提醒。
 帮助手册、站内搜索、白皮书和支持,提供 18 种语言。
-我们的节点仍在复制链。链重新运行后才会开放发送币。
+我们的节点正在复制链。测试完成后会开放发送币。
 帮助手册
 搜索帮助、页面、代币和发布内容
 没有找到结果。请换个词或咨询客服。
 阅读更多
-`;var Sa="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" ");var Le=["ur","ar","fa"];var Ne={en:Y,tl:ue,ur:de,hi:ce,ar:ge,fa:me,es:he,pt:pe,fr:ke,de:be,nl:ve,ru:ye,tr:fe,id:Te,vi:Ce,ko:we,ja:He,zh:Me},ee=r=>r.trimEnd().split(`
-`),sa=new Map(ee(Y).map((r,m)=>[r,m])),F="en",Ae=ee(Y);function la(r){F=Ne[r]?r:"en",Ae=ee(Ne[F]),document.documentElement.lang=F,document.documentElement.dir=Le.includes(F)?"rtl":"ltr"}function Ie(){let r;try{r=localStorage.getItem("hcLang")}catch{}la(r)}var x=(r,...m)=>{let g=sa.get(r);return(g===void 0?r:Ae[g]).replace(/\{(\d)\}/g,(t,i)=>m[i])};function Oe(r,m){let g=r(0,"M");g.addData(m),g.make();let t=g.getModuleCount(),i=8,l=4,a=document.createElement("canvas");a.className="qr",a.setAttribute("role","img"),a.setAttribute("aria-label","QR code"),a.width=a.height=(t+l*2)*i;let e=a.getContext("2d");e.fillStyle="#fff",e.fillRect(0,0,a.width,a.height),e.fillStyle="#000";for(let d=0;d<t;d++)for(let k=0;k<t;k++)g.isDark(d,k)&&e.fillRect((k+l)*i,(d+l)*i,i,i);return a}var ze={telegram:"Telegram",x:"X",facebook:"Facebook",instagram:"Instagram",linkedin:"LinkedIn",youtube:"YouTube"};Ie();var{kind:ne,key:Z,d:v}=JSON.parse(document.getElementById("data").textContent),A=r=>document.createTextNode(r),C=(r,m,...g)=>{let t=document.createElement(r);for(let[i,l]of Object.entries(m||{}))i==="class"?t.className=l:l!==!1&&l!=null&&t.setAttribute(i,l);return t.append(...g.flat(9).filter(i=>i!=null&&i!==!1&&i!=="").map(i=>typeof i=="string"?x(i):i)),t},S=(r,m,g="btn",t={})=>C("a",{class:g,href:r,...t},m),ae={target:"_blank",rel:"noopener nofollow ugc"},U=document.getElementById("main"),ua=location.origin+"/"+ne+"/"+Z,Q=C("p",{class:"m mid"},S("/",A("HTMLCOIN"),"")," ",S("/app#support","Report this page",""));if(!v)U.append(C("div",{class:"c mid"},C("p",{},"This page does not exist.")),Q);else if(ne==="c")U.append(C("article",{class:"bcard"},C("div",{class:"top2 th"+v.color},v.photo&&C("img",{src:v.photo,alt:""})),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([v.role,v.company].filter(Boolean).join(", "))),v.city&&C("p",{class:"m"},A(v.city)),v.bio&&C("p",{class:"txt"},A(v.bio)),C("div",{class:"row"},v.phone&&S("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call"),v.email&&S("mailto:"+v.email,"Email","btn b"),v.web&&S(v.web,"Website","btn b",ae),S("/c/"+Z+".vcf","Save contact","btn b")),C("div",{class:"row"},Object.entries(ze).filter(([r])=>v[r]).map(([r,m])=>S(v[r],A(m),"btn b",ae))),v.address&&[C("p",{class:"lb"},"HTMLCOIN address"),C("div",{class:"addr"},A(v.address))],Oe(le,ua))),Q);else if(ne==="l"){let r=C("div",{class:"row"}),m=C("p",{class:"err",role:"alert"}),g=C("button",{},"Contact"),t=null;try{t=JSON.parse(localStorage.getItem("hcMember"))}catch{}g.addEventListener("click",async()=>{g.disabled=!0,m.textContent="";try{let l=await fetch("/api/m/contact",{method:"POST",headers:{"Content-Type":"application/json","X-Member":t.key},body:JSON.stringify({tag:Z})}),a=await l.json();l.ok?r.replaceChildren(...[a.telegram&&S(a.telegram,A("Telegram"),"btn",ae),a.email&&S("mailto:"+a.email,A(a.email),"btn b"),a.phone&&S("tel:"+a.phone.replace(/[^0-9+]/g,""),A(a.phone),"btn b")].filter(Boolean)):m.textContent=x(a.error)}catch{m.textContent=x("Something went wrong. Please try again.")}g.disabled=!1}),r.addEventListener("click",()=>{if(!t)try{sessionStorage.setItem("hcBack",location.pathname)}catch{}});let i=S("/app#order",{service:"Order this service",job:"Apply for this job",sale:"Ask to buy"}[v.type]);i.addEventListener("click",()=>{try{sessionStorage.setItem("hcOrder",JSON.stringify({tag:Z,type:v.type,title:v.title}))}catch{}}),r.append(t?g:S("/app#signin","Sign in to see the contact details.","btn b")),U.append(C("article",{class:"bcard"},v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("p",{class:"m"},A([x({service:"Services",job:"Jobs",sale:"For sale"}[v.type]),x(v.cat),v.city].filter(Boolean).join(", "))),C("h1",{},A(v.title)),C("p",{class:"pr"},v.price?A(v.price):"Price to be agreed"),C("p",{class:"txt lft"},A(v.about)),v.seller&&C("p",{},S("/c/"+v.seller,"Digital card","")),C("div",{class:"row"},i),r,m,C("p",{class:"m"},"HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance."))),C("section",{class:"c"},C("h2",{},"Reviews"),v.rating.n>0&&C("p",{class:"pr"},A("★ "+v.rating.s+" ("+v.rating.n+")")),v.reviews.length?v.reviews.map(l=>C("p",{class:"txt lft"},A("★".repeat(l.stars)+"☆".repeat(5-l.stars)+(l.body?`
+好消息:HTMLCOIN 链正在运行
+其他节点一直在运行。2026 年 12 月 25 日,网络已超过区块 4,357,620,目前仍约每分钟产生一个新区块。
+我们只知道少数几个保持最新的节点。链需要更多独立的节点、矿工和质押者。
+`;var Sa="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" ");var Le=["ur","ar","fa"];var Ne={en:F,tl:ue,ur:de,hi:ce,ar:ge,fa:me,es:he,pt:pe,fr:ke,de:be,nl:ve,ru:ye,tr:fe,id:Te,vi:Ce,ko:we,ja:He,zh:Me},ee=r=>r.trimEnd().split(`
+`),sa=new Map(ee(F).map((r,m)=>[r,m])),Y="en",Ae=ee(F);function la(r){Y=Ne[r]?r:"en",Ae=ee(Ne[Y]),document.documentElement.lang=Y,document.documentElement.dir=Le.includes(Y)?"rtl":"ltr"}function Ie(){let r;try{r=localStorage.getItem("hcLang")}catch{}la(r)}var x=(r,...m)=>{let g=sa.get(r);return(g===void 0?r:Ae[g]).replace(/\{(\d)\}/g,(t,i)=>m[i])};function Oe(r,m){let g=r(0,"M");g.addData(m),g.make();let t=g.getModuleCount(),i=8,l=4,a=document.createElement("canvas");a.className="qr",a.setAttribute("role","img"),a.setAttribute("aria-label","QR code"),a.width=a.height=(t+l*2)*i;let e=a.getContext("2d");e.fillStyle="#fff",e.fillRect(0,0,a.width,a.height),e.fillStyle="#000";for(let d=0;d<t;d++)for(let k=0;k<t;k++)g.isDark(d,k)&&e.fillRect((k+l)*i,(d+l)*i,i,i);return a}var ze={telegram:"Telegram",x:"X",facebook:"Facebook",instagram:"Instagram",linkedin:"LinkedIn",youtube:"YouTube"};Ie();var{kind:ne,key:Z,d:v}=JSON.parse(document.getElementById("data").textContent),A=r=>document.createTextNode(r),C=(r,m,...g)=>{let t=document.createElement(r);for(let[i,l]of Object.entries(m||{}))i==="class"?t.className=l:l!==!1&&l!=null&&t.setAttribute(i,l);return t.append(...g.flat(9).filter(i=>i!=null&&i!==!1&&i!=="").map(i=>typeof i=="string"?x(i):i)),t},S=(r,m,g="btn",t={})=>C("a",{class:g,href:r,...t},m),ae={target:"_blank",rel:"noopener nofollow ugc"},U=document.getElementById("main"),ua=location.origin+"/"+ne+"/"+Z,Q=C("p",{class:"m mid"},S("/",A("HTMLCOIN"),"")," ",S("/app#support","Report this page",""));if(!v)U.append(C("div",{class:"c mid"},C("p",{},"This page does not exist.")),Q);else if(ne==="c")U.append(C("article",{class:"bcard"},C("div",{class:"top2 th"+v.color},v.photo&&C("img",{src:v.photo,alt:""})),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([v.role,v.company].filter(Boolean).join(", "))),v.city&&C("p",{class:"m"},A(v.city)),v.bio&&C("p",{class:"txt"},A(v.bio)),C("div",{class:"row"},v.phone&&S("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call"),v.email&&S("mailto:"+v.email,"Email","btn b"),v.web&&S(v.web,"Website","btn b",ae),S("/c/"+Z+".vcf","Save contact","btn b")),C("div",{class:"row"},Object.entries(ze).filter(([r])=>v[r]).map(([r,m])=>S(v[r],A(m),"btn b",ae))),v.address&&[C("p",{class:"lb"},"HTMLCOIN address"),C("div",{class:"addr"},A(v.address))],Oe(le,ua))),Q);else if(ne==="l"){let r=C("div",{class:"row"}),m=C("p",{class:"err",role:"alert"}),g=C("button",{},"Contact"),t=null;try{t=JSON.parse(localStorage.getItem("hcMember"))}catch{}g.addEventListener("click",async()=>{g.disabled=!0,m.textContent="";try{let l=await fetch("/api/m/contact",{method:"POST",headers:{"Content-Type":"application/json","X-Member":t.key},body:JSON.stringify({tag:Z})}),a=await l.json();l.ok?r.replaceChildren(...[a.telegram&&S(a.telegram,A("Telegram"),"btn",ae),a.email&&S("mailto:"+a.email,A(a.email),"btn b"),a.phone&&S("tel:"+a.phone.replace(/[^0-9+]/g,""),A(a.phone),"btn b")].filter(Boolean)):m.textContent=x(a.error)}catch{m.textContent=x("Something went wrong. Please try again.")}g.disabled=!1}),r.addEventListener("click",()=>{if(!t)try{sessionStorage.setItem("hcBack",location.pathname)}catch{}});let i=S("/app#order",{service:"Order this service",job:"Apply for this job",sale:"Ask to buy"}[v.type]);i.addEventListener("click",()=>{try{sessionStorage.setItem("hcOrder",JSON.stringify({tag:Z,type:v.type,title:v.title}))}catch{}}),r.append(t?g:S("/app#signin","Sign in to see the contact details.","btn b")),U.append(C("article",{class:"bcard"},v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("p",{class:"m"},A([x({service:"Services",job:"Jobs",sale:"For sale"}[v.type]),x(v.cat),v.city].filter(Boolean).join(", "))),C("h1",{},A(v.title)),C("p",{class:"pr"},v.price?A(v.price):"Price to be agreed"),C("p",{class:"txt lft"},A(v.about)),v.seller&&C("p",{},S("/c/"+v.seller,"Digital card","")),C("div",{class:"row"},i),r,m,C("p",{class:"m"},"HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance."))),C("section",{class:"c"},C("h2",{},"Reviews"),v.rating.n>0&&C("p",{class:"pr"},A("★ "+v.rating.s+" ("+v.rating.n+")")),v.reviews.length?v.reviews.map(l=>C("p",{class:"txt lft"},A("★".repeat(l.stars)+"☆".repeat(5-l.stars)+(l.body?`
 `+l.body:"")))):C("p",{class:"m"},"No reviews yet."),C("p",{class:"m"},"Members write these reviews. HTMLCOIN does not check them.")),Q)}else U.append(C("article",{class:"bcard"},v.lost&&C("p",{class:"lost"},"LOST"),v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([x(v.kind),v.breed,v.city].filter(Boolean).join(", "))),v.bio&&C("p",{class:"txt"},A(v.bio)),C("p",{},"If you found this pet, please contact the owner."),v.phone&&C("div",{class:"row"},S("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call")),v.phone&&C("div",{class:"addr"},A(v.phone)))),Q);})();

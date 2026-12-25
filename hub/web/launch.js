@@ -14,7 +14,7 @@ module.exports = ({ db, q, all, run, now, me, body, Bad, limit, s, line, web, so
   const out = x => ({ tag: x.tag, ...JSON.parse(x.d), photo: x.img ? '/media/' + x.img + '.jpg' : '', state: x.state, a: x.a, by: name(x.a), txid: x.txid || '', contract: x.contract || '', failed: !!x.failed });
   const own = (a, tag) => { const x = q('SELECT * FROM launch WHERE tag=? AND a=?', s(tag, 12), a); if (!x) throw new Bad('This page does not exist.', 404); return x; };
   const busy = f => f.catch(e => { if (e instanceof Bad) throw e; throw new Bad('The node is busy or offline. Try again soon.', 503); });
-  const live = () => { if (chain().state !== 'live') throw new Bad('Token creation opens after the chain is running again.', 409); };
+  const live = () => { if (chain().state !== 'live') throw new Bad('Token creation opens when our node has finished copying the chain.', 409); };
   const ready = x => { if (x.state !== 'ok' || x.txid) throw new Bad('Something went wrong. Please try again.', 409); };
   // Mined and staked coins cannot be spent for 500 blocks.
   async function coins(a) {

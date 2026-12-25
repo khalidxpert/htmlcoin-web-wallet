@@ -2,7 +2,7 @@ White Paper ng HTMLCOIN|Burador, Disyembre 2026|Inihanda ni KhalidXpert para sa 
 # Buod
 Ang HTMLCOIN ang coin ng Althash network. Iniingatan nito ang mga balanse gaya ng Bitcoin at nagpapatakbo ito ng mga smart contract gaya ng Ethereum.
 Nagsimula ang chain noong Setyembre 24, 2017. Gumagawa ito ng mga block sa pamamagitan ng pagmimina at staking.
-Ang pinakabagong block na nakita namin ay ginawa noong Mayo 21, 2025. Ipinapaliwanag ng papel na ito kung paano gumagana ang chain at kung paano ito balak simulan muli ng team.
+Tumatakbo ang chain ngayon. Ipinapaliwanag ng papel na ito kung paano ito gumagana, ang kalagayan nito at kung ano ang binubuo ng team.
 # Saan ito nagmula
 Inilunsad ni Amando Boncales ang coin noong Marso 2014.
 Noong 2017, lumipat ang proyekto sa bagong chain na nakabatay sa Bitcoin Core, at ang suporta nito sa mga kontrata ay hango sa disenyo ng Qtum. Maaaring ipalit ng mga may hawak ng lumang coin ang kanilang coin sa bago.
@@ -29,20 +29,20 @@ Sinusuri ng bawat node ang bawat block nang mag-isa.
 Sinusuportahan din ng software ang mga nilagdaang checkpoint. Pinoprotektahan ng mga ito ang chain habang kakaunti ang nagmimina o nag-i-stake, ngunit nagbibigay din ito ng natatanging impluwensiya sa may hawak ng susi sa paglagda. Dapat sabihin ng team kung sino ang may hawak nito at paano ito pinoprotektahan.
 Huling inilabas ang pangunahing software noong 2022. Kailangan nito ng pagsusuri sa seguridad bago muling magdala ng tunay na halaga ang chain.
 # Ang lagay ng chain ngayon
-Noong Disyembre 2026, sumasagot pa ang apat na lumang seed server, at bawat isa ay nakahinto sa magkaibang block. Mga bahagi ng iisang chain ang hawak ng apat.
-Ang pinakamataas na block sa mga ito ay 3,758,979, na ginawa noong Mayo 21, 2025.
-Hindi pa namin alam kung may may hawak ng mas bagong block. Kung mayroon ka, makipag-ugnayan sa team bago ang muling pagsisimula.
-# Ang daan pabalik
+Huminto sa magkakaibang block ang apat na lumang seed server, ang huli noong Mayo 2025. Kaya nagmukhang huminto ang chain.
+Nagpatuloy ang ibang node. Noong Disyembre 25, 2026, lumampas ang network sa block 4,357,620, at may dumarating pa ring bagong block halos bawat minuto.
+Iilang node lang ang alam naming napapanahon. Kailangan ng chain ng mas maraming hiwalay na node, miner at staker.
+# Ang susunod
 Una, kopyahin at suriin ang bawat block, at magtabi ng mga backup sa iba't ibang lugar.
 Ikalawa, magpatakbo ng mga bagong node, explorer at wallet na magagamit ng lahat.
-Ikatlo, tanungin ang komunidad tungkol sa mas bagong mga block at pagkasunduan kung saang block magpapatuloy.
-Ikaapat, ianunsyo ang petsa at simulan nang hayagan ang pagmimina at staking, para walang makakuha ng lihim na kalamangan.
+Ikatlo, alamin kung sino ang nagpapatakbo ng mga kasalukuyang node at sama-samang planuhin ang pag-update ng software.
+Ikaapat, mag-imbita ng mas maraming miner at staker, para hindi iisang tao lang ang bumubuhat sa chain.
 # Wallet at mga app
 Sa browser tumatakbo ang bagong wallet. Sa iyong device ginagawa ang mga susi at hindi kailanman ipinapadala sa server. Binubuksan ng dati mong 12 salita ang dati mong address.
-Magbubukas ang pagpapadala pagkatapos ng muling pagsisimula. Kasunod nito ang planong espasyo ng komunidad na may digital card, profile ng mga alagang hayop, freelance na trabaho at pamilihan.
+Magbubukas ang pagpapadala pagkatapos ng pagsubok. Mayroon nang digital card, profile ng alaga, freelance na trabaho at marketplace ang hub.
 Walang ipinapangakong petsa para sa alinman sa mga ito.
 # Mga panganib
-Maaaring hindi na muling magsimula ang chain, o magsimula ito na kakaunti ang gumagamit.
+Kakaunti ang node at miner na nagpoprotekta sa chain ngayon, kaya maaari itong atakihin o huminto.
 Halos walang kalakalan ang coin ngayon, kaya maaaring hindi mo ito maibenta.
 Maaaring may mga mali ang software, at hindi na mababawi ang mga nawalang susi.
 Impormasyon ang papel na ito. Hindi ito alok na magbenta ng anuman at hindi ito payo sa pamumuhunan.

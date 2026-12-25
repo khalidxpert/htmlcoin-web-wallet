@@ -11,7 +11,7 @@ Buka "{Wallet}", pilih "{I already have a wallet}", lalu ketik 12 kata atau kunc
 ? Bagaimana jika 12 kata saya hilang?
 Tidak ada yang bisa mengembalikannya, termasuk tim. Tulis di kertas dan simpan dengan aman.
 ? Bisakah saya mengirim koin sekarang?
-Belum. Pengiriman dibuka setelah chain berjalan lagi.
+Belum. Kami mengujinya dulu. Tanggalnya akan muncul di berita.
 ? Mengapa saldo saya belum final?
 Node kami masih menyalin blok lama. Koin yang lebih baru muncul saat penyalinan selesai.
 # {HRC20 tokens}

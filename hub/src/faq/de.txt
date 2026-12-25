@@ -11,7 +11,7 @@ Nein. Ihre Wallet ist Ihr Konto. Sie signieren damit eine kostenlose Nachricht, 
 ? Was ist, wenn ich meine 12 Wörter verliere?
 Niemand kann sie zurückholen, auch das Team nicht. Schreiben Sie sie auf Papier und bewahren Sie es sicher auf.
 ? Kann ich jetzt Coins senden?
-Noch nicht. Das Senden öffnet, sobald die Chain wieder läuft.
+Noch nicht. Wir testen es zuerst. Das Datum steht dann in den Neuigkeiten.
 ? Warum ist mein Guthaben nicht endgültig?
 Unser Node kopiert noch alte Blöcke. Neuere Coins erscheinen, wenn die Kopie fertig ist.
 # {HRC20 tokens}

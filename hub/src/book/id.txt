@@ -2,7 +2,7 @@ White Paper HTMLCOIN|Draf, Desember 2026|Disusun oleh KhalidXpert untuk tim HTML
 # Ringkasan
 HTMLCOIN adalah koin jaringan Althash. Saldonya disimpan seperti Bitcoin, dan kontrak pintarnya berjalan seperti Ethereum.
 Rantai ini dimulai pada 24 September 2017. Bloknya dibuat lewat mining dan staking.
-Blok terbaru yang kami temukan dibuat pada 21 Mei 2025. Dokumen ini menjelaskan cara kerja rantai dan rencana tim untuk menjalankannya kembali.
+Chain berjalan hari ini. Dokumen ini menjelaskan cara kerjanya, keadaannya, dan apa yang sedang dibangun tim.
 # Asal mulanya
 Amando Boncales meluncurkan koin ini pada Maret 2014.
 Pada 2017 proyek ini pindah ke rantai baru yang dibangun di atas Bitcoin Core, dengan dukungan kontrak berdasarkan rancangan Qtum. Pemegang koin lama dapat menukarnya dengan yang baru.
@@ -29,20 +29,20 @@ Setiap node memeriksa sendiri setiap blok.
 Perangkat lunaknya juga mendukung titik pemeriksaan bertanda tangan. Ini melindungi rantai saat penambang dan peserta staking masih sedikit, tetapi memberi pengaruh khusus kepada pemegang kunci tanda tangan. Tim sebaiknya menyebutkan siapa pemegangnya dan bagaimana kunci itu dijaga.
 Perangkat lunak inti terakhir dirilis pada 2022. Tinjauan keamanan diperlukan sebelum rantai kembali membawa nilai nyata.
 # Keadaan rantai hari ini
-Pada Desember 2026 empat server lama masih menjawab, masing-masing berhenti di blok berbeda. Keempatnya menyimpan bagian dari rantai yang sama.
-Blok tertinggi di antaranya adalah 3.758.979, dibuat pada 21 Mei 2025.
-Kami belum tahu apakah ada yang memiliki blok lebih baru. Jika Anda punya, hubungi tim sebelum rantai dijalankan kembali.
-# Jalan kembali
+Keempat server seed lama berhenti di blok yang berbeda, yang terakhir pada Mei 2025. Karena itu chain tampak berhenti.
+Node lain tetap bekerja. Pada 25 Desember 2026 jaringan melewati blok 4,357,620, dan blok baru masih datang kira-kira setiap menit.
+Kami hanya mengetahui beberapa node yang mutakhir. Chain memerlukan lebih banyak node, penambang, dan staker independen.
+# Langkah berikutnya
 Pertama, menyalin dan memeriksa setiap blok, serta menyimpan cadangan di beberapa tempat.
 Kedua, menjalankan node baru, penjelajah, dan dompet yang bisa dipakai siapa saja.
-Ketiga, menanyakan blok yang lebih baru kepada komunitas dan menyepakati blok tempat melanjutkan.
-Keempat, mengumumkan tanggal lalu memulai mining dan staking secara terbuka, agar tidak ada yang mendapat keunggulan tersembunyi.
+Ketiga, mencari tahu siapa yang menjalankan node saat ini dan merencanakan pembaruan perangkat lunak bersama.
+Keempat, mengundang lebih banyak penambang dan staker agar chain tidak bergantung pada satu orang.
 # Dompet dan aplikasi
 Dompet baru berjalan di peramban. Kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. 12 kata lama Anda membuka alamat yang sama seperti dulu.
-Pengiriman akan dibuka setelah rantai berjalan kembali. Setelah itu direncanakan ruang komunitas dengan kartu digital, profil hewan peliharaan, kerja lepas, dan pasar.
+Pengiriman dibuka setelah pengujian. Hub sudah menyediakan kartu digital, profil hewan, kerja lepas, dan pasar.
 Tidak ada tanggal yang dijanjikan untuk semua ini.
 # Risiko
-Rantai mungkin tidak berjalan lagi, atau berjalan dengan sedikit pengguna.
+Hanya sedikit node dan penambang yang melindungi chain saat ini, jadi chain bisa diserang atau berhenti.
 Koin ini hampir tidak diperdagangkan sekarang, jadi Anda mungkin tidak bisa menjualnya.
 Perangkat lunak bisa mengandung kesalahan, dan kunci yang hilang tidak bisa dipulihkan.
 Dokumen ini berisi informasi. Ini bukan penawaran penjualan dan bukan nasihat investasi.

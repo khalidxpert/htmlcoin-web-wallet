@@ -36,7 +36,7 @@ Ví được tạo trên thiết bị này. Cụm từ và khóa của bạn kh�
 Tạo ví mới
 Tôi đã có ví
 Bản thử nghiệm
-Bạn có thể nhận và xem coin. Chức năng gửi mở khi chuỗi chạy trở lại. Chưa nên chuyển số tiền lớn vào đây.
+Bạn có thể nhận và xem coin. Chưa mở gửi coin. Đừng chuyển số tiền lớn vào đây lúc này.
 Hãy ghi lại 12 từ này
 Viết ra giấy theo đúng thứ tự. Ai có những từ này đều có thể lấy coin của bạn. Nếu bạn làm mất, không ai khôi phục được ví.
 Tôi đã ghi lại
@@ -73,7 +73,7 @@ Hãy chọn và tự sao chép
 Sao chép địa chỉ
 Tài sản của bạn
 Gửi
-Chức năng gửi mở khi chuỗi chạy trở lại.
+Chưa mở gửi coin. Chúng tôi đang thử nghiệm trước.
 Nhận
 Sao lưu và an toàn
 Hiện bản sao lưu
@@ -102,7 +102,7 @@ Bạn thắng lượt thử này!
 Đây chỉ là bản thử. Không trả hay thắng coin nào. Các lượt dùng HTMLCOIN chưa mở.
 Tin từ đội ngũ
 MỚI
-Chưa có tin. Thông tin về việc khởi động lại sẽ xuất hiện ở đây.
+Chưa có tin tức.
 Yêu cầu của bạn
 Đội ngũ đã xóa
 Trả lời mới
@@ -369,7 +369,7 @@ Chưa được tạo
 Đã tạo token
 Đang chờ mạng
 Tạo token này
-Việc tạo token sẽ mở khi chuỗi hoạt động trở lại.
+Việc tạo token sẽ mở khi nút của chúng tôi sao chép xong chuỗi.
 Phí của đội ngũ
 Phí mạng, tối đa
 Bạn trả
@@ -405,8 +405,11 @@ Danh thiếp số và hồ sơ thú cưng có liên kết và mã QR.
 Lucky Spin: các vòng miễn phí cùng thành viên khác.
 Bot Telegram: toàn bộ hub như một ứng dụng, có số dư và thông báo đơn hàng.
 Sách trợ giúp, tìm kiếm, sách trắng và hỗ trợ bằng 18 ngôn ngữ.
-Nút của chúng tôi vẫn đang sao chép chuỗi. Việc gửi coin sẽ mở khi chuỗi hoạt động trở lại.
+Nút của chúng tôi đang sao chép chuỗi. Việc gửi coin sẽ mở sau khi chúng tôi thử nghiệm xong.
 Sách trợ giúp
 Tìm trong trợ giúp, trang, token và tin đăng
 Không tìm thấy gì. Hãy thử từ khác hoặc hỏi bộ phận hỗ trợ.
 Đọc thêm
+Tin vui: chuỗi HTMLCOIN đang hoạt động
+Các nút khác vẫn hoạt động. Ngày 25 tháng 12 năm 2026, mạng đã vượt khối 4,357,620 và khoảng mỗi phút vẫn có một khối mới.
+Chúng tôi chỉ biết vài nút đang cập nhật. Chuỗi cần thêm nút, thợ đào và người stake độc lập.

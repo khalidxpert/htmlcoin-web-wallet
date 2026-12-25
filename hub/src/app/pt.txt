@@ -36,7 +36,7 @@ A carteira é criada neste aparelho. Sua frase e suas chaves nunca são enviadas
 Criar carteira nova
 Já tenho uma carteira
 Versão de teste
-Você pode receber e ver moedas. O envio será aberto quando a rede voltar a funcionar. Não traga valores altos para cá ainda.
+Você pode receber e ver moedas. O envio ainda não está aberto. Não traga grandes quantias por enquanto.
 Anote estas 12 palavras
 Escreva-as em papel, nesta ordem. Quem tiver estas palavras pode levar suas moedas. Se você perdê-las, ninguém consegue recuperar a carteira.
 Já anotei
@@ -73,7 +73,7 @@ Selecione e copie manualmente
 Copiar endereço
 Seus ativos
 Enviar
-O envio será aberto quando a rede voltar a funcionar.
+O envio ainda não está aberto. Estamos testando primeiro.
 Receber
 Backup e segurança
 Mostrar meu backup
@@ -102,7 +102,7 @@ Você venceu esta rodada de teste!
 É só uma demonstração. Nenhuma moeda é paga ou ganha. As rodadas com HTMLCOIN não estão abertas.
 Notícias da equipe
 NOVO
-Ainda não há notícias. As novidades sobre o reinício aparecerão aqui.
+Ainda não há notícias.
 Seus chamados
 Removido pela equipe
 Nova resposta
@@ -369,7 +369,7 @@ Ainda não criado
 Token criado
 Aguardando a rede
 Criar o token
-A criação de tokens abre quando a cadeia voltar a funcionar.
+A criação de tokens abre quando nosso nó terminar de copiar a cadeia.
 Taxa da equipe
 Taxa de rede, no máximo
 Você paga
@@ -405,8 +405,11 @@ Cartão digital e perfis de pets com link e código QR.
 Lucky Spin: rodadas grátis com outros membros.
 Bot do Telegram: todo o hub como um app, com saldos e avisos de pedidos.
 Um livro de ajuda, busca no site, white paper e suporte, em 18 idiomas.
-Nosso nó ainda copia a cadeia. O envio de moedas abre quando a cadeia voltar a funcionar.
+Nosso nó está copiando a cadeia. O envio de moedas abre depois que testarmos.
 Livro de ajuda
 Busque em ajuda, páginas, tokens e anúncios
 Nada encontrado. Tente outra palavra ou pergunte ao suporte.
 Ler mais
+Boa notícia: a cadeia da HTMLCOIN está funcionando
+Outros nós continuaram trabalhando. Em 25 de dezembro de 2026 a rede passou do bloco 4,357,620, e um novo bloco ainda chega a cada minuto, mais ou menos.
+Conhecemos apenas alguns nós atualizados. A cadeia precisa de mais nós, mineradores e stakers independentes.

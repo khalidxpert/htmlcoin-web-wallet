@@ -61,7 +61,7 @@ function wallet() {
   if (w) return opened(w);
   show(h('h2', {}, 'Your HTMLCOIN wallet'), h('div', { class: 'c' }, h('p', {}, 'The wallet is made on this device. Your phrase and keys are never sent to us.'),
     h('div', { class: 'row' }, h('button', { onclick: create }, 'Create new wallet'), h('button', { class: 'b', onclick: () => restore() }, 'I already have a wallet'))),
-    h('div', { class: 'c warn' }, h('b', {}, 'Test version'), h('p', {}, 'You can receive and view coins. Sending opens after the chain is running again. Do not move large amounts here yet.')));
+    h('div', { class: 'c warn' }, h('b', {}, 'Test version'), h('p', {}, 'You can receive and view coins. Sending is not open yet. Do not move large amounts here yet.')));
 }
 function create() {
   secret = W.newWords(); const ws = secret.split(' ');
@@ -111,8 +111,9 @@ function opened(w) {
   const box = h('div', {}, 'Loading balance…'), err = errBox(), re = h('button', { class: 'b' }, 'Refresh');
   const fill = () => busy(re, err, async () => box.replaceChildren(await assets(w.address))); re.onclick = fill;
   const cp = h('button', { onclick: async () => { try { await navigator.clipboard.writeText(w.address); cp.textContent = t('Copied'); } catch { cp.textContent = t('Select and copy it by hand'); } setTimeout(() => { cp.textContent = t('Copy address'); }, 1800); } }, 'Copy address');
-  show(connect(w), h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { disabled: true }, 'Send'))), h('p', { class: 'm' }, 'Sending opens after the chain is running again.'),
+  show(connect(w), h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { disabled: true }, 'Send'))), h('p', { class: 'm' }, 'Sending is not open yet. We are testing it first.'),
     h('h2', {}, 'Receive'), h('div', { class: 'c' }, qr(w.address), h('div', { class: 'addr' }, w.address), cp),
+    h('h2', {}, 'New token'), h('div', { class: 'c' }, h('p', {}, 'Make your own HRC20 token after the team has checked your project.'), h('div', { class: 'row' }, h('button', { onclick: () => { location.hash = 'launch'; } }, 'New token'), isSoon('launch') && h('span', { class: 'm' }, 'Coming soon'))),
     h('h2', {}, 'Backup and safety'), h('div', { class: 'c' }, h('div', { class: 'row' }, h('button', { class: 'b', onclick: () => reveal(w) }, 'Show my backup'), h('button', { class: 'b', onclick: () => remove(w) }, 'Remove from this device'))));
   fill();
 }

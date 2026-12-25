@@ -36,7 +36,7 @@ De wallet wordt op dit apparaat gemaakt. Je woorden en sleutels worden nooit naa
 Nieuwe wallet maken
 Ik heb al een wallet
 Testversie
-Je kunt munten ontvangen en bekijken. Verzenden gaat open als de keten weer draait. Breng hier nog geen grote bedragen naartoe.
+Je kunt munten ontvangen en bekijken. Versturen is nog niet open. Breng hier nog geen grote bedragen heen.
 Schrijf deze 12 woorden op
 Schrijf ze in deze volgorde op papier. Wie deze woorden heeft, kan je munten nemen. Raak je ze kwijt, dan kan niemand de wallet terughalen.
 Ik heb ze opgeschreven
@@ -73,7 +73,7 @@ Selecteer en kopieer het zelf
 Adres kopiëren
 Je tegoeden
 Verzenden
-Verzenden gaat open als de keten weer draait.
+Versturen is nog niet open. We testen het eerst.
 Ontvangen
 Back-up en veiligheid
 Mijn back-up tonen
@@ -102,7 +102,7 @@ Jij wint deze demoronde!
 Dit is alleen een demo. Er worden geen munten betaald of gewonnen. Rondes met HTMLCOIN zijn niet open.
 Nieuws van het team
 NIEUW
-Nog geen nieuws. Berichten over de herstart verschijnen hier.
+Nog geen nieuws.
 Je tickets
 Verwijderd door het team
 Nieuw antwoord
@@ -369,7 +369,7 @@ Nog niet gemaakt
 Token gemaakt
 Wacht op het netwerk
 De token maken
-Tokens maken kan zodra de chain weer draait.
+Tokens maken kan zodra onze node de chain helemaal heeft gekopieerd.
 Teamkosten
 Netwerkkosten, hoogstens
 Je betaalt
@@ -405,8 +405,11 @@ Digitale kaart en dierenprofielen met link en QR-code.
 Lucky Spin: gratis rondes met andere leden.
 Telegram-bot: de hele hub als app, met saldi en bestelmeldingen.
 Een hulpboek, zoeken op de site, een whitepaper en support, in 18 talen.
-Onze node kopieert nog de chain. Munten versturen kan zodra de chain weer draait.
+Onze node kopieert de chain. Munten versturen kan nadat we het hebben getest.
 Hulpboek
 Zoek in hulp, pagina's, tokens en advertenties
 Niets gevonden. Probeer een ander woord of vraag support.
 Lees meer
+Goed nieuws: de HTMLCOIN-chain draait
+Andere nodes werkten door. Op 25 december 2026 was het netwerk voorbij blok 4,357,620, en er komt nog steeds ongeveer elke minuut een nieuw blok.
+We kennen maar enkele nodes die bij zijn. De chain heeft meer onafhankelijke nodes, miners en stakers nodig.

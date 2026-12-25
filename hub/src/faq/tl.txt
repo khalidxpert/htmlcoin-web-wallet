@@ -11,7 +11,7 @@ Buksan ang "{Wallet}", piliin ang "{I already have a wallet}" at ilagay ang iyon
 ? Paano kung mawala ang 12 salita ko?
 Walang makapagbabalik nito, kahit ang team. Isulat ito sa papel at itago nang mabuti.
 ? Puwede na ba akong magpadala ng coin?
-Hindi pa. Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain.
+Hindi pa. Sinusubukan muna namin ito. Lalabas ang petsa sa balita.
 ? Bakit hindi pa pinal ang balanse ko?
 Kinokopya pa ng node namin ang mga lumang block. Lalabas ang mas bagong coin kapag tapos na ang pagkopya.
 # {HRC20 tokens}

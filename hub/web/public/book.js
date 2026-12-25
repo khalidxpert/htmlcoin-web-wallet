@@ -2,7 +2,7 @@
 # Buod
 Ang HTMLCOIN ang coin ng Althash network. Iniingatan nito ang mga balanse gaya ng Bitcoin at nagpapatakbo ito ng mga smart contract gaya ng Ethereum.
 Nagsimula ang chain noong Setyembre 24, 2017. Gumagawa ito ng mga block sa pamamagitan ng pagmimina at staking.
-Ang pinakabagong block na nakita namin ay ginawa noong Mayo 21, 2025. Ipinapaliwanag ng papel na ito kung paano gumagana ang chain at kung paano ito balak simulan muli ng team.
+Tumatakbo ang chain ngayon. Ipinapaliwanag ng papel na ito kung paano ito gumagana, ang kalagayan nito at kung ano ang binubuo ng team.
 # Saan ito nagmula
 Inilunsad ni Amando Boncales ang coin noong Marso 2014.
 Noong 2017, lumipat ang proyekto sa bagong chain na nakabatay sa Bitcoin Core, at ang suporta nito sa mga kontrata ay hango sa disenyo ng Qtum. Maaaring ipalit ng mga may hawak ng lumang coin ang kanilang coin sa bago.
@@ -29,20 +29,20 @@ Sinusuri ng bawat node ang bawat block nang mag-isa.
 Sinusuportahan din ng software ang mga nilagdaang checkpoint. Pinoprotektahan ng mga ito ang chain habang kakaunti ang nagmimina o nag-i-stake, ngunit nagbibigay din ito ng natatanging impluwensiya sa may hawak ng susi sa paglagda. Dapat sabihin ng team kung sino ang may hawak nito at paano ito pinoprotektahan.
 Huling inilabas ang pangunahing software noong 2022. Kailangan nito ng pagsusuri sa seguridad bago muling magdala ng tunay na halaga ang chain.
 # Ang lagay ng chain ngayon
-Noong Disyembre 2026, sumasagot pa ang apat na lumang seed server, at bawat isa ay nakahinto sa magkaibang block. Mga bahagi ng iisang chain ang hawak ng apat.
-Ang pinakamataas na block sa mga ito ay 3,758,979, na ginawa noong Mayo 21, 2025.
-Hindi pa namin alam kung may may hawak ng mas bagong block. Kung mayroon ka, makipag-ugnayan sa team bago ang muling pagsisimula.
-# Ang daan pabalik
+Huminto sa magkakaibang block ang apat na lumang seed server, ang huli noong Mayo 2025. Kaya nagmukhang huminto ang chain.
+Nagpatuloy ang ibang node. Noong Disyembre 25, 2026, lumampas ang network sa block 4,357,620, at may dumarating pa ring bagong block halos bawat minuto.
+Iilang node lang ang alam naming napapanahon. Kailangan ng chain ng mas maraming hiwalay na node, miner at staker.
+# Ang susunod
 Una, kopyahin at suriin ang bawat block, at magtabi ng mga backup sa iba't ibang lugar.
 Ikalawa, magpatakbo ng mga bagong node, explorer at wallet na magagamit ng lahat.
-Ikatlo, tanungin ang komunidad tungkol sa mas bagong mga block at pagkasunduan kung saang block magpapatuloy.
-Ikaapat, ianunsyo ang petsa at simulan nang hayagan ang pagmimina at staking, para walang makakuha ng lihim na kalamangan.
+Ikatlo, alamin kung sino ang nagpapatakbo ng mga kasalukuyang node at sama-samang planuhin ang pag-update ng software.
+Ikaapat, mag-imbita ng mas maraming miner at staker, para hindi iisang tao lang ang bumubuhat sa chain.
 # Wallet at mga app
 Sa browser tumatakbo ang bagong wallet. Sa iyong device ginagawa ang mga susi at hindi kailanman ipinapadala sa server. Binubuksan ng dati mong 12 salita ang dati mong address.
-Magbubukas ang pagpapadala pagkatapos ng muling pagsisimula. Kasunod nito ang planong espasyo ng komunidad na may digital card, profile ng mga alagang hayop, freelance na trabaho at pamilihan.
+Magbubukas ang pagpapadala pagkatapos ng pagsubok. Mayroon nang digital card, profile ng alaga, freelance na trabaho at marketplace ang hub.
 Walang ipinapangakong petsa para sa alinman sa mga ito.
 # Mga panganib
-Maaaring hindi na muling magsimula ang chain, o magsimula ito na kakaunti ang gumagamit.
+Kakaunti ang node at miner na nagpoprotekta sa chain ngayon, kaya maaari itong atakihin o huminto.
 Halos walang kalakalan ang coin ngayon, kaya maaaring hindi mo ito maibenta.
 Maaaring may mga mali ang software, at hindi na mababawi ang mga nawalang susi.
 Impormasyon ang papel na ito. Hindi ito alok na magbenta ng anuman at hindi ito payo sa pamumuhunan.
@@ -50,7 +50,7 @@ Impormasyon ang papel na ito. Hindi ito alok na magbenta ng anuman at hindi ito 
 # सारांश
 HTMLCOIN, Althash नेटवर्क का कॉइन है। यह बैलेंस बिटकॉइन की तरह रखता है और स्मार्ट कॉन्ट्रैक्ट एथेरियम की तरह चलाता है।
 यह चेन 24 सितंबर 2017 को शुरू हुई। इसमें ब्लॉक माइनिंग और स्टेकिंग दोनों से बनते हैं।
-हमें मिला सबसे नया ब्लॉक 21 मई 2025 का है। यह पेपर बताता है कि चेन कैसे काम करती है और टीम इसे फिर से कैसे शुरू करना चाहती है।
+चेन आज चल रही है। यह पेपर बताता है कि यह कैसे काम करती है, किस हाल में है और टीम क्या बना रही है।
 # शुरुआत
 अमांडो बोनकालेस ने मार्च 2014 में यह कॉइन शुरू किया।
 2017 में परियोजना बिटकॉइन कोर पर बनी नई चेन पर आई, जिसमें कॉन्ट्रैक्ट की सुविधा Qtum के डिज़ाइन पर आधारित है। पुराने कॉइन के धारक उन्हें नए कॉइन से बदल सकते थे।
@@ -77,20 +77,20 @@ HRC20 टोकन का मानक है। HRC721 उन कलेक्�
 सॉफ़्टवेयर हस्ताक्षरित चेकपॉइंट का भी समर्थन करता है। जब माइनिंग या स्टेकिंग करने वाले कम हों, तो ये चेन की रक्षा करते हैं, लेकिन हस्ताक्षर की कुंजी रखने वाले को विशेष प्रभाव मिल जाता है। टीम को बताना चाहिए कि कुंजी किसके पास है और कैसे सुरक्षित है।
 मुख्य सॉफ़्टवेयर आखिरी बार 2022 में जारी हुआ था। चेन पर फिर से असली मूल्य आने से पहले इसकी सुरक्षा समीक्षा ज़रूरी है।
 # चेन आज कहाँ है
-दिसंबर 2026 में चारों पुराने सीड सर्वर जवाब दे रहे थे और हर एक अलग ब्लॉक पर रुका था। चारों के पास एक ही चेन के हिस्से हैं।
-इनमें सबसे ऊँचा ब्लॉक 3,758,979 है, जो 21 मई 2025 को बना।
-हमें अभी पता नहीं कि किसी के पास इसके बाद का ब्लॉक है या नहीं। अगर आपके पास है, तो चेन दोबारा शुरू होने से पहले टीम से संपर्क करें।
-# वापसी का रास्ता
+चारों पुराने सीड सर्वर अलग-अलग ब्लॉक पर रुक गए थे, आखिरी मई 2025 में। इससे लगा कि चेन रुक गई है।
+दूसरे नोड चलते रहे। 25 दिसंबर 2026 को नेटवर्क ब्लॉक 4,357,620 से आगे निकल चुका था, और अब भी लगभग हर मिनट नया ब्लॉक आता है।
+हमें सिर्फ़ कुछ ही ताज़ा नोड पता हैं। चेन को और स्वतंत्र नोड, माइनर और स्टेकर चाहिए।
+# आगे क्या होगा
 पहला, हर ब्लॉक को कॉपी करके जाँचना और कई जगह बैकअप रखना।
 दूसरा, नए नोड, एक्सप्लोरर और सबके लिए वॉलेट चलाना।
-तीसरा, समुदाय से बाद के ब्लॉक पूछना और तय करना कि किस ब्लॉक से आगे बढ़ना है।
-चौथा, तारीख की घोषणा करके सबके सामने माइनिंग और स्टेकिंग शुरू करना, ताकि किसी को छिपी हुई बढ़त न मिले।
+तीसरा, पता करना कि मौजूदा नोड कौन चला रहा है और सॉफ़्टवेयर अपडेट मिलकर तय करना।
+चौथा, और माइनर और स्टेकर बुलाना, ताकि चेन किसी एक व्यक्ति पर न टिकी हो।
 # वॉलेट और ऐप
 नया वॉलेट ब्राउज़र में चलता है। कुंजियाँ आपके डिवाइस पर बनती हैं और कभी सर्वर को नहीं भेजी जातीं। आपके पुराने 12 शब्द वही पुराना पता खोलते हैं।
-भेजने की सुविधा चेन दोबारा चलने के बाद खुलेगी। उसके बाद डिजिटल कार्ड, पालतू जानवरों की प्रोफ़ाइल, फ्रीलांस काम और मार्केटप्लेस वाले सामुदायिक स्थान की योजना है।
+भेजना परखने के बाद खुलेगा। हब में डिजिटल कार्ड, पालतू प्रोफ़ाइल, फ़्रीलांस काम और मार्केटप्लेस पहले से हैं।
 इनमें से किसी के लिए तारीख का वादा नहीं है।
 # जोखिम
-हो सकता है चेन दोबारा शुरू न हो, या बहुत कम उपयोगकर्ताओं के साथ शुरू हो।
+आज बहुत कम नोड और माइनर चेन की सुरक्षा कर रहे हैं, इसलिए इस पर हमला हो सकता है या यह रुक सकती है।
 आज इस कॉइन की खरीद-बिक्री लगभग नहीं है, इसलिए हो सकता है आप इसे बेच न सकें।
 सॉफ़्टवेयर में गलतियाँ हो सकती हैं, और खोई हुई कुंजियाँ वापस नहीं मिल सकतीं।
 यह पेपर जानकारी के लिए है। यह कुछ बेचने का प्रस्ताव नहीं है और निवेश की सलाह भी नहीं।
@@ -98,7 +98,7 @@ HRC20 टोकन का मानक है। HRC721 उन कलेक्�
 # ملخص
 HTMLCOIN هي عملة شبكة Althash. تحفظ الأرصدة بطريقة بيتكوين وتشغّل العقود الذكية بطريقة إيثيريوم.
 بدأت السلسلة في 24 سبتمبر 2017. وتُصنع كتلها بالتعدين والتخزين معًا.
-أحدث كتلة وجدناها صُنعت في 21 مايو 2025. تشرح هذه الورقة كيف تعمل السلسلة وكيف يخطط الفريق لتشغيلها من جديد.
+السلسلة تعمل اليوم. تشرح هذه الورقة كيف تعمل وأين وصلت وما الذي يبنيه الفريق.
 # من أين جاءت
 أطلق أماندو بونكاليس العملة في مارس 2014.
 في 2017 انتقل المشروع إلى سلسلة جديدة مبنية على Bitcoin Core، ودعم العقود فيها مأخوذ من تصميم Qtum. وكان بإمكان حاملي العملة القديمة استبدالها بالجديدة.
@@ -125,28 +125,28 @@ HRC20 هو معيار الرموز. وHRC721 هو معيار المقتنيات 
 يدعم البرنامج أيضًا نقاط تحقق موقّعة. وهي تحمي السلسلة عندما يقل عدد المعدّنين والمخزّنين، لكنها تمنح حامل مفتاح التوقيع نفوذًا خاصًا. ينبغي أن يوضح الفريق من يحمل المفتاح وكيف يُحمى.
 صدر البرنامج الأساسي آخر مرة في 2022. ويحتاج إلى مراجعة أمنية قبل أن تحمل السلسلة قيمة حقيقية من جديد.
 # وضع السلسلة اليوم
-في ديسمبر 2026 كانت الخوادم الأربعة القديمة لا تزال تستجيب، وكل منها متوقف عند كتلة مختلفة. وتحمل الأربعة أجزاء من السلسلة نفسها.
-أعلى كتلة بينها هي 3,758,979، وصُنعت في 21 مايو 2025.
-لا نعرف بعد إن كان لدى أحد كتلة أحدث. إن كانت لديك، فتواصل مع الفريق قبل إعادة التشغيل.
-# طريق العودة
+توقفت خوادم البذور الأربعة القديمة عند كتل مختلفة، آخرها في مايو 2025. لذلك بدت السلسلة متوقفة.
+واصلت عقد أخرى العمل. في 25 ديسمبر 2026 تجاوزت الشبكة الكتلة 4,357,620، وما زالت كتلة جديدة تصل كل دقيقة تقريبًا.
+لا نعرف سوى عدد قليل من العقد المحدّثة. تحتاج السلسلة إلى المزيد من العقد والمعدّنين والمشاركين المستقلين.
+# ما القادم
 أولًا، نسخ كل كتلة وفحصها والاحتفاظ بنسخ احتياطية في عدة أماكن.
 ثانيًا، تشغيل عقد جديدة ومستكشف ومحفظة يستطيع الجميع استخدامها.
-ثالثًا، سؤال المجتمع عن كتل أحدث والاتفاق على الكتلة التي نكمل منها.
-رابعًا، إعلان موعد وبدء التعدين والتخزين علنًا، حتى لا يحصل أحد على أفضلية خفية.
+ثالثًا، معرفة من يشغّل العقد الحالية والتخطيط معًا لتحديثات البرنامج.
+رابعًا، دعوة المزيد من المعدّنين والمشاركين حتى لا يحمل شخص واحد السلسلة.
 # المحفظة والتطبيقات
 تعمل المحفظة الجديدة في المتصفح. تُنشأ المفاتيح على جهازك ولا تُرسل أبدًا إلى الخادم. وتفتح كلماتك القديمة الاثنتا عشرة (12) العنوان نفسه كما كان.
-سيُفتح الإرسال بعد إعادة التشغيل. وبعد ذلك نخطط لمساحة مجتمعية فيها بطاقات رقمية وملفات للحيوانات الأليفة وعمل حر وسوق.
+يُفتح الإرسال بعد الاختبار. يقدّم المركز بالفعل بطاقات رقمية وملفات للحيوانات الأليفة وعملًا حرًا وسوقًا.
 لا نعد بموعد لأي من هذه الأمور.
 # المخاطر
-قد لا تعود السلسلة إلى العمل، أو قد تعود بعدد قليل من المستخدمين.
+يحمي السلسلة اليوم عدد قليل من العقد والمعدّنين، لذلك قد تتعرض لهجوم أو تتوقف.
 لا يكاد يوجد تداول للعملة اليوم، لذلك قد لا تتمكن من بيعها.
 قد يحتوي البرنامج على أخطاء، ولا يمكن استعادة المفاتيح المفقودة.
 هذه الورقة للمعلومات. وليست عرضًا لبيع أي شيء ولا نصيحة استثمارية.
-`;var q=`وایت‌پیپر HTMLCOIN|پیش‌نویس، دسامبر 2026|تهیه‌شده توسط KhalidXpert برای تیم HTMLCOIN|فهرست|بعدی|قبلی|صفحه
+`;var j=`وایت‌پیپر HTMLCOIN|پیش‌نویس، دسامبر 2026|تهیه‌شده توسط KhalidXpert برای تیم HTMLCOIN|فهرست|بعدی|قبلی|صفحه
 # خلاصه
 HTMLCOIN کوین شبکه Althash است. موجودی‌ها را مانند بیت‌کوین نگه می‌دارد و قراردادهای هوشمند را مانند اتریوم اجرا می‌کند.
 این زنجیره در 24 سپتامبر 2017 آغاز شد. بلاک‌های آن هم با ماینینگ و هم با استیکینگ ساخته می‌شوند.
-جدیدترین بلاکی که پیدا کرده‌ایم در 21 مه 2025 ساخته شده است. این مقاله توضیح می‌دهد که زنجیره چگونه کار می‌کند و تیم چگونه می‌خواهد آن را دوباره راه بیندازد.
+زنجیره امروز کار می‌کند. این مقاله توضیح می‌دهد چگونه کار می‌کند، در چه وضعی است و تیم چه می‌سازد.
 # از کجا آمد
 آماندو بونکالس این کوین را در مارس 2014 راه انداخت.
 در 2017 پروژه به زنجیره‌ای جدید بر پایه Bitcoin Core رفت که پشتیبانی قرارداد در آن بر اساس طراحی Qtum است. دارندگان کوین قدیمی می‌توانستند آن را با کوین جدید عوض کنند.
@@ -173,28 +173,28 @@ HRC20 استاندارد توکن‌ها است. HRC721 استاندارد کل�
 نرم‌افزار از چک‌پوینت‌های امضاشده نیز پشتیبانی می‌کند. این‌ها وقتی ماینر و استیک‌کننده کم است از زنجیره محافظت می‌کنند، اما به دارنده کلید امضا نفوذ ویژه می‌دهند. تیم باید بگوید کلید نزد چه کسی است و چگونه محافظت می‌شود.
 آخرین نسخه نرم‌افزار اصلی در 2022 منتشر شد. پیش از آنکه زنجیره دوباره ارزش واقعی حمل کند، باید بررسی امنیتی شود.
 # وضعیت امروز زنجیره
-در دسامبر 2026 چهار سرور قدیمی هنوز پاسخ می‌دادند و هر کدام روی بلاک متفاوتی متوقف بود. هر چهار بخش‌هایی از یک زنجیره را دارند.
-بالاترین بلاک میان آنها 3,758,979 است که در 21 مه 2025 ساخته شد.
-هنوز نمی‌دانیم کسی بلاک جدیدتری دارد یا نه. اگر دارید، پیش از راه‌اندازی دوباره با تیم تماس بگیرید.
-# مسیر بازگشت
+چهار سرور بذر قدیمی در بلوک‌های متفاوتی ایستادند، آخرین آن‌ها در مه 2025. برای همین زنجیره متوقف به نظر می‌رسید.
+گره‌های دیگر به کار ادامه دادند. در 25 دسامبر 2026 شبکه از بلوک 4,357,620 گذشت و هنوز تقریباً هر دقیقه بلوک تازه‌ای می‌رسد.
+ما فقط چند گره به‌روز را می‌شناسیم. زنجیره به گره‌ها، ماینرها و سهام‌گذاران مستقل بیشتری نیاز دارد.
+# گام‌های بعدی
 نخست، کپی و بررسی همه بلاک‌ها و نگهداری نسخه پشتیبان در چند جا.
 دوم، اجرای نودهای جدید، اکسپلورر و کیف پولی که همه بتوانند از آن استفاده کنند.
-سوم، پرسیدن از جامعه درباره بلاک‌های جدیدتر و توافق بر سر بلاکی که از آن ادامه می‌دهیم.
-چهارم، اعلام تاریخ و آغاز علنی ماینینگ و استیکینگ، تا کسی برتری پنهانی نداشته باشد.
+سوم، دانستن اینکه گره‌های کنونی را چه کسی می‌گرداند و برنامه‌ریزی مشترک برای به‌روزرسانی نرم‌افزار.
+چهارم، دعوت از ماینرها و سهام‌گذاران بیشتر تا زنجیره بر دوش یک نفر نباشد.
 # کیف پول و برنامه‌ها
 کیف پول جدید در مرورگر اجرا می‌شود. کلیدها روی دستگاه شما ساخته می‌شوند و هرگز به سرور فرستاده نمی‌شوند. 12 کلمه قدیمی شما همان آدرس پیشین را باز می‌کند.
-ارسال پس از راه‌اندازی دوباره باز می‌شود. پس از آن فضایی برای جامعه با کارت دیجیتال، پروفایل حیوانات خانگی، کار آزاد و بازار برنامه‌ریزی شده است.
+ارسال پس از آزمایش باز می‌شود. هاب هم‌اکنون کارت دیجیتال، پرونده حیوان خانگی، کار آزاد و بازار دارد.
 برای هیچ‌کدام تاریخی وعده داده نمی‌شود.
 # خطرها
-ممکن است زنجیره دوباره راه نیفتد یا با کاربران کمی راه بیفتد.
+امروز گره‌ها و ماینرهای کمی از زنجیره محافظت می‌کنند، پس ممکن است به آن حمله شود یا بایستد.
 امروز این کوین تقریباً معامله نمی‌شود، بنابراین شاید نتوانید آن را بفروشید.
 نرم‌افزار ممکن است خطا داشته باشد و کلیدهای گم‌شده قابل بازیابی نیستند.
 این مقاله برای اطلاع‌رسانی است. پیشنهاد فروش چیزی یا توصیه سرمایه‌گذاری نیست.
-`;var j=`Libro blanco de HTMLCOIN|Borrador, diciembre de 2026|Preparado por KhalidXpert para el equipo de HTMLCOIN|Contenido|Siguiente|Atrás|Página
+`;var q=`Libro blanco de HTMLCOIN|Borrador, diciembre de 2026|Preparado por KhalidXpert para el equipo de HTMLCOIN|Contenido|Siguiente|Atrás|Página
 # Resumen
 HTMLCOIN es la moneda de la red Althash. Guarda los saldos como Bitcoin y ejecuta contratos inteligentes como Ethereum.
 La cadena comenzó el 24 de septiembre de 2017. Crea bloques mediante minería y staking.
-El bloque más reciente que hemos encontrado es del 21 de mayo de 2025. Este documento explica cómo funciona la cadena y cómo piensa el equipo ponerla de nuevo en marcha.
+La cadena funciona hoy. Este documento explica cómo funciona, en qué estado está y qué construye el equipo.
 # De dónde viene
 Amando Boncales lanzó la moneda en marzo de 2014.
 En 2017 el proyecto pasó a una nueva cadena construida sobre Bitcoin Core, con contratos basados en el diseño de Qtum. Quienes tenían la moneda anterior podían cambiarla por la nueva.
@@ -221,20 +221,20 @@ Cada nodo comprueba cada bloque por sí mismo.
 El software también admite puntos de control firmados. Protegen la cadena cuando hay pocos mineros o participantes en staking, pero dan una influencia especial a quien tiene la clave de firma. El equipo debería decir quién la tiene y cómo se protege.
 La última versión del software principal es de 2022. Necesita una revisión de seguridad antes de que la cadena vuelva a mover valor real.
 # Cómo está hoy la cadena
-En diciembre de 2026 los cuatro servidores antiguos aún respondían, cada uno detenido en un bloque distinto. Los cuatro guardan partes de la misma cadena.
-El bloque más alto entre ellos es el 3.758.979, creado el 21 de mayo de 2025.
-Aún no sabemos si alguien tiene un bloque posterior. Si lo tienes, contacta con el equipo antes del reinicio.
-# El camino de vuelta
+Los cuatro antiguos servidores semilla se pararon en bloques distintos, el último en mayo de 2025. Por eso la cadena parecía detenida.
+Otros nodos siguieron trabajando. El 25 de diciembre de 2026 la red pasó del bloque 4,357,620, y sigue llegando un bloque nuevo cada minuto más o menos.
+Solo conocemos unos pocos nodos al día. La cadena necesita más nodos, mineros y stakers independientes.
+# Lo que viene
 Primero, copiar y comprobar cada bloque, y guardar copias en varios lugares.
 Segundo, poner en marcha nodos nuevos, un explorador y un monedero que cualquiera pueda usar.
-Tercero, preguntar a la comunidad por bloques posteriores y acordar desde qué bloque continuar.
-Cuarto, anunciar una fecha y comenzar la minería y el staking en público, para que nadie tenga una ventaja oculta.
+Tercero, averiguar quién lleva los nodos actuales y planear juntos las actualizaciones del software.
+Cuarto, invitar a más mineros y stakers, para que la cadena no dependa de una sola persona.
 # Monedero y aplicaciones
 El nuevo monedero funciona en el navegador. Las claves se crean en tu dispositivo y nunca se envían a un servidor. Tus 12 palabras de siempre abren la misma dirección que antes.
-Los envíos se abrirán después del reinicio. Más adelante se prevé un espacio comunitario con tarjetas digitales, perfiles de mascotas, trabajo independiente y un mercado.
+El envío se abrirá después de las pruebas. El hub ya ofrece tarjetas digitales, perfiles de mascotas, trabajo freelance y un mercado.
 No se promete ninguna fecha.
 # Riesgos
-Es posible que la cadena no se reinicie, o que lo haga con pocos usuarios.
+Hoy pocos nodos y mineros protegen la cadena, así que podría ser atacada o pararse.
 Hoy la moneda casi no se negocia, así que quizá no puedas venderla.
 El software puede contener errores, y las claves perdidas no se pueden recuperar.
 Este documento es informativo. No es una oferta de venta ni un consejo de inversión.
@@ -242,7 +242,7 @@ Este documento es informativo. No es una oferta de venta ni un consejo de invers
 # Resumo
 A HTMLCOIN é a moeda da rede Althash. Ela guarda os saldos como o Bitcoin e executa contratos inteligentes como o Ethereum.
 A rede começou em 24 de setembro de 2017. Seus blocos são criados por mineração e por staking.
-O bloco mais recente que encontramos é de 21 de maio de 2025. Este documento explica como a rede funciona e como a equipe pretende colocá-la no ar novamente.
+A cadeia está funcionando hoje. Este documento explica como ela funciona, em que ponto está e o que a equipe está construindo.
 # De onde veio
 Amando Boncales lançou a moeda em março de 2014.
 Em 2017 o projeto passou para uma nova rede construída sobre o Bitcoin Core, com contratos baseados no projeto da Qtum. Quem tinha a moeda anterior podia trocá-la pela nova.
@@ -269,20 +269,20 @@ Cada nó verifica cada bloco por conta própria.
 O software também aceita pontos de verificação assinados. Eles protegem a rede quando há poucos mineradores ou participantes de staking, mas dão influência especial a quem tem a chave de assinatura. A equipe deve dizer quem a guarda e como ela é protegida.
 O software principal foi lançado pela última vez em 2022. Ele precisa de uma revisão de segurança antes que a rede volte a carregar valor real.
 # Como a rede está hoje
-Em dezembro de 2026 os quatro servidores antigos ainda respondiam, cada um parado em um bloco diferente. Os quatro guardam partes da mesma rede.
-O bloco mais alto entre eles é o 3.758.979, criado em 21 de maio de 2025.
-Ainda não sabemos se alguém tem um bloco posterior. Se você tiver, fale com a equipe antes do reinício.
-# O caminho de volta
+Os quatro antigos servidores semente pararam em blocos diferentes, o último em maio de 2025. Por isso a cadeia parecia parada.
+Outros nós continuaram trabalhando. Em 25 de dezembro de 2026 a rede passou do bloco 4,357,620, e um novo bloco ainda chega a cada minuto, mais ou menos.
+Conhecemos apenas alguns nós atualizados. A cadeia precisa de mais nós, mineradores e stakers independentes.
+# O que vem a seguir
 Primeiro, copiar e verificar cada bloco e manter cópias em vários lugares.
 Segundo, colocar no ar novos nós, um explorador e uma carteira que qualquer pessoa possa usar.
-Terceiro, perguntar à comunidade sobre blocos posteriores e combinar de qual bloco continuar.
-Quarto, anunciar uma data e começar a mineração e o staking em público, para que ninguém tenha vantagem escondida.
+Terceiro, descobrir quem mantém os nós atuais e planejar juntos as atualizações do software.
+Quarto, convidar mais mineradores e stakers, para que a cadeia não dependa de uma só pessoa.
 # Carteira e aplicativos
 A nova carteira funciona no navegador. As chaves são criadas no seu aparelho e nunca são enviadas a um servidor. Suas 12 palavras antigas abrem o mesmo endereço de antes.
-Os envios serão abertos depois do reinício. Em seguida está previsto um espaço da comunidade com cartões digitais, perfis de animais de estimação, trabalho freelance e um mercado.
+O envio abrirá depois dos testes. O hub já oferece cartões digitais, perfis de pets, trabalho freelance e um mercado.
 Nenhuma data é prometida para isso.
 # Riscos
-A rede pode não voltar a funcionar, ou pode voltar com poucos usuários.
+Hoje poucos nós e mineradores protegem a cadeia, então ela pode ser atacada ou parar.
 Hoje a moeda quase não é negociada, então talvez você não consiga vendê-la.
 O software pode conter erros, e chaves perdidas não podem ser recuperadas.
 Este documento é informativo. Não é uma oferta de venda nem um conselho de investimento.
@@ -290,7 +290,7 @@ Este documento é informativo. Não é uma oferta de venda nem um conselho de in
 # Résumé
 HTMLCOIN est la monnaie du réseau Althash. Elle conserve les soldes comme Bitcoin et exécute des contrats intelligents comme Ethereum.
 La chaîne a démarré le 24 septembre 2017. Ses blocs sont créés par le minage et par le staking.
-Le bloc le plus récent que nous ayons trouvé date du 21 mai 2025. Ce document explique comment fonctionne la chaîne et comment l'équipe compte la relancer.
+La chaîne fonctionne aujourd'hui. Ce document explique son fonctionnement, sa situation et ce que l'équipe construit.
 # D'où elle vient
 Amando Boncales a lancé la monnaie en mars 2014.
 En 2017, le projet est passé sur une nouvelle chaîne construite sur Bitcoin Core, avec des contrats fondés sur la conception de Qtum. Les détenteurs de l'ancienne monnaie pouvaient l'échanger contre la nouvelle.
@@ -317,20 +317,20 @@ Chaque nœud vérifie lui-même chaque bloc.
 Le logiciel accepte aussi des points de contrôle signés. Ils protègent la chaîne quand il y a peu de mineurs ou de participants au staking, mais ils donnent une influence particulière à celui qui détient la clé de signature. L'équipe devrait dire qui la détient et comment elle est protégée.
 La dernière version du logiciel principal date de 2022. Il faut une revue de sécurité avant que la chaîne transporte à nouveau de la valeur réelle.
 # Où en est la chaîne
-En décembre 2026, les quatre anciens serveurs répondaient encore, chacun arrêté à un bloc différent. Tous les quatre détiennent des parties de la même chaîne.
-Le bloc le plus haut parmi eux est le 3 758 979, créé le 21 mai 2025.
-Nous ne savons pas encore si quelqu'un possède un bloc plus récent. Si c'est votre cas, contactez l'équipe avant la relance.
-# Le chemin du retour
+Les quatre anciens serveurs d'amorçage se sont arrêtés à des blocs différents, le dernier en mai 2025. La chaîne semblait donc arrêtée.
+D'autres nœuds ont continué. Le 25 décembre 2026, le réseau a dépassé le bloc 4,357,620, et un nouveau bloc arrive encore environ chaque minute.
+Nous ne connaissons que quelques nœuds à jour. La chaîne a besoin de plus de nœuds, de mineurs et de stakers indépendants.
+# La suite
 D'abord, copier et vérifier chaque bloc, et garder des sauvegardes à plusieurs endroits.
 Ensuite, mettre en service de nouveaux nœuds, un explorateur et un portefeuille ouvert à tous.
-Puis, demander à la communauté s'il existe des blocs plus récents et convenir du bloc à partir duquel continuer.
-Enfin, annoncer une date et commencer publiquement le minage et le staking, pour que personne n'ait d'avance cachée.
+Troisièmement, savoir qui gère les nœuds actuels et préparer ensemble les mises à jour du logiciel.
+Quatrièmement, inviter plus de mineurs et de stakers, pour que la chaîne ne repose pas sur une seule personne.
 # Portefeuille et applications
 Le nouveau portefeuille fonctionne dans le navigateur. Les clés sont créées sur votre appareil et ne sont jamais envoyées à un serveur. Vos 12 mots d'origine ouvrent la même adresse qu'avant.
-Les envois ouvriront après la relance. Un espace communautaire avec cartes numériques, profils d'animaux, travail indépendant et place de marché est prévu par la suite.
+L'envoi ouvrira après les tests. Le hub propose déjà des cartes numériques, des profils d'animaux, du travail en freelance et un marché.
 Aucune date n'est promise.
 # Risques
-La chaîne pourrait ne pas redémarrer, ou redémarrer avec peu d'utilisateurs.
+Peu de nœuds et de mineurs protègent la chaîne aujourd'hui ; elle pourrait donc être attaquée ou s'arrêter.
 La monnaie ne s'échange presque plus aujourd'hui, vous pourriez donc ne pas réussir à la vendre.
 Le logiciel peut contenir des erreurs, et les clés perdues sont irrécupérables.
 Ce document est informatif. Ce n'est ni une offre de vente ni un conseil en investissement.
@@ -338,7 +338,7 @@ Ce document est informatif. Ce n'est ni une offre de vente ni un conseil en inve
 # Zusammenfassung
 HTMLCOIN ist der Coin des Althash-Netzwerks. Guthaben werden wie bei Bitcoin geführt, Smart Contracts laufen wie bei Ethereum.
 Die Chain startete am 24. September 2017. Ihre Blöcke entstehen durch Mining und durch Staking.
-Der neueste Block, den wir gefunden haben, stammt vom 21. Mai 2025. Dieses Papier erklärt, wie die Chain funktioniert und wie das Team sie wieder in Gang bringen will.
+Die Chain läuft heute. Dieses Papier erklärt, wie sie funktioniert, wo sie steht und was das Team baut.
 # Die Anfänge
 Amando Boncales startete den Coin im März 2014.
 2017 zog das Projekt auf eine neue Chain um, die auf Bitcoin Core aufbaut und deren Verträge auf dem Entwurf von Qtum beruhen. Wer den alten Coin besaß, konnte ihn gegen den neuen tauschen.
@@ -365,20 +365,20 @@ Jeder Node prüft jeden Block selbst.
 Die Software unterstützt auch signierte Checkpoints. Sie schützen die Chain, solange wenige Menschen minen oder staken, geben aber dem Besitzer des Signaturschlüssels besonderen Einfluss. Das Team sollte sagen, wer ihn hat und wie er geschützt ist.
 Die Kernsoftware erschien zuletzt 2022. Sie braucht eine Sicherheitsprüfung, bevor die Chain wieder echte Werte trägt.
 # Wo die Chain heute steht
-Im Dezember 2026 antworteten die vier alten Seed-Server noch, jeder bei einem anderen Block stehen geblieben. Alle vier haben Teile derselben Chain.
-Der höchste Block unter ihnen ist 3.758.979 vom 21. Mai 2025.
-Wir wissen noch nicht, ob jemand einen späteren Block hat. Falls du einen hast, melde dich vor dem Neustart beim Team.
-# Der Weg zurück
+Die vier alten Seed-Server blieben bei verschiedenen Blöcken stehen, der letzte im Mai 2025. Dadurch wirkte die Chain angehalten.
+Andere Nodes liefen weiter. Am 25. Dezember 2026 lag das Netzwerk über Block 4,357,620, und noch immer kommt etwa jede Minute ein neuer Block.
+Wir kennen nur wenige aktuelle Nodes. Die Chain braucht mehr unabhängige Nodes, Miner und Staker.
+# Wie es weitergeht
 Erstens: jeden Block kopieren und prüfen und Sicherungen an mehreren Orten aufbewahren.
 Zweitens: neue Nodes, einen Explorer und eine Wallet für alle betreiben.
-Drittens: die Community nach späteren Blöcken fragen und festlegen, ab welchem Block es weitergeht.
-Viertens: ein Datum ankündigen und Mining und Staking öffentlich beginnen, damit niemand einen heimlichen Vorsprung hat.
+Drittens: herausfinden, wer die heutigen Nodes betreibt, und Software-Updates gemeinsam planen.
+Viertens: mehr Miner und Staker einladen, damit die Chain nicht an einer einzigen Person hängt.
 # Wallet und Apps
 Die neue Wallet läuft im Browser. Die Schlüssel entstehen auf deinem Gerät und werden nie an einen Server geschickt. Deine alten 12 Wörter öffnen dieselbe Adresse wie früher.
-Das Senden öffnet nach dem Neustart. Danach ist ein Bereich für die Community mit digitalen Karten, Haustierprofilen, freiberuflicher Arbeit und einem Marktplatz geplant.
+Das Senden öffnet nach den Tests. Der Hub bietet bereits digitale Karten, Haustierprofile, freie Arbeit und einen Marktplatz.
 Für nichts davon wird ein Datum versprochen.
 # Risiken
-Es kann sein, dass die Chain nicht wieder startet oder nur mit wenigen Nutzern.
+Heute schützen nur wenige Nodes und Miner die Chain. Sie könnte daher angegriffen werden oder stehen bleiben.
 Der Coin wird heute kaum gehandelt, deshalb kannst du ihn vielleicht nicht verkaufen.
 Software kann Fehler enthalten, und verlorene Schlüssel lassen sich nicht wiederherstellen.
 Dieses Papier dient der Information. Es ist kein Verkaufsangebot und keine Anlageberatung.
@@ -386,7 +386,7 @@ Dieses Papier dient der Information. Es ist kein Verkaufsangebot und keine Anlag
 # Samenvatting
 HTMLCOIN is de munt van het Althash-netwerk. Saldo's worden bewaard zoals bij Bitcoin en slimme contracten draaien zoals bij Ethereum.
 De keten begon op 24 september 2017. Blokken ontstaan door minen en door staken.
-Het nieuwste blok dat we hebben gevonden is van 21 mei 2025. Dit document legt uit hoe de keten werkt en hoe het team die weer op gang wil brengen.
+De chain draait vandaag. Dit document legt uit hoe hij werkt, hoe hij ervoor staat en wat het team bouwt.
 # Waar het begon
 Amando Boncales lanceerde de munt in maart 2014.
 In 2017 ging het project over naar een nieuwe keten op basis van Bitcoin Core, met contracten volgens het ontwerp van Qtum. Wie de oude munt had, kon die omruilen voor de nieuwe.
@@ -413,20 +413,20 @@ Elke node controleert elk blok zelf.
 De software ondersteunt ook ondertekende controlepunten. Die beschermen de keten zolang weinig mensen minen of staken, maar geven de houder van de sleutel bijzondere invloed. Het team moet zeggen wie de sleutel heeft en hoe die is beveiligd.
 De kernsoftware is voor het laatst uitgebracht in 2022. Er is een veiligheidscontrole nodig voordat de keten weer echte waarde draagt.
 # Hoe de keten er nu voor staat
-In december 2026 gaven de vier oude servers nog antwoord, elk gestopt bij een ander blok. Alle vier hebben delen van dezelfde keten.
-Het hoogste blok daarvan is 3.758.979, gemaakt op 21 mei 2025.
-We weten nog niet of iemand een later blok heeft. Heb jij er een, neem dan vóór de herstart contact op met het team.
-# De weg terug
+De vier oude seedservers stopten bij verschillende blokken, de laatste in mei 2025. Daardoor leek de chain stil te staan.
+Andere nodes werkten door. Op 25 december 2026 was het netwerk voorbij blok 4,357,620, en er komt nog steeds ongeveer elke minuut een nieuw blok.
+We kennen maar enkele nodes die bij zijn. De chain heeft meer onafhankelijke nodes, miners en stakers nodig.
+# Wat er nu komt
 Ten eerste: elk blok kopiëren en controleren, en op meerdere plaatsen back-ups bewaren.
 Ten tweede: nieuwe nodes, een explorer en een wallet voor iedereen draaien.
-Ten derde: de community vragen naar latere blokken en afspreken vanaf welk blok we verdergaan.
-Ten vierde: een datum aankondigen en openlijk beginnen met minen en staken, zodat niemand een verborgen voorsprong krijgt.
+Ten derde: uitzoeken wie de huidige nodes draait en software-updates samen plannen.
+Ten vierde: meer miners en stakers uitnodigen, zodat de chain niet op één persoon rust.
 # Wallet en apps
 De nieuwe wallet draait in de browser. De sleutels worden op je apparaat gemaakt en nooit naar een server gestuurd. Je oude 12 woorden openen hetzelfde adres als vroeger.
-Verzenden gaat open na de herstart. Daarna staat een ruimte voor de community gepland met digitale kaarten, huisdierprofielen, freelancewerk en een marktplaats.
+Versturen opent na het testen. De hub biedt al digitale kaarten, dierenprofielen, freelancewerk en een marktplaats.
 Voor geen van deze onderdelen wordt een datum beloofd.
 # Risico's
-Misschien start de keten niet opnieuw, of alleen met weinig gebruikers.
+Weinig nodes en miners beschermen de chain vandaag, dus hij kan worden aangevallen of stoppen.
 De munt wordt nu bijna niet verhandeld, dus misschien kun je hem niet verkopen.
 Software kan fouten bevatten en verloren sleutels zijn niet terug te halen.
 Dit document is informatie. Het is geen verkoopaanbod en geen beleggingsadvies.
@@ -434,7 +434,7 @@ Dit document is informatie. Het is geen verkoopaanbod en geen beleggingsadvies.
 # Кратко
 HTMLCOIN — монета сети Althash. Балансы хранятся, как в Bitcoin, а смарт-контракты работают, как в Ethereum.
 Сеть запущена 24 сентября 2017 года. Блоки создаются и майнингом, и стейкингом.
-Самый новый найденный нами блок создан 21 мая 2025 года. Здесь описано, как работает сеть и как команда планирует запустить её снова.
+Сеть сегодня работает. В этом документе описано, как она устроена, в каком она состоянии и что строит команда.
 # Откуда она взялась
 Амандо Бонкалес запустил монету в марте 2014 года.
 В 2017 году проект перешёл на новую сеть на основе Bitcoin Core с контрактами по образцу Qtum. Владельцы прежней монеты могли обменять её на новую.
@@ -461,20 +461,20 @@ HRC20 — стандарт токенов. HRC721 — стандарт колл�
 Программа поддерживает и подписанные контрольные точки. Они защищают сеть, пока майнеров и участников стейкинга мало, но дают особое влияние владельцу ключа подписи. Команде следует сообщить, у кого этот ключ и как он защищён.
 Последняя версия основной программы вышла в 2022 году. Прежде чем в сети снова появятся реальные ценности, нужна проверка безопасности.
 # Что с сетью сейчас
-В декабре 2026 года четыре старых сервера ещё отвечали, и каждый остановился на своём блоке. У всех четырёх есть части одной и той же сети.
-Самый высокий блок среди них — 3 758 979, создан 21 мая 2025 года.
-Мы пока не знаем, есть ли у кого-то более поздний блок. Если он есть у вас, свяжитесь с командой до перезапуска.
-# Путь к возвращению
+Четыре старых сид-сервера остановились на разных блоках, последний в мае 2025 года. Из-за этого сеть казалась остановленной.
+Другие узлы продолжали работать. 25 декабря 2026 года сеть прошла блок 4,357,620, и новый блок по-прежнему появляется примерно раз в минуту.
+Мы знаем лишь несколько актуальных узлов. Сети нужно больше независимых узлов, майнеров и стейкеров.
+# Что дальше
 Первое: скопировать и проверить каждый блок и хранить резервные копии в нескольких местах.
 Второе: запустить новые узлы, обозреватель и кошелёк, доступный всем.
-Третье: спросить сообщество о более поздних блоках и договориться, с какого блока продолжать.
-Четвёртое: объявить дату и открыто начать майнинг и стейкинг, чтобы ни у кого не было скрытого преимущества.
+В-третьих, выяснить, кто держит нынешние узлы, и вместе планировать обновления программы.
+В-четвёртых, пригласить больше майнеров и стейкеров, чтобы сеть не держалась на одном человеке.
 # Кошелёк и приложения
 Новый кошелёк работает в браузере. Ключи создаются на вашем устройстве и никогда не отправляются на сервер. Ваши прежние 12 слов открывают тот же адрес.
-Отправка откроется после перезапуска. Затем планируется пространство сообщества с цифровыми визитками, профилями питомцев, фрилансом и торговой площадкой.
+Отправка откроется после тестов. В хабе уже есть цифровые визитки, профили питомцев, фриланс и маркетплейс.
 Сроки ни по одному из пунктов не обещаны.
 # Риски
-Сеть может не запуститься снова или запуститься с малым числом пользователей.
+Сегодня сеть защищают немногие узлы и майнеры, поэтому её могут атаковать или она может остановиться.
 Сейчас монета почти не торгуется, поэтому продать её, возможно, не получится.
 В программе могут быть ошибки, а утерянные ключи восстановить нельзя.
 Этот документ носит информационный характер. Это не предложение о продаже и не инвестиционная рекомендация.
@@ -482,7 +482,7 @@ HRC20 — стандарт токенов. HRC721 — стандарт колл�
 # Özet
 HTMLCOIN, Althash ağının coinidir. Bakiyeleri Bitcoin gibi tutar, akıllı sözleşmeleri Ethereum gibi çalıştırır.
 Zincir 24 Eylül 2017'de başladı. Blokları hem madencilik hem de staking ile üretilir.
-Bulduğumuz en yeni blok 21 Mayıs 2025 tarihli. Bu belge zincirin nasıl çalıştığını ve ekibin onu nasıl yeniden başlatmayı planladığını anlatır.
+Zincir bugün çalışıyor. Bu belge nasıl çalıştığını, ne durumda olduğunu ve ekibin ne geliştirdiğini anlatır.
 # Nereden geldi
 Amando Boncales coini Mart 2014'te başlattı.
 2017'de proje, Bitcoin Core üzerine kurulu ve sözleşme desteği Qtum tasarımına dayanan yeni bir zincire geçti. Eski coini tutanlar onu yenisiyle değiştirebiliyordu.
@@ -509,20 +509,20 @@ Her düğüm her bloğu kendisi kontrol eder.
 Yazılım imzalı kontrol noktalarını da destekler. Bunlar az kişi madencilik veya staking yaparken zinciri korur, ancak imza anahtarını tutana özel bir etki verir. Ekip anahtarın kimde olduğunu ve nasıl korunduğunu açıklamalıdır.
 Ana yazılım son olarak 2022'de yayımlandı. Zincir yeniden gerçek değer taşımadan önce güvenlik incelemesi gerekir.
 # Zincir bugün nerede
-Aralık 2026'da dört eski sunucu hâlâ yanıt veriyordu ve her biri farklı bir blokta durmuştu. Dördünde de aynı zincirin parçaları var.
-Aralarındaki en yüksek blok 3.758.979; 21 Mayıs 2025'te üretildi.
-Daha yeni bir bloğa sahip olan var mı, henüz bilmiyoruz. Sende varsa yeniden başlatmadan önce ekiple iletişime geç.
-# Geri dönüş yolu
+Dört eski tohum sunucusu farklı bloklarda durdu, sonuncusu Mayıs 2025'te. Bu yüzden zincir durmuş gibi göründü.
+Diğer düğümler çalışmaya devam etti. 25 Aralık 2026'da ağ 4,357,620. bloğu geçti ve hâlâ yaklaşık her dakika yeni bir blok geliyor.
+Güncel olan yalnızca birkaç düğüm biliyoruz. Zincirin daha çok bağımsız düğüme, madenciye ve stakera ihtiyacı var.
+# Sırada ne var
 Birincisi, her bloğu kopyalayıp kontrol etmek ve birkaç yerde yedek tutmak.
 İkincisi, yeni düğümler, bir gezgin ve herkesin kullanabileceği bir cüzdan çalıştırmak.
-Üçüncüsü, topluluğa daha yeni blokları sormak ve hangi bloktan devam edileceğinde anlaşmak.
-Dördüncüsü, bir tarih duyurup madenciliği ve stakingi herkese açık başlatmak; böylece kimse gizli bir avantaj elde etmez.
+Üçüncüsü, mevcut düğümleri kimin çalıştırdığını öğrenmek ve yazılım güncellemelerini birlikte planlamak.
+Dördüncüsü, zincirin tek kişiye dayanmaması için daha çok madenci ve staker davet etmek.
 # Cüzdan ve uygulamalar
 Yeni cüzdan tarayıcıda çalışır. Anahtarlar cihazında oluşturulur ve asla sunucuya gönderilmez. Eski 12 kelimen eskisiyle aynı adresi açar.
-Gönderim yeniden başlatmadan sonra açılacak. Ardından dijital kartlar, evcil hayvan profilleri, serbest çalışma ve pazar yeri içeren bir topluluk alanı planlanıyor.
+Gönderim testten sonra açılacak. Hub'da dijital kartlar, evcil hayvan profilleri, serbest iş ve pazar yeri zaten var.
 Bunların hiçbiri için tarih sözü verilmiyor.
 # Riskler
-Zincir yeniden başlamayabilir ya da az kullanıcıyla başlayabilir.
+Bugün zinciri az sayıda düğüm ve madenci koruyor, bu yüzden saldırıya uğrayabilir veya durabilir.
 Bugün coin neredeyse hiç işlem görmüyor, bu yüzden onu satamayabilirsin.
 Yazılımda hatalar olabilir ve kaybolan anahtarlar geri getirilemez.
 Bu belge bilgi amaçlıdır. Bir satış teklifi veya yatırım tavsiyesi değildir.
@@ -530,7 +530,7 @@ Bu belge bilgi amaçlıdır. Bir satış teklifi veya yatırım tavsiyesi değil
 # Ringkasan
 HTMLCOIN adalah koin jaringan Althash. Saldonya disimpan seperti Bitcoin, dan kontrak pintarnya berjalan seperti Ethereum.
 Rantai ini dimulai pada 24 September 2017. Bloknya dibuat lewat mining dan staking.
-Blok terbaru yang kami temukan dibuat pada 21 Mei 2025. Dokumen ini menjelaskan cara kerja rantai dan rencana tim untuk menjalankannya kembali.
+Chain berjalan hari ini. Dokumen ini menjelaskan cara kerjanya, keadaannya, dan apa yang sedang dibangun tim.
 # Asal mulanya
 Amando Boncales meluncurkan koin ini pada Maret 2014.
 Pada 2017 proyek ini pindah ke rantai baru yang dibangun di atas Bitcoin Core, dengan dukungan kontrak berdasarkan rancangan Qtum. Pemegang koin lama dapat menukarnya dengan yang baru.
@@ -557,20 +557,20 @@ Setiap node memeriksa sendiri setiap blok.
 Perangkat lunaknya juga mendukung titik pemeriksaan bertanda tangan. Ini melindungi rantai saat penambang dan peserta staking masih sedikit, tetapi memberi pengaruh khusus kepada pemegang kunci tanda tangan. Tim sebaiknya menyebutkan siapa pemegangnya dan bagaimana kunci itu dijaga.
 Perangkat lunak inti terakhir dirilis pada 2022. Tinjauan keamanan diperlukan sebelum rantai kembali membawa nilai nyata.
 # Keadaan rantai hari ini
-Pada Desember 2026 empat server lama masih menjawab, masing-masing berhenti di blok berbeda. Keempatnya menyimpan bagian dari rantai yang sama.
-Blok tertinggi di antaranya adalah 3.758.979, dibuat pada 21 Mei 2025.
-Kami belum tahu apakah ada yang memiliki blok lebih baru. Jika Anda punya, hubungi tim sebelum rantai dijalankan kembali.
-# Jalan kembali
+Keempat server seed lama berhenti di blok yang berbeda, yang terakhir pada Mei 2025. Karena itu chain tampak berhenti.
+Node lain tetap bekerja. Pada 25 Desember 2026 jaringan melewati blok 4,357,620, dan blok baru masih datang kira-kira setiap menit.
+Kami hanya mengetahui beberapa node yang mutakhir. Chain memerlukan lebih banyak node, penambang, dan staker independen.
+# Langkah berikutnya
 Pertama, menyalin dan memeriksa setiap blok, serta menyimpan cadangan di beberapa tempat.
 Kedua, menjalankan node baru, penjelajah, dan dompet yang bisa dipakai siapa saja.
-Ketiga, menanyakan blok yang lebih baru kepada komunitas dan menyepakati blok tempat melanjutkan.
-Keempat, mengumumkan tanggal lalu memulai mining dan staking secara terbuka, agar tidak ada yang mendapat keunggulan tersembunyi.
+Ketiga, mencari tahu siapa yang menjalankan node saat ini dan merencanakan pembaruan perangkat lunak bersama.
+Keempat, mengundang lebih banyak penambang dan staker agar chain tidak bergantung pada satu orang.
 # Dompet dan aplikasi
 Dompet baru berjalan di peramban. Kunci dibuat di perangkat Anda dan tidak pernah dikirim ke server. 12 kata lama Anda membuka alamat yang sama seperti dulu.
-Pengiriman akan dibuka setelah rantai berjalan kembali. Setelah itu direncanakan ruang komunitas dengan kartu digital, profil hewan peliharaan, kerja lepas, dan pasar.
+Pengiriman dibuka setelah pengujian. Hub sudah menyediakan kartu digital, profil hewan, kerja lepas, dan pasar.
 Tidak ada tanggal yang dijanjikan untuk semua ini.
 # Risiko
-Rantai mungkin tidak berjalan lagi, atau berjalan dengan sedikit pengguna.
+Hanya sedikit node dan penambang yang melindungi chain saat ini, jadi chain bisa diserang atau berhenti.
 Koin ini hampir tidak diperdagangkan sekarang, jadi Anda mungkin tidak bisa menjualnya.
 Perangkat lunak bisa mengandung kesalahan, dan kunci yang hilang tidak bisa dipulihkan.
 Dokumen ini berisi informasi. Ini bukan penawaran penjualan dan bukan nasihat investasi.
@@ -578,7 +578,7 @@ Dokumen ini berisi informasi. Ini bukan penawaran penjualan dan bukan nasihat in
 # Tóm tắt
 HTMLCOIN là đồng coin của mạng Althash. Nó lưu số dư giống Bitcoin và chạy hợp đồng thông minh giống Ethereum.
 Chuỗi bắt đầu ngày 24 tháng 9 năm 2017. Khối được tạo bằng cả đào và staking.
-Khối mới nhất chúng tôi tìm thấy được tạo ngày 21 tháng 5 năm 2025. Tài liệu này giải thích cách chuỗi hoạt động và kế hoạch khởi động lại của đội ngũ.
+Chuỗi đang hoạt động. Tài liệu này giải thích cách chuỗi vận hành, tình trạng hiện nay và những gì đội ngũ đang xây dựng.
 # Nguồn gốc
 Amando Boncales ra mắt đồng coin vào tháng 3 năm 2014.
 Năm 2017, dự án chuyển sang chuỗi mới xây trên Bitcoin Core, với hợp đồng dựa trên thiết kế của Qtum. Người giữ coin cũ có thể đổi sang coin mới.
@@ -605,20 +605,20 @@ Mỗi nút tự kiểm tra từng khối.
 Phần mềm cũng hỗ trợ điểm kiểm tra có chữ ký. Chúng bảo vệ chuỗi khi còn ít người đào hoặc staking, nhưng trao ảnh hưởng đặc biệt cho người giữ khóa ký. Đội ngũ nên cho biết ai giữ khóa và khóa được bảo vệ ra sao.
 Phần mềm lõi phát hành lần cuối năm 2022. Cần đánh giá bảo mật trước khi chuỗi mang giá trị thật trở lại.
 # Tình trạng chuỗi hôm nay
-Tháng 12 năm 2026, bốn máy chủ cũ vẫn trả lời, mỗi máy dừng ở một khối khác nhau. Cả bốn đều giữ các phần của cùng một chuỗi.
-Khối cao nhất trong số đó là 3.758.979, tạo ngày 21 tháng 5 năm 2025.
-Chúng tôi chưa biết có ai giữ khối mới hơn không. Nếu bạn có, hãy liên hệ đội ngũ trước khi khởi động lại.
-# Con đường trở lại
+Bốn máy chủ hạt giống cũ dừng ở các khối khác nhau, máy cuối cùng vào tháng 5 năm 2025. Vì vậy chuỗi trông như đã dừng.
+Các nút khác vẫn hoạt động. Ngày 25 tháng 12 năm 2026, mạng đã vượt khối 4,357,620 và khoảng mỗi phút vẫn có một khối mới.
+Chúng tôi chỉ biết vài nút đang cập nhật. Chuỗi cần thêm nút, thợ đào và người stake độc lập.
+# Bước tiếp theo
 Thứ nhất, sao chép và kiểm tra từng khối, đồng thời giữ bản sao lưu ở nhiều nơi.
 Thứ hai, chạy các nút mới, trình khám phá và ví mà ai cũng dùng được.
-Thứ ba, hỏi cộng đồng về các khối mới hơn và thống nhất sẽ tiếp tục từ khối nào.
-Thứ tư, công bố ngày và bắt đầu đào, staking công khai để không ai có lợi thế ngầm.
+Thứ ba, tìm hiểu ai đang vận hành các nút hiện nay và cùng lên kế hoạch cập nhật phần mềm.
+Thứ tư, mời thêm thợ đào và người stake để chuỗi không phụ thuộc vào một người.
 # Ví và ứng dụng
 Ví mới chạy trong trình duyệt. Khóa được tạo trên thiết bị của bạn và không bao giờ gửi tới máy chủ. 12 từ cũ của bạn mở đúng địa chỉ như trước.
-Chức năng gửi sẽ mở sau khi khởi động lại. Tiếp theo là kế hoạch cho không gian cộng đồng với thẻ số, hồ sơ thú cưng, việc tự do và chợ.
+Việc gửi sẽ mở sau khi thử nghiệm. Hub đã có danh thiếp số, hồ sơ thú cưng, việc tự do và chợ.
 Không có ngày nào được hứa hẹn cho các mục này.
 # Rủi ro
-Chuỗi có thể không khởi động lại, hoặc khởi động lại với ít người dùng.
+Hiện có ít nút và thợ đào bảo vệ chuỗi, nên chuỗi có thể bị tấn công hoặc dừng lại.
 Hiện đồng coin gần như không được giao dịch, nên bạn có thể không bán được.
 Phần mềm có thể có lỗi, và khóa đã mất không thể khôi phục.
 Tài liệu này để cung cấp thông tin. Đây không phải lời chào bán và không phải lời khuyên đầu tư.
@@ -626,7 +626,7 @@ Tài liệu này để cung cấp thông tin. Đây không phải lời chào b�
 # 요약
 HTMLCOIN은 Althash 네트워크의 코인입니다. 잔액은 비트코인처럼 보관하고 스마트 계약은 이더리움처럼 실행합니다.
 이 체인은 2017년 9월 24일에 시작되었습니다. 블록은 채굴과 스테이킹으로 만들어집니다.
-저희가 찾은 가장 최근 블록은 2025년 5월 21일에 만들어졌습니다. 이 백서는 체인의 작동 방식과 팀의 재가동 계획을 설명합니다.
+체인은 오늘도 작동하고 있습니다. 이 문서는 체인의 작동 방식, 현재 상태, 팀이 만드는 것을 설명합니다.
 # 시작
 아만도 본칼레스가 2014년 3월에 코인을 출시했습니다.
 2017년에 비트코인 코어를 기반으로 하고 Qtum 설계의 계약 기능을 갖춘 새 체인으로 옮겼습니다. 이전 코인 보유자는 새 코인으로 교환할 수 있었습니다.
@@ -653,28 +653,28 @@ HRC20은 토큰 표준입니다. HRC721은 각각이 고유한 수집품의 표�
 소프트웨어는 서명된 체크포인트도 지원합니다. 채굴과 스테이킹 참여자가 적을 때 체인을 보호하지만, 서명 키를 가진 사람에게 특별한 영향력을 줍니다. 팀은 누가 키를 갖고 있고 어떻게 보호하는지 밝혀야 합니다.
 핵심 소프트웨어는 2022년에 마지막으로 나왔습니다. 체인이 다시 실제 가치를 다루기 전에 보안 검토가 필요합니다.
 # 체인의 현재 상태
-2026년 12월에도 옛 시드 서버 네 대가 응답했고, 각각 다른 블록에서 멈춰 있었습니다. 네 대 모두 같은 체인의 일부를 갖고 있습니다.
-그중 가장 높은 블록은 2025년 5월 21일에 만들어진 3,758,979번입니다.
-더 나중 블록을 가진 사람이 있는지는 아직 모릅니다. 갖고 있다면 재가동 전에 팀에 연락해 주세요.
-# 다시 시작하는 길
+예전 시드 서버 네 대는 서로 다른 블록에서 멈췄고 마지막은 2025년 5월이었습니다. 그래서 체인이 멈춘 것처럼 보였습니다.
+다른 노드들은 계속 작동했습니다. 2026년 12월 25일 네트워크는 블록 4,357,620을 넘었으며 지금도 약 1분마다 새 블록이 나옵니다.
+최신 상태인 노드는 몇 개만 알고 있습니다. 체인에는 더 많은 독립 노드, 채굴자, 스테이커가 필요합니다.
+# 다음 단계
 첫째, 모든 블록을 복사해 확인하고 여러 곳에 백업을 둡니다.
 둘째, 새 노드와 탐색기, 누구나 쓸 수 있는 지갑을 운영합니다.
-셋째, 커뮤니티에 더 나중 블록이 있는지 묻고 어느 블록부터 이어 갈지 합의합니다.
-넷째, 날짜를 발표하고 채굴과 스테이킹을 공개적으로 시작해 누구도 숨은 이점을 얻지 못하게 합니다.
+셋째, 현재 노드를 누가 운영하는지 알아내고 소프트웨어 업데이트를 함께 계획합니다.
+넷째, 한 사람이 체인을 떠맡지 않도록 더 많은 채굴자와 스테이커를 초대합니다.
 # 지갑과 앱
 새 지갑은 브라우저에서 작동합니다. 키는 내 기기에서 만들어지며 서버로 보내지 않습니다. 예전 12개 단어로 예전과 같은 주소가 열립니다.
-전송은 재가동 후에 열립니다. 그다음 디지털 카드, 반려동물 프로필, 프리랜서 일, 마켓이 있는 커뮤니티 공간을 계획하고 있습니다.
+전송은 시험 후 열립니다. 허브에는 이미 디지털 명함, 반려동물 프로필, 프리랜서 일, 마켓플레이스가 있습니다.
 어느 것도 날짜를 약속하지 않습니다.
 # 위험
-체인이 다시 시작되지 않거나 적은 사용자로 시작될 수 있습니다.
+현재 체인을 지키는 노드와 채굴자가 적어 공격을 받거나 멈출 수 있습니다.
 지금은 코인 거래가 거의 없어 팔지 못할 수 있습니다.
 소프트웨어에는 오류가 있을 수 있으며 잃어버린 키는 복구할 수 없습니다.
 이 백서는 정보 제공용입니다. 판매 제안이나 투자 조언이 아닙니다.
-`;var G=`HTMLCOIN ホワイトペーパー|草案、2026年12月|HTMLCOINチームのためにKhalidXpertが作成|目次|次へ|戻る|ページ
+`;var F=`HTMLCOIN ホワイトペーパー|草案、2026年12月|HTMLCOINチームのためにKhalidXpertが作成|目次|次へ|戻る|ページ
 # 要約
 HTMLCOINはAlthashネットワークのコインです。残高はビットコインのように保管し、スマートコントラクトはイーサリアムのように実行します。
 このチェーンは2017年9月24日に始まりました。ブロックはマイニングとステーキングの両方で作られます。
-見つかった最新のブロックは2025年5月21日のものです。この文書では、チェーンの仕組みと、チームの再始動計画を説明します。
+チェーンは現在動いています。この文書では、仕組み、現状、チームが作っているものを説明します。
 # 始まり
 アマンド・ボンカレスが2014年3月にコインを公開しました。
 2017年に、Bitcoin Coreを土台とし、Qtumの設計によるコントラクト機能を持つ新しいチェーンへ移りました。以前のコインの保有者は新しいコインに交換できました。
@@ -701,28 +701,28 @@ HRC20はトークンの標準です。HRC721は、一つ一つが唯一のコレ
 ソフトウェアは署名付きチェックポイントにも対応しています。参加者が少ない間チェーンを守りますが、署名鍵を持つ人に特別な影響力を与えます。チームは、誰が鍵を持ち、どう守っているかを示すべきです。
 中核ソフトウェアの最後の公開は2022年です。チェーンが再び実際の価値を扱う前に、安全性の審査が必要です。
 # チェーンの現状
-2026年12月の時点で、4台の古いシードサーバーはまだ応答し、それぞれ違うブロックで止まっていました。4台とも同じチェーンの一部を持っています。
-その中で最も高いブロックは3,758,979で、2025年5月21日に作られました。
-これより後のブロックを持つ人がいるかは、まだ分かりません。お持ちの方は、再始動の前にチームへご連絡ください。
-# 再始動への道
+古いシードサーバー4台は別々のブロックで止まり、最後は2025年5月でした。そのためチェーンが止まったように見えました。
+ほかのノードは動き続けていました。2026年12月25日にネットワークはブロック4,357,620を超え、今も約1分ごとに新しいブロックが届きます。
+最新の状態にあるノードは、わずかしか確認できていません。独立したノード、マイナー、ステーカーがもっと必要です。
+# これからの予定
 第一に、すべてのブロックをコピーして確認し、複数の場所にバックアップを置きます。
 第二に、新しいノード、エクスプローラー、誰でも使えるウォレットを動かします。
-第三に、より新しいブロックがないかコミュニティに尋ね、どのブロックから続けるかを合意します。
-第四に、日程を発表し、マイニングとステーキングを公開で始めます。隠れて先に始める人が出ないようにするためです。
+第三に、現在のノードを誰が運営しているかを確かめ、ソフトウェアの更新を一緒に計画します。
+第四に、チェーンが一人に頼らないよう、マイナーとステーカーをもっと招きます。
 # ウォレットとアプリ
 新しいウォレットはブラウザで動きます。鍵はあなたの端末で作られ、サーバーに送られることはありません。以前の12個の単語で、以前と同じアドレスが開きます。
-送金は再始動の後に使えるようになります。その後、デジタルカード、ペットのプロフィール、フリーランスの仕事、マーケットを備えたコミュニティの場を計画しています。
+送付はテストの後に開きます。ハブにはすでにデジタル名刺、ペットのプロフィール、フリーランスの仕事、マーケットプレイスがあります。
 いずれも時期は約束していません。
 # リスク
-チェーンは再始動しないか、少ない利用者で再始動する可能性があります。
+現在チェーンを守るノードとマイナーは少なく、攻撃を受けたり止まったりするおそれがあります。
 現在このコインはほとんど取引されておらず、売れない可能性があります。
 ソフトウェアには誤りがあり得ます。失った鍵は復元できません。
 この文書は情報提供です。販売の申し出でも投資の助言でもありません。
-`;var F=`HTMLCOIN 白皮书|草稿，2026 年 12 月|由 KhalidXpert 为 HTMLCOIN 团队编写|目录|下一页|上一页|页码
+`;var G=`HTMLCOIN 白皮书|草稿，2026 年 12 月|由 KhalidXpert 为 HTMLCOIN 团队编写|目录|下一页|上一页|页码
 # 摘要
 HTMLCOIN 是 Althash 网络的币。它像比特币一样保存余额，像以太坊一样运行智能合约。
 这条链始于 2017 年 9 月 24 日，通过挖矿和质押两种方式出块。
-我们找到的最新区块生成于 2025 年 5 月 21 日。本文说明这条链如何工作，以及团队打算如何重新启动它。
+链目前正在运行。本文说明它如何工作、现状如何,以及团队正在建设什么。
 # 来历
 Amando Boncales 于 2014 年 3 月推出这个币。
 2017 年，项目迁移到一条基于 Bitcoin Core 的新链，其合约功能采用 Qtum 的设计。旧币持有人可以换成新币。
@@ -749,22 +749,22 @@ HRC20 是代币标准。HRC721 是收藏品标准，每一件都独一无二。�
 软件还支持带签名的检查点。在挖矿和质押的人较少时，它们能保护这条链，但也让持有签名密钥的人拥有特殊影响力。团队应说明密钥由谁持有、如何保护。
 核心软件最近一次发布是在 2022 年。在这条链重新承载真实价值之前，需要进行安全审查。
 # 目前的状况
-2026 年 12 月，四台旧种子服务器仍有响应，各自停在不同的区块。四台都保存着同一条链的部分内容。
-其中最高的区块是 3,758,979，生成于 2025 年 5 月 21 日。
-我们还不知道是否有人持有更新的区块。如果你有，请在重启之前联系团队。
-# 回归之路
+四台旧种子服务器停在不同的区块,最后一台停于 2025 年 5 月,因此链看起来像是停了。
+其他节点一直在运行。2026 年 12 月 25 日,网络已超过区块 4,357,620,目前仍约每分钟产生一个新区块。
+我们只知道少数几个保持最新的节点。链需要更多独立的节点、矿工和质押者。
+# 接下来
 第一，复制并检查每个区块，在多个地方保存备份。
 第二，运行新的节点、浏览器和人人可用的钱包。
-第三，向社区询问是否有更新的区块，并商定从哪个区块继续。
-第四，公布日期，公开开始挖矿和质押，让任何人都没有暗中的先机。
+第三,查明目前由谁运行节点,并共同规划软件更新。
+第四,邀请更多矿工和质押者,使链不依赖任何一个人。
 # 钱包与应用
 新钱包在浏览器中运行。密钥在你的设备上生成，绝不会发送到服务器。你原来的 12 个单词会打开与以前相同的地址。
-转账功能将在重启之后开放。之后计划推出社区空间，包括数字名片、宠物档案、自由职业和市场。
+测试完成后会开放发送。中心已提供电子名片、宠物资料、自由职业和市场。
 以上各项都不承诺日期。
 # 风险
-这条链可能无法重启，也可能重启后用户很少。
+目前保护链的节点和矿工很少,因此链可能遭到攻击或停止。
 目前这个币几乎没有交易，你可能无法卖出。
 软件可能有错误，丢失的密钥无法找回。
 本文仅供参考，不是出售任何东西的要约，也不构成投资建议。
-`;var Q={en:{title:"HTMLCOIN White Paper",draft:"Draft, December 2026",by:"Prepared by KhalidXpert for the HTMLCOIN team",contents:"Contents",next:"Next",prev:"Back",page:"Page",pages:[["Summary",["HTMLCOIN is the coin of the Althash network. It keeps balances the way Bitcoin does and runs smart contracts the way Ethereum does.","The chain began on 24 September 2017. It makes blocks through both mining and staking.","The newest block we have found was made on 21 May 2025. This paper explains how the chain works and how the team plans to start it again."]],["Where it came from",["Amando Boncales launched the coin in March 2014.","In 2017 the project moved to a new chain built on Bitcoin Core, with contract support based on the Qtum design. Holders of the earlier coin could swap to the new one.","In July 2018 the network took the name Althash. HTMLCOIN stayed as the coin that pays for its transactions."]],["Two systems in one",["Bitcoin has no accounts. A balance is a set of unspent outputs, and spending one creates new ones. This makes each payment easy to verify.","Ethereum contracts expect accounts. HTMLCOIN puts a layer between the two, so contracts see accounts while the chain keeps outputs.","Developers can use Solidity. The contract engine matches the Constantinople version of the Ethereum virtual machine."]],["How blocks are made",["Miners compete with double SHA-256, the same function that Bitcoin uses.","Holders can also make blocks by staking. Their wallet stays online and uses its coins to win the right to add a block. The coins used must then wait 500 blocks before they can be spent.","Together, mining and staking aim for about one block a minute."]],["Supply and rewards",["The maximum supply is 90 billion HTML.","Each block pays 1,250 HTML. The reward halves every 7,680,000 blocks, which is about 14.6 years at one block a minute. No halving has happened yet.","The first 798 blocks could each issue up to 100 million HTML. The code says this covered existing coins, a developer fund and exchange reimbursement.","The exact number of coins in existence will be published once our node has finished checking the chain."]],["Fees, tokens and collectibles",["The lowest fee that nodes accept is 0.004 HTML per kilobyte.","HRC20 is the standard for tokens. HRC721 is the standard for collectibles, where each item is unique. Both follow the Ethereum standards they are named after.","Running a contract also costs gas, which is paid in HTML."]],["Security",["Every node checks every block for itself.","The software also supports signed checkpoints. They protect the chain while few people are mining or staking, but they mean that whoever holds the signing key has special influence. The team should say who holds it and how it is protected.","The core software was last released in 2022. It needs a security review before the chain carries real value again."]],["Where the chain stands",["In December 2026 the four old seed servers were still answering, each stopped at a different block. All four hold parts of the same chain.","The highest block among them is 3,758,979, made on 21 May 2025.","We do not yet know whether anyone holds a later block. If you do, please contact the team before the restart."]],["The road back",["First, copy and check every block, and keep backups in several places.","Second, run new nodes, an explorer and a wallet that anyone can use.","Third, ask the community for later blocks and agree on the block to continue from.","Fourth, announce a date and begin mining and staking in public, so that no one gets a hidden head start."]],["Wallet and apps",["The new wallet runs in the browser. Keys are created on your device and are never sent to a server. Your old 12 words open the same address as before.","Sending will open after the restart. A community space with digital cards, pet profiles, freelance work and a marketplace is planned after that.","No date is promised for any of these."]],["Risks",["The chain may not restart, or it may restart with few users.","The coin has almost no trading today, so you may not be able to sell it.","Software can contain errors, and lost keys cannot be recovered.","This paper is information. It is not an offer to sell anything and it is not investment advice."]]]},ur:{title:"HTMLCOIN وائٹ پیپر",draft:"مسودہ، دسمبر 2026",by:"HTMLCOIN ٹیم کے لیے KhalidXpert نے تیار کیا",contents:"فہرست",next:"اگلا",prev:"پچھلا",page:"صفحہ",pages:[["خلاصہ",["HTMLCOIN، Althash نیٹ ورک کا کوائن ہے۔ یہ بیلنس بٹ کوائن کی طرح رکھتا ہے اور سمارٹ کنٹریکٹ ایتھیریم کی طرح چلاتا ہے۔","یہ چین 24 ستمبر 2017 کو شروع ہوئی۔ اس میں بلاک مائننگ اور سٹیکنگ دونوں سے بنتے ہیں۔","ہمیں ملنے والا سب سے نیا بلاک 21 مئی 2025 کا ہے۔ یہ پیپر بتاتا ہے کہ چین کیسے کام کرتی ہے اور ٹیم اسے دوبارہ کیسے شروع کرنا چاہتی ہے۔"]],["آغاز",["امانڈو بونکالس نے مارچ 2014 میں یہ کوائن شروع کیا۔","2017 میں پراجیکٹ بٹ کوائن کور پر بنی نئی چین پر منتقل ہوا، جس میں کنٹریکٹ کی سہولت Qtum کے ڈیزائن پر مبنی ہے۔ پرانے کوائن رکھنے والے انہیں نئے کوائن سے بدل سکتے تھے۔","جولائی 2018 میں نیٹ ورک کا نام Althash رکھا گیا۔ HTMLCOIN اس کی ٹرانزیکشنز کی ادائیگی کا کوائن رہا۔"]],["ایک میں دو نظام",["بٹ کوائن میں اکاؤنٹ نہیں ہوتے۔ بیلنس غیر خرچ شدہ آؤٹ پٹس کا مجموعہ ہے، اور ایک خرچ کرنے سے نئے بنتے ہیں۔ اس سے ہر ادائیگی کی تصدیق آسان ہو جاتی ہے۔","ایتھیریم کے کنٹریکٹ اکاؤنٹ مانگتے ہیں۔ HTMLCOIN دونوں کے درمیان ایک تہہ رکھتا ہے، یوں کنٹریکٹ کو اکاؤنٹ نظر آتے ہیں اور چین آؤٹ پٹس رکھتی ہے۔","ڈویلپر Solidity استعمال کر سکتے ہیں۔ کنٹریکٹ انجن ایتھیریم ورچوئل مشین کے Constantinople ورژن کے مطابق ہے۔"]],["بلاک کیسے بنتے ہیں",["مائنر ڈبل SHA-256 پر مقابلہ کرتے ہیں، وہی فنکشن جو بٹ کوائن استعمال کرتا ہے۔","کوائن رکھنے والے سٹیکنگ سے بھی بلاک بنا سکتے ہیں۔ ان کا والٹ آن لائن رہتا ہے اور اپنے کوائن کی بنیاد پر بلاک جوڑنے کا حق جیتتا ہے۔ استعمال ہونے والے کوائن 500 بلاک تک خرچ نہیں ہو سکتے۔","مائننگ اور سٹیکنگ مل کر تقریباً ہر منٹ ایک بلاک بنانے کا ہدف رکھتے ہیں۔"]],["سپلائی اور انعام",["زیادہ سے زیادہ سپلائی 90 ارب HTML ہے۔","ہر بلاک پر 1,250 HTML ملتے ہیں۔ یہ انعام ہر 7,680,000 بلاک کے بعد آدھا ہوتا ہے، یعنی فی منٹ ایک بلاک کے حساب سے تقریباً 14.6 سال۔ ابھی تک انعام آدھا نہیں ہوا۔","پہلے 798 بلاکس میں سے ہر ایک 10 کروڑ HTML تک جاری کر سکتا تھا۔ کوڈ کے مطابق یہ پرانے کوائن، ڈویلپر فنڈ اور ایکسچینج کی ادائیگی کے لیے تھے۔","موجود کوائنز کی درست تعداد تب شائع ہو گی جب ہمارا نوڈ پوری چین چیک کر لے گا۔"]],["فیس، ٹوکن اور کلیکٹیبلز",["نوڈ کم از کم 0.004 HTML فی کلو بائٹ فیس قبول کرتے ہیں۔","HRC20 ٹوکن کا معیار ہے۔ HRC721 ان کلیکٹیبلز کا معیار ہے جن میں ہر چیز منفرد ہوتی ہے۔ دونوں ایتھیریم کے اپنے ہم نام معیارات پر چلتے ہیں۔","کنٹریکٹ چلانے پر گیس بھی لگتی ہے، جو HTML میں ادا ہوتی ہے۔"]],["سکیورٹی",["ہر نوڈ ہر بلاک خود چیک کرتا ہے۔","سافٹ ویئر دستخط شدہ چیک پوائنٹ بھی سپورٹ کرتا ہے۔ جب مائننگ یا سٹیکنگ کرنے والے کم ہوں تو یہ چین کو بچاتے ہیں، مگر دستخط کی کی رکھنے والے کو خاص اختیار مل جاتا ہے۔ ٹیم کو بتانا چاہیے کہ یہ کی کس کے پاس ہے اور کیسے محفوظ ہے۔","مرکزی سافٹ ویئر آخری بار 2022 میں جاری ہوا۔ چین پر دوبارہ اصل رقم آنے سے پہلے اس کا سکیورٹی جائزہ ضروری ہے۔"]],["چین آج کہاں ہے",["دسمبر 2026 میں چاروں پرانے سیڈ سرور جواب دے رہے تھے، اور ہر ایک الگ بلاک پر رکا ہوا تھا۔ چاروں کے پاس ایک ہی چین کے حصے ہیں۔","ان میں سب سے اونچا بلاک 3,758,979 ہے، جو 21 مئی 2025 کو بنا۔","ہمیں ابھی معلوم نہیں کہ کسی کے پاس اس کے بعد کا بلاک ہے یا نہیں۔ اگر آپ کے پاس ہے تو چین دوبارہ شروع ہونے سے پہلے ٹیم سے رابطہ کریں۔"]],["واپسی کا راستہ",["پہلے، ہر بلاک کاپی اور چیک کرنا، اور کئی جگہ بیک اپ رکھنا۔","دوسرا، نئے نوڈ، ایکسپلورر اور سب کے لیے والٹ چلانا۔","تیسرا، کمیونٹی سے بعد کے بلاک پوچھنا اور طے کرنا کہ کس بلاک سے آگے چلنا ہے۔","چوتھا، تاریخ کا اعلان کر کے سب کے سامنے مائننگ اور سٹیکنگ شروع کرنا، تاکہ کسی کو چھپی ہوئی برتری نہ ملے۔"]],["والٹ اور ایپس",["نیا والٹ براؤزر میں چلتا ہے۔ کیز آپ کے ڈیوائس پر بنتی ہیں اور کبھی سرور کو نہیں جاتیں۔ آپ کے پرانے 12 الفاظ وہی پرانا ایڈریس کھولتے ہیں۔","کوائن بھیجنا چین دوبارہ چلنے کے بعد کھلے گا۔ اس کے بعد ڈیجیٹل کارڈ، پالتو جانوروں کے پروفائل، فری لانسنگ اور مارکیٹ پلیس کا منصوبہ ہے۔","ان میں سے کسی کی تاریخ کا وعدہ نہیں کیا جا رہا۔"]],["خطرات",["ہو سکتا ہے چین دوبارہ شروع نہ ہو، یا بہت کم صارفین کے ساتھ شروع ہو۔","آج اس کوائن کی خرید و فروخت تقریباً نہیں ہے، اس لیے ہو سکتا ہے آپ اسے بیچ نہ سکیں۔","سافٹ ویئر میں غلطیاں ہو سکتی ہیں، اور کھوئی ہوئی کیز واپس نہیں آ سکتیں۔","یہ پیپر معلومات کے لیے ہے۔ یہ کسی چیز کی فروخت کی پیشکش یا سرمایہ کاری کا مشورہ نہیں۔"]]]}};function o(n){let e=n.trim().split(`
-`),[a,r,M,s,p,l,u]=e[0].split("|"),h=[];for(let k of e.slice(1))k.startsWith("# ")?h.push([k.slice(2),[]]):h[h.length-1][1].push(k);return{title:a,draft:r,by:M,contents:s,next:p,prev:l,page:u,pages:h}}var J={en:Q.en,tl:o(S),ur:Q.ur,hi:o(E),ar:o(z),fa:o(q),es:o(j),pt:o(D),fr:o(R),de:o(x),nl:o(K),ru:o(P),tr:o(W),id:o(V),vi:o(X),ko:o(_),ja:o(G),zh:o(F)};try{let n=new URL(location.href),e=n.searchParams.get("lang");e&&(/^[a-z]{2}$/.test(e)&&localStorage.setItem("hcLang",e),n.searchParams.delete("lang"),history.replaceState(null,"",n))}catch{}var A=!1;try{A=sessionStorage.getItem("tg")==="1"}catch{}if(/tgWebApp/.test(location.hash)){A=!0;try{sessionStorage.setItem("tg","1")}catch{}let n=location.hash.replace(/^#?/,"").split(/[?&]?tgWebApp/)[0];history.replaceState(null,"",location.pathname+location.search+(n?"#"+n:""))}var T=(n,e={})=>{let a=JSON.stringify(e);window.TelegramWebviewProxy?window.TelegramWebviewProxy.postEvent(n,a):window.external&&"notify"in window.external?window.external.notify(JSON.stringify({eventType:n,eventData:e})):parent!==window&&parent.postMessage(JSON.stringify({eventType:n,eventData:e}),"https://web.telegram.org")};if(A){T("web_app_ready"),T("web_app_expand"),T("web_app_setup_swipe_behavior",{allow_vertical_swipe:!1}),T("web_app_set_header_color",{color:"#0793b8"});let n=()=>location.pathname==="/"&&!location.hash,e=()=>T("web_app_setup_back_button",{is_visible:!n()});e(),addEventListener("hashchange",e);let a=r=>{r==="back_button_pressed"&&(history.length>1?history.back():location.href="/")};window.Telegram={WebView:{receiveEvent:a}},window.TelegramGameProxy={receiveEvent:a},window.TelegramGameProxy_receiveEvent=a,addEventListener("message",r=>{if(r.origin==="https://web.telegram.org")try{a(JSON.parse(r.data).eventType)}catch{}})}var Je="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" "),w={en:"English",tl:"Filipino",ur:"اردو",hi:"हिन्दी",ar:"العربية",fa:"فارسی",es:"Español",pt:"Português",fr:"Français",de:"Deutsch",nl:"Nederlands",ru:"Русский",tr:"Türkçe",id:"Bahasa Indonesia",vi:"Tiếng Việt",ko:"한국어",ja:"日本語",zh:"中文"},Z=["ur","ar","fa"];var c=n=>document.getElementById(n),t=(n,e,a)=>{let r=document.createElement(n);return e&&(r.className=e),a!=null&&(r.textContent=a),r};function U(n){let e,a;try{e=localStorage.getItem("hcLang")}catch{}w[e]||(e="en");let r=c("lang");for(let i of Object.keys(w))r.add(new Option(w[i],i));let M=matchMedia("(min-width:960px)"),s=0,p=[],l=[],u=!1;async function h(){let i=e,d=await n(e);if(i!==e)return;a=d;let L=c("book");document.documentElement.lang=e,document.documentElement.dir=Z.includes(e)?"rtl":"ltr",r.value=e,document.title=a.title,u=M.matches;let b=t("section","face cover"),m=t("img");m.src="/logo.png",m.alt="",m.width=110,b.append(m,t("h1","",a.title),t("p","",a.draft),t("p","",a.by));let O=t("section","face"),I=t("ol","toc");O.append(t("h2","",a.contents),I),a.pages.forEach((g,v)=>{let y=t("li"),H=t("button","link",g[0]);H.onclick=()=>k(v+2),y.append(H),I.append(y)}),l=[b,O,...a.pages.map(([g,v],y)=>{let H=t("section","face");return H.append(t("h2","",g),...v.map(N=>N.startsWith("? ")?t("h3","q",N.slice(2)):t("p","",N)),t("div","no",String(y+2))),H})],p=[];let Y=u?2:1;for(let g=0;g<l.length;g+=Y){let v=t("div","leaf");l[g].classList.add("front"),v.append(l[g]);let y=u&&l[g+1]?l[g+1]:t("section","face blank");y.classList.add("back"),v.append(y),p.push(v)}L.className=u?"two":"one",L.replaceChildren(...p),c("prev").textContent=a.prev,c("next").textContent=a.next;let B=/^#p(\d{1,2})$/.exec(location.hash);B&&(s=+B[1],history.replaceState(null,"",location.pathname)),k(Math.min(s,l.length-1))}function k(i){s=Math.max(0,Math.min(l.length-1,i));let d=u?Math.ceil(s/2):s;p.forEach((b,m)=>{b.classList.toggle("turned",m<d),b.style.zIndex=m<d?m+1:p.length-m});let L=u?[d*2-1,d*2]:[s];l.forEach((b,m)=>{b.inert=!L.includes(m)}),c("prev").disabled=u?d===0:s===0,c("next").disabled=u?d*2>=l.length-1:s===l.length-1,c("pos").textContent=a.page+" "+(s+1)+" / "+l.length}let C=i=>k(u?i>0?Math.ceil(s/2)*2+2:Math.max(0,Math.ceil(s/2)*2-2):s+i);c("next").onclick=()=>C(1),c("prev").onclick=()=>C(-1),r.onchange=()=>{e=r.value;try{localStorage.setItem("hcLang",e)}catch{}h()},addEventListener("keydown",i=>{if(i.target.tagName==="SELECT")return;let d=document.documentElement.dir==="rtl"?-1:1;i.key==="ArrowRight"&&C(d),i.key==="ArrowLeft"&&C(-d)});let f=null;c("book").addEventListener("touchstart",i=>{f=i.touches[0].clientX},{passive:!0}),c("book").addEventListener("touchend",i=>{if(f===null)return;let d=i.changedTouches[0].clientX-f;f=null,Math.abs(d)>50&&C((d<0?1:-1)*(document.documentElement.dir==="rtl"?-1:1))},{passive:!0}),M.addEventListener("change",h),h()}U(n=>J[n]);})();
+`;var Q={en:{title:"HTMLCOIN White Paper",draft:"Draft, December 2026",by:"Prepared by KhalidXpert for the HTMLCOIN team",contents:"Contents",next:"Next",prev:"Back",page:"Page",pages:[["Summary",["HTMLCOIN is the coin of the Althash network. It keeps balances the way Bitcoin does and runs smart contracts the way Ethereum does.","The chain began on 24 September 2017. It makes blocks through both mining and staking.","The chain is running today. This paper explains how it works, where it stands and what the team is building."]],["Where it came from",["Amando Boncales launched the coin in March 2014.","In 2017 the project moved to a new chain built on Bitcoin Core, with contract support based on the Qtum design. Holders of the earlier coin could swap to the new one.","In July 2018 the network took the name Althash. HTMLCOIN stayed as the coin that pays for its transactions."]],["Two systems in one",["Bitcoin has no accounts. A balance is a set of unspent outputs, and spending one creates new ones. This makes each payment easy to verify.","Ethereum contracts expect accounts. HTMLCOIN puts a layer between the two, so contracts see accounts while the chain keeps outputs.","Developers can use Solidity. The contract engine matches the Constantinople version of the Ethereum virtual machine."]],["How blocks are made",["Miners compete with double SHA-256, the same function that Bitcoin uses.","Holders can also make blocks by staking. Their wallet stays online and uses its coins to win the right to add a block. The coins used must then wait 500 blocks before they can be spent.","Together, mining and staking aim for about one block a minute."]],["Supply and rewards",["The maximum supply is 90 billion HTML.","Each block pays 1,250 HTML. The reward halves every 7,680,000 blocks, which is about 14.6 years at one block a minute. No halving has happened yet.","The first 798 blocks could each issue up to 100 million HTML. The code says this covered existing coins, a developer fund and exchange reimbursement.","The exact number of coins in existence will be published once our node has finished checking the chain."]],["Fees, tokens and collectibles",["The lowest fee that nodes accept is 0.004 HTML per kilobyte.","HRC20 is the standard for tokens. HRC721 is the standard for collectibles, where each item is unique. Both follow the Ethereum standards they are named after.","Running a contract also costs gas, which is paid in HTML."]],["Security",["Every node checks every block for itself.","The software also supports signed checkpoints. They protect the chain while few people are mining or staking, but they mean that whoever holds the signing key has special influence. The team should say who holds it and how it is protected.","The core software was last released in 2022. It needs a security review before the chain carries real value again."]],["Where the chain stands",["The four old seed servers stopped at different blocks, the last one in May 2025. That made the chain look stopped.","Other nodes kept working. On 25 December 2026 the network passed block 4,357,620, and a new block still arrives about once a minute.","We know of only a few nodes that are up to date. The chain needs more independent nodes, miners and stakers."]],["What comes next",["First, copy and check every block, and keep backups in several places.","Second, run new nodes, an explorer and a wallet that anyone can use.","Third, find out who runs the current nodes and plan software updates together.","Fourth, invite more miners and stakers, so that no single person carries the chain."]],["Wallet and apps",["The new wallet runs in the browser. Keys are created on your device and are never sent to a server. Your old 12 words open the same address as before.","Sending will open after testing. The hub already offers digital cards, pet profiles, freelance work and a marketplace.","No date is promised for any of these."]],["Risks",["Few nodes and miners protect the chain today, so it could be attacked or stop.","The coin has almost no trading today, so you may not be able to sell it.","Software can contain errors, and lost keys cannot be recovered.","This paper is information. It is not an offer to sell anything and it is not investment advice."]]]},ur:{title:"HTMLCOIN وائٹ پیپر",draft:"مسودہ، دسمبر 2026",by:"HTMLCOIN ٹیم کے لیے KhalidXpert نے تیار کیا",contents:"فہرست",next:"اگلا",prev:"پچھلا",page:"صفحہ",pages:[["خلاصہ",["HTMLCOIN، Althash نیٹ ورک کا کوائن ہے۔ یہ بیلنس بٹ کوائن کی طرح رکھتا ہے اور سمارٹ کنٹریکٹ ایتھیریم کی طرح چلاتا ہے۔","یہ چین 24 ستمبر 2017 کو شروع ہوئی۔ اس میں بلاک مائننگ اور سٹیکنگ دونوں سے بنتے ہیں۔","چین آج چل رہی ہے۔ یہ پیپر بتاتا ہے کہ یہ کیسے کام کرتی ہے، کس حال میں ہے اور ٹیم کیا بنا رہی ہے۔"]],["آغاز",["امانڈو بونکالس نے مارچ 2014 میں یہ کوائن شروع کیا۔","2017 میں پراجیکٹ بٹ کوائن کور پر بنی نئی چین پر منتقل ہوا، جس میں کنٹریکٹ کی سہولت Qtum کے ڈیزائن پر مبنی ہے۔ پرانے کوائن رکھنے والے انہیں نئے کوائن سے بدل سکتے تھے۔","جولائی 2018 میں نیٹ ورک کا نام Althash رکھا گیا۔ HTMLCOIN اس کی ٹرانزیکشنز کی ادائیگی کا کوائن رہا۔"]],["ایک میں دو نظام",["بٹ کوائن میں اکاؤنٹ نہیں ہوتے۔ بیلنس غیر خرچ شدہ آؤٹ پٹس کا مجموعہ ہے، اور ایک خرچ کرنے سے نئے بنتے ہیں۔ اس سے ہر ادائیگی کی تصدیق آسان ہو جاتی ہے۔","ایتھیریم کے کنٹریکٹ اکاؤنٹ مانگتے ہیں۔ HTMLCOIN دونوں کے درمیان ایک تہہ رکھتا ہے، یوں کنٹریکٹ کو اکاؤنٹ نظر آتے ہیں اور چین آؤٹ پٹس رکھتی ہے۔","ڈویلپر Solidity استعمال کر سکتے ہیں۔ کنٹریکٹ انجن ایتھیریم ورچوئل مشین کے Constantinople ورژن کے مطابق ہے۔"]],["بلاک کیسے بنتے ہیں",["مائنر ڈبل SHA-256 پر مقابلہ کرتے ہیں، وہی فنکشن جو بٹ کوائن استعمال کرتا ہے۔","کوائن رکھنے والے سٹیکنگ سے بھی بلاک بنا سکتے ہیں۔ ان کا والٹ آن لائن رہتا ہے اور اپنے کوائن کی بنیاد پر بلاک جوڑنے کا حق جیتتا ہے۔ استعمال ہونے والے کوائن 500 بلاک تک خرچ نہیں ہو سکتے۔","مائننگ اور سٹیکنگ مل کر تقریباً ہر منٹ ایک بلاک بنانے کا ہدف رکھتے ہیں۔"]],["سپلائی اور انعام",["زیادہ سے زیادہ سپلائی 90 ارب HTML ہے۔","ہر بلاک پر 1,250 HTML ملتے ہیں۔ یہ انعام ہر 7,680,000 بلاک کے بعد آدھا ہوتا ہے، یعنی فی منٹ ایک بلاک کے حساب سے تقریباً 14.6 سال۔ ابھی تک انعام آدھا نہیں ہوا۔","پہلے 798 بلاکس میں سے ہر ایک 10 کروڑ HTML تک جاری کر سکتا تھا۔ کوڈ کے مطابق یہ پرانے کوائن، ڈویلپر فنڈ اور ایکسچینج کی ادائیگی کے لیے تھے۔","موجود کوائنز کی درست تعداد تب شائع ہو گی جب ہمارا نوڈ پوری چین چیک کر لے گا۔"]],["فیس، ٹوکن اور کلیکٹیبلز",["نوڈ کم از کم 0.004 HTML فی کلو بائٹ فیس قبول کرتے ہیں۔","HRC20 ٹوکن کا معیار ہے۔ HRC721 ان کلیکٹیبلز کا معیار ہے جن میں ہر چیز منفرد ہوتی ہے۔ دونوں ایتھیریم کے اپنے ہم نام معیارات پر چلتے ہیں۔","کنٹریکٹ چلانے پر گیس بھی لگتی ہے، جو HTML میں ادا ہوتی ہے۔"]],["سکیورٹی",["ہر نوڈ ہر بلاک خود چیک کرتا ہے۔","سافٹ ویئر دستخط شدہ چیک پوائنٹ بھی سپورٹ کرتا ہے۔ جب مائننگ یا سٹیکنگ کرنے والے کم ہوں تو یہ چین کو بچاتے ہیں، مگر دستخط کی کی رکھنے والے کو خاص اختیار مل جاتا ہے۔ ٹیم کو بتانا چاہیے کہ یہ کی کس کے پاس ہے اور کیسے محفوظ ہے۔","مرکزی سافٹ ویئر آخری بار 2022 میں جاری ہوا۔ چین پر دوبارہ اصل رقم آنے سے پہلے اس کا سکیورٹی جائزہ ضروری ہے۔"]],["چین آج کہاں ہے",["چاروں پرانے سیڈ سرور الگ الگ بلاک پر رک گئے تھے، آخری مئی 2025 میں۔ اس سے لگا کہ چین رک گئی ہے۔","دوسرے نوڈ چلتے رہے۔ 25 دسمبر 2026 کو نیٹ ورک بلاک 4,357,620 سے آگے نکل چکا تھا، اور اب بھی تقریباً ہر منٹ نیا بلاک آتا ہے۔","ہمیں صرف چند تازہ نوڈز کا علم ہے۔ چین کو مزید آزاد نوڈز، مائنرز اور سٹیکرز چاہییں۔"]],["آگے کیا ہوگا",["پہلے، ہر بلاک کاپی اور چیک کرنا، اور کئی جگہ بیک اپ رکھنا۔","دوسرا، نئے نوڈ، ایکسپلورر اور سب کے لیے والٹ چلانا۔","تیسرا، معلوم کرنا کہ موجودہ نوڈ کون چلا رہا ہے اور سافٹ ویئر کی اپڈیٹ مل کر طے کرنا۔","چوتھا، مزید مائنرز اور سٹیکرز کو دعوت دینا، تاکہ چین کسی ایک شخص پر نہ ٹکی ہو۔"]],["والٹ اور ایپس",["نیا والٹ براؤزر میں چلتا ہے۔ کیز آپ کے ڈیوائس پر بنتی ہیں اور کبھی سرور کو نہیں جاتیں۔ آپ کے پرانے 12 الفاظ وہی پرانا ایڈریس کھولتے ہیں۔","بھیجنا آزمائش کے بعد کھلے گا۔ ہب میں ڈیجیٹل کارڈ، پالتو جانوروں کی پروفائل، فری لانس کام اور مارکیٹ پلیس پہلے سے موجود ہیں۔","ان میں سے کسی کی تاریخ کا وعدہ نہیں کیا جا رہا۔"]],["خطرات",["آج بہت کم نوڈ اور مائنر چین کی حفاظت کر رہے ہیں، اس لیے اس پر حملہ ہو سکتا ہے یا یہ رک سکتی ہے۔","آج اس کوائن کی خرید و فروخت تقریباً نہیں ہے، اس لیے ہو سکتا ہے آپ اسے بیچ نہ سکیں۔","سافٹ ویئر میں غلطیاں ہو سکتی ہیں، اور کھوئی ہوئی کیز واپس نہیں آ سکتیں۔","یہ پیپر معلومات کے لیے ہے۔ یہ کسی چیز کی فروخت کی پیشکش یا سرمایہ کاری کا مشورہ نہیں۔"]]]}};function o(n){let e=n.trim().split(`
+`),[a,r,M,s,p,l,u]=e[0].split("|"),h=[];for(let k of e.slice(1))k.startsWith("# ")?h.push([k.slice(2),[]]):h[h.length-1][1].push(k);return{title:a,draft:r,by:M,contents:s,next:p,prev:l,page:u,pages:h}}var J={en:Q.en,tl:o(S),ur:Q.ur,hi:o(E),ar:o(z),fa:o(j),es:o(q),pt:o(D),fr:o(R),de:o(x),nl:o(K),ru:o(P),tr:o(W),id:o(V),vi:o(X),ko:o(_),ja:o(F),zh:o(G)};try{let n=new URL(location.href),e=n.searchParams.get("lang");e&&(/^[a-z]{2}$/.test(e)&&localStorage.setItem("hcLang",e),n.searchParams.delete("lang"),history.replaceState(null,"",n))}catch{}var O=!1;try{O=sessionStorage.getItem("tg")==="1"}catch{}if(/tgWebApp/.test(location.hash)){O=!0;try{sessionStorage.setItem("tg","1")}catch{}let n=location.hash.replace(/^#?/,"").split(/[?&]?tgWebApp/)[0];history.replaceState(null,"",location.pathname+location.search+(n?"#"+n:""))}var T=(n,e={})=>{let a=JSON.stringify(e);window.TelegramWebviewProxy?window.TelegramWebviewProxy.postEvent(n,a):window.external&&"notify"in window.external?window.external.notify(JSON.stringify({eventType:n,eventData:e})):parent!==window&&parent.postMessage(JSON.stringify({eventType:n,eventData:e}),"https://web.telegram.org")};if(O){T("web_app_ready"),T("web_app_expand"),T("web_app_setup_swipe_behavior",{allow_vertical_swipe:!1}),T("web_app_set_header_color",{color:"#0793b8"});let n=()=>location.pathname==="/"&&!location.hash,e=()=>T("web_app_setup_back_button",{is_visible:!n()});e(),addEventListener("hashchange",e);let a=r=>{r==="back_button_pressed"&&(history.length>1?history.back():location.href="/")};window.Telegram={WebView:{receiveEvent:a}},window.TelegramGameProxy={receiveEvent:a},window.TelegramGameProxy_receiveEvent=a,addEventListener("message",r=>{if(r.origin==="https://web.telegram.org")try{a(JSON.parse(r.data).eventType)}catch{}})}var Je="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" "),w={en:"English",tl:"Filipino",ur:"اردو",hi:"हिन्दी",ar:"العربية",fa:"فارسی",es:"Español",pt:"Português",fr:"Français",de:"Deutsch",nl:"Nederlands",ru:"Русский",tr:"Türkçe",id:"Bahasa Indonesia",vi:"Tiếng Việt",ko:"한국어",ja:"日本語",zh:"中文"},Z=["ur","ar","fa"];var c=n=>document.getElementById(n),t=(n,e,a)=>{let r=document.createElement(n);return e&&(r.className=e),a!=null&&(r.textContent=a),r};function U(n){let e,a;try{e=localStorage.getItem("hcLang")}catch{}w[e]||(e="en");let r=c("lang");for(let i of Object.keys(w))r.add(new Option(w[i],i));let M=matchMedia("(min-width:960px)"),s=0,p=[],l=[],u=!1;async function h(){let i=e,d=await n(e);if(i!==e)return;a=d;let L=c("book");document.documentElement.lang=e,document.documentElement.dir=Z.includes(e)?"rtl":"ltr",r.value=e,document.title=a.title,u=M.matches;let b=t("section","face cover"),m=t("img");m.src="/logo.png",m.alt="",m.width=110,b.append(m,t("h1","",a.title),t("p","",a.draft),t("p","",a.by));let A=t("section","face"),I=t("ol","toc");A.append(t("h2","",a.contents),I),a.pages.forEach((g,v)=>{let y=t("li"),H=t("button","link",g[0]);H.onclick=()=>k(v+2),y.append(H),I.append(y)}),l=[b,A,...a.pages.map(([g,v],y)=>{let H=t("section","face");return H.append(t("h2","",g),...v.map(N=>N.startsWith("? ")?t("h3","q",N.slice(2)):t("p","",N)),t("div","no",String(y+2))),H})],p=[];let Y=u?2:1;for(let g=0;g<l.length;g+=Y){let v=t("div","leaf");l[g].classList.add("front"),v.append(l[g]);let y=u&&l[g+1]?l[g+1]:t("section","face blank");y.classList.add("back"),v.append(y),p.push(v)}L.className=u?"two":"one",L.replaceChildren(...p),c("prev").textContent=a.prev,c("next").textContent=a.next;let B=/^#p(\d{1,2})$/.exec(location.hash);B&&(s=+B[1],history.replaceState(null,"",location.pathname)),k(Math.min(s,l.length-1))}function k(i){s=Math.max(0,Math.min(l.length-1,i));let d=u?Math.ceil(s/2):s;p.forEach((b,m)=>{b.classList.toggle("turned",m<d),b.style.zIndex=m<d?m+1:p.length-m});let L=u?[d*2-1,d*2]:[s];l.forEach((b,m)=>{b.inert=!L.includes(m)}),c("prev").disabled=u?d===0:s===0,c("next").disabled=u?d*2>=l.length-1:s===l.length-1,c("pos").textContent=a.page+" "+(s+1)+" / "+l.length}let C=i=>k(u?i>0?Math.ceil(s/2)*2+2:Math.max(0,Math.ceil(s/2)*2-2):s+i);c("next").onclick=()=>C(1),c("prev").onclick=()=>C(-1),r.onchange=()=>{e=r.value;try{localStorage.setItem("hcLang",e)}catch{}h()},addEventListener("keydown",i=>{if(i.target.tagName==="SELECT")return;let d=document.documentElement.dir==="rtl"?-1:1;i.key==="ArrowRight"&&C(d),i.key==="ArrowLeft"&&C(-d)});let f=null;c("book").addEventListener("touchstart",i=>{f=i.touches[0].clientX},{passive:!0}),c("book").addEventListener("touchend",i=>{if(f===null)return;let d=i.changedTouches[0].clientX-f;f=null,Math.abs(d)>50&&C((d<0?1:-1)*(document.documentElement.dir==="rtl"?-1:1))},{passive:!0}),M.addEventListener("change",h),h()}U(n=>J[n]);})();

@@ -36,7 +36,7 @@ Sa device na ito ginagawa ang wallet. Hindi kailanman ipinapadala sa amin ang iy
 Gumawa ng bagong wallet
 Mayroon na akong wallet
 Pansubok na bersyon
-Maaari kang tumanggap at tumingin ng mga coin. Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain. Huwag munang maglipat ng malalaking halaga rito.
+Puwede kang tumanggap at tumingin ng coin. Hindi pa bukas ang pagpapadala. Huwag munang maglipat ng malaking halaga rito.
 Isulat ang 12 salitang ito
 Isulat ang mga ito sa papel, ayon sa pagkakasunod-sunod. Makukuha ng sinumang may hawak ng mga salitang ito ang iyong mga coin. Kapag nawala mo ang mga ito, walang makapagbabalik ng wallet.
 Naisulat ko na
@@ -73,7 +73,7 @@ Piliin at kopyahin nang mano-mano
 Kopyahin ang address
 Ang iyong mga asset
 Magpadala
-Magbubukas ang pagpapadala kapag tumatakbo na ulit ang chain.
+Hindi pa bukas ang pagpapadala. Sinusubukan muna namin ito.
 Tumanggap
 Backup at kaligtasan
 Ipakita ang aking backup
@@ -102,7 +102,7 @@ Panalo ka sa demo na ito!
 Demo lamang ito. Walang coin na ibinabayad o napapanalunan. Hindi pa bukas ang mga round na may HTMLCOIN.
 Balita mula sa team
 BAGO
-Wala pang balita. Dito lalabas ang mga update tungkol sa muling pagsisimula.
+Wala pang balita.
 Ang iyong mga ticket
 Inalis ng team
 Bagong sagot
@@ -369,7 +369,7 @@ Hindi pa nagagawa
 Nagawa na ang token
 Naghihintay sa network
 Gawin ang token
-Magbubukas ang paggawa ng token kapag tumatakbo na ulit ang chain.
+Magbubukas ang paggawa ng token kapag natapos ng node namin ang pagkopya ng chain.
 Bayad sa team
 Bayad sa network, hanggang
 Babayaran mo
@@ -405,8 +405,11 @@ Digital card at profile ng alaga na may link at QR code.
 Lucky Spin: libreng round kasama ang ibang miyembro.
 Telegram bot: ang buong hub bilang app, na may balanse at abiso ng order.
 Aklat ng tulong, paghahanap sa site, white paper at suporta, sa 18 wika.
-Kinokopya pa ng node namin ang chain. Magbubukas ang pagpapadala ng coin kapag tumatakbo na ulit ang chain.
+Kinokopya ng node namin ang chain. Magbubukas ang pagpapadala ng coin kapag nasubukan na namin ito.
 Aklat ng tulong
 Maghanap sa tulong, mga pahina, token at listing
 Walang nakita. Sumubok ng ibang salita o magtanong sa support.
 Magbasa pa
+Magandang balita: tumatakbo ang chain ng HTMLCOIN
+Nagpatuloy ang ibang node. Noong Disyembre 25, 2026, lumampas ang network sa block 4,357,620, at may dumarating pa ring bagong block halos bawat minuto.
+Iilang node lang ang alam naming napapanahon. Kailangan ng chain ng mas maraming hiwalay na node, miner at staker.

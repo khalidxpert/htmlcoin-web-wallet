@@ -36,7 +36,7 @@ Le portefeuille est créé sur cet appareil. Votre phrase et vos clés ne nous s
 Créer un portefeuille
 J'ai déjà un portefeuille
 Version de test
-Vous pouvez recevoir et voir des pièces. L'envoi ouvrira quand la chaîne fonctionnera à nouveau. N'apportez pas encore de grosses sommes ici.
+Vous pouvez recevoir et voir des pièces. L'envoi n'est pas encore ouvert. N'apportez pas encore de gros montants ici.
 Notez ces 12 mots
 Écrivez-les sur papier, dans cet ordre. Toute personne qui a ces mots peut prendre vos pièces. Si vous les perdez, personne ne peut récupérer le portefeuille.
 Je les ai notés
@@ -73,7 +73,7 @@ Sélectionnez-la et copiez-la à la main
 Copier l'adresse
 Vos avoirs
 Envoyer
-L'envoi ouvrira quand la chaîne fonctionnera à nouveau.
+L'envoi n'est pas encore ouvert. Nous le testons d'abord.
 Recevoir
 Sauvegarde et sécurité
 Afficher ma sauvegarde
@@ -102,7 +102,7 @@ Vous gagnez cette manche de démonstration !
 Ce n'est qu'une démo. Aucune pièce n'est payée ni gagnée. Les manches avec HTMLCOIN ne sont pas ouvertes.
 Actualités de l'équipe
 NOUVEAU
-Pas encore d'actualités. Les nouvelles de la relance paraîtront ici.
+Pas encore d'actualités.
 Vos tickets
 Supprimé par l'équipe
 Nouvelle réponse
@@ -369,7 +369,7 @@ Pas encore créé
 Jeton créé
 En attente du réseau
 Créer le jeton
-La création de jetons ouvrira quand la chaîne fonctionnera à nouveau.
+La création de jetons ouvrira quand notre nœud aura fini de copier la chaîne.
 Frais de l'équipe
 Frais de réseau, au maximum
 Vous payez
@@ -405,8 +405,11 @@ Carte numérique et profils d'animaux avec lien et code QR.
 Lucky Spin : des tours gratuits avec d'autres membres.
 Bot Telegram : tout le hub comme une application, avec soldes et alertes de commande.
 Un livre d'aide, une recherche, un livre blanc et une assistance, en 18 langues.
-Notre nœud copie encore la chaîne. L'envoi de pièces ouvrira quand la chaîne fonctionnera à nouveau.
+Notre nœud copie la chaîne. L'envoi de pièces ouvrira une fois testé.
 Livre d'aide
 Chercher dans l'aide, les pages, les jetons et les annonces
 Rien trouvé. Essayez un autre mot ou demandez à l'assistance.
 Lire la suite
+Bonne nouvelle : la chaîne HTMLCOIN fonctionne
+D'autres nœuds ont continué. Le 25 décembre 2026, le réseau a dépassé le bloc 4,357,620, et un nouveau bloc arrive encore environ chaque minute.
+Nous ne connaissons que quelques nœuds à jour. La chaîne a besoin de plus de nœuds, de mineurs et de stakers indépendants.

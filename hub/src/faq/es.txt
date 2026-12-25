@@ -11,7 +11,7 @@ Abre "{Wallet}", elige "{I already have a wallet}" y escribe tus 12 palabras o t
 ? ¿Y si pierdo mis 12 palabras?
 Nadie puede recuperarlas, ni siquiera el equipo. Escríbelas en papel y guárdalo bien.
 ? ¿Puedo enviar monedas ahora?
-Todavía no. El envío se abre cuando la cadena vuelva a funcionar.
+Todavía no. Primero lo estamos probando. La fecha saldrá en las noticias.
 ? ¿Por qué mi saldo no es definitivo?
 Nuestro nodo aún copia bloques antiguos. Las monedas más recientes aparecerán al terminar la copia.
 # {HRC20 tokens}

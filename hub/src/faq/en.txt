@@ -11,7 +11,7 @@ Open "{Wallet}", choose "{I already have a wallet}" and type your 12 words or yo
 ? What if I lose my 12 words?
 Nobody can bring them back, not even the team. Write them on paper and keep the paper safe.
 ? Can I send coins now?
-Not yet. Sending opens after the chain is running again.
+Not yet. We are testing it first. The date will appear in the news.
 ? Why is my balance not final?
 Our node is still copying old blocks. Newer coins appear when the copy is finished.
 # {HRC20 tokens}

@@ -4,7 +4,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const PORT = +(process.env.PORT || 8799), HOST = process.env.HOST || '0.0.0.0';
 const RPC = process.env.RPC_URL || 'http://htmlcoin-node:4889/';
 const AUTH = 'Basic ' + Buffer.from((process.env.RPC_USER || '') + ':' + (process.env.RPC_PASS || '')).toString('base64');
-const KNOWN = Number(process.env.KNOWN_HEIGHT) || 3758979, PUB = path.join(__dirname, 'public');
+const KNOWN = Number(process.env.KNOWN_HEIGHT) || 4357626, PUB = path.join(__dirname, 'public');
 const TOKENS = [['SVM', 'Sovereign Money', '87125f3510cb8bb56fb5177f05f91327bd488ecc', 8], ['CDEX', 'Codex', '911106d88ae972bd06d68dc627c2997a6fe8205f', 8]];
 const desk = require('./desk.js'), visits = require('./visits.js');
 const now = () => Math.floor(Date.now() / 1000);

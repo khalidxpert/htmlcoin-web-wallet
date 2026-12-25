@@ -2,7 +2,7 @@ Livre blanc de HTMLCOIN|Brouillon, décembre 2026|Préparé par KhalidXpert pour
 # Résumé
 HTMLCOIN est la monnaie du réseau Althash. Elle conserve les soldes comme Bitcoin et exécute des contrats intelligents comme Ethereum.
 La chaîne a démarré le 24 septembre 2017. Ses blocs sont créés par le minage et par le staking.
-Le bloc le plus récent que nous ayons trouvé date du 21 mai 2025. Ce document explique comment fonctionne la chaîne et comment l'équipe compte la relancer.
+La chaîne fonctionne aujourd'hui. Ce document explique son fonctionnement, sa situation et ce que l'équipe construit.
 # D'où elle vient
 Amando Boncales a lancé la monnaie en mars 2014.
 En 2017, le projet est passé sur une nouvelle chaîne construite sur Bitcoin Core, avec des contrats fondés sur la conception de Qtum. Les détenteurs de l'ancienne monnaie pouvaient l'échanger contre la nouvelle.
@@ -29,20 +29,20 @@ Chaque nœud vérifie lui-même chaque bloc.
 Le logiciel accepte aussi des points de contrôle signés. Ils protègent la chaîne quand il y a peu de mineurs ou de participants au staking, mais ils donnent une influence particulière à celui qui détient la clé de signature. L'équipe devrait dire qui la détient et comment elle est protégée.
 La dernière version du logiciel principal date de 2022. Il faut une revue de sécurité avant que la chaîne transporte à nouveau de la valeur réelle.
 # Où en est la chaîne
-En décembre 2026, les quatre anciens serveurs répondaient encore, chacun arrêté à un bloc différent. Tous les quatre détiennent des parties de la même chaîne.
-Le bloc le plus haut parmi eux est le 3 758 979, créé le 21 mai 2025.
-Nous ne savons pas encore si quelqu'un possède un bloc plus récent. Si c'est votre cas, contactez l'équipe avant la relance.
-# Le chemin du retour
+Les quatre anciens serveurs d'amorçage se sont arrêtés à des blocs différents, le dernier en mai 2025. La chaîne semblait donc arrêtée.
+D'autres nœuds ont continué. Le 25 décembre 2026, le réseau a dépassé le bloc 4,357,620, et un nouveau bloc arrive encore environ chaque minute.
+Nous ne connaissons que quelques nœuds à jour. La chaîne a besoin de plus de nœuds, de mineurs et de stakers indépendants.
+# La suite
 D'abord, copier et vérifier chaque bloc, et garder des sauvegardes à plusieurs endroits.
 Ensuite, mettre en service de nouveaux nœuds, un explorateur et un portefeuille ouvert à tous.
-Puis, demander à la communauté s'il existe des blocs plus récents et convenir du bloc à partir duquel continuer.
-Enfin, annoncer une date et commencer publiquement le minage et le staking, pour que personne n'ait d'avance cachée.
+Troisièmement, savoir qui gère les nœuds actuels et préparer ensemble les mises à jour du logiciel.
+Quatrièmement, inviter plus de mineurs et de stakers, pour que la chaîne ne repose pas sur une seule personne.
 # Portefeuille et applications
 Le nouveau portefeuille fonctionne dans le navigateur. Les clés sont créées sur votre appareil et ne sont jamais envoyées à un serveur. Vos 12 mots d'origine ouvrent la même adresse qu'avant.
-Les envois ouvriront après la relance. Un espace communautaire avec cartes numériques, profils d'animaux, travail indépendant et place de marché est prévu par la suite.
+L'envoi ouvrira après les tests. Le hub propose déjà des cartes numériques, des profils d'animaux, du travail en freelance et un marché.
 Aucune date n'est promise.
 # Risques
-La chaîne pourrait ne pas redémarrer, ou redémarrer avec peu d'utilisateurs.
+Peu de nœuds et de mineurs protègent la chaîne aujourd'hui ; elle pourrait donc être attaquée ou s'arrêter.
 La monnaie ne s'échange presque plus aujourd'hui, vous pourriez donc ne pas réussir à la vendre.
 Le logiciel peut contenir des erreurs, et les clés perdues sont irrécupérables.
 Ce document est informatif. Ce n'est ni une offre de vente ni un conseil en investissement.

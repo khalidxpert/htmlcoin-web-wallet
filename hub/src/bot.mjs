@@ -112,7 +112,7 @@ async function onMessage(m) {
     if (c === 'vote') { const x = (await hub('/api/m/dao')).items.filter(p => p.state === 'open').slice(0, 5); return await say(x.length ? x.map(p => '• ' + p.title + '\n' + tr(l, 'Ends on {0}', day(l, p.ends))).join('\n\n') : tr(l, 'No proposals yet.'), button(l, '/app#dao', tr(l, 'Voting'))); }
     if (c === 'launch') return await say(tr(l, 'Make your own HRC20 token after the team has checked your project.'), button(l, '/app#launch', tr(l, 'Launchpad')));
     if (c === 'support') return await say(tr(l, 'Ask the team'), button(l, '/app#support', tr(l, 'Support')));
-    if (c === 'news') { const x = (await hub('/api/desk/news')).news.slice(0, 3); return await say(x.length ? x.map(i => tr(l, i.title) + '\n\n' + i.body.split('\n').map(y => tr(l, y)).join('\n').slice(0, 1200)).join('\n\n———\n\n') : tr(l, 'No news yet. Updates about the restart will appear here.'), button(l, '/app#news', tr(l, 'News'))); }
+    if (c === 'news') { const x = (await hub('/api/desk/news')).news.slice(0, 3); return await say(x.length ? x.map(i => tr(l, i.title) + '\n\n' + i.body.split('\n').map(y => tr(l, y)).join('\n').slice(0, 1200)).join('\n\n———\n\n') : tr(l, 'No news yet.'), button(l, '/app#news', tr(l, 'News'))); }
     if (c === 'logout' || c === 'forget') { db.prepare('DELETE FROM chats WHERE id=?').run(chat); return await say(BOT[l].forgot); }
     const saved = db.prepare('SELECT address FROM chats WHERE id=?').get(chat), mine = saved && saved.address, good = x => /^[A-Za-z0-9]{20,64}$/.test(x) && decodeAddress(x);
     if (c === 'token') return await say(await token(l, arg || '', mine));

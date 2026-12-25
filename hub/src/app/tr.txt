@@ -36,7 +36,7 @@ Cüzdan bu cihazda oluşturulur. Kelimelerin ve anahtarların bize asla gönderi
 Yeni cüzdan oluştur
 Zaten cüzdanım var
 Test sürümü
-Coin alabilir ve görebilirsin. Gönderim, zincir yeniden çalışınca açılacak. Buraya henüz büyük miktar taşıma.
+Coin alabilir ve görebilirsiniz. Gönderim henüz açık değil. Şimdilik buraya büyük tutarlar taşımayın.
 Bu 12 kelimeyi yaz
 Bu sırayla kâğıda yaz. Bu kelimelere sahip olan herkes coinlerini alabilir. Kaybedersen cüzdanı kimse geri getiremez.
 Yazdım
@@ -73,7 +73,7 @@ Seçip elle kopyala
 Adresi kopyala
 Varlıkların
 Gönder
-Gönderim, zincir yeniden çalışınca açılacak.
+Gönderim henüz açık değil. Önce test ediyoruz.
 Al
 Yedek ve güvenlik
 Yedeğimi göster
@@ -102,7 +102,7 @@ Bu demo turunu sen kazandın!
 Bu yalnızca bir demo. Coin ödenmez ve kazanılmaz. HTMLCOIN'li turlar açık değil.
 Ekipten haberler
 YENİ
-Henüz haber yok. Yeniden başlatma haberleri burada çıkacak.
+Henüz haber yok.
 Destek taleplerin
 Ekip kaldırdı
 Yeni yanıt
@@ -369,7 +369,7 @@ Henüz oluşturulmadı
 Token oluşturuldu
 Ağ bekleniyor
 Tokeni oluştur
-Token oluşturma, zincir yeniden çalışınca açılır.
+Token oluşturma, düğümümüz zinciri kopyalamayı bitirince açılır.
 Ekip ücreti
 Ağ ücreti, en fazla
 Ödeyeceğiniz
@@ -405,8 +405,11 @@ Bağlantı ve QR kodlu dijital kart ve evcil hayvan profilleri.
 Lucky Spin: diğer üyelerle ücretsiz turlar.
 Telegram botu: tüm hub bir uygulama gibi, bakiyeler ve sipariş bildirimleriyle.
 18 dilde yardım kitabı, site araması, teknik belge ve destek.
-Düğümümüz hâlâ zinciri kopyalıyor. Coin gönderimi, zincir yeniden çalışınca açılır.
+Düğümümüz zinciri kopyalıyor. Coin gönderimi, biz test ettikten sonra açılır.
 Yardım kitabı
 Yardım, sayfa, token ve ilanlarda ara
 Hiçbir şey bulunamadı. Başka bir kelime deneyin veya desteğe sorun.
 Devamını oku
+İyi haber: HTMLCOIN zinciri çalışıyor
+Diğer düğümler çalışmaya devam etti. 25 Aralık 2026'da ağ 4,357,620. bloğu geçti ve hâlâ yaklaşık her dakika yeni bir blok geliyor.
+Güncel olan yalnızca birkaç düğüm biliyoruz. Zincirin daha çok bağımsız düğüme, madenciye ve stakera ihtiyacı var.

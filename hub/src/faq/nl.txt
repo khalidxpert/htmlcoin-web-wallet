@@ -11,7 +11,7 @@ Open "{Wallet}", kies "{I already have a wallet}" en typ je 12 woorden of je pri
 ? Wat als ik mijn 12 woorden kwijtraak?
 Niemand kan ze terughalen, ook het team niet. Schrijf ze op papier en bewaar dat goed.
 ? Kan ik nu munten versturen?
-Nog niet. Versturen kan zodra de chain weer draait.
+Nog niet. We testen het eerst. De datum komt in het nieuws.
 ? Waarom is mijn saldo niet definitief?
 Onze node kopieert nog oude blokken. Nieuwere munten verschijnen als de kopie klaar is.
 # {HRC20 tokens}

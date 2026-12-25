@@ -36,7 +36,7 @@ Dompet dibuat di perangkat ini. Kata dan kunci Anda tidak pernah dikirim kepada 
 Buat dompet baru
 Saya sudah punya dompet
 Versi uji coba
-Anda bisa menerima dan melihat koin. Pengiriman dibuka setelah rantai berjalan lagi. Jangan pindahkan jumlah besar ke sini dulu.
+Anda dapat menerima dan melihat koin. Pengiriman belum dibuka. Jangan pindahkan jumlah besar ke sini dulu.
 Catat 12 kata ini
 Tulis di kertas sesuai urutan ini. Siapa pun yang punya kata ini bisa mengambil koin Anda. Jika hilang, tidak ada yang bisa mengembalikan dompet.
 Sudah saya catat
@@ -73,7 +73,7 @@ Pilih dan salin sendiri
 Salin alamat
 Aset Anda
 Kirim
-Pengiriman dibuka setelah rantai berjalan lagi.
+Pengiriman belum dibuka. Kami mengujinya dulu.
 Terima
 Cadangan dan keamanan
 Tampilkan cadangan saya
@@ -102,7 +102,7 @@ Anda memenangkan putaran demo ini!
 Ini hanya demo. Tidak ada koin yang dibayar atau dimenangkan. Putaran dengan HTMLCOIN belum dibuka.
 Berita dari tim
 BARU
-Belum ada berita. Kabar tentang menjalankan kembali rantai akan muncul di sini.
+Belum ada berita.
 Tiket Anda
 Dihapus oleh tim
 Balasan baru
@@ -369,7 +369,7 @@ Belum dibuat
 Token sudah dibuat
 Menunggu jaringan
 Buat tokennya
-Pembuatan token dibuka setelah chain berjalan lagi.
+Pembuatan token dibuka saat node kami selesai menyalin chain.
 Biaya tim
 Biaya jaringan, paling banyak
 Anda membayar
@@ -405,8 +405,11 @@ Kartu digital dan profil hewan dengan tautan dan kode QR.
 Lucky Spin: babak gratis bersama anggota lain.
 Bot Telegram: seluruh hub sebagai aplikasi, dengan saldo dan kabar pesanan.
 Buku bantuan, pencarian situs, white paper, dan dukungan, dalam 18 bahasa.
-Node kami masih menyalin chain. Pengiriman koin dibuka setelah chain berjalan lagi.
+Node kami sedang menyalin chain. Pengiriman koin dibuka setelah kami mengujinya.
 Buku bantuan
 Cari di bantuan, halaman, token, dan iklan
 Tidak ada hasil. Coba kata lain atau tanya dukungan.
 Baca selengkapnya
+Kabar baik: chain HTMLCOIN berjalan
+Node lain tetap bekerja. Pada 25 Desember 2026 jaringan melewati blok 4,357,620, dan blok baru masih datang kira-kira setiap menit.
+Kami hanya mengetahui beberapa node yang mutakhir. Chain memerlukan lebih banyak node, penambang, dan staker independen.

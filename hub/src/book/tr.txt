@@ -2,7 +2,7 @@ HTMLCOIN Teknik Belgesi|Taslak, Aralık 2026|KhalidXpert tarafından HTMLCOIN ek
 # Özet
 HTMLCOIN, Althash ağının coinidir. Bakiyeleri Bitcoin gibi tutar, akıllı sözleşmeleri Ethereum gibi çalıştırır.
 Zincir 24 Eylül 2017'de başladı. Blokları hem madencilik hem de staking ile üretilir.
-Bulduğumuz en yeni blok 21 Mayıs 2025 tarihli. Bu belge zincirin nasıl çalıştığını ve ekibin onu nasıl yeniden başlatmayı planladığını anlatır.
+Zincir bugün çalışıyor. Bu belge nasıl çalıştığını, ne durumda olduğunu ve ekibin ne geliştirdiğini anlatır.
 # Nereden geldi
 Amando Boncales coini Mart 2014'te başlattı.
 2017'de proje, Bitcoin Core üzerine kurulu ve sözleşme desteği Qtum tasarımına dayanan yeni bir zincire geçti. Eski coini tutanlar onu yenisiyle değiştirebiliyordu.
@@ -29,20 +29,20 @@ Her düğüm her bloğu kendisi kontrol eder.
 Yazılım imzalı kontrol noktalarını da destekler. Bunlar az kişi madencilik veya staking yaparken zinciri korur, ancak imza anahtarını tutana özel bir etki verir. Ekip anahtarın kimde olduğunu ve nasıl korunduğunu açıklamalıdır.
 Ana yazılım son olarak 2022'de yayımlandı. Zincir yeniden gerçek değer taşımadan önce güvenlik incelemesi gerekir.
 # Zincir bugün nerede
-Aralık 2026'da dört eski sunucu hâlâ yanıt veriyordu ve her biri farklı bir blokta durmuştu. Dördünde de aynı zincirin parçaları var.
-Aralarındaki en yüksek blok 3.758.979; 21 Mayıs 2025'te üretildi.
-Daha yeni bir bloğa sahip olan var mı, henüz bilmiyoruz. Sende varsa yeniden başlatmadan önce ekiple iletişime geç.
-# Geri dönüş yolu
+Dört eski tohum sunucusu farklı bloklarda durdu, sonuncusu Mayıs 2025'te. Bu yüzden zincir durmuş gibi göründü.
+Diğer düğümler çalışmaya devam etti. 25 Aralık 2026'da ağ 4,357,620. bloğu geçti ve hâlâ yaklaşık her dakika yeni bir blok geliyor.
+Güncel olan yalnızca birkaç düğüm biliyoruz. Zincirin daha çok bağımsız düğüme, madenciye ve stakera ihtiyacı var.
+# Sırada ne var
 Birincisi, her bloğu kopyalayıp kontrol etmek ve birkaç yerde yedek tutmak.
 İkincisi, yeni düğümler, bir gezgin ve herkesin kullanabileceği bir cüzdan çalıştırmak.
-Üçüncüsü, topluluğa daha yeni blokları sormak ve hangi bloktan devam edileceğinde anlaşmak.
-Dördüncüsü, bir tarih duyurup madenciliği ve stakingi herkese açık başlatmak; böylece kimse gizli bir avantaj elde etmez.
+Üçüncüsü, mevcut düğümleri kimin çalıştırdığını öğrenmek ve yazılım güncellemelerini birlikte planlamak.
+Dördüncüsü, zincirin tek kişiye dayanmaması için daha çok madenci ve staker davet etmek.
 # Cüzdan ve uygulamalar
 Yeni cüzdan tarayıcıda çalışır. Anahtarlar cihazında oluşturulur ve asla sunucuya gönderilmez. Eski 12 kelimen eskisiyle aynı adresi açar.
-Gönderim yeniden başlatmadan sonra açılacak. Ardından dijital kartlar, evcil hayvan profilleri, serbest çalışma ve pazar yeri içeren bir topluluk alanı planlanıyor.
+Gönderim testten sonra açılacak. Hub'da dijital kartlar, evcil hayvan profilleri, serbest iş ve pazar yeri zaten var.
 Bunların hiçbiri için tarih sözü verilmiyor.
 # Riskler
-Zincir yeniden başlamayabilir ya da az kullanıcıyla başlayabilir.
+Bugün zinciri az sayıda düğüm ve madenci koruyor, bu yüzden saldırıya uğrayabilir veya durabilir.
 Bugün coin neredeyse hiç işlem görmüyor, bu yüzden onu satamayabilirsin.
 Yazılımda hatalar olabilir ve kaybolan anahtarlar geri getirilemez.
 Bu belge bilgi amaçlıdır. Bir satış teklifi veya yatırım tavsiyesi değildir.

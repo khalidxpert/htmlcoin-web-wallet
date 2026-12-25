@@ -2,7 +2,7 @@ Libro blanco de HTMLCOIN|Borrador, diciembre de 2026|Preparado por KhalidXpert p
 # Resumen
 HTMLCOIN es la moneda de la red Althash. Guarda los saldos como Bitcoin y ejecuta contratos inteligentes como Ethereum.
 La cadena comenzó el 24 de septiembre de 2017. Crea bloques mediante minería y staking.
-El bloque más reciente que hemos encontrado es del 21 de mayo de 2025. Este documento explica cómo funciona la cadena y cómo piensa el equipo ponerla de nuevo en marcha.
+La cadena funciona hoy. Este documento explica cómo funciona, en qué estado está y qué construye el equipo.
 # De dónde viene
 Amando Boncales lanzó la moneda en marzo de 2014.
 En 2017 el proyecto pasó a una nueva cadena construida sobre Bitcoin Core, con contratos basados en el diseño de Qtum. Quienes tenían la moneda anterior podían cambiarla por la nueva.
@@ -29,20 +29,20 @@ Cada nodo comprueba cada bloque por sí mismo.
 El software también admite puntos de control firmados. Protegen la cadena cuando hay pocos mineros o participantes en staking, pero dan una influencia especial a quien tiene la clave de firma. El equipo debería decir quién la tiene y cómo se protege.
 La última versión del software principal es de 2022. Necesita una revisión de seguridad antes de que la cadena vuelva a mover valor real.
 # Cómo está hoy la cadena
-En diciembre de 2026 los cuatro servidores antiguos aún respondían, cada uno detenido en un bloque distinto. Los cuatro guardan partes de la misma cadena.
-El bloque más alto entre ellos es el 3.758.979, creado el 21 de mayo de 2025.
-Aún no sabemos si alguien tiene un bloque posterior. Si lo tienes, contacta con el equipo antes del reinicio.
-# El camino de vuelta
+Los cuatro antiguos servidores semilla se pararon en bloques distintos, el último en mayo de 2025. Por eso la cadena parecía detenida.
+Otros nodos siguieron trabajando. El 25 de diciembre de 2026 la red pasó del bloque 4,357,620, y sigue llegando un bloque nuevo cada minuto más o menos.
+Solo conocemos unos pocos nodos al día. La cadena necesita más nodos, mineros y stakers independientes.
+# Lo que viene
 Primero, copiar y comprobar cada bloque, y guardar copias en varios lugares.
 Segundo, poner en marcha nodos nuevos, un explorador y un monedero que cualquiera pueda usar.
-Tercero, preguntar a la comunidad por bloques posteriores y acordar desde qué bloque continuar.
-Cuarto, anunciar una fecha y comenzar la minería y el staking en público, para que nadie tenga una ventaja oculta.
+Tercero, averiguar quién lleva los nodos actuales y planear juntos las actualizaciones del software.
+Cuarto, invitar a más mineros y stakers, para que la cadena no dependa de una sola persona.
 # Monedero y aplicaciones
 El nuevo monedero funciona en el navegador. Las claves se crean en tu dispositivo y nunca se envían a un servidor. Tus 12 palabras de siempre abren la misma dirección que antes.
-Los envíos se abrirán después del reinicio. Más adelante se prevé un espacio comunitario con tarjetas digitales, perfiles de mascotas, trabajo independiente y un mercado.
+El envío se abrirá después de las pruebas. El hub ya ofrece tarjetas digitales, perfiles de mascotas, trabajo freelance y un mercado.
 No se promete ninguna fecha.
 # Riesgos
-Es posible que la cadena no se reinicie, o que lo haga con pocos usuarios.
+Hoy pocos nodos y mineros protegen la cadena, así que podría ser atacada o pararse.
 Hoy la moneda casi no se negocia, así que quizá no puedas venderla.
 El software puede contener errores, y las claves perdidas no se pueden recuperar.
 Este documento es informativo. No es una oferta de venta ni un consejo de inversión.

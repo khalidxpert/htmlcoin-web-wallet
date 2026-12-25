@@ -2,7 +2,7 @@ HTMLCOIN-whitepaper|Concept, december 2026|Opgesteld door KhalidXpert voor het H
 # Samenvatting
 HTMLCOIN is de munt van het Althash-netwerk. Saldo's worden bewaard zoals bij Bitcoin en slimme contracten draaien zoals bij Ethereum.
 De keten begon op 24 september 2017. Blokken ontstaan door minen en door staken.
-Het nieuwste blok dat we hebben gevonden is van 21 mei 2025. Dit document legt uit hoe de keten werkt en hoe het team die weer op gang wil brengen.
+De chain draait vandaag. Dit document legt uit hoe hij werkt, hoe hij ervoor staat en wat het team bouwt.
 # Waar het begon
 Amando Boncales lanceerde de munt in maart 2014.
 In 2017 ging het project over naar een nieuwe keten op basis van Bitcoin Core, met contracten volgens het ontwerp van Qtum. Wie de oude munt had, kon die omruilen voor de nieuwe.
@@ -29,20 +29,20 @@ Elke node controleert elk blok zelf.
 De software ondersteunt ook ondertekende controlepunten. Die beschermen de keten zolang weinig mensen minen of staken, maar geven de houder van de sleutel bijzondere invloed. Het team moet zeggen wie de sleutel heeft en hoe die is beveiligd.
 De kernsoftware is voor het laatst uitgebracht in 2022. Er is een veiligheidscontrole nodig voordat de keten weer echte waarde draagt.
 # Hoe de keten er nu voor staat
-In december 2026 gaven de vier oude servers nog antwoord, elk gestopt bij een ander blok. Alle vier hebben delen van dezelfde keten.
-Het hoogste blok daarvan is 3.758.979, gemaakt op 21 mei 2025.
-We weten nog niet of iemand een later blok heeft. Heb jij er een, neem dan vóór de herstart contact op met het team.
-# De weg terug
+De vier oude seedservers stopten bij verschillende blokken, de laatste in mei 2025. Daardoor leek de chain stil te staan.
+Andere nodes werkten door. Op 25 december 2026 was het netwerk voorbij blok 4,357,620, en er komt nog steeds ongeveer elke minuut een nieuw blok.
+We kennen maar enkele nodes die bij zijn. De chain heeft meer onafhankelijke nodes, miners en stakers nodig.
+# Wat er nu komt
 Ten eerste: elk blok kopiëren en controleren, en op meerdere plaatsen back-ups bewaren.
 Ten tweede: nieuwe nodes, een explorer en een wallet voor iedereen draaien.
-Ten derde: de community vragen naar latere blokken en afspreken vanaf welk blok we verdergaan.
-Ten vierde: een datum aankondigen en openlijk beginnen met minen en staken, zodat niemand een verborgen voorsprong krijgt.
+Ten derde: uitzoeken wie de huidige nodes draait en software-updates samen plannen.
+Ten vierde: meer miners en stakers uitnodigen, zodat de chain niet op één persoon rust.
 # Wallet en apps
 De nieuwe wallet draait in de browser. De sleutels worden op je apparaat gemaakt en nooit naar een server gestuurd. Je oude 12 woorden openen hetzelfde adres als vroeger.
-Verzenden gaat open na de herstart. Daarna staat een ruimte voor de community gepland met digitale kaarten, huisdierprofielen, freelancewerk en een marktplaats.
+Versturen opent na het testen. De hub biedt al digitale kaarten, dierenprofielen, freelancewerk en een marktplaats.
 Voor geen van deze onderdelen wordt een datum beloofd.
 # Risico's
-Misschien start de keten niet opnieuw, of alleen met weinig gebruikers.
+Weinig nodes en miners beschermen de chain vandaag, dus hij kan worden aangevallen of stoppen.
 De munt wordt nu bijna niet verhandeld, dus misschien kun je hem niet verkopen.
 Software kan fouten bevatten en verloren sleutels zijn niet terug te halen.
 Dit document is informatie. Het is geen verkoopaanbod en geen beleggingsadvies.
