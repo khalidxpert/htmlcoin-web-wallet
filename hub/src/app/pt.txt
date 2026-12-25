@@ -225,3 +225,36 @@ Você pode adicionar até 5 pets.
 Entre novamente.
 Escreva os detalhes e uma data.
 Nenhum pet está marcado como perdido.
+Mercado
+Serviços, trabalhos e itens à venda
+Serviços
+Trabalhos
+À venda
+Ofereço um serviço
+Preciso de alguém para um trabalho
+Estou vendendo algo
+Adicionar anúncio
+Meus anúncios
+Título
+Preço
+Categoria
+Design
+Programação
+Redação
+Tradução
+Marketing
+Eletrônicos
+Casa e jardim
+Roupas
+Contato
+Escreva pelo menos uma forma de contato.
+Só membros que entraram veem seus dados de contato.
+Entre para ver os dados de contato.
+A HTMLCOIN não guarda pagamentos nem verifica anúncios. Não pague adiantado a um desconhecido.
+Não anuncie nada ilegal, armas, drogas, conteúdo adulto ou ofertas de investimento.
+Ainda não há anúncios aqui.
+Buscar
+Você pode adicionar até 10 anúncios.
+O anúncio fecha sozinho depois de 60 dias.
+Escreva um título e uma descrição.
+Preço a combinar

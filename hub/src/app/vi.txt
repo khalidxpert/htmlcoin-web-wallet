@@ -225,3 +225,36 @@ Bạn có thể thêm tối đa 5 thú cưng.
 Hãy đăng nhập lại.
 Hãy viết chi tiết và ngày.
 Không có thú cưng nào được báo lạc.
+Chợ
+Dịch vụ, việc làm và đồ cần bán
+Dịch vụ
+Việc làm
+Đồ bán
+Tôi cung cấp dịch vụ
+Tôi cần người làm việc
+Tôi bán đồ
+Thêm tin
+Tin của tôi
+Tiêu đề tin
+Giá
+Danh mục
+Thiết kế
+Lập trình
+Viết lách
+Dịch thuật
+Tiếp thị
+Điện tử
+Nhà và vườn
+Quần áo
+Liên hệ
+Hãy viết ít nhất một cách liên hệ.
+Chỉ thành viên đã đăng nhập mới thấy thông tin liên hệ của bạn.
+Đăng nhập để xem thông tin liên hệ.
+HTMLCOIN không giữ tiền và không kiểm tra tin. Đừng trả trước cho người lạ.
+Không đăng thứ bất hợp pháp, vũ khí, ma túy, nội dung người lớn hoặc lời mời đầu tư.
+Chưa có tin nào ở đây.
+Tìm
+Bạn có thể thêm tối đa 10 tin.
+Tin tự đóng sau 60 ngày.
+Hãy viết tiêu đề và mô tả.
+Giá thỏa thuận

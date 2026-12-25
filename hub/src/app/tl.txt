@@ -225,3 +225,36 @@ Hanggang 5 alaga ang maaari mong idagdag.
 Mag-sign in muli.
 Isulat ang detalye at petsa.
 Walang alagang nakatala bilang nawawala.
+Pamilihan
+Mga serbisyo, trabaho at paninda
+Mga serbisyo
+Mga trabaho
+Ibinebenta
+Nag-aalok ako ng serbisyo
+Kailangan ko ng gagawa ng trabaho
+May ibinebenta ako
+Magdagdag ng listing
+Aking mga listing
+Pamagat ng listing
+Presyo
+Kategorya
+Disenyo
+Programming
+Pagsusulat
+Pagsasalin
+Marketing
+Electronics
+Bahay at hardin
+Damit
+Contact
+Isulat kahit isang paraan para makontak ka.
+Mga naka-sign in na miyembro lang ang makakakita ng iyong contact.
+Mag-sign in para makita ang contact.
+Hindi humahawak ng bayad ang HTMLCOIN at hindi nito sinusuri ang mga listing. Huwag magbayad nang pauna sa hindi mo kilala.
+Bawal ang ilegal, armas, droga, pang-adultong nilalaman at alok na pamumuhunan.
+Wala pang listing dito.
+Maghanap
+Hanggang 10 listing ang maaari mong idagdag.
+Kusang nagsasara ang listing pagkaraan ng 60 araw.
+Isulat ang pamagat at paglalarawan.
+Pag-uusapan ang presyo

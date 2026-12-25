@@ -40,8 +40,8 @@ async function token(l, want, a) {
   if (k.supply === null) t.push(tr(l, 'Our node has not reached this token yet.')); else t.push(tr(l, 'Total supply') + ': ' + units(k.supply, k.decimals), tr(l, 'Holders') + ': ' + n(k.holders), tr(l, 'Transfers') + ': ' + n(k.transfers));
   t.push(tr(l, 'No market price')); const d = a && decodeAddress(a); if (d && d.kind === 'key' && k.supply !== null) { const m = (await hub('/api/tokens/' + d.hash)).tokens.find(x => x.contract === k.contract); if (m) t.push('', tr(l, 'Your assets') + ': ' + units(m.balance, m.decimals) + ' ' + m.symbol); } return t.join('\n');
 }
-const CMDS = [['login', 'Connect your wallet'], ['balance', 'HTML and token balances'], ['hrc20', 'All your HRC20 tokens'], ['token', 'Details of one token'], ['wallet', 'Show the connected address'], ['logout', 'Disconnect the wallet'], ['card', 'Digital card'], ['pets', 'Pets'], ['language', 'Language'], ['status', 'Network'], ['news', 'News from the team'], ['support', 'Ask the team'], ['app', 'HTMLCOIN'], ['help', '?']];
-const help = l => CMDS.slice(0, 12).map(([c, d]) => '/' + c + '  ' + tr(l, d)).join('\n');
+const CMDS = [['login', 'Connect your wallet'], ['balance', 'HTML and token balances'], ['hrc20', 'All your HRC20 tokens'], ['token', 'Details of one token'], ['wallet', 'Show the connected address'], ['logout', 'Disconnect the wallet'], ['market', 'Services, jobs and items for sale'], ['card', 'Digital card'], ['pets', 'Pets'], ['language', 'Language'], ['status', 'Network'], ['news', 'News from the team'], ['support', 'Ask the team'], ['app', 'HTMLCOIN'], ['help', '?']];
+const help = l => CMDS.slice(0, 13).map(([c, d]) => '/' + c + '  ' + tr(l, d)).join('\n');
 const remember = (chat, a) => db.prepare('INSERT INTO chats(id,address) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET address=excluded.address').run(chat, a);
 // Buttons from /login: the wallet page returns its address together with the one-time code.
 const wait = new Map();
@@ -66,6 +66,7 @@ async function onMessage(m) {
     if (c === 'app') return await say('HTMLCOIN', button(l));
     if (c === 'status') return await say(await status(l), button(l, '/app#home'));
     if (c === 'card' || c === 'pets') return await say(tr(l, c === 'card' ? 'Share your contact details with one link or QR code.' : 'Keep health records and make a page that helps if a pet gets lost.'), button(l, '/app#' + c, tr(l, c === 'card' ? 'Digital card' : 'Pets')));
+    if (c === 'market') return await say(tr(l, 'Services, jobs and items for sale'), button(l, '/app#market', tr(l, 'Market')));
     if (c === 'support') return await say(tr(l, 'Ask the team'), button(l, '/app#support', tr(l, 'Support')));
     if (c === 'news') { const x = (await hub('/api/desk/news')).news.slice(0, 3); return await say(x.length ? x.map(i => i.title + '\n' + i.body.slice(0, 900)).join('\n\n') : tr(l, 'No news yet. Updates about the restart will appear here.'), button(l, '/app#news', tr(l, 'News'))); }
     if (c === 'logout' || c === 'forget') { db.prepare('DELETE FROM chats WHERE id=?').run(chat); return await say(BOT[l].forgot); }

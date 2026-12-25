@@ -225,3 +225,36 @@ Vous pouvez ajouter jusqu'à 5 animaux.
 Reconnectez-vous.
 Écrivez les détails et une date.
 Aucun animal n'est signalé perdu.
+Marché
+Services, missions et objets à vendre
+Services
+Missions
+À vendre
+Je propose un service
+Je cherche quelqu'un pour une mission
+Je vends quelque chose
+Ajouter une annonce
+Mes annonces
+Titre
+Prix
+Catégorie
+Design
+Programmation
+Rédaction
+Traduction
+Marketing
+Électronique
+Maison et jardin
+Vêtements
+Contact
+Indiquez au moins un moyen de vous contacter.
+Seuls les membres connectés voient vos coordonnées.
+Connectez-vous pour voir les coordonnées.
+HTMLCOIN ne garde pas les paiements et ne vérifie pas les annonces. Ne payez pas d'avance un inconnu.
+Ne proposez rien d'illégal, ni armes, drogues, contenu pour adultes ou offres d'investissement.
+Pas encore d'annonce ici.
+Rechercher
+Vous pouvez ajouter jusqu'à 10 annonces.
+Une annonce se ferme toute seule après 60 jours.
+Écrivez un titre et une description.
+Prix à convenir

@@ -225,3 +225,36 @@ Puedes añadir hasta 5 mascotas.
 Vuelve a entrar.
 Escribe los detalles y una fecha.
 No hay mascotas marcadas como perdidas.
+Mercado
+Servicios, trabajos y artículos en venta
+Servicios
+Trabajos
+En venta
+Ofrezco un servicio
+Necesito a alguien para un trabajo
+Vendo algo
+Añadir anuncio
+Mis anuncios
+Título
+Precio
+Categoría
+Diseño
+Programación
+Redacción
+Traducción
+Marketing
+Electrónica
+Casa y jardín
+Ropa
+Contacto
+Escribe al menos una forma de contactarte.
+Solo los miembros que han entrado ven tus datos de contacto.
+Entra para ver los datos de contacto.
+HTMLCOIN no guarda pagos ni revisa los anuncios. No pagues por adelantado a un desconocido.
+No publiques nada ilegal, armas, drogas, contenido para adultos ni ofertas de inversión.
+Aún no hay anuncios aquí.
+Buscar
+Puedes añadir hasta 10 anuncios.
+El anuncio se cierra solo después de 60 días.
+Escribe un título y una descripción.
+Precio a convenir

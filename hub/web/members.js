@@ -10,6 +10,7 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
     CREATE TABLE IF NOT EXISTS pet(id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT UNIQUE NOT NULL, a TEXT NOT NULL, d TEXT NOT NULL, img TEXT, lost INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0, touched INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS pet_a ON pet(a);
     CREATE TABLE IF NOT EXISTS rec(id INTEGER PRIMARY KEY AUTOINCREMENT, pet INTEGER NOT NULL REFERENCES pet(id) ON DELETE CASCADE, kind TEXT NOT NULL, title TEXT NOT NULL, d TEXT NOT NULL, due TEXT NOT NULL);`);
+  db.exec(`CREATE TABLE IF NOT EXISTS listing(id INTEGER PRIMARY KEY AUTOINCREMENT, tag TEXT UNIQUE NOT NULL, a TEXT NOT NULL, type TEXT NOT NULL, d TEXT NOT NULL, img TEXT, hidden INTEGER NOT NULL DEFAULT 0, touched INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS listing_a ON listing(a);`);
   const now = () => Math.floor(Date.now() / 1000), hash = c => C.createHash('sha256').update(c).digest('hex'), q = (s, ...a) => db.prepare(s).get(...a), all = (s, ...a) => db.prepare(s).all(...a), run = (s, ...a) => db.prepare(s).run(...a);
   const codes = new Map(); setInterval(() => { const n = now(); for (const [k, v] of codes) if (v.t < n) codes.delete(k); run('DELETE FROM sess WHERE ends<?', n); }, 60000).unref();
   async function body(req) {
@@ -41,6 +42,10 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
   const cardOut = c => c && { slug: c.slug, ...JSON.parse(c.d), photo: c.img ? '/media/' + c.img + '.jpg' : '' };
   const petOut = p => ({ id: p.id, tag: p.tag, lost: !!p.lost, ...JSON.parse(p.d), photo: p.img ? '/media/' + p.img + '.jpg' : '' });
   const petPublic = p => { const o = petOut(p); delete o.id; if (!o.showPhone) o.phone = ''; delete o.showPhone; return o; };
+  const DAYS = 60 * 86400, CATS = ['Design', 'Programming', 'Writing', 'Translation', 'Marketing', 'Electronics', 'Home and garden', 'Clothes', 'Other'], live = 'hidden=0 AND touched>' ;
+  const listOut = x => ({ tag: x.tag, type: x.type, ...JSON.parse(x.d), photo: x.img ? '/media/' + x.img + '.jpg' : '', until: x.touched + DAYS });
+  // Contact details leave this function only for the owner or a signed-in member.
+  const listPublic = x => { const { telegram, email, phone: ph, ...o } = listOut(x), c = q('SELECT slug FROM card WHERE a=? AND hidden=0', x.a); return { ...o, seller: c ? c.slug : '' }; };
   const RES = new Set(['admin', 'api', 'app', 'support', 'help', 'htmlcoin', 'althash', 'team', 'official', 'wallet', 'news', 'staff', 'amando', 'security']);
   const R = {
     'GET code': (req, ip) => { limit('mc' + ip, 40, 600); const code = C.randomBytes(16).toString('hex'); if (codes.size > 5000) throw new Bad('Too many tries. Please wait and try again.', 429); codes.set(code, { t: now() + 300 }); return { code }; },
@@ -85,16 +90,32 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
       if (q('SELECT count(*) n FROM rec WHERE pet=?', p.id).n >= 100) throw new Bad('Too many tries. Please wait and try again.');
       run('INSERT INTO rec(pet,kind,title,d,due) VALUES(?,?,?,?,?)', p.id, ['Vaccination', 'Vet visit', 'Medicine', 'Other'].includes(d.kind) ? d.kind : 'Other', title, day, due); return {};
     },
+    'GET market': () => ({ items: all('SELECT * FROM listing WHERE ' + live + '? ORDER BY touched DESC LIMIT 300', now() - DAYS).map(x => { const o = listPublic(x); return { ...o, about: o.about.slice(0, 140) }; }) }),
+    'GET listings': req => ({ items: all('SELECT * FROM listing WHERE a=? ORDER BY id DESC', me(req)).map(x => ({ id: x.id, ...listOut(x) })) }),
+    'POST contact': async (req) => { const a = me(req), d = await body(req); limit('ct' + a, 40, 3600); const x = q('SELECT * FROM listing WHERE tag=? AND ' + live + '?', s(d.tag, 12), now() - DAYS); if (!x) throw new Bad('This page does not exist.', 404); const o = listOut(x); return { telegram: o.telegram, email: o.email, phone: o.phone }; },
+    'POST listing': async (req) => {
+      const a = me(req), d = await body(req), old = d.id ? q('SELECT * FROM listing WHERE id=? AND a=?', Number(d.id) || 0, a) : null; limit('mw' + a, 60, 600);
+      if (d.id && !old) throw new Bad('This page does not exist.', 404);
+      if (d.remove) { run('DELETE FROM listing WHERE id=?', old.id); drop(old.img); return {}; }
+      if (!old && q('SELECT count(*) n FROM listing WHERE a=?', a).n >= 10) throw new Bad('You can add up to 10 listings.');
+      const o = { title: line(d.title, 90), about: s(d.about, 1500), price: line(d.price, 40), cat: CATS.includes(d.cat) ? d.cat : 'Other', city: line(d.city, 60), telegram: social('telegram', d.telegram), email: /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(s(d.email, 120)) ? s(d.email, 120) : '', phone: phone(d.phone) }, type = ['service', 'job', 'sale'].includes(d.type) ? d.type : 'service';
+      if (!o.title || !o.about) throw new Bad('Write a title and a description.'); if (!o.telegram && !o.email && !/\d{5}/.test(o.phone.replace(/\D/g, ''))) throw new Bad('Write at least one way to contact you.');
+      const img = picture(d, old ? old.img : null);
+      if (old) { run('UPDATE listing SET type=?, d=?, img=?, touched=? WHERE id=?', type, JSON.stringify(o), img, now(), old.id); if (old.img !== img) drop(old.img); }
+      else { limit('nl' + a, 15, 86400); run('INSERT INTO listing(tag,a,type,d,img,touched) VALUES(?,?,?,?,?,?)', C.randomBytes(5).toString('hex'), a, type, JSON.stringify(o), img, now()); }
+      return {};
+    },
     'GET lost': () => ({ pets: all('SELECT * FROM pet WHERE lost=1 AND hidden=0 ORDER BY touched DESC LIMIT 60').map(petPublic) }),
-    'GET admin': req => { admin(req); return { cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), members: q('SELECT count(*) n FROM member').n }; },
-    'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
+    'GET admin': req => { admin(req); return { cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
+    'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'listing') run('UPDATE listing SET hidden=? WHERE tag=?', h, s(d.key, 12)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
   };
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), pubCard = k => cardOut(q('SELECT * FROM card WHERE slug=? AND hidden=0', k)), pubPet = k => { const p = q('SELECT * FROM pet WHERE tag=? AND hidden=0', k); return p && petPublic(p); };
+  const pubList = k => { const x = q('SELECT * FROM listing WHERE tag=? AND ' + live + '?', k, now() - DAYS); return x && listPublic(x); };
   const v = x => String(x).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
   return {
     api: async (req, p, ip) => { const f = R[req.method + ' ' + p]; if (!Object.hasOwn(R, req.method + ' ' + p)) return [404, { error: 'Not found' }]; try { return [200, await f(req, ip)]; } catch (e) { if (e instanceof Bad) return [e.code, { error: e.message }]; throw e; } },
     image: n => { try { return fs.readFileSync(path.join(IMG, n + '.jpg')); } catch { return null; } },
-    page: (kind, key) => { const d = kind === 'c' ? pubCard(key) : pubPet(key); return { d: d || null, title: esc(d ? d.name : 'HTMLCOIN'), about: esc(d ? (kind === 'c' ? [d.role, d.company].filter(Boolean).join(', ') : d.breed || d.kind) || 'HTMLCOIN' : 'HTMLCOIN'), photo: d ? d.photo : '' }; },
+    page: (kind, key) => { const d = kind === 'c' ? pubCard(key) : kind === 'p' ? pubPet(key) : pubList(key); return { d: d || null, title: esc(d ? d.name || d.title : 'HTMLCOIN'), about: esc(d ? (kind === 'c' ? [d.role, d.company].filter(Boolean).join(', ') : kind === 'p' ? d.breed || d.kind : d.about.slice(0, 150)) || 'HTMLCOIN' : 'HTMLCOIN'), photo: d ? d.photo : '' }; },
     vcf: (key, url) => { const d = pubCard(key); return d && ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + v(d.name), 'N:' + v(d.name) + ';;;;', d.role && 'TITLE:' + v(d.role), d.company && 'ORG:' + v(d.company), d.phone && 'TEL;TYPE=CELL:' + v(d.phone), d.email && 'EMAIL:' + v(d.email), d.web && 'URL:' + d.web, d.city && 'ADR;TYPE=WORK:;;;' + v(d.city) + ';;;', 'NOTE:' + v(url), 'END:VCARD'].filter(Boolean).join('\r\n') + '\r\n'; },
   };
 };

@@ -87,12 +87,12 @@ http.createServer(async (req, res) => {
     if (f) { const x = f.split('.').pop();
       if (req.method === 'GET' && x === 'html' && f !== 'admin.html') try { visits.count(ip, req.headers['user-agent'], /[?&]tg=1(&|$)/.test(req.url)); } catch (e) { log('visits', e.message); }
       res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
-    const pub = /^\/(c|p)\/([a-z0-9-]{3,40})(\.vcf)?$/.exec(p), pic = /^\/media\/([0-9a-f]{32})\.jpg$/.exec(p);
+    const pub = /^\/(c|p|l)\/([a-z0-9-]{3,40})(\.vcf)?$/.exec(p), pic = /^\/media\/([0-9a-f]{32})\.jpg$/.exec(p);
     if (pic) { const b = members.image(pic[1]); if (!b) return json(res, 404, { error: 'Not found' }); res.writeHead(200, { ...HEAD, 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' }); return res.end(req.method === 'HEAD' ? '' : b); }
     if (pub) {
       const base = 'https://' + String(req.headers.host || '').replace(/[^\w.:-]/g, '');
       if (pub[3]) { const b = pub[1] === 'c' && members.vcf(pub[2], base + '/c/' + pub[2]); if (!b) return json(res, 404, { error: 'Not found' }); res.writeHead(200, { ...HEAD, 'Content-Type': 'text/vcard; charset=utf-8', 'Content-Disposition': 'attachment; filename="' + pub[2] + '.vcf"', 'Cache-Control': 'no-cache' }); return res.end(b); }
-      const g = members.page(pub[1], pub[2]), data = JSON.stringify({ kind: pub[1], key: pub[2], d: g.d }).replace(/</g, '\\u003c'), fill = { TITLE: g.title, ABOUT: g.about, IMAGE: g.photo ? base + g.photo : base + '/logo.png', DATA: data, ROBOTS: pub[1] === 'c' && g.d ? 'index' : 'noindex' };
+      const g = members.page(pub[1], pub[2]), data = JSON.stringify({ kind: pub[1], key: pub[2], d: g.d }).replace(/</g, '\\u003c'), fill = { TITLE: g.title, ABOUT: g.about, IMAGE: g.photo ? base + g.photo : base + '/logo.png', DATA: data, ROBOTS: pub[1] !== 'p' && g.d ? 'index' : 'noindex' };
       if (g.d && req.method === 'GET') try { visits.count(ip, req.headers['user-agent'], false); } catch {}
       res.writeHead(g.d ? 200 : 404, { ...HEAD, 'Content-Type': T.html, 'Cache-Control': 'no-cache' }); return res.end(fs.readFileSync(path.join(PUB, 'pub.html'), 'utf8').replace(/%([A-Z]+)%/g, (m, k) => fill[k] ?? m));
     }

@@ -225,3 +225,36 @@ Anda bisa menambah hingga 5 hewan.
 Silakan masuk lagi.
 Tulis rincian dan tanggal.
 Tidak ada hewan yang ditandai hilang.
+Pasar
+Jasa, pekerjaan, dan barang dijual
+Jasa
+Pekerjaan
+Dijual
+Saya menawarkan jasa
+Saya butuh orang untuk pekerjaan
+Saya menjual sesuatu
+Tambah iklan
+Iklan saya
+Judul iklan
+Harga
+Kategori
+Desain
+Pemrograman
+Penulisan
+Penerjemahan
+Pemasaran
+Elektronik
+Rumah dan kebun
+Pakaian
+Kontak
+Tulis minimal satu cara menghubungi Anda.
+Hanya anggota yang masuk yang bisa melihat kontak Anda.
+Masuk untuk melihat kontak.
+HTMLCOIN tidak menahan pembayaran dan tidak memeriksa iklan. Jangan membayar orang asing di muka.
+Jangan pasang hal ilegal, senjata, narkoba, konten dewasa, atau tawaran investasi.
+Belum ada iklan di sini.
+Cari
+Anda bisa menambah hingga 10 iklan.
+Iklan tertutup sendiri setelah 60 hari.
+Tulis judul dan deskripsi.
+Harga bisa dibicarakan

@@ -225,3 +225,36 @@ Je kunt maximaal 5 huisdieren toevoegen.
 Log opnieuw in.
 Schrijf de details en een datum.
 Er zijn geen dieren als vermist gemeld.
+Markt
+Diensten, klussen en spullen te koop
+Diensten
+Klussen
+Te koop
+Ik bied een dienst aan
+Ik zoek iemand voor een klus
+Ik verkoop iets
+Advertentie toevoegen
+Mijn advertenties
+Kop
+Prijs
+Categorie
+Ontwerp
+Programmeren
+Schrijven
+Vertalen
+Marketing
+Elektronica
+Huis en tuin
+Kleding
+Contact
+Schrijf minstens één manier om je te bereiken.
+Alleen ingelogde leden zien je contactgegevens.
+Log in om de contactgegevens te zien.
+HTMLCOIN bewaart geen betalingen en controleert geen advertenties. Betaal een onbekende nooit vooraf.
+Plaats niets illegaals, geen wapens, drugs, inhoud voor volwassenen of beleggingsaanbiedingen.
+Hier staan nog geen advertenties.
+Zoeken
+Je kunt maximaal 10 advertenties toevoegen.
+Een advertentie sluit vanzelf na 60 dagen.
+Schrijf een kop en een beschrijving.
+Prijs in overleg

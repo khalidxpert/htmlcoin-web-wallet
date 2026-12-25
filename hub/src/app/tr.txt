@@ -225,3 +225,36 @@ En fazla 5 hayvan ekleyebilirsin.
 Yeniden giriş yap.
 Ayrıntıları ve bir tarih yaz.
 Kayıp olarak işaretlenmiş hayvan yok.
+Pazar
+Hizmetler, işler ve satılık eşyalar
+Hizmetler
+İşler
+Satılık
+Hizmet veriyorum
+Bir iş için birini arıyorum
+Bir şey satıyorum
+İlan ekle
+İlanlarım
+İlan başlığı
+Fiyat
+Kategori
+Tasarım
+Programlama
+Yazarlık
+Çeviri
+Pazarlama
+Elektronik
+Ev ve bahçe
+Giyim
+İletişim
+Sana ulaşmak için en az bir yol yaz.
+İletişim bilgilerini yalnızca giriş yapmış üyeler görür.
+İletişim bilgilerini görmek için giriş yap.
+HTMLCOIN ödeme tutmaz ve ilanları denetlemez. Tanımadığın birine önceden ödeme yapma.
+Yasa dışı şey, silah, uyuşturucu, yetişkin içeriği veya yatırım teklifi koyma.
+Burada henüz ilan yok.
+Ara ve bul
+En fazla 10 ilan ekleyebilirsin.
+İlan 60 gün sonra kendiliğinden kapanır.
+Bir başlık ve açıklama yaz.
+Fiyat konuşulur

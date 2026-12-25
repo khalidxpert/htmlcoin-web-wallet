@@ -225,3 +225,36 @@ You can add up to 5 pets.
 Please sign in again.
 Write the details and a date.
 No pets are marked as lost.
+Market
+Services, jobs and items for sale
+Services
+Jobs
+For sale
+I offer a service
+I need someone for a job
+I am selling something
+Add a listing
+My listings
+Title
+Price
+Category
+Design
+Programming
+Writing
+Translation
+Marketing
+Electronics
+Home and garden
+Clothes
+Contact
+Write at least one way to contact you.
+Only signed-in members can see your contact details.
+Sign in to see the contact details.
+HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance.
+Do not list anything illegal, weapons, drugs, adult content or investment offers.
+No listings here yet.
+Search
+You can add up to 10 listings.
+A listing closes by itself after 60 days.
+Write a title and a description.
+Price to be agreed

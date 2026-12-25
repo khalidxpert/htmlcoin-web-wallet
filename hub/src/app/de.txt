@@ -225,3 +225,36 @@ Du kannst bis zu 5 Haustiere hinzufügen.
 Bitte melde dich erneut an.
 Schreibe die Einzelheiten und ein Datum.
 Kein Tier ist als vermisst gemeldet.
+Markt
+Dienste, Aufträge und Dinge zum Verkauf
+Dienste
+Aufträge
+Zu verkaufen
+Ich biete einen Dienst an
+Ich suche jemanden für einen Auftrag
+Ich verkaufe etwas
+Anzeige hinzufügen
+Meine Anzeigen
+Titel
+Preis
+Kategorie
+Design
+Programmierung
+Texte
+Übersetzung
+Marketing
+Elektronik
+Haus und Garten
+Kleidung
+Kontakt
+Gib mindestens einen Kontaktweg an.
+Nur angemeldete Mitglieder sehen deine Kontaktdaten.
+Melde dich an, um die Kontaktdaten zu sehen.
+HTMLCOIN verwahrt keine Zahlungen und prüft keine Anzeigen. Zahle Fremden nichts im Voraus.
+Biete nichts Illegales an, keine Waffen, Drogen, Inhalte für Erwachsene oder Geldanlagen.
+Hier gibt es noch keine Anzeigen.
+Suchen
+Du kannst bis zu 10 Anzeigen hinzufügen.
+Eine Anzeige schließt nach 60 Tagen von selbst.
+Schreibe einen Titel und eine Beschreibung.
+Preis nach Absprache
