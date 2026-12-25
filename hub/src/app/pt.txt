@@ -160,3 +160,68 @@ Detalhes de um token
 Mostra o endereço conectado
 Desconecta a carteira
 Envie /login primeiro ou um endereço que comece com H.
+Cartão
+Pets
+Entre com sua carteira
+Sua carteira assina uma mensagem curta para provar que o endereço é seu. Nenhuma moeda sai e não há taxa.
+Entrar
+Sair
+Primeiro crie ou abra uma carteira.
+Cartão digital
+Compartilhe seus contatos com um link ou QR code.
+Guarde o histórico de saúde e crie uma página que ajude se o pet se perder.
+Qualquer pessoa com o link pode ver esta página. Coloque só o que quiser compartilhar.
+Foto
+Remover foto
+Nome
+Trabalho ou cargo
+Empresa
+Sobre
+Telefone
+E-mail
+Site
+Cidade
+Link do cartão
+Use de 3 a 40 letras minúsculas, números ou hifens.
+Este link já está em uso.
+Cor
+Mostrar meu endereço HTMLCOIN
+Salvar
+Salvo
+Ver página
+Copiar link
+Apagar
+Apagar para sempre?
+Salvar contato
+Ligar
+Denunciar esta página
+Adicionar pet
+Animal
+Cachorro
+Gato
+Pássaro
+Coelho
+Cavalo
+Raça
+Data de nascimento
+Mostrar meu telefone na página do pet
+Este pet está perdido
+Pets perdidos
+PERDIDO
+Se você encontrou este pet, fale com o dono.
+Histórico de saúde
+Vacina
+Consulta veterinária
+Remédio
+Detalhes
+Data
+Próxima data
+Adicionar
+Só você pode ver este histórico.
+Esta página não existe.
+Escreva um nome.
+Esta foto não pode ser usada. Escolha uma imagem JPG ou PNG.
+Você pode adicionar até 5 pets.
+Entre novamente.
+Escreva os detalhes e uma data.
+Nenhum pet está marcado como perdido.

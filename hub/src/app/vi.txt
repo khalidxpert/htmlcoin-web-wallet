@@ -160,3 +160,68 @@ Chi tiết một token
 Hiện địa chỉ đã kết nối
 Ngắt kết nối ví
 Hãy gửi /login trước, hoặc gửi địa chỉ bắt đầu bằng H.
+Danh thiếp
+Thú cưng
+Đăng nhập bằng ví
+Ví của bạn ký một tin nhắn ngắn để chứng minh địa chỉ là của bạn. Không có coin nào di chuyển và không mất phí.
+Đăng nhập
+Đăng xuất
+Hãy tạo hoặc mở ví trước.
+Danh thiếp số
+Chia sẻ thông tin liên hệ bằng một liên kết hoặc mã QR.
+Lưu hồ sơ sức khỏe và tạo trang hữu ích khi thú cưng đi lạc.
+Ai có liên kết đều xem được trang này. Chỉ thêm những gì bạn muốn chia sẻ.
+Ảnh
+Xóa ảnh
+Tên
+Công việc hoặc chức danh
+Công ty
+Giới thiệu
+Điện thoại
+Email
+Trang web
+Thành phố
+Liên kết danh thiếp
+Dùng 3 đến 40 chữ thường, số hoặc dấu gạch ngang.
+Liên kết này đã có người dùng.
+Màu
+Hiện địa chỉ HTMLCOIN của tôi
+Lưu
+Đã lưu
+Xem trang
+Sao chép liên kết
+Xóa hẳn
+Xóa vĩnh viễn?
+Lưu liên hệ
+Gọi
+Báo cáo trang này
+Thêm thú cưng
+Loài vật
+Chó
+Mèo
+Chim
+Thỏ
+Ngựa
+Giống
+Ngày sinh
+Hiện số điện thoại của tôi trên trang thú cưng
+Thú cưng này bị lạc
+Thú cưng bị lạc
+BỊ LẠC
+Nếu bạn tìm thấy thú cưng này, hãy liên hệ chủ của nó.
+Hồ sơ sức khỏe
+Tiêm phòng
+Khám thú y
+Thuốc
+Chi tiết
+Ngày
+Ngày tiếp theo
+Thêm
+Chỉ bạn xem được hồ sơ này.
+Trang này không tồn tại.
+Hãy viết tên.
+Không dùng được ảnh này. Hãy chọn ảnh JPG hoặc PNG.
+Bạn có thể thêm tối đa 5 thú cưng.
+Hãy đăng nhập lại.
+Hãy viết chi tiết và ngày.
+Không có thú cưng nào được báo lạc.

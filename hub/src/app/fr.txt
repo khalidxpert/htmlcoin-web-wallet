@@ -160,3 +160,68 @@ Détails d'un jeton
 Afficher l'adresse connectée
 Déconnecter le portefeuille
 Envoyez d'abord /login, ou une adresse commençant par H.
+Carte
+Animaux
+Connectez-vous avec votre portefeuille
+Votre portefeuille signe un court message pour prouver que l'adresse est à vous. Aucune pièce ne bouge et il n'y a pas de frais.
+Se connecter
+Se déconnecter
+Créez ou ouvrez d'abord un portefeuille.
+Carte numérique
+Partagez vos coordonnées avec un lien ou un QR code.
+Gardez le carnet de santé et créez une page utile si l'animal se perd.
+Toute personne ayant le lien peut voir cette page. N'ajoutez que ce que vous voulez partager.
+Photo
+Retirer la photo
+Nom
+Métier ou titre
+Entreprise
+À propos
+Téléphone
+E-mail
+Site web
+Ville
+Lien de la carte
+Utilisez 3 à 40 lettres minuscules, chiffres ou tirets.
+Ce lien est déjà pris.
+Couleur
+Afficher mon adresse HTMLCOIN
+Enregistrer
+Enregistré
+Voir la page
+Copier le lien
+Supprimer
+Supprimer définitivement ?
+Enregistrer le contact
+Appeler
+Signaler cette page
+Ajouter un animal
+Animal
+Chien
+Chat
+Oiseau
+Lapin
+Cheval
+Race
+Date de naissance
+Afficher mon numéro sur la page de l'animal
+Cet animal est perdu
+Animaux perdus
+PERDU
+Si vous avez trouvé cet animal, contactez son propriétaire.
+Carnet de santé
+Vaccin
+Visite vétérinaire
+Médicament
+Détails
+Date
+Prochaine date
+Ajouter
+Vous seul pouvez voir ce carnet.
+Cette page n'existe pas.
+Écrivez un nom.
+Cette photo ne convient pas. Choisissez une image JPG ou PNG.
+Vous pouvez ajouter jusqu'à 5 animaux.
+Reconnectez-vous.
+Écrivez les détails et une date.
+Aucun animal n'est signalé perdu.

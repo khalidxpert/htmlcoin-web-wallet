@@ -160,3 +160,68 @@ Bir tokenın ayrıntıları
 Bağlı adresi göster
 Cüzdanın bağlantısını kes
 Önce /login gönder veya H ile başlayan bir adres gönder.
+Kart
+Evcil hayvanlar
+Cüzdanınla giriş yap
+Cüzdanın, adresin sana ait olduğunu göstermek için kısa bir mesaj imzalar. Coin hareket etmez ve ücret alınmaz.
+Giriş yap
+Çıkış yap
+Önce bir cüzdan oluştur veya aç.
+Dijital kart
+İletişim bilgilerini tek bağlantı veya QR kodla paylaş.
+Sağlık kayıtlarını tut ve hayvan kaybolursa işe yarayacak bir sayfa oluştur.
+Bağlantıya sahip olan herkes bu sayfayı görebilir. Yalnızca paylaşmak istediğini ekle.
+Fotoğraf
+Fotoğrafı kaldır
+Ad
+Meslek veya unvan
+Şirket
+Hakkında
+Telefon
+E-posta
+Web sitesi
+Şehir
+Kart bağlantısı
+3 ile 40 arası küçük harf, rakam veya tire kullan.
+Bu bağlantı zaten alınmış.
+Renk
+HTMLCOIN adresimi göster
+Kaydet
+Kaydedildi
+Sayfayı gör
+Bağlantıyı kopyala
+Sil
+Tamamen silinsin mi?
+Kişiyi kaydet
+Ara
+Bu sayfayı bildir
+Hayvan ekle
+Hayvan
+Köpek
+Kedi
+Kuş
+Tavşan
+At
+Cins
+Doğum tarihi
+Hayvanın sayfasında telefonumu göster
+Bu hayvan kayıp
+Kayıp hayvanlar
+KAYIP
+Bu hayvanı bulduysan sahibiyle iletişime geç.
+Sağlık kayıtları
+Aşı
+Veteriner ziyareti
+İlaç
+Ayrıntılar
+Tarih
+Sonraki tarih
+Ekle
+Bu kayıtları yalnızca sen görebilirsin.
+Bu sayfa yok.
+Bir ad yaz.
+Bu fotoğraf kullanılamaz. JPG veya PNG seç.
+En fazla 5 hayvan ekleyebilirsin.
+Yeniden giriş yap.
+Ayrıntıları ve bir tarih yaz.
+Kayıp olarak işaretlenmiş hayvan yok.

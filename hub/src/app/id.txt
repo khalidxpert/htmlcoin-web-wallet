@@ -160,3 +160,68 @@ Rincian satu token
 Tampilkan alamat yang terhubung
 Putuskan dompet
 Kirim /login dulu, atau kirim alamat yang diawali H.
+Kartu
+Peliharaan
+Masuk dengan dompet Anda
+Dompet Anda menandatangani pesan singkat untuk membuktikan alamat itu milik Anda. Tidak ada koin berpindah dan tidak ada biaya.
+Masuk
+Keluar
+Buat atau buka dompet dulu.
+Kartu digital
+Bagikan kontak Anda dengan satu tautan atau kode QR.
+Simpan catatan kesehatan dan buat halaman yang membantu jika hewan hilang.
+Siapa pun yang punya tautan bisa melihat halaman ini. Isi hanya yang ingin Anda bagikan.
+Foto
+Hapus foto
+Nama
+Pekerjaan atau jabatan
+Perusahaan
+Tentang
+Telepon
+Email
+Situs web
+Kota
+Tautan kartu
+Gunakan 3 sampai 40 huruf kecil, angka, atau tanda hubung.
+Tautan ini sudah dipakai.
+Warna
+Tampilkan alamat HTMLCOIN saya
+Simpan
+Tersimpan
+Lihat halaman
+Salin tautan
+Hapus permanen
+Hapus untuk selamanya?
+Simpan kontak
+Telepon sekarang
+Laporkan halaman ini
+Tambah peliharaan
+Hewan
+Anjing
+Kucing
+Burung
+Kelinci
+Kuda
+Ras
+Tanggal lahir
+Tampilkan nomor telepon saya di halaman hewan
+Hewan ini hilang
+Hewan hilang
+HILANG
+Jika Anda menemukan hewan ini, hubungi pemiliknya.
+Catatan kesehatan
+Vaksinasi
+Kunjungan dokter hewan
+Obat
+Rincian
+Tanggal
+Tanggal berikutnya
+Tambah
+Hanya Anda yang bisa melihat catatan ini.
+Halaman ini tidak ada.
+Tulis nama.
+Foto ini tidak bisa dipakai. Pilih gambar JPG atau PNG.
+Anda bisa menambah hingga 5 hewan.
+Silakan masuk lagi.
+Tulis rincian dan tanggal.
+Tidak ada hewan yang ditandai hilang.

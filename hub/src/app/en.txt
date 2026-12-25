@@ -160,3 +160,68 @@ Details of one token
 Show the connected address
 Disconnect the wallet
 Send /login first, or send an address that starts with H.
+Card
+Pets
+Sign in with your wallet
+Your wallet signs a short message to prove the address is yours. No coins move and no fee is paid.
+Sign in
+Sign out
+Create or open a wallet first.
+Digital card
+Share your contact details with one link or QR code.
+Keep health records and make a page that helps if a pet gets lost.
+Anyone with the link can see this page. Add only what you want to share.
+Photo
+Remove photo
+Name
+Job or title
+Company
+About
+Phone
+Email
+Website
+City
+Card link
+Use 3 to 40 small letters, numbers or dashes.
+This link is already taken.
+Colour
+Show my HTMLCOIN address
+Save
+Saved
+View page
+Copy link
+Delete
+Delete this for good?
+Save contact
+Call
+Report this page
+Add a pet
+Animal
+Dog
+Cat
+Bird
+Rabbit
+Horse
+Breed
+Date of birth
+Show my phone number on the pet's page
+This pet is lost
+Lost pets
+LOST
+If you found this pet, please contact the owner.
+Health records
+Vaccination
+Vet visit
+Medicine
+Details
+Date
+Next date
+Add
+Only you can see these records.
+This page does not exist.
+Write a name.
+This photo cannot be used. Choose a JPG or PNG picture.
+You can add up to 5 pets.
+Please sign in again.
+Write the details and a date.
+No pets are marked as lost.

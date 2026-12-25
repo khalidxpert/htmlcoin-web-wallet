@@ -160,3 +160,68 @@ Detalye ng isang token
 Ipakita ang nakakonektang address
 Idiskonekta ang wallet
 Ipadala muna ang /login, o magpadala ng address na nagsisimula sa H.
+Card
+Mga alaga
+Mag-sign in gamit ang wallet
+Pumipirma ang iyong wallet ng maikling mensahe para patunayang sa iyo ang address. Walang coin na gumagalaw at walang bayad.
+Mag-sign in
+Mag-sign out
+Gumawa o magbukas muna ng wallet.
+Digital card
+Ibahagi ang iyong mga detalye sa isang link o QR code.
+Magtago ng talaan ng kalusugan at gumawa ng pahinang makakatulong kapag nawala ang alaga.
+Makikita ng sinumang may link ang pahinang ito. Ilagay lang ang gusto mong ibahagi.
+Larawan
+Alisin ang larawan
+Pangalan
+Trabaho o titulo
+Kumpanya
+Tungkol
+Telepono
+Email
+Website
+Lungsod
+Link ng card
+Gumamit ng 3 hanggang 40 maliit na titik, numero o gitling.
+May gumagamit na ng link na ito.
+Kulay
+Ipakita ang aking HTMLCOIN address
+I-save
+Na-save na
+Tingnan ang pahina
+Kopyahin ang link
+Burahin
+Burahin ito nang tuluyan?
+I-save ang contact
+Tumawag
+I-ulat ang pahinang ito
+Magdagdag ng alaga
+Hayop
+Aso
+Pusa
+Ibon
+Kuneho
+Kabayo
+Lahi
+Petsa ng kapanganakan
+Ipakita ang aking numero sa pahina ng alaga
+Nawawala ang alagang ito
+Mga nawawalang alaga
+NAWAWALA
+Kung nakita mo ang alagang ito, makipag-ugnayan sa may-ari.
+Talaan ng kalusugan
+Bakuna
+Pagbisita sa beterinaryo
+Gamot
+Detalye
+Petsa
+Susunod na petsa
+Idagdag
+Ikaw lang ang nakakakita ng mga talaang ito.
+Walang ganitong pahina.
+Isulat ang pangalan.
+Hindi magagamit ang larawang ito. Pumili ng JPG o PNG.
+Hanggang 5 alaga ang maaari mong idagdag.
+Mag-sign in muli.
+Isulat ang detalye at petsa.
+Walang alagang nakatala bilang nawawala.

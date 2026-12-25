@@ -1,0 +1,72 @@
+// Wallet sign-in, digital card and pets.
+import { secp256k1 } from '@noble/curves/secp256k1.js';
+import { sha256 } from '@noble/hashes/sha2.js';
+import * as W from './wallet.mjs';
+import { hasSecret } from './desk.mjs';
+import { t, errText, lang } from './i18n.mjs';
+import { NETS } from './nets.mjs';
+const raw = x => document.createTextNode(x), KEY = 'hcMember', enc = new TextEncoder();
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const pack = s => { const b = enc.encode(s); return b.length < 253 ? [b.length, ...b] : [253, b.length & 255, b.length >> 8, ...b]; };
+// The same signature that "signmessage" of the HTMLCOIN wallet makes.
+export function signMessage(sec, text) {
+  const { priv } = sec.type === 'wif' ? W.fromWif(sec.wif) : W.fromWords(sec.words, sec.pass, sec.index), h = sha256(sha256(new Uint8Array([...pack('HTMLCOIN Signed Message:\n'), ...pack(text)])));
+  const s = secp256k1.sign(h, priv, { prehash: false, format: 'recovered' }), short = sec.type !== 'wif' || W.fromWif(sec.wif).compressed; s[0] += 27 + (short ? 4 : 0); return btoa(String.fromCharCode(...s));
+}
+export const day = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString(lang() === 'en' ? 'en-GB' : lang(), { calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const KINDS = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Horse', 'Other'];
+export function members({ h, show, errBox, busy, load, qr }) {
+  let again = null;
+  const api = async (p, body) => { const m = read(), r = await fetch('/api/m/' + p, { headers: { 'X-Member': m ? m.key : '', ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}) }), j = await r.json(); if (r.ok) return j; if (r.status === 401 && m) { localStorage.removeItem(KEY); if (again) again(); } throw new Error(j.error || 'Something went wrong. Please try again.'); };
+  const field = (id, label, value, a = {}) => { const { area, ...rest } = a; const e = h(area ? 'textarea' : 'input', { id, ...rest }); e.value = value || ''; return [h('label', { for: id }, label), e]; };
+  const tick = (id, label, on) => { const e = h('input', { type: 'checkbox', id }); e.checked = !!on; return h('label', { class: 'ck', for: id }, e, h('span', {}, label)); };
+  const val = id => document.getElementById(id).value.trim(), on = id => document.getElementById(id).checked;
+  const guard = o => { if (hasSecret(Object.values(o).filter(x => typeof x === 'string' && x.length < 2000).join(' \n '))) throw new Error('Your message contains a wallet phrase or private key. Remove it. Support never needs it.'); return o; };
+  function signIn(back) {
+    again = () => signIn(back); const w = load(), title = h('h2', {}, 'Sign in with your wallet');
+    if (!w) return show(title, h('div', { class: 'c' }, h('p', {}, 'Create or open a wallet first.'), h('div', { class: 'row' }, h('button', { onclick: () => { location.hash = 'wallet'; } }, 'Wallet'))));
+    const p = h('input', { id: 'pw', type: 'password', autocomplete: 'current-password' }), err = errBox(), btn = h('button', {}, 'Sign in');
+    btn.onclick = () => busy(btn, err, async () => { const sec = await W.unseal(w.box, p.value), { code } = await api('code'), text = `HTMLCOIN sign-in\nSite: ${location.host}\nAddress: ${w.address}\nCode: ${code}\nThis does not move any coins.`;
+      localStorage.setItem(KEY, JSON.stringify(await api('login', { address: w.address, code, signature: signMessage(sec, text) }))); back(); });
+    show(title, h('div', { class: 'c' }, h('p', {}, 'Your wallet signs a short message to prove the address is yours. No coins move and no fee is paid.'), h('div', { class: 'addr' }, raw(w.address)), h('label', { for: 'pw' }, 'Password'), p, err, h('div', { class: 'row' }, btn)));
+  }
+  const signed = back => { const m = read(), w = load(); if (m && (!w || w.address === m.address)) { again = () => signIn(back); return true; } signIn(back); return false; };
+  const out = back => h('div', { class: 'row' }, h('button', { class: 'b', onclick: async () => { await api('logout', {}).catch(() => {}); localStorage.removeItem(KEY); back(); } }, 'Sign out'));
+  // Shrinks a picture on this device. Drawing it again also removes its location and camera details.
+  function photoField(old) {
+    let v; const img = h('img', { class: 'ph', alt: '' }), inp = h('input', { type: 'file', id: 'photo', accept: 'image/jpeg,image/png,image/webp' }), err = errBox(), rm = h('button', { class: 'b', onclick: () => { v = null; inp.value = ''; paint(''); } }, 'Remove photo');
+    const paint = u => { img.hidden = rm.hidden = !u; if (u) img.src = u; };
+    inp.onchange = async () => { err.textContent = ''; const f = inp.files[0]; if (!f) return; try { const b = await createImageBitmap(f), k = Math.min(1, 700 / Math.max(b.width, b.height)), c = h('canvas', { width: Math.max(1, Math.round(b.width * k)), height: Math.max(1, Math.round(b.height * k)) }), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); let q = .86, d; do { d = c.toDataURL('image/jpeg', q); q -= .15; } while (d.length > 380000 && q > .2); v = d.split(',')[1]; paint(d); } catch { inp.value = ''; err.textContent = t('This photo cannot be used. Choose a JPG or PNG picture.'); } };
+    paint(old); return { el: [h('label', { for: 'photo' }, 'Photo'), img, inp, err, rm], get: () => v === undefined ? {} : { photo: v } };
+  }
+  const copy = u => { const b = h('button', { class: 'b' }, 'Copy link'); b.onclick = async () => { try { await navigator.clipboard.writeText(u); b.textContent = t('Copied'); } catch { b.textContent = t('Select and copy it by hand'); } setTimeout(() => { b.textContent = t('Copy link'); }, 1800); }; return b; };
+  const share = u => h('div', { class: 'c' }, qr(u), h('div', { class: 'addr' }, raw(u)), h('div', { class: 'row' }, h('a', { class: 'btn', href: u }, 'View page'), copy(u)));
+  const wrong = e => show(h('div', { class: 'c' }, h('p', { class: 'err', role: 'alert' }, errText(e.message))));
+  async function card(saved) {
+    if (!signed(card)) return; show(h('h2', {}, 'Digital card'), h('p', {}, 'Loading…')); let c; try { c = (await api('card')).card; } catch (e) { return read() ? wrong(e) : null; }
+    const d = c || {}, ph = photoField(d.photo), err = errBox(), btn = h('button', {}, 'Save'), short = u => (u || '').replace(/^https:\/\/(www\.)?/, '');
+    const col = h('div', { class: 'cols' }, [0, 1, 2, 3, 4, 5].map(i => { const r = h('input', { type: 'radio', name: 'col', value: i, 'aria-label': t('Colour') + ' ' + (i + 1) }); r.checked = i === (d.color || 0); return h('label', { class: 'th' + i }, r); }));
+    btn.onclick = () => busy(btn, err, async () => { const o = { slug: val('slug').toLowerCase(), color: col.querySelector('input:checked').value, showAddress: on('sa') }; for (const k of ['name', 'role', 'company', 'bio', 'phone', 'email', 'web', 'city', ...Object.keys(NETS)]) o[k] = val('f-' + k); if (!o.name) throw new Error('Write a name.'); await api('card', { ...guard(o), ...ph.get() }); card(true); });
+    const f = (k, l, a) => field('f-' + k, l, d[k], a);
+    show(h('h2', {}, 'Digital card'), saved && h('div', { class: 'c warn', role: 'status' }, h('b', {}, 'Saved')), c && share(location.origin + '/c/' + c.slug), h('div', { class: 'c' }, h('p', { class: 'm' }, 'Anyone with the link can see this page. Add only what you want to share.'), ph.el, f('name', 'Name', { maxlength: 80 }), f('role', 'Job or title', { maxlength: 80 }), f('company', 'Company', { maxlength: 80 }), f('bio', 'About', { area: true, maxlength: 600 }), f('phone', 'Phone', { type: 'tel', maxlength: 30 }), f('email', 'Email', { type: 'email', maxlength: 120 }), f('web', 'Website', { maxlength: 200 }), f('city', 'City', { maxlength: 60 }), Object.entries(NETS).map(([k, l]) => field('f-' + k, raw(l), short(d[k]), { maxlength: 200, autocapitalize: 'none' })),
+      field('slug', 'Card link', d.slug, { maxlength: 40, autocapitalize: 'none', spellcheck: 'false' }), h('p', { class: 'm' }, 'Use 3 to 40 small letters, numbers or dashes.'), h('p', { class: 'lb' }, 'Colour'), col, tick('sa', 'Show my HTMLCOIN address', d.address), err, h('div', { class: 'row' }, btn, c && h('button', { class: 'b', onclick: () => { if (confirm(t('Delete this for good?'))) busy(btn, err, async () => { await api('card', { remove: 1 }); card(); }); } }, 'Delete'))), out(card));
+  }
+  async function pets() {
+    const lost = h('div'); fetch('/api/m/lost').then(r => r.json()).then(j => lost.replaceChildren(...(j.pets.length ? j.pets.map(p => h('a', { class: 'c petrow', href: '/p/' + p.tag }, p.photo && h('img', { src: p.photo, alt: '', loading: 'lazy' }), h('span', {}, h('b', {}, raw(p.name)), h('span', { class: 'm' }, raw([t(p.kind), p.breed, p.city].filter(Boolean).join(', ')))))) : [h('div', { class: 'c' }, 'No pets are marked as lost.')]))).catch(() => {});
+    const m = read(), w = load(), foot = [h('h2', {}, 'Lost pets'), lost]; again = () => pets();
+    if (!m || (w && w.address !== m.address)) return show(h('h2', {}, 'Pets'), h('div', { class: 'c' }, h('p', {}, 'Keep health records and make a page that helps if a pet gets lost.'), h('div', { class: 'row' }, h('button', { onclick: () => signIn(pets) }, 'Sign in with your wallet'))), foot);
+    let list; try { list = (await api('pets')).pets; } catch (e) { return read() ? wrong(e) : null; }
+    show(h('h2', {}, 'Pets'), list.map(p => h('button', { class: 'b pick petrow', onclick: () => pet(p) }, p.photo && h('img', { src: p.photo, alt: '' }), h('span', {}, h('b', {}, raw(p.name)), h('span', {}, raw([t(p.kind), p.breed, p.lost ? t('LOST') : ''].filter(Boolean).join(', ')))))), h('div', { class: 'row' }, list.length < 5 && h('button', { onclick: () => pet(null) }, 'Add a pet')), out(pets), foot);
+  }
+  const reopen = async id => { const p = (await api('pets')).pets.find(x => x.id === id); p ? pet(p) : pets(); };
+  function pet(p) {
+    const d = p || { kind: 'Dog' }, ph = photoField(d.photo), err = errBox(), btn = h('button', {}, 'Save'), kind = h('select', { id: 'pk' }, KINDS.map(k => h('option', { value: k }, k))); kind.value = d.kind;
+    btn.onclick = () => busy(btn, err, async () => { const o = { kind: kind.value, showPhone: on('sp'), lost: on('lo') }; for (const k of ['name', 'breed', 'born', 'city', 'phone', 'bio']) o[k] = val('p-' + k); if (!o.name) throw new Error('Write a name.'); await api('pet', { ...guard(o), ...ph.get(), ...(p ? { id: p.id } : {}) }); p ? await reopen(p.id) : pets(); });
+    const f = (k, l, a) => field('p-' + k, l, d[k], a), form = h('div', { class: 'c' }, h('p', { class: 'm' }, 'Anyone with the link can see this page. Add only what you want to share.'), ph.el, f('name', 'Name', { maxlength: 60 }), h('label', { for: 'pk' }, 'Animal'), kind, f('breed', 'Breed', { maxlength: 60 }), f('born', 'Date of birth', { type: 'date' }), f('city', 'City', { maxlength: 60 }), f('bio', 'About', { area: true, maxlength: 600 }), f('phone', 'Phone', { type: 'tel', maxlength: 30 }), tick('sp', "Show my phone number on the pet's page", d.showPhone), tick('lo', 'This pet is lost', d.lost), err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: pets }, 'Back'), p && h('button', { class: 'b', onclick: () => { if (confirm(t('Delete this for good?'))) busy(btn, err, async () => { await api('pet', { id: p.id, remove: 1 }); pets(); }); } }, 'Delete')));
+    if (!p) return show(h('h2', {}, 'Add a pet'), form);
+    const e2 = errBox(), add = h('button', {}, 'Add'), rk = h('select', { id: 'rk' }, ['Vaccination', 'Vet visit', 'Medicine', 'Other'].map(k => h('option', { value: k }, k)));
+    add.onclick = () => busy(add, e2, async () => { await api('record', guard({ pet: p.id, kind: rk.value, title: val('rt'), date: val('rd'), due: val('ru') })); await reopen(p.id); });
+    show(h('h2', {}, raw(p.name)), share(location.origin + '/p/' + p.tag), form, h('h2', {}, 'Health records'), h('div', { class: 'c' }, h('p', { class: 'm' }, 'Only you can see these records.'), p.records.map(r => h('div', { class: 'tok' }, h('span', {}, h('b', {}, raw(r.title)), h('br'), h('span', { class: 'm' }, raw([t(r.kind), day(r.date), r.due && t('Next date') + ': ' + day(r.due)].filter(Boolean).join(', ')))), h('button', { class: 'b sm', onclick: () => busy(add, e2, async () => { await api('record', { pet: p.id, remove: r.id }); await reopen(p.id); }) }, 'Delete'))), h('label', { for: 'rk' }, 'Health records'), rk, field('rt', 'Details', '', { maxlength: 120 }), field('rd', 'Date', '', { type: 'date' }), field('ru', 'Next date', '', { type: 'date' }), e2, h('div', { class: 'row' }, add)));
+  }
+  return { card, pets };
+}

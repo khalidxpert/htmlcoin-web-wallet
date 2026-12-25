@@ -160,3 +160,68 @@ Details van één token
 Toon het gekoppelde adres
 Ontkoppel de wallet
 Stuur eerst /login, of een adres dat met H begint.
+Kaart
+Huisdieren
+Log in met je wallet
+Je wallet ondertekent een kort bericht als bewijs dat het adres van jou is. Er gaan geen munten weg en er zijn geen kosten.
+Inloggen
+Uitloggen
+Maak of open eerst een wallet.
+Digitale kaart
+Deel je contactgegevens met één link of QR-code.
+Bewaar gezondheidsgegevens en maak een pagina die helpt als een dier zoekraakt.
+Iedereen met de link kan deze pagina zien. Zet er alleen op wat je wilt delen.
+Foto
+Foto verwijderen
+Naam
+Beroep of functie
+Bedrijf
+Over mij
+Telefoon
+E-mail
+Website
+Stad
+Link van de kaart
+Gebruik 3 tot 40 kleine letters, cijfers of streepjes.
+Deze link is al bezet.
+Kleur
+Mijn HTMLCOIN-adres tonen
+Opslaan
+Opgeslagen
+Pagina bekijken
+Link kopiëren
+Wissen
+Voorgoed wissen?
+Contact opslaan
+Bellen
+Deze pagina melden
+Huisdier toevoegen
+Dier
+Hond
+Kat
+Vogel
+Konijn
+Paard
+Ras
+Geboortedatum
+Mijn telefoonnummer op de dierenpagina tonen
+Dit dier is vermist
+Vermiste dieren
+VERMIST
+Heb je dit dier gevonden, neem dan contact op met de eigenaar.
+Gezondheidsgegevens
+Vaccinatie
+Bezoek aan dierenarts
+Medicijn
+Details
+Datum
+Volgende datum
+Toevoegen
+Alleen jij kunt deze gegevens zien.
+Deze pagina bestaat niet.
+Schrijf een naam.
+Deze foto kan niet worden gebruikt. Kies een JPG- of PNG-afbeelding.
+Je kunt maximaal 5 huisdieren toevoegen.
+Log opnieuw in.
+Schrijf de details en een datum.
+Er zijn geen dieren als vermist gemeld.

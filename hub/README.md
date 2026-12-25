@@ -43,3 +43,7 @@ The site, wallet, support pages and white paper have 18 languages (`src/lang.mjs
 ## Visitor counts
 
 `web/visits.js` counts visits per day and country without storing addresses. `web/country.bin` is packed from geo-whois-asn-country (CC0-1.0).
+
+## Members
+
+`web/members.js` signs people in with a message signed by their HTMLCOIN wallet and stores digital cards and pets. The node checks the signature with `verifymessage`.

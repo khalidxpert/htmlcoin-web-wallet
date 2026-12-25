@@ -26,7 +26,7 @@ export function fromWif(wif) {
   const d = b58.decode(String(wif).trim());
   if (d[0] !== WIF || !(d.length === 33 || (d.length === 34 && d[33] === 1))) throw new Error('This is not an HTMLCOIN private key.');
   const priv = d.slice(1, 33);
-  return { priv, address: pubToAddress(secp256k1.getPublicKey(priv, d.length === 34)) };
+  return { priv, compressed: d.length === 34, address: pubToAddress(secp256k1.getPublicKey(priv, d.length === 34)) };
 }
 const enc = new TextEncoder(), dec = new TextDecoder(), ITER = 600000;
 const b64 = u => btoa(String.fromCharCode(...u)), ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));

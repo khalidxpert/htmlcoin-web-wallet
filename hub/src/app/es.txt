@@ -160,3 +160,68 @@ Detalles de un token
 Muestra la dirección conectada
 Desconecta el monedero
 Envía primero /login o una dirección que empiece por H.
+Tarjeta
+Mascotas
+Entra con tu monedero
+Tu monedero firma un mensaje breve para demostrar que la dirección es tuya. No se mueven monedas ni se paga comisión.
+Entrar
+Salir
+Primero crea o abre un monedero.
+Tarjeta digital
+Comparte tus datos de contacto con un enlace o código QR.
+Guarda su historial de salud y crea una página que ayude si se pierde.
+Cualquiera con el enlace puede ver esta página. Añade solo lo que quieras compartir.
+Foto
+Quitar foto
+Nombre
+Trabajo o cargo
+Empresa
+Sobre mí
+Teléfono
+Correo
+Sitio web
+Ciudad
+Enlace de la tarjeta
+Usa de 3 a 40 letras minúsculas, números o guiones.
+Este enlace ya está ocupado.
+Color
+Mostrar mi dirección HTMLCOIN
+Guardar
+Guardado
+Ver página
+Copiar enlace
+Borrar
+¿Borrar para siempre?
+Guardar contacto
+Llamar
+Denunciar esta página
+Añadir mascota
+Animal
+Perro
+Gato
+Pájaro
+Conejo
+Caballo
+Raza
+Fecha de nacimiento
+Mostrar mi teléfono en la página de la mascota
+Esta mascota está perdida
+Mascotas perdidas
+PERDIDA
+Si encontraste esta mascota, contacta con su dueño.
+Historial de salud
+Vacuna
+Visita al veterinario
+Medicina
+Detalles
+Fecha
+Próxima fecha
+Añadir
+Solo tú puedes ver este historial.
+Esta página no existe.
+Escribe un nombre.
+No se puede usar esta foto. Elige una imagen JPG o PNG.
+Puedes añadir hasta 5 mascotas.
+Vuelve a entrar.
+Escribe los detalles y una fecha.
+No hay mascotas marcadas como perdidas.

@@ -160,3 +160,68 @@ Einzelheiten zu einem Token
 Verbundene Adresse zeigen
 Wallet trennen
 Sende zuerst /login oder eine Adresse, die mit H beginnt.
+Karte
+Haustiere
+Mit deiner Wallet anmelden
+Deine Wallet signiert eine kurze Nachricht und beweist so, dass die Adresse dir gehört. Es werden keine Coins bewegt und keine Gebühr gezahlt.
+Anmelden
+Abmelden
+Erstelle oder öffne zuerst eine Wallet.
+Digitale Karte
+Teile deine Kontaktdaten mit einem Link oder QR-Code.
+Führe Gesundheitseinträge und erstelle eine Seite, die hilft, wenn ein Tier verloren geht.
+Jeder mit dem Link kann diese Seite sehen. Gib nur an, was du teilen möchtest.
+Foto
+Foto entfernen
+Name
+Beruf oder Titel
+Firma
+Über mich
+Telefon
+E-Mail
+Website
+Stadt
+Link der Karte
+Verwende 3 bis 40 Kleinbuchstaben, Ziffern oder Bindestriche.
+Dieser Link ist schon vergeben.
+Farbe
+Meine HTMLCOIN-Adresse zeigen
+Speichern
+Gespeichert
+Seite ansehen
+Link kopieren
+Löschen
+Endgültig löschen?
+Kontakt speichern
+Anrufen
+Diese Seite melden
+Haustier hinzufügen
+Tier
+Hund
+Katze
+Vogel
+Kaninchen
+Pferd
+Rasse
+Geburtsdatum
+Meine Telefonnummer auf der Tierseite zeigen
+Dieses Tier ist vermisst
+Vermisste Tiere
+VERMISST
+Wenn du dieses Tier gefunden hast, melde dich beim Besitzer.
+Gesundheitseinträge
+Impfung
+Tierarztbesuch
+Medikament
+Einzelheiten
+Datum
+Nächstes Datum
+Hinzufügen
+Nur du kannst diese Einträge sehen.
+Diese Seite gibt es nicht.
+Schreibe einen Namen.
+Dieses Foto geht nicht. Wähle ein JPG- oder PNG-Bild.
+Du kannst bis zu 5 Haustiere hinzufügen.
+Bitte melde dich erneut an.
+Schreibe die Einzelheiten und ein Datum.
+Kein Tier ist als vermisst gemeldet.

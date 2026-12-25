@@ -64,6 +64,7 @@ async function link(req) {
   if (links.size > 3000) return [429, { error: 'Too many tries. Please wait and try again.' }];
   links.set(d.code, { a: d.address, t: now() + 600 }); return [200, {}];
 }
+const members = require('./members.js')({ rpc, Bad: desk.Bad, limit: desk.limit, admin: desk.admin });
 const hub = require('./tokens.js')({ rpc, tokens: TOKENS, state: () => st, log });
 const hits = new Map(); setInterval(() => hits.clear(), 60000).unref();
 const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); return c > n; };
@@ -72,19 +73,29 @@ const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-refer
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors https://web.telegram.org" };
 const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const FILES = { '/': 'landing.html', '/app': 'app.html', '/whitepaper': 'book.html', '/admin': 'admin.html' };
-for (const f of ['landing.js', 'app.js', 'book.js', 'admin.js', 'style.css', 'site.css', 'logo.png', 'map.svg', 'b3.woff2', 'b6.woff2']) FILES['/' + f] = f;
+for (const f of ['landing.js', 'app.js', 'book.js', 'admin.js', 'pub.js', 'style.css', 'site.css', 'logo.png', 'map.svg', 'b3.woff2', 'b6.woff2']) FILES['/' + f] = f;
 const json = (res, c, o) => { res.writeHead(c, { ...HEAD, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
 http.createServer(async (req, res) => {
   try {
     const p = new URL(req.url, 'http://x').pathname, f = Object.hasOwn(FILES, p) && FILES[p];
     // Caddy writes the real visitor address last. Other headers can be faked by the visitor.
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',').pop().trim();
+    if (p.startsWith('/api/m/')) { const [c, o] = await members.api(req, p.slice(7), ip); return json(res, c, o); }
     if (p === '/api/link' && req.method === 'POST') { if (lim('link' + ip, 20)) return json(res, 429, { error: 'Too many tries. Please wait and try again.' }); const [c, o] = await link(req); return json(res, c, o); }
     if (req.method === 'POST' || p.startsWith('/api/desk/')) { const [c, o] = await desk(req, p, ip); return json(res, c, o); }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Not allowed' });
     if (f) { const x = f.split('.').pop();
       if (req.method === 'GET' && x === 'html' && f !== 'admin.html') try { visits.count(ip, req.headers['user-agent'], /[?&]tg=1(&|$)/.test(req.url)); } catch (e) { log('visits', e.message); }
       res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
+    const pub = /^\/(c|p)\/([a-z0-9-]{3,40})(\.vcf)?$/.exec(p), pic = /^\/media\/([0-9a-f]{32})\.jpg$/.exec(p);
+    if (pic) { const b = members.image(pic[1]); if (!b) return json(res, 404, { error: 'Not found' }); res.writeHead(200, { ...HEAD, 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' }); return res.end(req.method === 'HEAD' ? '' : b); }
+    if (pub) {
+      const base = 'https://' + String(req.headers.host || '').replace(/[^\w.:-]/g, '');
+      if (pub[3]) { const b = pub[1] === 'c' && members.vcf(pub[2], base + '/c/' + pub[2]); if (!b) return json(res, 404, { error: 'Not found' }); res.writeHead(200, { ...HEAD, 'Content-Type': 'text/vcard; charset=utf-8', 'Content-Disposition': 'attachment; filename="' + pub[2] + '.vcf"', 'Cache-Control': 'no-cache' }); return res.end(b); }
+      const g = members.page(pub[1], pub[2]), data = JSON.stringify({ kind: pub[1], key: pub[2], d: g.d }).replace(/</g, '\\u003c'), fill = { TITLE: g.title, ABOUT: g.about, IMAGE: g.photo ? base + g.photo : base + '/logo.png', DATA: data, ROBOTS: pub[1] === 'c' && g.d ? 'index' : 'noindex' };
+      if (g.d && req.method === 'GET') try { visits.count(ip, req.headers['user-agent'], false); } catch {}
+      res.writeHead(g.d ? 200 : 404, { ...HEAD, 'Content-Type': T.html, 'Cache-Control': 'no-cache' }); return res.end(fs.readFileSync(path.join(PUB, 'pub.html'), 'utf8').replace(/%([A-Z]+)%/g, (m, k) => fill[k] ?? m));
+    }
     if (p === '/api/status') return json(res, 200, st);
     if (p.startsWith('/api/link/')) { const k = p.slice(10), v = links.get(k); if (v) links.delete(k); return json(res, 200, { address: v && v.t > now() ? v.a : null }); }
     if (p === '/api/hrc20') return json(res, 200, hub.list());

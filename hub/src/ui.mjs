@@ -5,6 +5,8 @@ import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
 import { desk } from './desk.mjs';
+import { drawQr } from './qr.mjs';
+import { members } from './members.mjs';
 import { t, errText, setLang, startLang, lang, NAMES } from './i18n.mjs';
 const KEY = 'htmlcoinWallet1', $main = document.getElementById('main');
 const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.flat(9).filter(x => x != null && x !== false).map(x => typeof x === 'string' ? t(x) : x)); return e; };
@@ -32,7 +34,7 @@ function home() {
   const inp = h('input', { id: 'look', autocomplete: 'off', spellcheck: 'false', placeholder: 'H…' }), err = errBox(), out = h('div'), btn = h('button', {}, 'Check balance');
   btn.onclick = () => busy(btn, err, async () => { out.replaceChildren(); const a = inp.value.trim(); if (!W.decodeAddress(a)) throw new Error('This is not an HTMLCOIN address.'); out.replaceChildren(await assets(a)); });
   show(h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
-    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new')),
+    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new')),
     h('h2', {}, 'Check any address'), h('div', { class: 'c' }, h('label', { for: 'look' }, 'HTMLCOIN address'), inp, h('div', { class: 'row' }, btn), err, out));
 }
 const card = (href, name, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, name), h('div', { class: 'm' }, d));
@@ -96,7 +98,7 @@ function connect(w) {
   btn.onclick = () => busy(btn, err, async () => { const r = await fetch('/api/link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: link, address: w.address }) }); if (!r.ok) throw new Error((await r.json()).error); unlink(); box.replaceChildren(h('b', {}, 'Connected. You can go back to the chat.')); if (inTelegram()) setTimeout(() => post('web_app_close'), 1200); });
   return box;
 }
-function qr(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), s = 8, m = 4, c = h('canvas', { class: 'qr', role: 'img', 'aria-label': 'QR code of your address' }); c.width = c.height = (n + m * 2) * s; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000'; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + m) * s, (r + m) * s, s, s); return c; }
+const qr = text => drawQr(qrcode, text);
 function opened(w) {
   const box = h('div', {}, 'Loading balance…'), err = errBox(), re = h('button', { class: 'b' }, 'Refresh');
   const fill = () => busy(re, err, async () => box.replaceChildren(await assets(w.address))); re.onclick = fill;
@@ -141,11 +143,12 @@ async function tokensPage() {
   } catch (e) { box.replaceChildren(h('p', { class: 'err', role: 'alert' }, errText(e.message))); }
 }
 
-const pages = { home, wallet, tokens: tokensPage, spin, news: D.news, support: D.support };
+const M = members({ h, show, errBox, busy, load, qr });
+const pages = { home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), spin, news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === page; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));
 function words() { for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); sel.value = lang(); }
 // Changing the language redraws the page, so it is locked while a new phrase is on screen or something has been typed.
-sel.onchange = () => { if (secret || [...document.querySelectorAll('#main input:not([type=checkbox]),#main textarea')].some(e => e.value)) { sel.value = lang(); sel.classList.add('no'); setTimeout(() => sel.classList.remove('no'), 600); return; } setLang(sel.value); try { localStorage.setItem('hcLang', lang()); } catch {} words(); route(); };
+sel.onchange = () => { if (secret || [...document.querySelectorAll('#main input:not([type=checkbox]):not([type=radio]),#main textarea')].some(e => e.value)) { sel.value = lang(); sel.classList.add('no'); setTimeout(() => sel.classList.remove('no'), 600); return; } setLang(sel.value); try { localStorage.setItem('hcLang', lang()); } catch {} words(); route(); };
 startLang(); words(); addEventListener('hashchange', route); route(); tick(); setInterval(tick, 20000); D.poll(); setInterval(D.poll, 60000);
