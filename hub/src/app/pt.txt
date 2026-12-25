@@ -444,3 +444,8 @@ Este token não foi encontrado na cadeia.
 Este token já está listado.
 Busque por nome, símbolo ou contrato
 Mostrar mais
+Estatísticas
+Bloco mais recente: {0}
+Staking
+Você já pode fazer staking com a carteira de computador da HTMLCOIN: mantenha-a aberta e desbloqueada para staking. Fazer isso por esta carteira exige uma atualização da rede, que estamos preparando.
+A listagem é grátis. A equipe verifica cada token primeiro.

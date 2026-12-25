@@ -444,3 +444,8 @@ Token ini tidak ditemukan di chain.
 Token ini sudah terdaftar.
 Cari dengan nama, simbol, atau kontrak
 Tampilkan lagi
+Statistik
+Blok terbaru: {0}
+Staking
+Anda sudah bisa melakukan staking dengan dompet desktop HTMLCOIN: biarkan terbuka dan tidak terkunci untuk staking. Staking dari dompet ini memerlukan pembaruan jaringan yang sedang kami siapkan.
+Pendaftaran gratis. Tim memeriksa setiap token lebih dulu.

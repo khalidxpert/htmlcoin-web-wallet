@@ -444,3 +444,8 @@ Bu token zincirde bulunamadı.
 Bu token zaten listede.
 Ad, sembol veya sözleşmeyle ara
 Daha fazla göster
+İstatistikler
+En yeni blok: {0}
+Staking
+HTMLCOIN masaüstü cüzdanıyla bugün stake edebilirsiniz: cüzdanı açık ve staking için kilitsiz tutun. Bu cüzdandan staking için hazırladığımız bir ağ güncellemesi gerekir.
+Listeleme ücretsizdir. Ekip önce her tokeni inceler.

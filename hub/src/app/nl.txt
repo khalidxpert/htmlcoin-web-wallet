@@ -444,3 +444,8 @@ Deze token is niet op de chain gevonden.
 Deze token is al genoteerd.
 Zoek op naam, symbool of contract
 Meer tonen
+Statistieken
+Nieuwste blok: {0}
+Staken
+Je kunt vandaag al staken met de HTMLCOIN-desktopwallet: houd hem open en ontgrendeld voor staken. Staken vanuit deze wallet vraagt een netwerkupdate, die we voorbereiden.
+Noteren is gratis. Het team bekijkt elke token eerst.

@@ -444,3 +444,8 @@ This token was not found on the chain.
 This token is already listed.
 Search by name, symbol or contract
 Show more
+Statistics
+Newest block: {0}
+Staking
+You can stake today with the HTMLCOIN desktop wallet: keep it open and unlocked for staking. Staking from this wallet needs a network update, which we are preparing.
+Listing is free. The team checks each token first.

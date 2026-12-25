@@ -444,3 +444,8 @@ Dieser Token wurde auf der Chain nicht gefunden.
 Dieser Token ist bereits gelistet.
 Nach Name, Kürzel oder Vertrag suchen
 Mehr anzeigen
+Statistik
+Neuester Block: {0}
+Staking
+Sie können schon heute mit der HTMLCOIN-Desktop-Wallet staken: Lassen Sie sie offen und für das Staking entsperrt. Staking mit dieser Wallet braucht ein Netzwerk-Update, das wir vorbereiten.
+Das Listing ist kostenlos. Das Team prüft jeden Token zuerst.

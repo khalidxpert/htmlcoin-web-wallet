@@ -444,3 +444,8 @@ Este token no se encontró en la cadena.
 Este token ya está listado.
 Busca por nombre, símbolo o contrato
 Ver más
+Estadísticas
+Bloque más reciente: {0}
+Staking
+Ya puedes hacer staking con el monedero de escritorio de HTMLCOIN: mantenlo abierto y desbloqueado para staking. Hacerlo desde este monedero requiere una actualización de la red que estamos preparando.
+El listado es gratis. El equipo revisa primero cada token.

@@ -446,6 +446,11 @@ This token was not found on the chain.
 This token is already listed.
 Search by name, symbol or contract
 Show more
+Statistics
+Newest block: {0}
+Staking
+You can stake today with the HTMLCOIN desktop wallet: keep it open and unlocked for staking. Staking from this wallet needs a network update, which we are preparing.
+Listing is free. The team checks each token first.
 `;var de=`Simula
 Wallet
 Spin
@@ -892,6 +897,11 @@ Hindi nakita ang token na ito sa chain.
 Nakalista na ang token na ito.
 Maghanap ayon sa pangalan, simbolo o contract
 Magpakita pa
+Estadistika
+Pinakabagong block: {0}
+Staking
+Puwede ka nang mag-stake ngayon gamit ang desktop wallet ng HTMLCOIN: panatilihin itong bukas at naka-unlock para sa staking. Kailangan ng update ng network ang staking mula sa wallet na ito, at inihahanda namin iyon.
+Libre ang paglista. Sinusuri muna ng team ang bawat token.
 `;var ue=`ہوم
 والٹ
 سپن
@@ -1338,6 +1348,11 @@ HTML میں رقم
 یہ ٹوکن پہلے سے لسٹ ہے۔
 نام، علامت یا کنٹریکٹ سے تلاش کریں
 مزید دکھائیں
+اعداد و شمار
+تازہ ترین بلاک: {0}
+سٹیکنگ
+آپ آج ہی HTMLCOIN کے ڈیسک ٹاپ والٹ سے سٹیک کر سکتے ہیں: اسے کھلا اور سٹیکنگ کے لیے ان لاک رکھیں۔ اس والٹ سے سٹیکنگ کے لیے نیٹ ورک کی اپڈیٹ چاہیے، جو ہم تیار کر رہے ہیں۔
+لسٹنگ مفت ہے۔ ٹیم پہلے ہر ٹوکن دیکھتی ہے۔
 `;var ce=`होम
 वॉलेट
 स्पिन
@@ -1784,6 +1799,11 @@ HTML में रकम
 यह टोकन पहले से सूचीबद्ध है।
 नाम, प्रतीक या कॉन्ट्रैक्ट से खोजें
 और दिखाएँ
+आँकड़े
+सबसे नया ब्लॉक: {0}
+स्टेकिंग
+आप आज ही HTMLCOIN के डेस्कटॉप वॉलेट से स्टेक कर सकते हैं: उसे खुला और स्टेकिंग के लिए अनलॉक रखें। इस वॉलेट से स्टेकिंग के लिए नेटवर्क अपडेट चाहिए, जिसे हम तैयार कर रहे हैं।
+लिस्टिंग मुफ़्त है। टीम पहले हर टोकन जाँचती है।
 `;var ge=`الرئيسية
 المحفظة
 العجلة
@@ -2230,6 +2250,11 @@ HTML में रकम
 هذا الرمز مدرج بالفعل.
 ابحث بالاسم أو الاختصار أو العقد
 عرض المزيد
+الإحصاءات
+أحدث كتلة: {0}
+التخزين
+يمكنك التخزين اليوم بمحفظة HTMLCOIN لسطح المكتب: أبقها مفتوحة وغير مقفلة للتخزين. التخزين من هذه المحفظة يحتاج إلى تحديث للشبكة نعمل على إعداده.
+الإدراج مجاني. يفحص الفريق كل رمز أولًا.
 `;var me=`خانه
 کیف پول
 گردونه
@@ -2676,6 +2701,11 @@ HTML بیشتر به رأی وزن بیشتری می‌دهد، با سقفی ب
 این توکن از قبل فهرست شده است.
 جستجو با نام، نماد یا قرارداد
 نمایش بیشتر
+آمار
+تازه‌ترین بلوک: {0}
+سهام‌گذاری
+همین امروز می‌توانید با کیف پول رومیزی HTMLCOIN سهام‌گذاری کنید: آن را باز و برای سهام‌گذاری بدون قفل نگه دارید. سهام‌گذاری از این کیف پول به به‌روزرسانی شبکه نیاز دارد که در حال آماده کردن آن هستیم.
+فهرست شدن رایگان است. تیم نخست هر توکن را بررسی می‌کند.
 `;var he=`Inicio
 Monedero
 Ruleta
@@ -3122,6 +3152,11 @@ Este token no se encontró en la cadena.
 Este token ya está listado.
 Busca por nombre, símbolo o contrato
 Ver más
+Estadísticas
+Bloque más reciente: {0}
+Staking
+Ya puedes hacer staking con el monedero de escritorio de HTMLCOIN: mantenlo abierto y desbloqueado para staking. Hacerlo desde este monedero requiere una actualización de la red que estamos preparando.
+El listado es gratis. El equipo revisa primero cada token.
 `;var pe=`Início
 Carteira
 Roleta
@@ -3568,6 +3603,11 @@ Este token não foi encontrado na cadeia.
 Este token já está listado.
 Busque por nome, símbolo ou contrato
 Mostrar mais
+Estatísticas
+Bloco mais recente: {0}
+Staking
+Você já pode fazer staking com a carteira de computador da HTMLCOIN: mantenha-a aberta e desbloqueada para staking. Fazer isso por esta carteira exige uma atualização da rede, que estamos preparando.
+A listagem é grátis. A equipe verifica cada token primeiro.
 `;var ke=`Accueil
 Portefeuille
 Roue
@@ -4014,6 +4054,11 @@ Ce jeton n'a pas été trouvé sur la chaîne.
 Ce jeton est déjà référencé.
 Chercher par nom, symbole ou contrat
 Afficher plus
+Statistiques
+Bloc le plus récent : {0}
+Staking
+Vous pouvez déjà staker avec le portefeuille de bureau HTMLCOIN : laissez-le ouvert et déverrouillé pour le staking. Le staking depuis ce portefeuille demande une mise à jour du réseau, que nous préparons.
+Le référencement est gratuit. L'équipe vérifie d'abord chaque jeton.
 `;var be=`Start
 Wallet
 Glücksrad
@@ -4460,6 +4505,11 @@ Dieser Token wurde auf der Chain nicht gefunden.
 Dieser Token ist bereits gelistet.
 Nach Name, Kürzel oder Vertrag suchen
 Mehr anzeigen
+Statistik
+Neuester Block: {0}
+Staking
+Sie können schon heute mit der HTMLCOIN-Desktop-Wallet staken: Lassen Sie sie offen und für das Staking entsperrt. Staking mit dieser Wallet braucht ein Netzwerk-Update, das wir vorbereiten.
+Das Listing ist kostenlos. Das Team prüft jeden Token zuerst.
 `;var ve=`Start
 Wallet
 Rad
@@ -4906,6 +4956,11 @@ Deze token is niet op de chain gevonden.
 Deze token is al genoteerd.
 Zoek op naam, symbool of contract
 Meer tonen
+Statistieken
+Nieuwste blok: {0}
+Staken
+Je kunt vandaag al staken met de HTMLCOIN-desktopwallet: houd hem open en ontgrendeld voor staken. Staken vanuit deze wallet vraagt een netwerkupdate, die we voorbereiden.
+Noteren is gratis. Het team bekijkt elke token eerst.
 `;var ye=`Главная
 Кошелёк
 Колесо
@@ -5352,6 +5407,11 @@ Telegram-бот: весь хаб как приложение, с баланса�
 Этот токен уже в списке.
 Искать по названию, символу или контракту
 Показать ещё
+Статистика
+Последний блок: {0}
+Стейкинг
+Стейкинг уже доступен в настольном кошельке HTMLCOIN: держите его открытым и разблокированным для стейкинга. Для стейкинга из этого кошелька нужно обновление сети, мы его готовим.
+Листинг бесплатный. Сначала команда проверяет каждый токен.
 `;var fe=`Ana sayfa
 Cüzdan
 Çark
@@ -5798,6 +5858,11 @@ Bu token zincirde bulunamadı.
 Bu token zaten listede.
 Ad, sembol veya sözleşmeyle ara
 Daha fazla göster
+İstatistikler
+En yeni blok: {0}
+Staking
+HTMLCOIN masaüstü cüzdanıyla bugün stake edebilirsiniz: cüzdanı açık ve staking için kilitsiz tutun. Bu cüzdandan staking için hazırladığımız bir ağ güncellemesi gerekir.
+Listeleme ücretsizdir. Ekip önce her tokeni inceler.
 `;var Te=`Beranda
 Dompet
 Roda
@@ -6244,6 +6309,11 @@ Token ini tidak ditemukan di chain.
 Token ini sudah terdaftar.
 Cari dengan nama, simbol, atau kontrak
 Tampilkan lagi
+Statistik
+Blok terbaru: {0}
+Staking
+Anda sudah bisa melakukan staking dengan dompet desktop HTMLCOIN: biarkan terbuka dan tidak terkunci untuk staking. Staking dari dompet ini memerlukan pembaruan jaringan yang sedang kami siapkan.
+Pendaftaran gratis. Tim memeriksa setiap token lebih dulu.
 `;var Ce=`Trang chủ
 Ví
 Vòng quay
@@ -6690,6 +6760,11 @@ Không tìm thấy token này trên chuỗi.
 Token này đã được niêm yết.
 Tìm theo tên, ký hiệu hoặc hợp đồng
 Xem thêm
+Thống kê
+Khối mới nhất: {0}
+Stake
+Bạn có thể stake ngay hôm nay bằng ví máy tính HTMLCOIN: giữ ví mở và mở khóa để stake. Stake từ ví này cần một bản cập nhật mạng mà chúng tôi đang chuẩn bị.
+Niêm yết miễn phí. Đội ngũ kiểm tra từng token trước.
 `;var He=`홈
 지갑
 룰렛
@@ -7136,6 +7211,11 @@ HTML 금액
 이미 등록된 토큰입니다.
 이름, 심볼, 계약으로 검색
 더 보기
+통계
+최신 블록: {0}
+스테이킹
+HTMLCOIN 데스크톱 지갑으로 지금 바로 스테이킹할 수 있습니다. 지갑을 열어 두고 스테이킹용으로 잠금 해제해 두세요. 이 지갑에서 스테이킹하려면 네트워크 업데이트가 필요하며 준비 중입니다.
+등록은 무료입니다. 팀이 먼저 모든 토큰을 확인합니다.
 `;var we=`ホーム
 ウォレット
 ルーレット
@@ -7582,6 +7662,11 @@ HTMLの数量
 このトークンはすでに掲載されています。
 名前、シンボル、コントラクトで検索
 もっと見る
+統計
+最新ブロック:{0}
+ステーキング
+HTMLCOINのデスクトップウォレットで今すぐステーキングできます。ウォレットを開き、ステーキング用にロックを解除しておいてください。このウォレットからのステーキングにはネットワークの更新が必要で、現在準備中です。
+掲載は無料です。先にチームが各トークンを確認します。
 `;var Me=`首页
 钱包
 转盘
@@ -8028,6 +8113,11 @@ HTML 数量
 此代币已被收录。
 按名称、符号或合约搜索
 显示更多
+统计
+最新区块:{0}
+质押
+您现在就可以用 HTMLCOIN 桌面钱包质押:保持钱包打开并为质押解锁。从本钱包质押需要网络更新,我们正在准备。
+收录免费。团队会先审核每个代币。
 `;var Sa="about tech paper com sup h1 sub cta1 cta2 st_sync st_pause st_live st_off blocks about_h about_p tech_h t1h t1 t2h t2 t3h t3 n1 n2 n3 plan_h p1 p2 p3 p4 wallet_h wallet_p paper_h paper_p com_h com_p who_h who_p foot".split(" ");var Le=["ur","ar","fa"];var Ne={en:F,tl:de,ur:ue,hi:ce,ar:ge,fa:me,es:he,pt:pe,fr:ke,de:be,nl:ve,ru:ye,tr:fe,id:Te,vi:Ce,ko:He,ja:we,zh:Me},ee=r=>r.trimEnd().split(`
 `),sa=new Map(ee(F).map((r,m)=>[r,m])),Y="en",Ae=ee(F);function la(r){Y=Ne[r]?r:"en",Ae=ee(Ne[Y]),document.documentElement.lang=Y,document.documentElement.dir=Le.includes(Y)?"rtl":"ltr"}function Ie(){let r;try{r=localStorage.getItem("hcLang")}catch{}la(r)}var x=(r,...m)=>{let g=sa.get(r);return(g===void 0?r:Ae[g]).replace(/\{(\d)\}/g,(t,i)=>m[i])};function Oe(r,m){let g=r(0,"M");g.addData(m),g.make();let t=g.getModuleCount(),i=8,l=4,a=document.createElement("canvas");a.className="qr",a.setAttribute("role","img"),a.setAttribute("aria-label","QR code"),a.width=a.height=(t+l*2)*i;let e=a.getContext("2d");e.fillStyle="#fff",e.fillRect(0,0,a.width,a.height),e.fillStyle="#000";for(let u=0;u<t;u++)for(let k=0;k<t;k++)g.isDark(u,k)&&e.fillRect((k+l)*i,(u+l)*i,i,i);return a}var ze={telegram:"Telegram",x:"X",facebook:"Facebook",instagram:"Instagram",linkedin:"LinkedIn",youtube:"YouTube"};Ie();var{kind:ne,key:Z,d:v}=JSON.parse(document.getElementById("data").textContent),A=r=>document.createTextNode(r),C=(r,m,...g)=>{let t=document.createElement(r);for(let[i,l]of Object.entries(m||{}))i==="class"?t.className=l:l!==!1&&l!=null&&t.setAttribute(i,l);return t.append(...g.flat(9).filter(i=>i!=null&&i!==!1&&i!=="").map(i=>typeof i=="string"?x(i):i)),t},S=(r,m,g="btn",t={})=>C("a",{class:g,href:r,...t},m),ae={target:"_blank",rel:"noopener nofollow ugc"},U=document.getElementById("main"),da=location.origin+"/"+ne+"/"+Z,Q=C("p",{class:"m mid"},S("/",A("HTMLCOIN"),"")," ",S("/app#support","Report this page",""));if(!v)U.append(C("div",{class:"c mid"},C("p",{},"This page does not exist.")),Q);else if(ne==="c")U.append(C("article",{class:"bcard"},C("div",{class:"top2 th"+v.color},v.photo&&C("img",{src:v.photo,alt:""})),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([v.role,v.company].filter(Boolean).join(", "))),v.city&&C("p",{class:"m"},A(v.city)),v.bio&&C("p",{class:"txt"},A(v.bio)),C("div",{class:"row"},v.phone&&S("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call"),v.email&&S("mailto:"+v.email,"Email","btn b"),v.web&&S(v.web,"Website","btn b",ae),S("/c/"+Z+".vcf","Save contact","btn b")),C("div",{class:"row"},Object.entries(ze).filter(([r])=>v[r]).map(([r,m])=>S(v[r],A(m),"btn b",ae))),v.address&&[C("p",{class:"lb"},"HTMLCOIN address"),C("div",{class:"addr"},A(v.address))],Oe(le,da))),Q);else if(ne==="l"){let r=C("div",{class:"row"}),m=C("p",{class:"err",role:"alert"}),g=C("button",{},"Contact"),t=null;try{t=JSON.parse(localStorage.getItem("hcMember"))}catch{}g.addEventListener("click",async()=>{g.disabled=!0,m.textContent="";try{let l=await fetch("/api/m/contact",{method:"POST",headers:{"Content-Type":"application/json","X-Member":t.key},body:JSON.stringify({tag:Z})}),a=await l.json();l.ok?r.replaceChildren(...[a.telegram&&S(a.telegram,A("Telegram"),"btn",ae),a.email&&S("mailto:"+a.email,A(a.email),"btn b"),a.phone&&S("tel:"+a.phone.replace(/[^0-9+]/g,""),A(a.phone),"btn b")].filter(Boolean)):m.textContent=x(a.error)}catch{m.textContent=x("Something went wrong. Please try again.")}g.disabled=!1}),r.addEventListener("click",()=>{if(!t)try{sessionStorage.setItem("hcBack",location.pathname)}catch{}});let i=S("/app#order",{service:"Order this service",job:"Apply for this job",sale:"Ask to buy"}[v.type]);i.addEventListener("click",()=>{try{sessionStorage.setItem("hcOrder",JSON.stringify({tag:Z,type:v.type,title:v.title}))}catch{}}),r.append(t?g:S("/app#signin","Sign in to see the contact details.","btn b")),U.append(C("article",{class:"bcard"},v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("p",{class:"m"},A([x({service:"Services",job:"Jobs",sale:"For sale"}[v.type]),x(v.cat),v.city].filter(Boolean).join(", "))),C("h1",{},A(v.title)),C("p",{class:"pr"},v.price?A(v.price):"Price to be agreed"),C("p",{class:"txt lft"},A(v.about)),v.seller&&C("p",{},S("/c/"+v.seller,"Digital card","")),C("div",{class:"row"},i),r,m,C("p",{class:"m"},"HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance."))),C("section",{class:"c"},C("h2",{},"Reviews"),v.rating.n>0&&C("p",{class:"pr"},A("★ "+v.rating.s+" ("+v.rating.n+")")),v.reviews.length?v.reviews.map(l=>C("p",{class:"txt lft"},A("★".repeat(l.stars)+"☆".repeat(5-l.stars)+(l.body?`
 `+l.body:"")))):C("p",{class:"m"},"No reviews yet."),C("p",{class:"m"},"Members write these reviews. HTMLCOIN does not check them.")),Q)}else U.append(C("article",{class:"bcard"},v.lost&&C("p",{class:"lost"},"LOST"),v.photo&&C("img",{class:"big2",src:v.photo,alt:""}),C("div",{class:"in"},C("h1",{},A(v.name)),C("p",{class:"m"},A([x(v.kind),v.breed,v.city].filter(Boolean).join(", "))),v.bio&&C("p",{class:"txt"},A(v.bio)),C("p",{},"If you found this pet, please contact the owner."),v.phone&&C("div",{class:"row"},S("tel:"+v.phone.replace(/[^0-9+]/g,""),"Call")),v.phone&&C("div",{class:"addr"},A(v.phone)))),Q);})();

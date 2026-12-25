@@ -444,3 +444,8 @@ Không tìm thấy token này trên chuỗi.
 Token này đã được niêm yết.
 Tìm theo tên, ký hiệu hoặc hợp đồng
 Xem thêm
+Thống kê
+Khối mới nhất: {0}
+Stake
+Bạn có thể stake ngay hôm nay bằng ví máy tính HTMLCOIN: giữ ví mở và mở khóa để stake. Stake từ ví này cần một bản cập nhật mạng mà chúng tôi đang chuẩn bị.
+Niêm yết miễn phí. Đội ngũ kiểm tra từng token trước.

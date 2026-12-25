@@ -444,3 +444,8 @@ Hindi nakita ang token na ito sa chain.
 Nakalista na ang token na ito.
 Maghanap ayon sa pangalan, simbolo o contract
 Magpakita pa
+Estadistika
+Pinakabagong block: {0}
+Staking
+Puwede ka nang mag-stake ngayon gamit ang desktop wallet ng HTMLCOIN: panatilihin itong bukas at naka-unlock para sa staking. Kailangan ng update ng network ang staking mula sa wallet na ito, at inihahanda namin iyon.
+Libre ang paglista. Sinusuri muna ng team ang bawat token.

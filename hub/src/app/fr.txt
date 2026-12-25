@@ -444,3 +444,8 @@ Ce jeton n'a pas été trouvé sur la chaîne.
 Ce jeton est déjà référencé.
 Chercher par nom, symbole ou contrat
 Afficher plus
+Statistiques
+Bloc le plus récent : {0}
+Staking
+Vous pouvez déjà staker avec le portefeuille de bureau HTMLCOIN : laissez-le ouvert et déverrouillé pour le staking. Le staking depuis ce portefeuille demande une mise à jour du réseau, que nous préparons.
+Le référencement est gratuit. L'équipe vérifie d'abord chaque jeton.
