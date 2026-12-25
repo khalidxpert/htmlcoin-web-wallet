@@ -2,7 +2,7 @@ import './tg.mjs';
 import { BOOK } from './book.mjs';
 import { NAMES, RTL } from './lang.mjs';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-let L; try { L = localStorage.getItem('hcLang'); } catch {} if (!BOOK[L]) L = (navigator.languages || []).map(x => x.toLowerCase().replace(/^fil/, 'tl').slice(0, 2)).find(x => BOOK[x]) || 'en';
+let L; try { L = localStorage.getItem('hcLang'); } catch {} if (!BOOK[L]) L = 'en';
 const sel = $('lang'); for (const k of Object.keys(BOOK)) sel.add(new Option(NAMES[k], k));
 const wide = matchMedia('(min-width:960px)'); let at = 0, leaves = [], faces = [], two = false;
 function build() {

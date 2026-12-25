@@ -21,7 +21,7 @@ const A = { en, tl, ur, hi, ar, fa, es, pt, fr, de, nl, ru, tr, id, vi, ko, ja, 
 let L = 'en', cur = lines(en);
 export const lang = () => L;
 export function setLang(l) { L = A[l] ? l : 'en'; cur = lines(A[L]); document.documentElement.lang = L; document.documentElement.dir = RTL.includes(L) ? 'rtl' : 'ltr'; }
-export function startLang() { let l; try { l = localStorage.getItem('hcLang'); } catch {} if (!A[l]) l = (navigator.languages || []).map(x => x.toLowerCase().replace(/^fil/, 'tl').slice(0, 2)).find(x => A[x]) || 'en'; setLang(l); }
+export function startLang() { let l; try { l = localStorage.getItem('hcLang'); } catch {} setLang(l); }
 // The English line is the key. Unknown text is returned unchanged.
 export const t = (s, ...v) => { const i = KEYS.get(s); return (i === undefined ? s : cur[i]).replace(/\{(\d)\}/g, (_, n) => v[n]); };
 export const has = l => !!A[l];

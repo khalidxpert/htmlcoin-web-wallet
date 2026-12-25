@@ -1,4 +1,6 @@
 // Makes the site feel like an app inside Telegram. It talks to Telegram directly, so no outside script is loaded.
+// The bot passes the language that the person chose there. Without a choice the site is in English.
+try { const u = new URL(location.href), l = u.searchParams.get('lang'); if (l) { if (/^[a-z]{2}$/.test(l)) localStorage.setItem('hcLang', l); u.searchParams.delete('lang'); history.replaceState(null, '', u); } } catch {}
 let on = false; try { on = sessionStorage.getItem('tg') === '1'; } catch {}
 if (/tgWebApp/.test(location.hash)) { on = true; try { sessionStorage.setItem('tg', '1'); } catch {} const keep = location.hash.replace(/^#?/, '').split(/[?&]?tgWebApp/)[0]; history.replaceState(null, '', location.pathname + location.search + (keep ? '#' + keep : '')); }
 export const inTelegram = () => on;

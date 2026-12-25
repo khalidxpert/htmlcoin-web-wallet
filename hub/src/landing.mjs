@@ -3,7 +3,7 @@ import { NAMES, RTL, strings } from './lang.mjs';
 if (/^#(wallet|spin|support|news)$/.test(location.hash)) location.replace('/app' + location.hash);
 const $ = i => document.getElementById(i), ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const sel = $('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));
-let L = ls.get('hcLang'); if (!NAMES[L]) L = (navigator.languages || []).map(x => x.toLowerCase().replace(/^fil/, 'tl').slice(0, 2)).find(x => NAMES[x]) || 'en';
+let L = ls.get('hcLang'); if (!NAMES[L]) L = 'en';
 let st = null;
 function paint() {
   const s = strings(L); document.documentElement.lang = L; document.documentElement.dir = RTL.includes(L) ? 'rtl' : 'ltr'; sel.value = L;

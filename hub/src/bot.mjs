@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { decodeAddress } from './wallet.mjs';
 import { hasSecret } from './desk.mjs';
 import { units } from './num.mjs';
-import { inLang as tr, has } from './i18n.mjs';
+import { inLang as tr, has, NAMES } from './i18n.mjs';
 import { BOT } from './botlang.mjs';
 const TOKEN = process.env.TG_TOKEN || '', API = process.env.TG_API || 'https://api.telegram.org', HUB = process.env.HUB_URL || 'http://htmlcoin-web:8799', SITE = process.env.SITE_URL || 'https://htmlcoin.digitalbloomco.us';
 const hide = s => String(s).split(TOKEN || '\0').join('***'), log = (...a) => console.log(new Date().toISOString(), ...a.map(hide)), sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -14,11 +14,12 @@ async function tg(method, body = {}, ms = 20000) {
 }
 if (process.argv[2] === 'check') { try { const me = await tg('getMe'); console.log('OK: bot @' + me.username); process.exit(0); } catch (e) { console.log('STOP: Telegram did not accept this token (' + hide(e.message) + ')'); process.exit(1); } }
 const db = new DatabaseSync((process.env.DATA_DIR || '/data') + '/bot.db');
-db.exec('PRAGMA journal_mode=WAL; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS chats(id INTEGER PRIMARY KEY, address TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);');
+db.exec('PRAGMA journal_mode=WAL; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS chats(id INTEGER PRIMARY KEY, address TEXT NOT NULL); CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT NOT NULL); CREATE TABLE IF NOT EXISTS lang(id INTEGER PRIMARY KEY, l TEXT NOT NULL);');
 const hub = async p => { const r = await fetch(HUB + p, { signal: AbortSignal.timeout(20000) }), j = await r.json(); if (!r.ok) throw new Error(j.error || 'hub'); return j; };
 const day = (l, t) => new Date(t * 1000).toLocaleDateString(l === 'en' ? 'en-GB' : l, { calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
-const langOf = m => { const c = String((m.from && m.from.language_code) || 'en').toLowerCase().replace(/^fil/, 'tl').slice(0, 2); return has(c) ? c : 'en'; };
-const button = (l, hash = '/', text) => ({ inline_keyboard: [[{ text: text || BOT[l].open, web_app: { url: SITE + hash.replace(/^([^#]*)/, '$1?tg=1') } }]] });
+const langOf = m => { const r = db.prepare('SELECT l FROM lang WHERE id=?').get(m.chat.id); return r && has(r.l) ? r.l : 'en'; };   // English unless the person chose another language
+const pack = l => l === 'en' ? '' : '&lang=' + l;
+const button = (l, hash = '/', text) => ({ inline_keyboard: [[{ text: text || BOT[l].open, web_app: { url: SITE + hash.replace(/^([^#]*)/, '$1?tg=1' + pack(l)) } }]] });
 const TXT = { syncing: 'Copying the chain', paused: 'Chain is paused', live: 'Chain is running', offline: 'Node is offline' };
 async function status(l) { const s = await hub('/api/status'), t = [tr(l, TXT[s.state] || TXT.offline)]; if (s.height) t.push(tr(l, '{0}% copied. Latest block here: {1}. Connected nodes: {2}.', Math.min(100, s.height / s.target * 100).toFixed(1), day(l, s.tipTime), s.peers)); return t.join('\n'); }
 const note = (l, r) => r.state === 'syncing' && r.tipTime ? tr(l, 'Not final. Our node has copied blocks up to {0}, so newer coins are not counted yet.', day(l, r.tipTime)) : r.state === 'paused' ? tr(l, 'Balance on {0}, the latest block we have.', day(l, r.tipTime)) : r.state === 'offline' ? tr(l, 'The node is offline, so this may be old.') : '';
@@ -39,12 +40,12 @@ async function token(l, want, a) {
   if (k.supply === null) t.push(tr(l, 'Our node has not reached this token yet.')); else t.push(tr(l, 'Total supply') + ': ' + units(k.supply, k.decimals), tr(l, 'Holders') + ': ' + n(k.holders), tr(l, 'Transfers') + ': ' + n(k.transfers));
   t.push(tr(l, 'No market price')); const d = a && decodeAddress(a); if (d && d.kind === 'key' && k.supply !== null) { const m = (await hub('/api/tokens/' + d.hash)).tokens.find(x => x.contract === k.contract); if (m) t.push('', tr(l, 'Your assets') + ': ' + units(m.balance, m.decimals) + ' ' + m.symbol); } return t.join('\n');
 }
-const CMDS = [['login', 'Connect your wallet'], ['balance', 'HTML and token balances'], ['hrc20', 'All your HRC20 tokens'], ['token', 'Details of one token'], ['wallet', 'Show the connected address'], ['logout', 'Disconnect the wallet'], ['status', 'Network'], ['news', 'News from the team'], ['support', 'Ask the team'], ['app', 'HTMLCOIN'], ['help', '?']];
-const help = l => CMDS.slice(0, 9).map(([c, d]) => '/' + c + '  ' + tr(l, d)).join('\n');
+const CMDS = [['login', 'Connect your wallet'], ['balance', 'HTML and token balances'], ['hrc20', 'All your HRC20 tokens'], ['token', 'Details of one token'], ['wallet', 'Show the connected address'], ['logout', 'Disconnect the wallet'], ['language', 'Language'], ['status', 'Network'], ['news', 'News from the team'], ['support', 'Ask the team'], ['app', 'HTMLCOIN'], ['help', '?']];
+const help = l => CMDS.slice(0, 10).map(([c, d]) => '/' + c + '  ' + tr(l, d)).join('\n');
 const remember = (chat, a) => db.prepare('INSERT INTO chats(id,address) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET address=excluded.address').run(chat, a);
 // Buttons from /login: the wallet page returns its address together with the one-time code.
 const wait = new Map();
-async function login(l, chat) { for (const [k, v] of wait) if (v.chat === chat) wait.delete(k); if (wait.size > 2000) throw new Error('too many logins'); const code = randomBytes(16).toString('base64url'); wait.set(code, { chat, l, t: Date.now() + 600000 }); return { inline_keyboard: [[{ text: tr(l, 'Connect wallet'), web_app: { url: SITE + '/app?tg=1&link=' + code + '#wallet' } }]] }; }
+async function login(l, chat) { for (const [k, v] of wait) if (v.chat === chat) wait.delete(k); if (wait.size > 2000) throw new Error('too many logins'); const code = randomBytes(16).toString('base64url'); wait.set(code, { chat, l, t: Date.now() + 600000 }); return { inline_keyboard: [[{ text: tr(l, 'Connect wallet'), web_app: { url: SITE + '/app?tg=1&link=' + code + pack(l) + '#wallet' } }]] }; }
 (async function collect() {
   for (const [k, v] of wait) { if (v.t < Date.now()) { wait.delete(k); continue; } try { const { address } = await hub('/api/link/' + k); if (address && decodeAddress(address)) { wait.delete(k); remember(v.chat, address); let b = address; try { b = await balance(v.l, address); } catch (e) { log('login', e.message); } await tg('sendMessage', { chat_id: v.chat, text: tr(v.l, 'Wallet connected') + '\n\n' + b + '\n\n' + help(v.l) }); } } catch (e) { log('login', e.message); } }
   setTimeout(collect, wait.size ? 2500 : 1000).unref();
@@ -61,6 +62,7 @@ async function onMessage(m) {
     if (c === 'login') return await say(tr(l, 'Press the button, open your wallet and tap "Connect to the bot". Your keys stay on your device.'), await login(l, chat));
     if (c === 'start') return await say(BOT[l].hi + '\n\n' + help(l) + '\n\n' + tr(l, 'Never send your 12 words, private key or password.'), { inline_keyboard: [...button(l).inline_keyboard, ...(await login(l, chat)).inline_keyboard] });
     if (c === 'help') return await say(help(l) + '\n\n' + tr(l, 'Never send your 12 words, private key or password.'), button(l));
+    if (c === 'language') return await say('Choose your language', { inline_keyboard: Object.entries(NAMES).reduce((r, [k, n], i) => { if (i % 3 === 0) r.push([]); r[r.length - 1].push({ text: n, callback_data: 'l:' + k }); return r; }, []) });
     if (c === 'app') return await say('HTMLCOIN', button(l));
     if (c === 'status') return await say(await status(l), button(l, '/app#home'));
     if (c === 'support') return await say(tr(l, 'Ask the team'), button(l, '/app#support', tr(l, 'Support')));
@@ -78,13 +80,19 @@ async function onMessage(m) {
     await say(await balance(l, a) + (mine ? '' : '\n\n' + BOT[l].saved), button(l, '/app#wallet', tr(l, 'Wallet')));
   } catch (e) { log('message', e.message); await say(tr(l, 'The node is busy or offline. Try again soon.')).catch(() => {}); }
 }
+async function onChoice(q) {
+  const l = String(q.data || '').slice(2), chat = q.message && q.message.chat; await tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
+  if (!chat || chat.type !== 'private' || !NAMES[l]) return;
+  db.prepare('INSERT INTO lang VALUES(?,?) ON CONFLICT(id) DO UPDATE SET l=excluded.l').run(chat.id, l); await tg('sendMessage', { chat_id: chat.id, text: help(l), reply_markup: button(l) });
+}
 async function setup() {
   const me = await tg('getMe'); log('bot @' + me.username);
   await tg('deleteWebhook', { drop_pending_updates: false });
   await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'HTMLCOIN', web_app: { url: SITE + '/?tg=1' } } });
 const list = l => CMDS.map(([command, d]) => ({ command, description: command === 'help' ? tr(l, 'Start here') : tr(l, d) }));
   await tg('setMyCommands', { commands: list('en') });
-  for (const l of Object.keys(BOT)) if (l !== 'en') try { await tg('setMyCommands', { commands: list(l), language_code: l }); } catch (e) { log('commands', l, e.message); }
+  // Earlier versions set the menu per language. Remove those, so the menu is in English for everyone.
+  for (const l of Object.keys(BOT)) if (l !== 'en') try { await tg('deleteMyCommands', { language_code: l }); } catch (e) { log('commands', l, e.message); }
 }
 let stop = false; for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; process.exit(0); });
 for (;;) { try { await setup(); break; } catch (e) { log('setup', e.message); if (e.code === 401 || e.code === 404) { log('The token was refused. Set it again.'); await sleep(300000); } else await sleep(10000); } }
@@ -92,7 +100,7 @@ const kv = db.prepare('SELECT v FROM kv WHERE k=?'), put = db.prepare('INSERT IN
 let off = Number((kv.get('offset') || { v: 0 }).v);
 while (!stop) {
   try {
-    const u = await tg('getUpdates', { offset: off, timeout: 50, allowed_updates: ['message'] }, 65000);
-    for (const x of u) { off = x.update_id + 1; put.run('offset', String(off)); if (x.message) try { await onMessage(x.message); } catch (e) { log('send', e.message); } }
+    const u = await tg('getUpdates', { offset: off, timeout: 50, allowed_updates: ['message', 'callback_query'] }, 65000);
+    for (const x of u) { off = x.update_id + 1; put.run('offset', String(off)); if (x.callback_query) try { await onChoice(x.callback_query); } catch (e) { log('choice', e.message); } if (x.message) try { await onMessage(x.message); } catch (e) { log('send', e.message); } }
   } catch (e) { log('poll', e.message); await sleep((e.wait || 5) * 1000); }
 }
