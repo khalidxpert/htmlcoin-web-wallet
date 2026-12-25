@@ -6,7 +6,7 @@ const RPC = process.env.RPC_URL || 'http://htmlcoin-node:4889/';
 const AUTH = 'Basic ' + Buffer.from((process.env.RPC_USER || '') + ':' + (process.env.RPC_PASS || '')).toString('base64');
 const KNOWN = 3758979, PUB = path.join(__dirname, 'public');
 const TOKENS = [['SVM', 'Sovereign Money', '87125f3510cb8bb56fb5177f05f91327bd488ecc', 8], ['CDEX', 'Codex', '911106d88ae972bd06d68dc627c2997a6fe8205f', 8]];
-const desk = require('./desk.js');
+const desk = require('./desk.js'), visits = require('./visits.js');
 const now = () => Math.floor(Date.now() / 1000);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 class RpcError extends Error { constructor(m, code) { super(m); this.code = code; } }
@@ -71,7 +71,9 @@ http.createServer(async (req, res) => {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',').pop().trim();
     if (req.method === 'POST' || p.startsWith('/api/desk/')) { const [c, o] = await desk(req, p, ip); return json(res, c, o); }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Not allowed' });
-    if (f) { const x = f.split('.').pop(); res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
+    if (f) { const x = f.split('.').pop();
+      if (req.method === 'GET' && x === 'html' && f !== 'admin.html') try { visits.count(ip, req.headers['user-agent'], /[?&]tg=1(&|$)/.test(req.url)); } catch (e) { log('visits', e.message); }
+      res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
     if (p === '/api/status') return json(res, 200, st);
     if (p === '/api/hrc20') return json(res, 200, tokenHub());
     const m = /^\/api\/(address|tokens)\/([A-Za-z0-9]{26,64})$/.exec(p); if (!m) return json(res, 404, { error: 'Not found' });

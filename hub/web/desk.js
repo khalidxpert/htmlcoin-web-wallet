@@ -1,5 +1,6 @@
 'use strict';
 // Support tickets and team news. A visitor needs no account: a random ticket code opens the ticket. Only a hash of the code is stored.
+const visits = require('./visits.js');
 const { DatabaseSync } = require('node:sqlite'), C = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
 const DIR = process.env.DATA_DIR || '/data', PASS = path.join(DIR, 'admin.json');
 const db = new DatabaseSync(path.join(DIR, 'hub.db'));
@@ -36,6 +37,7 @@ const R = {
   'POST login': async (req, ip) => { const b = await body(req); limit('l' + ip, 8, 900); limit('lall', 60, 900); const ok = await checkPass(b.password); if (ok === null) throw new Bad('No team password has been set on the server yet.', 403); if (!ok) throw new Bad('Wrong password.', 403); const k = C.randomBytes(32).toString('hex'); sess.set(hash(k), now() + 43200); return { key: k }; },
   'POST logout': req => { sess.delete(hash(String(req.headers['x-admin'] || ''))); return {}; },
   'GET admin': req => { admin(req); return { tickets: db.prepare('SELECT id,topic,subject,open,waiting,made,touched FROM tickets ORDER BY open DESC, waiting DESC, touched DESC LIMIT 300').all(), news: R['GET news']().news }; },
+  'GET admin-visits': req => { admin(req); return visits.report(); },
   'POST admin-ticket': async req => { admin(req); const b = await body(req), t = db.prepare('SELECT * FROM tickets WHERE id=?').get(Number(b.id) || 0); if (!t) throw new Bad('Ticket not found.', 404); if (b.text) add(t, 1, text(b.text, 4000, 'Reply')); if (b.close) db.prepare('UPDATE tickets SET open=0, waiting=0 WHERE id=?').run(t.id); if (b.remove) { db.prepare('DELETE FROM tickets WHERE id=?').run(t.id); return {}; } return view(db.prepare('SELECT * FROM tickets WHERE id=?').get(t.id)); },
   'POST admin-news': async req => { admin(req); const b = await body(req); if (b.remove) db.prepare('DELETE FROM news WHERE id=?').run(Number(b.remove) || 0); else db.prepare('INSERT INTO news(title,body,at) VALUES(?,?,?)').run(text(b.title, 120, 'Title'), text(b.text, 4000, 'Text'), now()); return R['GET news'](); },
 };

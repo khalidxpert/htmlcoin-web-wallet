@@ -39,3 +39,7 @@ The site, wallet, support pages and white paper have 18 languages (`src/lang.mjs
 ## HRC20 tokens
 
 `web/tokens.js` counts holders and transfers from the node's event index, so the node must run with `-logevents=1`. The listed tokens are in `web/server.js`.
+
+## Visitor counts
+
+`web/visits.js` counts visits per day and country without storing addresses. `web/country.bin` is packed from geo-whois-asn-country (CC0-1.0).

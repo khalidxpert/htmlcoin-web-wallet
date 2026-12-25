@@ -17,7 +17,7 @@ db.exec('PRAGMA journal_mode=WAL; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT 
 const hub = async p => { const r = await fetch(HUB + p, { signal: AbortSignal.timeout(20000) }), j = await r.json(); if (!r.ok) throw new Error(j.error || 'hub'); return j; };
 const day = (l, t) => new Date(t * 1000).toLocaleDateString(l === 'en' ? 'en-GB' : l, { calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 const langOf = m => { const c = String((m.from && m.from.language_code) || 'en').toLowerCase().replace(/^fil/, 'tl').slice(0, 2); return has(c) ? c : 'en'; };
-const button = (l, hash = '/', text) => ({ inline_keyboard: [[{ text: text || BOT[l].open, web_app: { url: SITE + hash } }]] });
+const button = (l, hash = '/', text) => ({ inline_keyboard: [[{ text: text || BOT[l].open, web_app: { url: SITE + hash.replace(/^([^#]*)/, '$1?tg=1') } }]] });
 const TXT = { syncing: 'Copying the chain', paused: 'Chain is paused', live: 'Chain is running', offline: 'Node is offline' };
 async function status(l) { const s = await hub('/api/status'), t = [tr(l, TXT[s.state] || TXT.offline)]; if (s.height) t.push(tr(l, '{0}% copied. Latest block here: {1}. Connected nodes: {2}.', Math.min(100, s.height / s.target * 100).toFixed(1), day(l, s.tipTime), s.peers)); return t.join('\n'); }
 async function balance(l, a) {
@@ -52,7 +52,7 @@ async function onMessage(m) {
 async function setup() {
   const me = await tg('getMe'); log('bot @' + me.username);
   await tg('deleteWebhook', { drop_pending_updates: false });
-  await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'HTMLCOIN', web_app: { url: SITE + '/' } } });
+  await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'HTMLCOIN', web_app: { url: SITE + '/?tg=1' } } });
   await tg('setMyCommands', { commands: [['app', 'Open HTMLCOIN'], ['balance', 'Balance of your address'], ['status', 'Network status'], ['news', 'News from the team'], ['support', 'Ask the team'], ['forget', 'Delete your saved address']].map(([command, description]) => ({ command, description })) });
 }
 let stop = false; for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { stop = true; process.exit(0); });
