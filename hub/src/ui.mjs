@@ -1,4 +1,6 @@
-import './tg.mjs';
+import { post, inTelegram } from './tg.mjs';
+let link = null; try { const u = new URL(location.href), c = u.searchParams.get('link'); if (c) { sessionStorage.setItem('hcLink', c); u.searchParams.delete('link'); history.replaceState(null, '', u); } link = c || sessionStorage.getItem('hcLink'); } catch {}
+const unlink = () => { link = null; try { sessionStorage.removeItem('hcLink'); } catch {} };
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
@@ -38,7 +40,7 @@ const partial = r => r.state === 'syncing' ? t('Not final. Our node has copied b
 async function assets(a) {
   const r = await get('/api/address/' + a), d = W.decodeAddress(a);
   const tk = h('div');
-  if (d.kind === 'key') get('/api/tokens/' + d.hash).then(j => tk.replaceChildren(...j.tokens.filter(x => x.balance !== '0').map(x => h('div', { class: 'tok' }, h('span', {}, raw(x.name)), h('b', {}, raw(units(x.balance, x.decimals) + ' ' + x.symbol)))))).catch(() => tk.replaceChildren(h('p', { class: 'm' }, 'Token balances could not be loaded.')));
+  if (d.kind === 'key') get('/api/tokens/' + d.hash).then(j => tk.replaceChildren(...tokenList(j))).catch(() => tk.replaceChildren(h('p', { class: 'm' }, 'Token balances could not be loaded.')));
   return h('div', {}, h('div', { class: 'big' }, units(r.balance, 8) + ' HTML'), r.immature !== '0' && h('div', { class: 'm' }, t('Still maturing from staking or mining: {0} HTML', units(r.immature, 8))), partial(r) && h('p', { class: 'm' }, partial(r)), tk);
 }
 
@@ -85,12 +87,21 @@ function pick(words, pass) {
     get('/api/address/' + address).then(r => { bal.textContent = units(r.balance, 8); }).catch(() => { bal.textContent = '?'; }); }
   show(h('h2', {}, 'Choose your address'), h('div', { class: 'c' }, h('p', {}, 'The web wallet used the first address. The mobile wallet could use any of these ten.'), status && status.state === 'syncing' && h('p', { class: 'm' }, 'Balances are not final until the chain copy is finished.'), list, h('div', { class: 'row' }, h('button', { class: 'b', onclick: () => restore() }, 'Back'))));
 }
+function tokenList(j) {
+  const row = x => h('div', { class: 'tok' }, h('span', {}, raw(x.name)), h('b', {}, raw(units(x.balance, x.decimals) + ' ' + x.symbol))), a = j.tokens.filter(x => x.balance !== '0'), other = a.filter(x => !x.listed);
+  return [h('h3', {}, 'HRC20 tokens'), a.length ? a.filter(x => x.listed).map(row) : h('p', { class: 'm' }, 'No HRC20 tokens were found at this address.'), other.length > 0 && [h('p', { class: 'm' }, 'Other tokens, not checked by the team'), other.map(row)], !j.complete && h('p', { class: 'm' }, 'The token search is still running, so some tokens may be missing.')].flat(9).filter(Boolean);
+}
+function connect(w) {
+  if (!link) return null; const err = errBox(), btn = h('button', {}, 'Connect to the bot'), box = h('div', { class: 'c warn' }, h('p', { class: 'addr' }, raw(w.address)), btn, err);
+  btn.onclick = () => busy(btn, err, async () => { const r = await fetch('/api/link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: link, address: w.address }) }); if (!r.ok) throw new Error((await r.json()).error); unlink(); box.replaceChildren(h('b', {}, 'Connected. You can go back to the chat.')); if (inTelegram()) setTimeout(() => post('web_app_close'), 1200); });
+  return box;
+}
 function qr(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), s = 8, m = 4, c = h('canvas', { class: 'qr', role: 'img', 'aria-label': 'QR code of your address' }); c.width = c.height = (n + m * 2) * s; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000'; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + m) * s, (r + m) * s, s, s); return c; }
 function opened(w) {
   const box = h('div', {}, 'Loading balance…'), err = errBox(), re = h('button', { class: 'b' }, 'Refresh');
   const fill = () => busy(re, err, async () => box.replaceChildren(await assets(w.address))); re.onclick = fill;
   const cp = h('button', { onclick: async () => { try { await navigator.clipboard.writeText(w.address); cp.textContent = t('Copied'); } catch { cp.textContent = t('Select and copy it by hand'); } setTimeout(() => { cp.textContent = t('Copy address'); }, 1800); } }, 'Copy address');
-  show(h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { disabled: true }, 'Send'))), h('p', { class: 'm' }, 'Sending opens after the chain is running again.'),
+  show(connect(w), h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { disabled: true }, 'Send'))), h('p', { class: 'm' }, 'Sending opens after the chain is running again.'),
     h('h2', {}, 'Receive'), h('div', { class: 'c' }, qr(w.address), h('div', { class: 'addr' }, w.address), cp),
     h('h2', {}, 'Backup and safety'), h('div', { class: 'c' }, h('div', { class: 'row' }, h('button', { class: 'b', onclick: () => reveal(w) }, 'Show my backup'), h('button', { class: 'b', onclick: () => remove(w) }, 'Remove from this device'))));
   fill();

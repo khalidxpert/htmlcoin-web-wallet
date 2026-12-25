@@ -46,15 +46,25 @@ async function address(a) {
 }
 async function tokens(hash) {
   const out = [];
-  for (const [symbol, name, contract, decimals] of TOKENS) {
+  for (const [symbol, name, contract, decimals, listed] of [...TOKENS.map(t => [...t, true]), ...hub.held(hash).map(t => [...t, false])]) {
     try {
-      const r = await rpc('callcontract', [contract, '70a08231' + hash.padStart(64, '0')]), o = r.executionResult;
-      if (o.excepted === 'None' && /^[0-9a-f]{64}$/.test(o.output)) out.push({ symbol, name, contract, decimals, balance: BigInt('0x' + o.output).toString() });
+      const o = (await rpc('callcontract', [contract, '70a08231' + hash.padStart(64, '0')])).executionResult;
+      if (o.excepted === 'None' && /^[0-9a-f]{64}$/.test(o.output)) { const balance = BigInt('0x' + o.output).toString(); if (listed || balance !== '0') out.push({ symbol, name, contract, decimals, listed, balance }); }
     } catch (e) { if (e.code !== -5) throw e; }
   }
-  return { tokens: out, state: st.state };
+  return { tokens: out, complete: hub.complete(), state: st.state };
 }
-const tokenHub = require('./tokens.js')({ rpc, tokens: TOKENS, state: () => st, log });
+// A wallet page opened from the bot sends its address here with the bot's one-time code. The bot then collects it.
+const links = new Map(), CODE = /^[A-Za-z0-9_-]{22}$/; setInterval(() => { for (const [k, v] of links) if (v.t < now()) links.delete(k); }, 60000).unref();
+async function link(req) {
+  if (!/^application\/json/.test(req.headers['content-type'] || '')) return [400, { error: 'Bad request' }];
+  let b = ''; for await (const c of req) { b += c; if (b.length > 300) return [413, { error: 'Bad request' }]; }
+  let d; try { d = JSON.parse(b); } catch { return [400, { error: 'Bad request' }]; }
+  if (!d || !CODE.test(d.code) || !/^H[1-9A-HJ-NP-Za-km-z]{25,34}$/.test(d.address)) return [400, { error: 'This is not an HTMLCOIN address.' }];
+  if (links.size > 3000) return [429, { error: 'Too many tries. Please wait and try again.' }];
+  links.set(d.code, { a: d.address, t: now() + 600 }); return [200, {}];
+}
+const hub = require('./tokens.js')({ rpc, tokens: TOKENS, state: () => st, log });
 const hits = new Map(); setInterval(() => hits.clear(), 60000).unref();
 const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); return c > n; };
 const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
@@ -69,13 +79,15 @@ http.createServer(async (req, res) => {
     const p = new URL(req.url, 'http://x').pathname, f = Object.hasOwn(FILES, p) && FILES[p];
     // Caddy writes the real visitor address last. Other headers can be faked by the visitor.
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',').pop().trim();
+    if (p === '/api/link' && req.method === 'POST') { if (lim('link' + ip, 20)) return json(res, 429, { error: 'Too many tries. Please wait and try again.' }); const [c, o] = await link(req); return json(res, c, o); }
     if (req.method === 'POST' || p.startsWith('/api/desk/')) { const [c, o] = await desk(req, p, ip); return json(res, c, o); }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Not allowed' });
     if (f) { const x = f.split('.').pop();
       if (req.method === 'GET' && x === 'html' && f !== 'admin.html') try { visits.count(ip, req.headers['user-agent'], /[?&]tg=1(&|$)/.test(req.url)); } catch (e) { log('visits', e.message); }
       res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
     if (p === '/api/status') return json(res, 200, st);
-    if (p === '/api/hrc20') return json(res, 200, tokenHub());
+    if (p.startsWith('/api/link/')) { const k = p.slice(10), v = links.get(k); if (v) links.delete(k); return json(res, 200, { address: v && v.t > now() ? v.a : null }); }
+    if (p === '/api/hrc20') return json(res, 200, hub.list());
     const m = /^\/api\/(address|tokens)\/([A-Za-z0-9]{26,64})$/.exec(p); if (!m) return json(res, 404, { error: 'Not found' });
     if (lim(ip, 60)) return json(res, 429, { error: 'Too many requests. Wait a minute.' });
     if (m[1] === 'tokens' && !/^[0-9a-f]{40}$/.test(m[2])) return json(res, 400, { error: 'Bad address' });

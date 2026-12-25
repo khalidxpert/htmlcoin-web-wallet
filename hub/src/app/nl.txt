@@ -144,3 +144,19 @@ Overdrachten
 Geen marktprijs
 We hebben geen handelsprijs voor deze token en tonen daarom geen marktwaarde.
 Onze node heeft deze token nog niet bereikt.
+Wallet koppelen
+Druk op de knop, open je wallet en tik op "Aan de bot koppelen". Je sleutels blijven op je apparaat.
+Aan de bot koppelen
+Gekoppeld. Je kunt terug naar de chat.
+Wallet gekoppeld
+Deze knop is verlopen. Stuur /login opnieuw.
+Er zijn geen HRC20-tokens op dit adres gevonden.
+Andere tokens, niet gecontroleerd door het team
+Het zoeken naar tokens loopt nog, dus er kunnen er een paar ontbreken.
+Koppel je wallet
+Saldo van HTML en tokens
+Al je HRC20-tokens
+Details van één token
+Toon het gekoppelde adres
+Ontkoppel de wallet
+Stuur eerst /login, of een adres dat met H begint.

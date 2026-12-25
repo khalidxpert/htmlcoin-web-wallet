@@ -144,3 +144,19 @@ Transfer
 Tidak ada harga pasar
 Kami tidak punya harga perdagangan untuk token ini, jadi nilai pasar tidak ditampilkan.
 Node kami belum mencapai token ini.
+Hubungkan dompet
+Tekan tombolnya, buka dompet Anda, lalu ketuk "Hubungkan ke bot". Kunci tetap di perangkat Anda.
+Hubungkan ke bot
+Terhubung. Anda bisa kembali ke obrolan.
+Dompet terhubung
+Tombol ini sudah kedaluwarsa. Kirim /login lagi.
+Tidak ada token HRC20 di alamat ini.
+Token lain, belum diperiksa tim
+Pencarian token masih berjalan, jadi mungkin ada yang belum muncul.
+Hubungkan dompet Anda
+Saldo HTML dan token
+Semua token HRC20 Anda
+Rincian satu token
+Tampilkan alamat yang terhubung
+Putuskan dompet
+Kirim /login dulu, atau kirim alamat yang diawali H.

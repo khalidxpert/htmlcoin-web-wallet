@@ -144,3 +144,19 @@ Inhaber
 Kein Marktpreis
 Wir haben keinen Handelspreis für diesen Token und zeigen deshalb keinen Marktwert.
 Unser Node hat diesen Token noch nicht erreicht.
+Wallet verbinden
+Tippe auf den Knopf, öffne deine Wallet und tippe auf „Mit dem Bot verbinden“. Deine Schlüssel bleiben auf deinem Gerät.
+Mit dem Bot verbinden
+Verbunden. Du kannst zum Chat zurückkehren.
+Wallet verbunden
+Dieser Knopf ist abgelaufen. Sende /login noch einmal.
+An dieser Adresse wurden keine HRC20-Token gefunden.
+Andere Token, vom Team nicht geprüft
+Die Token-Suche läuft noch, deshalb können einige fehlen.
+Wallet verbinden
+Guthaben in HTML und Token
+Alle deine HRC20-Token
+Einzelheiten zu einem Token
+Verbundene Adresse zeigen
+Wallet trennen
+Sende zuerst /login oder eine Adresse, die mit H beginnt.

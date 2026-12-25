@@ -144,3 +144,19 @@ Transferências
 Sem preço de mercado
 Não temos preço de negociação para este token, por isso não mostramos valor de mercado.
 Nosso nó ainda não chegou a este token.
+Conectar carteira
+Toque no botão, abra sua carteira e toque em "Conectar ao bot". Suas chaves ficam no seu aparelho.
+Conectar ao bot
+Conectado. Você já pode voltar ao chat.
+Carteira conectada
+Este botão expirou. Envie /login de novo.
+Nenhum token HRC20 foi encontrado neste endereço.
+Outros tokens, não verificados pela equipe
+A busca de tokens ainda está em andamento, então alguns podem faltar.
+Conecte sua carteira
+Saldo de HTML e tokens
+Todos os seus tokens HRC20
+Detalhes de um token
+Mostra o endereço conectado
+Desconecta a carteira
+Envie /login primeiro ou um endereço que comece com H.

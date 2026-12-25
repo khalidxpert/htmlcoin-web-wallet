@@ -144,3 +144,19 @@ Transferts
 Pas de prix de marché
 Nous n'avons pas de prix d'échange pour ce jeton, aucune valeur de marché n'est donc affichée.
 Notre nœud n'a pas encore atteint ce jeton.
+Connecter le portefeuille
+Appuyez sur le bouton, ouvrez votre portefeuille et touchez « Connecter au bot ». Vos clés restent sur votre appareil.
+Connecter au bot
+Connecté. Vous pouvez revenir à la discussion.
+Portefeuille connecté
+Ce bouton a expiré. Envoyez à nouveau /login.
+Aucun jeton HRC20 trouvé à cette adresse.
+Autres jetons, non vérifiés par l'équipe
+La recherche de jetons est en cours, certains peuvent manquer.
+Connecter votre portefeuille
+Soldes HTML et jetons
+Tous vos jetons HRC20
+Détails d'un jeton
+Afficher l'adresse connectée
+Déconnecter le portefeuille
+Envoyez d'abord /login, ou une adresse commençant par H.

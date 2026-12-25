@@ -144,3 +144,19 @@ Mga paglilipat
 Walang presyo sa merkado
 Wala kaming presyo ng kalakalan para sa token na ito, kaya walang ipinapakitang halaga sa merkado.
 Hindi pa naaabot ng aming node ang token na ito.
+Ikonekta ang wallet
+Pindutin ang button, buksan ang iyong wallet at i-tap ang "Ikonekta sa bot". Nananatili sa iyong device ang mga susi.
+Ikonekta sa bot
+Nakakonekta na. Maaari ka nang bumalik sa chat.
+Nakakonekta ang wallet
+Nag-expire na ang button na ito. Ipadala muli ang /login.
+Walang nakitang HRC20 token sa address na ito.
+Iba pang token, hindi pa sinusuri ng team
+Tumatakbo pa ang paghahanap ng mga token, kaya maaaring may kulang.
+Ikonekta ang iyong wallet
+Balanse ng HTML at mga token
+Lahat ng iyong HRC20 token
+Detalye ng isang token
+Ipakita ang nakakonektang address
+Idiskonekta ang wallet
+Ipadala muna ang /login, o magpadala ng address na nagsisimula sa H.

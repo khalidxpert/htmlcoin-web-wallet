@@ -43,3 +43,4 @@ const R = {
 };
 module.exports = async (req, p, ip) => { const k = req.method + ' ' + p.replace('/api/desk/', ''), f = Object.hasOwn(R, k) && R[k]; if (!f || !p.startsWith('/api/desk/')) return [404, { error: 'Not found' }];
   try { return [200, await f(req, ip)]; } catch (e) { if (e instanceof Bad) return [e.code, { error: e.message }]; throw e; } };
+Object.assign(module.exports, { Bad, limit, admin });

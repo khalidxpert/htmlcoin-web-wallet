@@ -144,3 +144,19 @@ Lượt chuyển
 Không có giá thị trường
 Chúng tôi không có giá giao dịch cho token này nên không hiển thị giá trị thị trường.
 Nút của chúng tôi chưa tới token này.
+Kết nối ví
+Nhấn nút, mở ví của bạn rồi chạm "Kết nối với bot". Khóa vẫn ở trên thiết bị của bạn.
+Kết nối với bot
+Đã kết nối. Bạn có thể quay lại cuộc trò chuyện.
+Đã kết nối ví
+Nút này đã hết hạn. Hãy gửi lại /login.
+Không tìm thấy token HRC20 nào ở địa chỉ này.
+Token khác, đội ngũ chưa kiểm tra
+Việc tìm token vẫn đang chạy nên có thể còn thiếu.
+Kết nối ví của bạn
+Số dư HTML và token
+Tất cả token HRC20 của bạn
+Chi tiết một token
+Hiện địa chỉ đã kết nối
+Ngắt kết nối ví
+Hãy gửi /login trước, hoặc gửi địa chỉ bắt đầu bằng H.

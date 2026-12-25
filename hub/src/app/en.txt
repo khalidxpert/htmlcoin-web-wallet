@@ -144,3 +144,19 @@ Transfers
 No market price
 We have no trading price for this token, so no market value is shown.
 Our node has not reached this token yet.
+Connect wallet
+Press the button, open your wallet and tap "Connect to the bot". Your keys stay on your device.
+Connect to the bot
+Connected. You can go back to the chat.
+Wallet connected
+This button has expired. Send /login again.
+No HRC20 tokens were found at this address.
+Other tokens, not checked by the team
+The token search is still running, so some tokens may be missing.
+Connect your wallet
+HTML and token balances
+All your HRC20 tokens
+Details of one token
+Show the connected address
+Disconnect the wallet
+Send /login first, or send an address that starts with H.

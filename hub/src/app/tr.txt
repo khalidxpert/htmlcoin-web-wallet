@@ -144,3 +144,19 @@ Transferler
 Piyasa fiyatı yok
 Bu token için işlem fiyatımız yok, bu yüzden piyasa değeri gösterilmiyor.
 Düğümümüz henüz bu tokena ulaşmadı.
+Cüzdanı bağla
+Düğmeye bas, cüzdanını aç ve "Bota bağla"ya dokun. Anahtarların cihazında kalır.
+Bota bağla
+Bağlandı. Sohbete dönebilirsin.
+Cüzdan bağlandı
+Bu düğmenin süresi doldu. Yeniden /login gönder.
+Bu adreste HRC20 token bulunamadı.
+Ekibin kontrol etmediği diğer tokenlar
+Token araması sürüyor, bazıları eksik olabilir.
+Cüzdanını bağla
+HTML ve token bakiyeleri
+Tüm HRC20 tokenların
+Bir tokenın ayrıntıları
+Bağlı adresi göster
+Cüzdanın bağlantısını kes
+Önce /login gönder veya H ile başlayan bir adres gönder.
