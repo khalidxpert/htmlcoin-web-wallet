@@ -258,3 +258,35 @@ Puedes añadir hasta 10 anuncios.
 El anuncio se cierra solo después de 60 días.
 Escribe un título y una descripción.
 Precio a convenir
+Pedidos y chats
+Esperando respuesta
+En curso
+Marcado como terminado
+Completado
+Cancelado
+Aceptar
+Rechazar
+Marcar como terminado
+Confirmar que está completo
+Cancelar este pedido
+Aún no hay nada aquí.
+Esto no se puede deshacer. ¿Continuar?
+Confirma solo después de recibir el trabajo o el artículo.
+Valorar a este miembro
+Todos pueden leer tu reseña.
+Estrellas
+Escribe una reseña corta
+Enviar reseña
+Este pedido está cerrado.
+Pedir este servicio
+Postularme a este trabajo
+Preguntar para comprar
+Tu mensaje abre un chat. El otro miembro puede aceptar o rechazar.
+Reseñas
+Aún no hay reseñas.
+Los miembros escriben estas reseñas. HTMLCOIN no las verifica.
+No puedes pedir tu propio anuncio.
+Ya tienes un pedido abierto aquí.
+Escribe un mensaje.
+El pedido ha cambiado. Ábrelo de nuevo.
+El pedido ha cambiado.

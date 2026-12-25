@@ -144,11 +144,11 @@ async function tokensPage() {
 }
 
 const M = members({ h, show, errBox, busy, load, qr });
-const pages = { home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), spin, news: D.news, support: D.support };
-function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === page; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
+const pages = { home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin, news: D.news, support: D.support };
+function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === (/^order/.test(page) ? 'market' : page); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));
 function words() { for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); sel.value = lang(); }
 // Changing the language redraws the page, so it is locked while a new phrase is on screen or something has been typed.
 sel.onchange = () => { if (secret || [...document.querySelectorAll('#main input:not([type=checkbox]):not([type=radio]),#main textarea')].some(e => e.value)) { sel.value = lang(); sel.classList.add('no'); setTimeout(() => sel.classList.remove('no'), 600); return; } setLang(sel.value); try { localStorage.setItem('hcLang', lang()); } catch {} words(); route(); };
-startLang(); words(); addEventListener('hashchange', route); route(); tick(); setInterval(tick, 20000); D.poll(); setInterval(D.poll, 60000);
+startLang(); words(); addEventListener('hashchange', route); document.getElementById('nav').addEventListener('click', e => { const x = e.target.closest('a'); if (x && x.hash === location.hash) route(); }); route(); tick(); setInterval(tick, 20000); D.poll(); M.unread(); setInterval(() => { D.poll(); M.unread(); }, 60000);

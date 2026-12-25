@@ -258,3 +258,35 @@ You can add up to 10 listings.
 A listing closes by itself after 60 days.
 Write a title and a description.
 Price to be agreed
+Orders and chats
+Waiting for an answer
+In progress
+Marked as finished
+Completed
+Cancelled
+Accept
+Decline
+Mark as finished
+Confirm it is complete
+Cancel this order
+Nothing here yet.
+This cannot be undone. Continue?
+Confirm only after you have received the work or the item.
+Rate this member
+Everyone can read your review.
+Stars
+Write a short review
+Send review
+This order is closed.
+Order this service
+Apply for this job
+Ask to buy
+Your message opens a chat. The other member can accept or decline.
+Reviews
+No reviews yet.
+Members write these reviews. HTMLCOIN does not check them.
+You cannot order your own listing.
+You already have an open order here.
+Write a message.
+The order has changed. Open it again.
+The order has changed.

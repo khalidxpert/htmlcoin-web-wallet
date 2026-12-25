@@ -2,7 +2,7 @@
 import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 import * as W from './wallet.mjs';
-import { hasSecret } from './desk.mjs';
+import { hasSecret, when } from './desk.mjs';
 import { t, errText, lang } from './i18n.mjs';
 import { NETS } from './nets.mjs';
 const raw = x => document.createTextNode(x), KEY = 'hcMember', enc = new TextEncoder();
@@ -74,9 +74,9 @@ export function members({ h, show, errBox, busy, load, qr }) {
     again = () => market(); show(h('h2', {}, 'Services, jobs and items for sale'), h('p', {}, 'Loading…')); let all; try { const r = await fetch('/api/m/market'); all = (await r.json()).items; } catch (e) { return wrong(e); }
     let type = ''; const box = h('div'), find = h('input', { id: 'mq', type: 'search', placeholder: t('Search'), 'aria-label': t('Search') }), tabs = h('div', { class: 'row' });
     const paint = () => { for (const b of tabs.children) { const o = b.dataset.t === type; b.className = o ? 'sm' : 'b sm'; b.setAttribute('aria-pressed', o); } const w = find.value.trim().toLowerCase(), x = all.filter(i => (!type || i.type === type) && (!w || (i.title + ' ' + i.about + ' ' + i.city + ' ' + t(i.cat)).toLowerCase().includes(w)));
-      box.replaceChildren(...(x.length ? x.map(i => h('a', { class: 'c petrow', href: '/l/' + i.tag }, i.photo && h('img', { src: i.photo, alt: '', loading: 'lazy' }), h('span', {}, h('b', {}, raw(i.title)), h('span', { class: 'm' }, raw(line(i))), h('span', { class: 'pr' }, i.price ? raw(i.price) : 'Price to be agreed')))) : [h('div', { class: 'c' }, 'No listings here yet.')])); };
+      box.replaceChildren(...(x.length ? x.map(i => h('a', { class: 'c petrow', href: '/l/' + i.tag }, i.photo && h('img', { src: i.photo, alt: '', loading: 'lazy' }), h('span', {}, h('b', {}, raw(i.title)), h('span', { class: 'm' }, raw(line(i))), h('span', { class: 'pr' }, i.price ? raw(i.price) : 'Price to be agreed'), i.rating.n > 0 && h('span', { class: 'm' }, raw(stars(i.rating)))))) : [h('div', { class: 'c' }, 'No listings here yet.')])); };
     for (const [k, l] of [['', 'Market'], ...Object.entries(TYPES).map(([k, v]) => [k, v[0]])]) tabs.append(h('button', { 'data-t': k, onclick: () => { type = k; paint(); } }, l)); find.oninput = paint;
-    show(h('h2', {}, 'Services, jobs and items for sale'), h('div', { class: 'row' }, h('button', { onclick: () => mine() }, 'My listings')), tabs, h('p', {}, find), box, h('p', { class: 'm' }, 'HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance.')); paint();
+    show(h('h2', {}, 'Services, jobs and items for sale'), h('div', { class: 'row' }, h('button', { onclick: () => orders() }, 'Orders and chats'), h('button', { class: 'b', onclick: () => mine() }, 'My listings')), tabs, h('p', {}, find), box, h('p', { class: 'm' }, 'HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance.')); paint();
   }
   async function mine() {
     if (!signed(mine)) return; let l; try { l = (await api('listings')).items; } catch (e) { return read() ? wrong(e) : null; }
@@ -88,7 +88,36 @@ export function members({ h, show, errBox, busy, load, qr }) {
     show(h('h2', {}, x ? raw(x.title) : 'Add a listing'), x && share(location.origin + '/l/' + x.tag), h('div', { class: 'c' }, h('p', { class: 'm' }, 'Do not list anything illegal, weapons, drugs, adult content or investment offers.'), h('label', { for: 'lt' }, 'Topic'), ty, h('label', { for: 'lc' }, 'Category'), ca, f('title', 'Title', { maxlength: 90 }), f('about', 'Details', { area: true, maxlength: 1500 }), f('price', 'Price', { maxlength: 40 }), f('city', 'City', { maxlength: 60 }), ph.el, h('h3', {}, 'Contact'), h('p', { class: 'm' }, 'Only signed-in members can see your contact details.'), f('telegram', raw('Telegram'), { maxlength: 80, autocapitalize: 'none' }), f('email', 'Email', { type: 'email', maxlength: 120 }), f('phone', 'Phone', { type: 'tel', maxlength: 30 }), err,
       h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: mine }, 'Back'), x && h('button', { class: 'b', onclick: () => { if (confirm(t('Delete this for good?'))) busy(btn, err, async () => { await api('listing', { id: x.id, remove: 1 }); mine(); }); } }, 'Delete'))));
   }
+  const STATE = { new: 'Waiting for an answer', work: 'In progress', fin: 'Marked as finished', done: 'Completed', off: 'Cancelled' }, ACT = { accept: 'Accept', decline: 'Decline', finish: 'Mark as finished', confirm: 'Confirm it is complete', cancel: 'Cancel this order' };
+  const stars = r => '★ ' + r.s + ' (' + r.n + ')'; let timer = null;
+  const secretTip = () => h('p', { class: 'm' }, 'Never send your 12 words, private key or password.');
+  async function unread() { const m = read(), e = document.getElementById('b-market'); let n = 0; if (m) try { const r = await fetch('/api/m/unread', { headers: { 'X-Member': m.key } }); if (r.ok) n = (await r.json()).n; } catch {} e.textContent = n || ''; e.hidden = !n; }
+  async function orders() {
+    if (!signed(orders)) return; let l; try { l = (await api('orders')).items; } catch (e) { return read() ? wrong(e) : null; } unread();
+    show(h('h2', {}, 'Orders and chats'), l.length ? l.map(i => h('button', { class: 'b pick', onclick: () => open(i.id) }, h('b', {}, raw(i.title)), h('span', {}, raw(i.peer + ', ' + t(STATE[i.state]))), i.fresh > 0 && h('span', { class: 'tag new' }, 'NEW'))) : h('div', { class: 'c' }, 'Nothing here yet.'), h('div', { class: 'row' }, h('button', { class: 'b', onclick: market }, 'Back')), out(market));
+  }
+  async function open(id) { try { order(await api('order', { id })); } catch (e) { if (read()) wrong(e); } }
+  // The chat refreshes by itself. The text box is left alone while someone is writing.
+  function order(d, note) {
+    clearInterval(timer); unread(); const err = errBox(), box = h('div', { class: 'thread' }), msg = h('textarea', { id: 'om', maxlength: 2000 }), send = h('button', {}, 'Send'), closed = d.state === 'done' || d.state === 'off'; let count = -1;
+    const paint = x => { if (x.messages.length === count) return; count = x.messages.length; box.replaceChildren(...x.messages.map(m => m.ev ? h('p', { class: 'm mid' }, raw((m.me ? t('You') : x.peer) + ': ' + t(STATE[m.ev]) + ', ' + when(m.at))) : h('div', { class: 'msg' + (m.me ? ' team' : '') }, h('b', {}, m.me ? 'You' : raw(x.peer)), h('span', { class: 'm' }, raw(when(m.at))), h('p', { class: 'txt' }, raw(m.body))))); };
+    send.onclick = () => busy(send, err, async () => { if (!msg.value.trim()) throw new Error('Write a message.'); guard({ text: msg.value }); const x = await api('order-say', { id: d.id, text: msg.value }); msg.value = ''; paint(x); });
+    const act = k => { const b = h('button', { class: k === 'decline' || k === 'cancel' ? 'b' : '' }, ACT[k]); b.onclick = () => { if (k !== 'accept' && !confirm(t('This cannot be undone. Continue?'))) return; busy(b, err, async () => { let x; try { x = await api('order-do', { id: d.id, act: k, from: d.state }); } catch (e) { if (!/^The order has changed/.test(e.message)) throw e; x = await api('order', { id: d.id }); return order(x, 'The order has changed.'); } order(x); }); }; return b; };
+    const pick = h('select', { id: 'st' }, [5, 4, 3, 2, 1].map(n => h('option', { value: n }, raw('★'.repeat(n) + '☆'.repeat(5 - n))))), rt = h('input', { id: 'rt', maxlength: 300 }), rb = h('button', {}, 'Send review');
+    rb.onclick = () => busy(rb, err, async () => { guard({ text: rt.value }); order(await api('order-rate', { id: d.id, stars: +pick.value, text: rt.value })); });
+    show(h('h2', {}, raw(d.title)), h('div', { class: 'c' }, h('span', { class: 'tag' }, STATE[d.state]), h('b', { class: 't' }, raw(d.peer)), d.rating.n > 0 && h('p', { class: 'm' }, raw(stars(d.rating))), d.can.includes('confirm') && h('p', { class: 'm' }, 'Confirm only after you have received the work or the item.'), h('div', { class: 'row' }, d.can.filter(k => ACT[k]).map(act)), note && h('p', { class: 'err', role: 'alert' }, note), err), box,
+      d.can.includes('rate') && h('div', { class: 'c' }, h('h3', {}, 'Rate this member'), h('p', { class: 'm' }, 'Everyone can read your review.'), h('label', { for: 'st' }, 'Stars'), pick, h('label', { for: 'rt' }, 'Write a short review'), rt, h('div', { class: 'row' }, rb)),
+      closed ? h('p', { class: 'm' }, 'This order is closed.') : h('div', { class: 'c' }, h('label', { for: 'om' }, 'Message'), msg, secretTip(), h('div', { class: 'row' }, send)), h('div', { class: 'row' }, h('button', { class: 'b', onclick: orders }, 'Back')), h('p', { class: 'm' }, 'HTMLCOIN does not hold payments or check listings. Do not pay a stranger in advance.'));
+    paint(d); timer = setInterval(async () => { if (!box.isConnected) return clearInterval(timer); if (document.hidden) return; try { const x = await api('order', { id: d.id }); if (!box.isConnected) return; if (x.state !== d.state && !msg.value && !rt.value) order(x); else paint(x); } catch {} }, 8000);
+  }
+  // Opened from the button on a public listing.
+  const ASK = { service: 'Order this service', job: 'Apply for this job', sale: 'Ask to buy' };
+  function ask() {
+    let x = null; try { x = JSON.parse(sessionStorage.getItem('hcOrder')); } catch {} if (!x || !ASK[x.type]) return market(); if (!signed(ask)) return;
+    const msg = h('textarea', { id: 'om', maxlength: 2000 }), err = errBox(), btn = h('button', {}, 'Send'); btn.onclick = () => busy(btn, err, async () => { if (!msg.value.trim()) throw new Error('Write a message.'); guard({ text: msg.value }); const d = await api('order-new', { tag: x.tag, text: msg.value }); try { sessionStorage.removeItem('hcOrder'); } catch {} order(d); });
+    show(h('h2', {}, ASK[x.type]), h('div', { class: 'c' }, h('b', { class: 't' }, raw(x.title)), h('p', { class: 'm' }, 'Your message opens a chat. The other member can accept or decline.'), h('label', { for: 'om' }, 'Message'), msg, secretTip(), err, h('div', { class: 'row' }, btn, h('button', { class: 'b', onclick: market }, 'Back'))));
+  }
   // Opened from a public listing: sign in, then return to it.
   function signin() { const done = () => { let b = null; try { b = sessionStorage.getItem('hcBack'); sessionStorage.removeItem('hcBack'); } catch {} location.href = /^\/l\/[0-9a-f]{10}$/.test(b || '') ? b : '/app#market'; }; if (signed(done)) done(); }
-  return { card, pets, market, signin };
+  return { card, pets, market, signin, orders, ask, unread };
 }

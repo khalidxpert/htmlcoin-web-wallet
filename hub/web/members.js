@@ -42,12 +42,15 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
   const cardOut = c => c && { slug: c.slug, ...JSON.parse(c.d), photo: c.img ? '/media/' + c.img + '.jpg' : '' };
   const petOut = p => ({ id: p.id, tag: p.tag, lost: !!p.lost, ...JSON.parse(p.d), photo: p.img ? '/media/' + p.img + '.jpg' : '' });
   const petPublic = p => { const o = petOut(p); delete o.id; if (!o.showPhone) o.phone = ''; delete o.showPhone; return o; };
-  const DAYS = 60 * 86400, CATS = ['Design', 'Programming', 'Writing', 'Translation', 'Marketing', 'Electronics', 'Home and garden', 'Clothes', 'Other'], live = 'hidden=0 AND touched>' ;
+  const DAYS = 60 * 86400, CATS = ['Design', 'Programming', 'Writing', 'Translation', 'Marketing', 'Electronics', 'Home and garden', 'Clothes', 'Other'], OK = 'a NOT IN (SELECT a FROM member WHERE blocked=1) AND ', live = OK + 'hidden=0 AND touched>';
   const listOut = x => ({ tag: x.tag, type: x.type, ...JSON.parse(x.d), photo: x.img ? '/media/' + x.img + '.jpg' : '', until: x.touched + DAYS });
   // Contact details leave this function only for the owner or a signed-in member.
-  const listPublic = x => { const { telegram, email, phone: ph, ...o } = listOut(x), c = q('SELECT slug FROM card WHERE a=? AND hidden=0', x.a); return { ...o, seller: c ? c.slug : '' }; };
+  const listPublic = x => { const { telegram, email, phone: ph, ...o } = listOut(x), c = q('SELECT slug FROM card WHERE a=? AND hidden=0', x.a); return { ...o, seller: c ? c.slug : '', rating: O.rating(x.a) }; };
+  const find = tag => q('SELECT * FROM listing WHERE tag=? AND ' + live + '?', tag, now() - DAYS);
+  const O = require('./orders.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, find, name: a => { const c = q('SELECT d FROM card WHERE hidden=0 AND a=?', a); return c ? JSON.parse(c.d).name : a.slice(0, 6) + '…' + a.slice(-4); } });
   const RES = new Set(['admin', 'api', 'app', 'support', 'help', 'htmlcoin', 'althash', 'team', 'official', 'wallet', 'news', 'staff', 'amando', 'security']);
   const R = {
+    ...O.R,
     'GET code': (req, ip) => { limit('mc' + ip, 40, 600); const code = C.randomBytes(16).toString('hex'); if (codes.size > 5000) throw new Bad('Too many tries. Please wait and try again.', 429); codes.set(code, { t: now() + 300 }); return { code }; },
     'POST login': async (req, ip) => {
       const d = await body(req), a = s(d.address, 40), code = s(d.code, 40), sig = s(d.signature, 100); limit('ml' + ip, 20, 600);
@@ -105,12 +108,12 @@ module.exports = ({ rpc, Bad, limit, admin }) => {
       else { limit('nl' + a, 15, 86400); run('INSERT INTO listing(tag,a,type,d,img,touched) VALUES(?,?,?,?,?,?)', C.randomBytes(5).toString('hex'), a, type, JSON.stringify(o), img, now()); }
       return {};
     },
-    'GET lost': () => ({ pets: all('SELECT * FROM pet WHERE lost=1 AND hidden=0 ORDER BY touched DESC LIMIT 60').map(petPublic) }),
-    'GET admin': req => { admin(req); return { cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
-    'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'listing') run('UPDATE listing SET hidden=? WHERE tag=?', h, s(d.key, 12)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
+    'GET lost': () => ({ pets: all('SELECT * FROM pet WHERE ' + OK + 'lost=1 AND hidden=0 ORDER BY touched DESC LIMIT 60').map(petPublic) }),
+    'GET admin': req => { admin(req); return { blocked: all('SELECT a FROM member WHERE blocked=1').map(x => x.a), reviews: O.admin(), cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
+    'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'member') run('UPDATE member SET blocked=? WHERE a=?', h, s(d.key, 40)); if (d.type === 'review') O.hide(d.key, h); if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'listing') run('UPDATE listing SET hidden=? WHERE tag=?', h, s(d.key, 12)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
   };
-  const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), pubCard = k => cardOut(q('SELECT * FROM card WHERE slug=? AND hidden=0', k)), pubPet = k => { const p = q('SELECT * FROM pet WHERE tag=? AND hidden=0', k); return p && petPublic(p); };
-  const pubList = k => { const x = q('SELECT * FROM listing WHERE tag=? AND ' + live + '?', k, now() - DAYS); return x && listPublic(x); };
+  const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), pubCard = k => cardOut(q('SELECT * FROM card WHERE ' + OK + 'slug=? AND hidden=0', k)), pubPet = k => { const p = q('SELECT * FROM pet WHERE ' + OK + 'tag=? AND hidden=0', k); return p && petPublic(p); };
+  const pubList = k => { const x = find(k); return x && { ...listPublic(x), reviews: O.reviews(x.a) }; };
   const v = x => String(x).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
   return {
     api: async (req, p, ip) => { const f = R[req.method + ' ' + p]; if (!Object.hasOwn(R, req.method + ' ' + p)) return [404, { error: 'Not found' }]; try { return [200, await f(req, ip)]; } catch (e) { if (e instanceof Bad) return [e.code, { error: e.message }]; throw e; } },

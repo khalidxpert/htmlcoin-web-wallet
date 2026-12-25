@@ -258,3 +258,35 @@ Vous pouvez ajouter jusqu'à 10 annonces.
 Une annonce se ferme toute seule après 60 jours.
 Écrivez un titre et une description.
 Prix à convenir
+Commandes et discussions
+En attente d'une réponse
+En cours
+Marqué comme terminé
+Achevé
+Annulé
+Accepter
+Refuser
+Marquer comme terminé
+Confirmer que c'est achevé
+Annuler cette commande
+Rien ici pour le moment.
+Cette action est définitive. Continuer ?
+Confirmez seulement après avoir reçu le travail ou l'article.
+Noter ce membre
+Tout le monde peut lire votre avis.
+Étoiles
+Écrivez un court avis
+Envoyer l'avis
+Cette commande est fermée.
+Commander ce service
+Postuler à ce travail
+Demander à acheter
+Votre message ouvre une discussion. L'autre membre peut accepter ou refuser.
+Avis
+Pas encore d'avis.
+Ces avis sont écrits par les membres. HTMLCOIN ne les vérifie pas.
+Vous ne pouvez pas commander votre propre annonce.
+Vous avez déjà une commande ouverte ici.
+Écrivez un message.
+La commande a changé. Ouvrez-la à nouveau.
+La commande a changé.

@@ -258,3 +258,35 @@ Bạn có thể thêm tối đa 10 tin.
 Tin tự đóng sau 60 ngày.
 Hãy viết tiêu đề và mô tả.
 Giá thỏa thuận
+Đơn hàng và trò chuyện
+Đang chờ trả lời
+Đang thực hiện
+Đã đánh dấu là xong
+Hoàn tất
+Đã hủy
+Chấp nhận
+Từ chối
+Đánh dấu là xong
+Xác nhận đã hoàn tất
+Hủy đơn hàng này
+Chưa có gì ở đây.
+Không thể hoàn tác việc này. Tiếp tục?
+Chỉ xác nhận sau khi bạn đã nhận được công việc hoặc món hàng.
+Đánh giá thành viên này
+Mọi người đều có thể đọc đánh giá của bạn.
+Số sao
+Viết một đánh giá ngắn
+Gửi đánh giá
+Đơn hàng này đã đóng.
+Đặt dịch vụ này
+Ứng tuyển công việc này
+Hỏi mua
+Tin nhắn của bạn sẽ mở cuộc trò chuyện. Thành viên kia có thể chấp nhận hoặc từ chối.
+Đánh giá
+Chưa có đánh giá nào.
+Các đánh giá này do thành viên viết. HTMLCOIN không kiểm tra chúng.
+Bạn không thể đặt tin đăng của chính mình.
+Bạn đã có một đơn hàng đang mở ở đây.
+Hãy viết tin nhắn.
+Đơn hàng đã thay đổi. Hãy mở lại.
+Đơn hàng đã thay đổi.

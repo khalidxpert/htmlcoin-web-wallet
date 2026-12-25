@@ -258,3 +258,35 @@ En fazla 10 ilan ekleyebilirsin.
 İlan 60 gün sonra kendiliğinden kapanır.
 Bir başlık ve açıklama yaz.
 Fiyat konuşulur
+Siparişler ve sohbetler
+Yanıt bekleniyor
+Devam ediyor
+Bitti olarak işaretlendi
+Tamamlandı
+İptal edildi
+Kabul et
+Reddet
+Bitti olarak işaretle
+Tamamlandığını onayla
+Bu siparişi iptal et
+Burada henüz bir şey yok.
+Bu işlem geri alınamaz. Devam edilsin mi?
+Yalnızca işi veya ürünü aldıktan sonra onaylayın.
+Bu üyeyi puanla
+Yorumunuzu herkes okuyabilir.
+Yıldızlar
+Kısa bir yorum yazın
+Yorumu gönder
+Bu sipariş kapalı.
+Bu hizmeti sipariş et
+Bu işe başvur
+Satın almak için sor
+Mesajınız bir sohbet açar. Diğer üye kabul edebilir veya reddedebilir.
+Yorumlar
+Henüz yorum yok.
+Bu yorumları üyeler yazar. HTMLCOIN bunları kontrol etmez.
+Kendi ilanınızı sipariş edemezsiniz.
+Burada zaten açık bir siparişiniz var.
+Bir mesaj yazın.
+Sipariş değişti. Yeniden açın.
+Sipariş değişti.

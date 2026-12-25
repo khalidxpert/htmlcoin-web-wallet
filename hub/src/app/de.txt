@@ -258,3 +258,35 @@ Du kannst bis zu 10 Anzeigen hinzufügen.
 Eine Anzeige schließt nach 60 Tagen von selbst.
 Schreibe einen Titel und eine Beschreibung.
 Preis nach Absprache
+Aufträge und Chats
+Wartet auf Antwort
+In Arbeit
+Als fertig markiert
+Abgeschlossen
+Abgebrochen
+Annehmen
+Ablehnen
+Als fertig markieren
+Abschluss bestätigen
+Diesen Auftrag abbrechen
+Hier ist noch nichts.
+Das kann nicht rückgängig gemacht werden. Fortfahren?
+Bestätigen Sie erst, wenn Sie die Arbeit oder den Artikel erhalten haben.
+Dieses Mitglied bewerten
+Alle können Ihre Bewertung lesen.
+Sterne
+Kurze Bewertung schreiben
+Bewertung senden
+Dieser Auftrag ist geschlossen.
+Diese Leistung bestellen
+Auf diesen Job bewerben
+Kauf anfragen
+Ihre Nachricht öffnet einen Chat. Das andere Mitglied kann annehmen oder ablehnen.
+Bewertungen
+Noch keine Bewertungen.
+Mitglieder schreiben diese Bewertungen. HTMLCOIN prüft sie nicht.
+Sie können Ihre eigene Anzeige nicht bestellen.
+Sie haben hier bereits einen offenen Auftrag.
+Schreiben Sie eine Nachricht.
+Der Auftrag hat sich geändert. Öffnen Sie ihn erneut.
+Der Auftrag hat sich geändert.

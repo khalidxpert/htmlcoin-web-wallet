@@ -258,3 +258,35 @@ Je kunt maximaal 10 advertenties toevoegen.
 Een advertentie sluit vanzelf na 60 dagen.
 Schrijf een kop en een beschrijving.
 Prijs in overleg
+Bestellingen en chats
+Wacht op antwoord
+Bezig
+Gemarkeerd als klaar
+Voltooid
+Geannuleerd
+Accepteren
+Weigeren
+Markeren als klaar
+Bevestigen dat het voltooid is
+Deze bestelling annuleren
+Hier is nog niets.
+Dit kan niet ongedaan worden gemaakt. Doorgaan?
+Bevestig pas nadat je het werk of het artikel hebt ontvangen.
+Beoordeel dit lid
+Iedereen kan je beoordeling lezen.
+Sterren
+Schrijf een korte beoordeling
+Beoordeling versturen
+Deze bestelling is gesloten.
+Deze dienst bestellen
+Solliciteren op deze klus
+Vragen om te kopen
+Je bericht opent een chat. Het andere lid kan accepteren of weigeren.
+Beoordelingen
+Nog geen beoordelingen.
+Leden schrijven deze beoordelingen. HTMLCOIN controleert ze niet.
+Je kunt je eigen advertentie niet bestellen.
+Je hebt hier al een open bestelling.
+Schrijf een bericht.
+De bestelling is gewijzigd. Open haar opnieuw.
+De bestelling is gewijzigd.

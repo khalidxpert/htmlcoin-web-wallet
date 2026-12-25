@@ -258,3 +258,35 @@ Anda bisa menambah hingga 10 iklan.
 Iklan tertutup sendiri setelah 60 hari.
 Tulis judul dan deskripsi.
 Harga bisa dibicarakan
+Pesanan dan obrolan
+Menunggu jawaban
+Sedang dikerjakan
+Ditandai selesai
+Tuntas
+Dibatalkan
+Terima
+Tolak
+Tandai selesai
+Konfirmasi sudah tuntas
+Batalkan pesanan ini
+Belum ada apa-apa di sini.
+Ini tidak dapat dibatalkan. Lanjutkan?
+Konfirmasi hanya setelah Anda menerima pekerjaan atau barangnya.
+Beri nilai anggota ini
+Semua orang dapat membaca ulasan Anda.
+Bintang
+Tulis ulasan singkat
+Kirim ulasan
+Pesanan ini sudah ditutup.
+Pesan layanan ini
+Lamar pekerjaan ini
+Tanya untuk membeli
+Pesan Anda membuka obrolan. Anggota lain dapat menerima atau menolak.
+Ulasan
+Belum ada ulasan.
+Anggota menulis ulasan ini. HTMLCOIN tidak memeriksanya.
+Anda tidak dapat memesan iklan Anda sendiri.
+Anda sudah punya pesanan terbuka di sini.
+Tulis pesan.
+Pesanan telah berubah. Buka lagi.
+Pesanan telah berubah.
