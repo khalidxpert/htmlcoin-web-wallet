@@ -413,3 +413,34 @@ Leer más
 Buenas noticias: la cadena de HTMLCOIN funciona
 Otros nodos siguieron trabajando. El 25 de diciembre de 2026 la red pasó del bloque 4,357,620, y sigue llegando un bloque nuevo cada minuto más o menos.
 Solo conocemos unos pocos nodos al día. La cadena necesita más nodos, mineros y stakers independientes.
+Enviar HTML
+Enviar a esta dirección
+Cantidad en HTML
+Enviar todo
+Revisa los detalles
+Comisión de red
+Enviado. Se confirma cuando lleguen los próximos bloques.
+Número de transacción
+La cantidad mínima es 0.01 HTML.
+Escribe la cantidad como número, por ejemplo 12.5.
+La red no aceptó esto. No se enviaron monedas.
+Revisa bien la dirección. Las monedas enviadas a una dirección equivocada no vuelven.
+Se perdió la respuesta. Mira tu saldo antes de volver a intentarlo.
+Tus monedas están en muchas partes pequeñas. Envía una cantidad menor.
+El resto de tus monedas vuelve con el próximo bloque.
+Tokens listados
+Todos los tokens HRC20 de la cadena
+Cualquiera puede crear un token con cualquier nombre. Compara el contrato antes de confiar.
+Sin revisar
+Monederos que lo usaron
+Lista tu token
+Contrato del token
+Tarifa de listado
+El equipo revisa primero el token. Pagas la tarifa solo después.
+Pagar la tarifa y listarlo
+Listado
+Esperando tu pago
+Este token no se encontró en la cadena.
+Este token ya está listado.
+Busca por nombre, símbolo o contrato
+Ver más

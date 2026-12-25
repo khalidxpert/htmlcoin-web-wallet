@@ -1,7 +1,7 @@
 'use strict';
 // Sign-in with an HTMLCOIN wallet, digital cards and pets. The server sees an address and a signature, never a key.
 const { DatabaseSync } = require('node:sqlite'), C = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
-module.exports = ({ rpc, Bad, limit, admin, chain }) => {
+module.exports = ({ rpc, Bad, limit, admin, chain, hub }) => {
   const DIR = process.env.DATA_DIR || '/data', IMG = path.join(DIR, 'img'), db = new DatabaseSync(path.join(DIR, 'members.db')); fs.mkdirSync(IMG, { recursive: true, mode: 0o700 });
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA temp_store=MEMORY; PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS member(a TEXT PRIMARY KEY, made INTEGER NOT NULL, blocked INTEGER NOT NULL DEFAULT 0);
@@ -51,6 +51,8 @@ module.exports = ({ rpc, Bad, limit, admin, chain }) => {
   const K = require('./launch.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, web, social, picture, drop, rpc, chain, name: nameOf, OK });
   // The launchpad and the DAO stay closed until the team opens them on the admin page.
   const isOpen = k => { const r = q('SELECT v FROM setting WHERE k=?', 'open_' + k); return !!r && r.v === '1'; }, gate = (k, set) => Object.fromEntries(Object.entries(set).map(([n, f]) => [n, async (req, ip) => { if (isOpen(k)) return f(req, ip); if (n.startsWith('GET ')) return { soon: true, items: [], mine: [] }; throw new Bad('Coming soon', 403); }]));
+  const Y = require('./pay.js')({ q, body, Bad, limit, s, rpc, chain, isOpen, coins: K.coins });
+  const Z = require('./list.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, web, social, picture, drop, rpc, chain, coins: K.coins, rate: Y.rate, plain: Y.plain, payTo: Y.payTo, hub });
   const V = require('./dao.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, rpc, chain });
   const G = require('./rounds.js')({ db, q, all, run, now, me, body, Bad, limit });
   const O = require('./orders.js')({ db, q, all, run, now, me, body, Bad, limit, s, line, find, won: a => G.won(a), name: nameOf });
@@ -60,6 +62,8 @@ module.exports = ({ rpc, Bad, limit, admin, chain }) => {
     ...G.R,
     ...gate('dao', V.R),
     ...gate('launch', K.R),
+    ...Y.R,
+    ...gate('list', Z.R),
     'GET code': (req, ip) => { limit('mc' + ip, 40, 600); const code = C.randomBytes(16).toString('hex'); if (codes.size > 5000) throw new Bad('Too many tries. Please wait and try again.', 429); codes.set(code, { t: now() + 300 }); return { code }; },
     'POST login': async (req, ip) => {
       const d = await body(req), a = s(d.address, 40), code = s(d.code, 40), sig = s(d.signature, 100); limit('ml' + ip, 20, 600);
@@ -118,15 +122,16 @@ module.exports = ({ rpc, Bad, limit, admin, chain }) => {
       return {};
     },
     'GET lost': () => ({ pets: all('SELECT * FROM pet WHERE ' + OK + 'lost=1 AND hidden=0 ORDER BY touched DESC LIMIT 60').map(petPublic) }),
-    'GET admin': req => { admin(req); return { company: require('./company.js'), blocked: all('SELECT a FROM member WHERE blocked=1').map(x => x.a), reviews: O.admin(), props: V.admin(), launch: K.admin(), open: { dao: isOpen('dao'), launch: isOpen('launch') }, cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
-    'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'member') run('UPDATE member SET blocked=? WHERE a=?', h, s(d.key, 40)); if (d.type === 'open' && ['dao', 'launch'].includes(d.key)) run('INSERT INTO setting VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', 'open_' + d.key, h ? '0' : '1'); if (d.type === 'launch') K.act(d.key, d.act, d.value); if (d.type === 'prop') V.act(d.key, d.act); if (d.type === 'review') O.hide(d.key, h); if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'listing') run('UPDATE listing SET hidden=? WHERE tag=?', h, s(d.key, 12)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
+    'GET admin': req => { admin(req); return { company: require('./company.js'), blocked: all('SELECT a FROM member WHERE blocked=1').map(x => x.a), reviews: O.admin(), props: V.admin(), launch: K.admin(), open: { dao: isOpen('dao'), launch: isOpen('launch'), send: isOpen('send'), list: isOpen('list') }, testers: Y.testers(), tlist: Z.admin(), cards: all('SELECT * FROM card ORDER BY touched DESC LIMIT 300').map(c => ({ key: c.slug, name: JSON.parse(c.d).name, hidden: !!c.hidden, a: c.a })), pets: all('SELECT * FROM pet ORDER BY touched DESC LIMIT 300').map(p => ({ key: p.tag, name: JSON.parse(p.d).name, hidden: !!p.hidden, a: p.a })), listings: all('SELECT * FROM listing ORDER BY touched DESC LIMIT 300').map(x => ({ key: x.tag, name: JSON.parse(x.d).title, hidden: !!x.hidden, a: x.a })), members: q('SELECT count(*) n FROM member').n }; },
+    'POST admin': async req => { admin(req); const d = await body(req), h = d.hidden ? 1 : 0; if (d.type === 'member') run('UPDATE member SET blocked=? WHERE a=?', h, s(d.key, 40)); if (d.type === 'open' && ['dao', 'launch', 'send', 'list'].includes(d.key)) run('INSERT INTO setting VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', 'open_' + d.key, h ? '0' : '1'); if (d.type === 'tlist') Z.act(d.key, d.act, d.value); if (d.type === 'testers') { const l = [...new Set(String(d.value || '').split(/[\s,]+/).filter(Boolean))]; if (l.length > 10 || l.some(a => !/^H[1-9A-HJ-NP-Za-km-z]{25,34}$/.test(a))) throw new Bad('This is not an HTMLCOIN address.'); run("INSERT INTO setting VALUES('testers',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", l.join(' ')); } if (d.type === 'launch') K.act(d.key, d.act, d.value); if (d.type === 'prop') V.act(d.key, d.act); if (d.type === 'review') O.hide(d.key, h); if (d.type === 'card') run('UPDATE card SET hidden=? WHERE slug=?', h, s(d.key, 40)); if (d.type === 'listing') run('UPDATE listing SET hidden=? WHERE tag=?', h, s(d.key, 12)); if (d.type === 'pet') run('UPDATE pet SET hidden=? WHERE tag=?', h, s(d.key, 10)); return R['GET admin'](req); },
   };
   const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), pubCard = k => cardOut(q('SELECT * FROM card WHERE ' + OK + 'slug=? AND hidden=0', k)), pubPet = k => { const p = q('SELECT * FROM pet WHERE ' + OK + 'tag=? AND hidden=0', k); return p && petPublic(p); };
   const pubList = k => { const x = find(k); return x && { ...listPublic(x), reviews: O.reviews(x.a) }; };
   const v = x => String(x).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
   return {
     api: async (req, p, ip) => { const f = R[req.method + ' ' + p]; const n = req.method === 'GET' && /^dao\/(\d{1,9})$/.exec(p); if (n) try { if (!isOpen('dao')) throw new Bad('Coming soon', 403); limit('dp' + ip, 60, 60); return [200, V.proof(n[1])]; } catch (e) { if (e instanceof Bad) return [e.code, { error: e.message }]; throw e; } if (!Object.hasOwn(R, req.method + ' ' + p)) return [404, { error: 'Not found' }]; try { return [200, await f(req, ip)]; } catch (e) { if (e instanceof Bad) return [e.code, { error: e.message }]; throw e; } },
-    open: () => ({ dao: isOpen('dao'), launch: isOpen('launch') }),
+    open: () => ({ dao: isOpen('dao'), launch: isOpen('launch'), send: isOpen('send'), list: isOpen('list') }),
+    listed: () => Z.listed(), isListed: c => !!q("SELECT 1 FROM tlist WHERE c=? AND state='ok' AND paid=1", c), fee: () => Z.info().fee,
     image: n => { try { return fs.readFileSync(path.join(IMG, n + '.jpg')); } catch { return null; } },
     page: (kind, key) => { const d = kind === 'c' ? pubCard(key) : kind === 'p' ? pubPet(key) : pubList(key); return { d: d || null, title: esc(d ? d.name || d.title : 'HTMLCOIN'), about: esc(d ? (kind === 'c' ? [d.role, d.company].filter(Boolean).join(', ') : kind === 'p' ? d.breed || d.kind : d.about.slice(0, 150)) || 'HTMLCOIN' : 'HTMLCOIN'), photo: d ? d.photo : '' }; },
     vcf: (key, url) => { const d = pubCard(key); return d && ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + v(d.name), 'N:' + v(d.name) + ';;;;', d.role && 'TITLE:' + v(d.role), d.company && 'ORG:' + v(d.company), d.phone && 'TEL;TYPE=CELL:' + v(d.phone), d.email && 'EMAIL:' + v(d.email), d.web && 'URL:' + d.web, d.city && 'ADR;TYPE=WORK:;;;' + v(d.city) + ';;;', 'NOTE:' + v(url), 'END:VCARD'].filter(Boolean).join('\r\n') + '\r\n'; },

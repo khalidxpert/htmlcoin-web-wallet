@@ -413,3 +413,34 @@ Không tìm thấy gì. Hãy thử từ khác hoặc hỏi bộ phận hỗ tr�
 Tin vui: chuỗi HTMLCOIN đang hoạt động
 Các nút khác vẫn hoạt động. Ngày 25 tháng 12 năm 2026, mạng đã vượt khối 4,357,620 và khoảng mỗi phút vẫn có một khối mới.
 Chúng tôi chỉ biết vài nút đang cập nhật. Chuỗi cần thêm nút, thợ đào và người stake độc lập.
+Gửi HTML
+Gửi đến địa chỉ này
+Số lượng HTML
+Gửi tất cả
+Kiểm tra chi tiết
+Phí mạng
+Đã gửi. Giao dịch được xác nhận khi các khối tiếp theo đến.
+Mã giao dịch
+Số lượng nhỏ nhất là 0.01 HTML.
+Viết số lượng bằng số, ví dụ 12.5.
+Mạng không chấp nhận. Không có coin nào được gửi.
+Hãy kiểm tra kỹ địa chỉ. Coin gửi sai địa chỉ không thể lấy lại.
+Không nhận được phản hồi. Hãy xem số dư trước khi thử lại.
+Coin của bạn nằm trong nhiều phần nhỏ. Hãy gửi số lượng ít hơn.
+Phần coin còn lại sẽ trở về cùng khối tiếp theo.
+Token đã niêm yết
+Tất cả token HRC20 trên chuỗi
+Ai cũng có thể tạo token với tên bất kỳ. Hãy so sánh hợp đồng trước khi tin tưởng.
+Chưa kiểm tra
+Số ví đã dùng
+Niêm yết token của bạn
+Hợp đồng của token
+Phí niêm yết
+Đội ngũ kiểm tra token trước. Bạn chỉ trả phí sau đó.
+Trả phí và niêm yết
+Đã niêm yết
+Đang chờ bạn thanh toán
+Không tìm thấy token này trên chuỗi.
+Token này đã được niêm yết.
+Tìm theo tên, ký hiệu hoặc hợp đồng
+Xem thêm

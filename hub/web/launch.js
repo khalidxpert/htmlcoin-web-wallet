@@ -34,6 +34,7 @@ module.exports = ({ db, q, all, run, now, me, body, Bad, limit, s, line, web, so
   }
   setInterval(watch, Number(process.env.LAUNCH_MS) || 20000).unref();
   return {
+    coins,
     R: {
       'GET launch': req => { let a = ''; try { a = me(req); } catch {} return { live: chain().state === 'live', items: all('SELECT * FROM launch WHERE ' + OK + "state='ok' ORDER BY contract IS NULL, touched DESC LIMIT 200").map(out), mine: a ? all('SELECT * FROM launch WHERE a=? ORDER BY id DESC', a).map(out) : [] }; },
       'POST launch-save': async req => {

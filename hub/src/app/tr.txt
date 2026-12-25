@@ -413,3 +413,34 @@ Devamını oku
 İyi haber: HTMLCOIN zinciri çalışıyor
 Diğer düğümler çalışmaya devam etti. 25 Aralık 2026'da ağ 4,357,620. bloğu geçti ve hâlâ yaklaşık her dakika yeni bir blok geliyor.
 Güncel olan yalnızca birkaç düğüm biliyoruz. Zincirin daha çok bağımsız düğüme, madenciye ve stakera ihtiyacı var.
+HTML gönder
+Bu adrese gönder
+HTML tutarı
+Hepsini gönder
+Ayrıntıları kontrol edin
+Ağ ücreti
+Gönderildi. Sonraki bloklar gelince onaylanır.
+İşlem numarası
+En küçük tutar 0.01 HTML'dir.
+Tutarı sayı olarak yazın, örneğin 12.5.
+Ağ bunu kabul etmedi. Hiç coin gönderilmedi.
+Adresi dikkatle kontrol edin. Yanlış adrese giden coinler geri gelmez.
+Yanıt kayboldu. Yeniden denemeden önce bakiyenize bakın.
+Coinleriniz çok sayıda küçük parçada. Daha küçük bir tutar gönderin.
+Kalan coinleriniz sonraki blokla geri gelir.
+Listelenen tokenler
+Zincirdeki tüm HRC20 tokenler
+Herkes herhangi bir adla token oluşturabilir. Güvenmeden önce sözleşmeyi karşılaştırın.
+Kontrol edilmedi
+Onu kullanan cüzdanlar
+Tokeninizi listeleyin
+Token sözleşmesi
+Listeleme ücreti
+Önce ekip tokeni inceler. Ücreti yalnızca bundan sonra ödersiniz.
+Ücreti öde ve listele
+Listelendi
+Ödemeniz bekleniyor
+Bu token zincirde bulunamadı.
+Bu token zaten listede.
+Ad, sembol veya sözleşmeyle ara
+Daha fazla göster

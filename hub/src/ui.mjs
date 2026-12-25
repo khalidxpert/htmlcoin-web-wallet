@@ -5,6 +5,8 @@ import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
 import { units } from './num.mjs';
 import { searchPage, soon, box as findBox } from './search.mjs';
+import { tokens as tokenPages } from './tokens.mjs';
+import { sendPage } from './send.mjs';
 import { launch } from './launch.mjs';
 import { dao } from './dao.mjs';
 import { spinPage } from './spin.mjs';
@@ -42,7 +44,7 @@ function home() {
   btn.onclick = () => busy(btn, err, async () => { out.replaceChildren(); const a = inp.value.trim(); if (!W.decodeAddress(a)) throw new Error('This is not an HTMLCOIN address.'); out.replaceChildren(await assets(a)); });
   const find = findBox(h); find.onkeydown = e => { if (e.key === 'Enter') location.hash = 'search'; };
   show(h('div', { class: 'findrow' }, find, h('button', { onclick: () => { location.hash = 'search'; } }, 'Search')), h('div', { id: 'soon' }, banner()), h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
-    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#market', 'Market', 'Services, jobs and items for sale', 'NEW', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new'), card('#launch', 'Launchpad', 'Make your own HRC20 token after the team has checked your project.', isSoon('launch') ? 'Coming soon' : 'HRC20', 'new'), card('#dao', 'Voting', 'Make proposals and vote with your wallet.', isSoon('dao') ? 'Coming soon' : 'DAO', 'new'), card('/help', 'Help book', 'Search help, pages, tokens and listings', 'FAQ', 'new')),
+    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'All HRC20 tokens on the chain', 'HRC20', 'new'), card('#market', 'Market', 'Services, jobs and items for sale', 'NEW', 'new'), card('#card', 'Digital card', 'Share your contact details with one link or QR code.', 'NEW', 'new'), card('#pets', 'Pets', 'Keep health records and make a page that helps if a pet gets lost.', 'NEW', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new'), card('#launch', 'Launchpad', 'Make your own HRC20 token after the team has checked your project.', isSoon('launch') ? 'Coming soon' : 'HRC20', 'new'), card('#dao', 'Voting', 'Make proposals and vote with your wallet.', isSoon('dao') ? 'Coming soon' : 'DAO', 'new'), card('/help', 'Help book', 'Search help, pages, tokens and listings', 'FAQ', 'new')),
     h('h2', {}, 'Check any address'), h('div', { class: 'c' }, h('label', { for: 'look' }, 'HTMLCOIN address'), inp, h('div', { class: 'row' }, btn), err, out));
 }
 const card = (href, name, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, name), h('div', { class: 'm' }, d));
@@ -111,7 +113,7 @@ function opened(w) {
   const box = h('div', {}, 'Loading balance…'), err = errBox(), re = h('button', { class: 'b' }, 'Refresh');
   const fill = () => busy(re, err, async () => box.replaceChildren(await assets(w.address))); re.onclick = fill;
   const cp = h('button', { onclick: async () => { try { await navigator.clipboard.writeText(w.address); cp.textContent = t('Copied'); } catch { cp.textContent = t('Select and copy it by hand'); } setTimeout(() => { cp.textContent = t('Copy address'); }, 1800); } }, 'Copy address');
-  show(connect(w), h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { disabled: true }, 'Send'))), h('p', { class: 'm' }, 'Sending is not open yet. We are testing it first.'),
+  show(connect(w), h('h2', {}, 'Your assets'), h('div', { class: 'c' }, box, err, h('div', { class: 'row' }, re, h('button', { onclick: () => { location.hash = 'send'; } }, 'Send'))), isSoon('send') && h('p', { class: 'm' }, 'Sending is not open yet. We are testing it first.'),
     h('h2', {}, 'Receive'), h('div', { class: 'c' }, qr(w.address), h('div', { class: 'addr' }, w.address), cp),
     h('h2', {}, 'New token'), h('div', { class: 'c' }, h('p', {}, 'Make your own HRC20 token after the team has checked your project.'), h('div', { class: 'row' }, h('button', { onclick: () => { location.hash = 'launch'; } }, 'New token'), isSoon('launch') && h('span', { class: 'm' }, 'Coming soon'))),
     h('h2', {}, 'Backup and safety'), h('div', { class: 'c' }, h('div', { class: 'row' }, h('button', { class: 'b', onclick: () => reveal(w) }, 'Show my backup'), h('button', { class: 'b', onclick: () => remove(w) }, 'Remove from this device'))));
@@ -129,23 +131,12 @@ const reveal = w => ask('Show my backup', 'Make sure nobody can see your screen.
 const remove = w => { const ck = h('input', { type: 'checkbox', id: 'ck' }); ask('Remove from this device', 'The wallet is deleted from this browser. You can open it again only with your 12 words or private key.', 'Remove', async pw => { if (!ck.checked) throw new Error('Please confirm that you have your backup.'); await W.unseal(w.box, pw); localStorage.removeItem(KEY); wallet(); }, h('label', { class: 'ck', for: 'ck' }, ck, 'I have my backup on paper')); };
 
 const D = desk({ h, show, errBox, busy });
-/* ---------- HRC20 tokens ---------- */
-async function tokensPage() {
-  const box = h('div', {}, h('p', {}, 'Loading…')); show(h('h2', {}, 'HRC20 tokens'), box);
-  try {
-    const r = await get('/api/hrc20'), v = x => x === null ? '…' : typeof x === 'number' ? num(x) : x;
-    box.replaceChildren(...r.tokens.map(k => h('article', { class: 'c token' }, h('div', { class: 'thead' }, h('span', { class: 'coin' }, raw(k.symbol.slice(0, 1))), h('div', {}, h('b', { class: 't' }, raw(k.name)), h('div', { class: 'm' }, raw(k.symbol))), h('div', { class: 'price' }, 'No market price')),
-      k.supply === null ? h('p', { class: 'm' }, 'Our node has not reached this token yet.') : h('dl', {}, [['Total supply', units(k.supply, k.decimals) + ' ' + k.symbol], ['Holders', v(k.holders)], ['Transfers', v(k.transfers)]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, raw(b))))),
-      h('div', { class: 'm' }, 'Contract'), h('div', { class: 'addr' }, raw(k.contract)))),
-      h('p', { class: 'm' }, 'We have no trading price for this token, so no market value is shown.'), partial(r) && h('p', { class: 'm' }, partial(r)) || '');
-  } catch (e) { box.replaceChildren(h('p', { class: 'err', role: 'alert' }, errText(e.message))); }
-}
-
 const M = members({ h, show, errBox, busy, load, qr });
 const vote = dao({ h, show, errBox, busy, load, sign: M.sign, M });
 const lp = launch({ h, show, errBox, busy, load, M }), when_open = (k, f) => () => status && status.open && !status.open[k] ? show(soon(h, k)) : status && status.open ? f() : (show(h('p', {}, 'Loading…')), tick().then(() => { if (location.hash === '#' + k) status.open && status.open[k] ? f() : show(soon(h, k)); }));
-const pages = { search: () => searchPage({ h, show, assets }), dao: when_open('dao', vote), launch: when_open('launch', lp), home, wallet, tokens: tokensPage, card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
-function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === (/^order/.test(page) ? 'market' : page); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
+const TP = tokenPages({ h, show, errBox, busy, load, M, partial });
+const pages = { list: () => TP.ask(), send: sendPage({ h, show, errBox, busy, load, back: () => { if (location.hash === '#wallet') route(); else location.hash = 'wallet'; } }), search: () => searchPage({ h, show, assets }), dao: when_open('dao', vote), launch: when_open('launch', lp), home, wallet, tokens: () => TP.page(), card: () => M.card(), pets: () => M.pets(), market: () => M.market(), signin: () => M.signin(), orders: () => M.orders(), order: () => M.ask(), spin: () => spinPage({ h, show, errBox, busy, M }), news: D.news, support: D.support };
+function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === (/^order/.test(page) ? 'market' : page === 'send' ? 'wallet' : page === 'list' ? 'tokens' : page); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); const b = document.getElementById('soon'); if (b) b.replaceChildren(banner()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));
 function words() { for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t); sel.value = lang(); }

@@ -413,3 +413,34 @@ Baca selengkapnya
 Kabar baik: chain HTMLCOIN berjalan
 Node lain tetap bekerja. Pada 25 Desember 2026 jaringan melewati blok 4,357,620, dan blok baru masih datang kira-kira setiap menit.
 Kami hanya mengetahui beberapa node yang mutakhir. Chain memerlukan lebih banyak node, penambang, dan staker independen.
+Kirim HTML
+Kirim ke alamat ini
+Jumlah dalam HTML
+Kirim semua
+Periksa rinciannya
+Biaya jaringan
+Terkirim. Akan terkonfirmasi saat blok berikutnya tiba.
+Nomor transaksi
+Jumlah terkecil adalah 0.01 HTML.
+Tulis jumlahnya sebagai angka, misalnya 12.5.
+Jaringan tidak menerima ini. Tidak ada koin yang terkirim.
+Periksa alamat dengan teliti. Koin yang terkirim ke alamat salah tidak bisa kembali.
+Jawabannya hilang. Periksa saldo Anda sebelum mencoba lagi.
+Koin Anda terbagi dalam banyak bagian kecil. Kirim jumlah yang lebih kecil.
+Sisa koin Anda kembali bersama blok berikutnya.
+Token terdaftar
+Semua token HRC20 di chain
+Siapa pun bisa membuat token dengan nama apa pun. Bandingkan kontraknya sebelum percaya.
+Belum diperiksa
+Dompet yang pernah memakainya
+Daftarkan token Anda
+Kontrak token
+Biaya pendaftaran
+Tim memeriksa token lebih dulu. Anda membayar biayanya hanya setelah itu.
+Bayar biaya dan daftarkan
+Terdaftar
+Menunggu pembayaran Anda
+Token ini tidak ditemukan di chain.
+Token ini sudah terdaftar.
+Cari dengan nama, simbol, atau kontrak
+Tampilkan lagi

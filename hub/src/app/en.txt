@@ -413,3 +413,34 @@ Read more
 Good news: the HTMLCOIN chain is running
 Other nodes kept working. On 25 December 2026 the network passed block 4,357,620, and a new block still arrives about once a minute.
 We know of only a few nodes that are up to date. The chain needs more independent nodes, miners and stakers.
+Send HTML
+Send to this address
+Amount in HTML
+Send everything
+Check the details
+Network fee
+Sent. It is confirmed when the next blocks arrive.
+Transaction number
+The smallest amount is 0.01 HTML.
+Write the amount as a number, for example 12.5.
+The network did not accept this. No coins were sent.
+Check the address carefully. Coins sent to a wrong address cannot come back.
+The answer was lost. Check your balance before you try again.
+Your coins are in many small parts. Send a smaller amount.
+The rest of your coins comes back with the next block.
+Listed tokens
+All HRC20 tokens on the chain
+Anyone can make a token with any name. Compare the contract before you trust one.
+Not checked
+Wallets that used it
+List your token
+Contract of the token
+Listing fee
+The team checks the token first. You pay the fee only after that.
+Pay the fee and list it
+Listed
+Waiting for your payment
+This token was not found on the chain.
+This token is already listed.
+Search by name, symbol or contract
+Show more

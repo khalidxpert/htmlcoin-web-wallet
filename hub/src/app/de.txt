@@ -413,3 +413,34 @@ Mehr lesen
 Gute Nachricht: Die HTMLCOIN-Chain läuft
 Andere Nodes liefen weiter. Am 25. Dezember 2026 lag das Netzwerk über Block 4,357,620, und noch immer kommt etwa jede Minute ein neuer Block.
 Wir kennen nur wenige aktuelle Nodes. Die Chain braucht mehr unabhängige Nodes, Miner und Staker.
+HTML senden
+An diese Adresse senden
+Betrag in HTML
+Alles senden
+Prüfen Sie die Angaben
+Netzwerkgebühr
+Gesendet. Bestätigt wird es mit den nächsten Blöcken.
+Transaktionsnummer
+Der kleinste Betrag ist 0.01 HTML.
+Schreiben Sie den Betrag als Zahl, zum Beispiel 12.5.
+Das Netzwerk hat dies nicht angenommen. Es wurden keine Coins gesendet.
+Prüfen Sie die Adresse genau. Coins an eine falsche Adresse kommen nicht zurück.
+Die Antwort ging verloren. Prüfen Sie Ihr Guthaben, bevor Sie es erneut versuchen.
+Ihre Coins bestehen aus vielen kleinen Teilen. Senden Sie einen kleineren Betrag.
+Der Rest Ihrer Coins kommt mit dem nächsten Block zurück.
+Gelistete Tokens
+Alle HRC20-Tokens der Chain
+Jeder kann einen Token mit beliebigem Namen erstellen. Vergleichen Sie den Vertrag, bevor Sie ihm trauen.
+Nicht geprüft
+Wallets, die ihn genutzt haben
+Ihren Token listen
+Vertrag des Tokens
+Listungsgebühr
+Das Team prüft den Token zuerst. Die Gebühr zahlen Sie erst danach.
+Gebühr zahlen und listen
+Gelistet
+Wartet auf Ihre Zahlung
+Dieser Token wurde auf der Chain nicht gefunden.
+Dieser Token ist bereits gelistet.
+Nach Name, Kürzel oder Vertrag suchen
+Mehr anzeigen

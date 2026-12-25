@@ -19,7 +19,7 @@ export function searchPage({ h, show, assets }) {
   Promise.allSettled([
     json('/faq/' + lang() + '.json').then(f => f.pages.forEach(([, l], n) => { for (let k = 0; k < l.length; k += 2) data.push({ href: '/help#p' + (n + 2), a: l[k].slice(2), b: l[k + 1], tag: 'Help book' }); })),
     json('/api/m/market').then(d => d.items.forEach(x => data.push({ href: '/l/' + x.tag, a: x.title, b: x.about, k: flat(x.city + ' ' + t(x.cat)), tag: 'Market' }))),
-    json('/api/hrc20').then(d => d.tokens.forEach(x => data.push({ href: '#tokens', a: x.name + ' (' + x.symbol + ')', b: x.contract, tag: 'HRC20 tokens' }))),
+    json('/api/hrc20').then(d => [...d.tokens, ...d.others].forEach(x => data.push({ href: '#tokens', a: x.name + ' (' + x.symbol + ')', b: x.contract, tag: 'HRC20 tokens' }))),
     json('/api/m/launch').then(d => (d.items || []).forEach(x => data.push({ href: '#launch', a: x.name + ' (' + x.symbol + ')', b: x.about, k: x.contract, tag: 'Launchpad' }))),
     json('/api/desk/news').then(d => d.news.forEach(x => data.push({ href: '#news', a: t(x.title), b: x.body.split('\n').map(l => t(l)).join(' '), tag: 'News' }))),
   ]).then(() => { ready = true; if (i.isConnected) run(); });

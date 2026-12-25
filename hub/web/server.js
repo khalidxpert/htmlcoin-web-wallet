@@ -46,7 +46,7 @@ async function address(a) {
 }
 async function tokens(hash) {
   const out = [];
-  for (const [symbol, name, contract, decimals, listed] of [...TOKENS.map(t => [...t, true]), ...hub.held(hash).map(t => [...t, false])]) {
+  for (const [symbol, name, contract, decimals, listed] of [...TOKENS.map(t => [...t, true]), ...hub.held(hash).map(t => [...t, members.isListed(t[2])])]) {
     try {
       const o = (await rpc('callcontract', [contract, '70a08231' + hash.padStart(64, '0')])).executionResult;
       if (o.excepted === 'None' && /^[0-9a-f]{64}$/.test(o.output)) { const balance = BigInt('0x' + o.output).toString(); if (listed || balance !== '0') out.push({ symbol, name, contract, decimals, listed, balance }); }
@@ -64,7 +64,7 @@ async function link(req) {
   if (links.size > 3000) return [429, { error: 'Too many tries. Please wait and try again.' }];
   links.set(d.code, { a: d.address, t: now() + 600 }); return [200, {}];
 }
-const members = require('./members.js')({ rpc, Bad: desk.Bad, limit: desk.limit, admin: desk.admin, chain: () => st });
+const members = require('./members.js')({ rpc, Bad: desk.Bad, limit: desk.limit, admin: desk.admin, chain: () => st, hub: () => hub });
 const hub = require('./tokens.js')({ rpc, tokens: TOKENS, state: () => st, log });
 const hits = new Map(); setInterval(() => hits.clear(), 60000).unref();
 const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); return c > n; };
@@ -99,7 +99,7 @@ http.createServer(async (req, res) => {
     }
     if (p === '/api/status') return json(res, 200, { ...st, open: members.open() });
     if (p.startsWith('/api/link/')) { const k = p.slice(10), v = links.get(k); if (v) links.delete(k); return json(res, 200, { address: v && v.t > now() ? v.a : null }); }
-    if (p === '/api/hrc20') return json(res, 200, hub.list());
+    if (p === '/api/hrc20') { const l = hub.list(), more = members.listed(), by = new Map(more.map(x => [x.contract, x])), all = hub.others(); return json(res, 200, { ...l, tokens: [...l.tokens.map(x => ({ ...x, listed: true })), ...all.filter(x => by.has(x.contract)).map(x => { const m = by.get(x.contract); return { ...x, listed: true, about: m.about, web: m.web, telegram: m.telegram, photo: m.photo }; })], others: all.filter(x => !by.has(x.contract)), complete: hub.complete(), listing: members.open().list, fee: members.fee() }); }
     const m = /^\/api\/(address|tokens)\/([A-Za-z0-9]{26,64})$/.exec(p); if (!m) return json(res, 404, { error: 'Not found' });
     if (lim(ip, 60)) return json(res, 429, { error: 'Too many requests. Wait a minute.' });
     if (m[1] === 'tokens' && !/^[0-9a-f]{40}$/.test(m[2])) return json(res, 400, { error: 'Bad address' });

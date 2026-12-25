@@ -12,6 +12,8 @@ module.exports = ({ rpc, tokens, state, log }) => {
     CREATE TABLE IF NOT EXISTS pos(one INTEGER PRIMARY KEY CHECK(one=1), next INTEGER NOT NULL);
     INSERT OR IGNORE INTO pos VALUES(1,0);
     CREATE TABLE IF NOT EXISTS todo(c TEXT, a TEXT, PRIMARY KEY(c,a)) WITHOUT ROWID;`);
+  try { db.exec('ALTER TABLE contract ADD COLUMN supply TEXT'); } catch { /* already there */ }
+  db.exec('CREATE INDEX IF NOT EXISTS held_id ON held(id)');
   for (const t of tokens) db.prepare('INSERT OR IGNORE INTO tok(c) VALUES(?)').run(t[2]);
   const row = c => db.prepare('SELECT * FROM tok WHERE c=?').get(c), left = c => db.prepare('SELECT count(*) n FROM todo WHERE c=?').get(c).n;
   const call = async (c, data) => { const r = (await rpc('callcontract', [c, data])).executionResult; return r.excepted === 'None' && /^[0-9a-f]{64}$/.test(r.output) ? BigInt('0x' + r.output).toString() : null; };
@@ -39,8 +41,8 @@ module.exports = ({ rpc, tokens, state, log }) => {
   async function scan() {
     const s = state(); if (!s.height) return false; const from = pos(), tip = s.state === 'live' ? s.height - 10 : s.height;
     if (from > tip) {
-      const c = db.prepare('SELECT * FROM contract WHERE dec IS NULL LIMIT 20').all();
-      for (const k of c) { const d = await read(k.c, '313ce567'), n = /^[0-9a-f]{64}$/.test(d) ? Number(BigInt('0x' + d)) : 0; db.prepare('UPDATE contract SET name=?, symbol=?, dec=? WHERE id=?').run(clean(word(await read(k.c, '06fdde03')), 30), clean(word(await read(k.c, '95d89b41')), 12), n <= 36 ? n : 0, k.id); }
+      const c = db.prepare('SELECT * FROM contract WHERE dec IS NULL OR supply IS NULL LIMIT 20').all();
+      for (const k of c) { const d = await read(k.c, '313ce567'), n = /^[0-9a-f]{64}$/.test(d) ? Number(BigInt('0x' + d)) : 0; const sup = await read(k.c, '18160ddd'); db.prepare('UPDATE contract SET supply=?, name=?, symbol=?, dec=? WHERE id=?').run(/^[0-9a-f]{64}$/.test(sup) ? BigInt('0x' + sup).toString() : '0', clean(word(await read(k.c, '06fdde03')), 30), clean(word(await read(k.c, '95d89b41')), 12), n <= 36 ? n : 0, k.id); }
       return c.length > 0;
     }
     const to = Math.min(tip, from + size - 1), rs = await rpc('searchlogs', [from, to, { addresses: [] }, { topics: [TRANSFER] }], 90000); let n = 0;
@@ -54,6 +56,9 @@ module.exports = ({ rpc, tokens, state, log }) => {
   }
   (async function loop() { let more = false; try { more = await scan(); } catch (e) { size = Math.max(100, size >> 1); log('scan', String(e.message).slice(0, 120)); } setTimeout(loop, more ? 500 : state().height ? 15000 : 3000).unref(); })();
   const held = hash => db.prepare('SELECT symbol,name,c,dec FROM held JOIN contract USING(id) WHERE a=? AND dec IS NOT NULL LIMIT 60').all(Buffer.from(hash, 'hex')).map(r => [r.symbol || r.c.slice(0, 6), r.name || r.c.slice(0, 6), r.c, r.dec]);
-  const complete = () => pos() > (state().height || Infinity) - 200 && !db.prepare('SELECT 1 FROM contract WHERE dec IS NULL LIMIT 1').get();
-  return { held, complete, list: () => { const s = state(); return { state: s.state, tipTime: s.tipTime || 0, tokens: tokens.map(([symbol, name, contract, decimals]) => { const r = row(contract), ready = r.supply !== null && r.next > (s.height || 0) - 200 && !left(contract); return { symbol, name, contract, decimals, supply: r.supply, transfers: ready ? r.transfers : null, holders: ready ? db.prepare("SELECT count(*) n FROM bal WHERE c=? AND v<>'0'").get(contract).n : null }; }) }; } };
+  const complete = () => pos() > (state().height || Infinity) - 200 && !db.prepare('SELECT 1 FROM contract WHERE dec IS NULL OR supply IS NULL LIMIT 1').get();
+  // Contracts without a name, a symbol or a supply are not real tokens, so they are left out.
+  let memo = { t: 0, l: [] }; const others = () => { if (Date.now() - memo.t > 60000) memo = { t: Date.now(), l: db.prepare("SELECT c contract, name, symbol, dec decimals, supply, (SELECT count(*) FROM held WHERE held.id=contract.id) wallets FROM contract WHERE supply IS NOT NULL AND supply<>'0' AND symbol<>'' AND name<>'' ORDER BY wallets DESC, id LIMIT 3000").all().map(r => ({ ...r })) }; return memo.l; };
+  const one = c => { const f = tokens.find(t => t[2] === c); if (f) return { symbol: f[0], name: f[1], contract: c }; const r = db.prepare("SELECT c contract, name, symbol, dec decimals, supply FROM contract WHERE c=? AND supply<>'0' AND symbol<>''").get(c); return r ? { ...r } : null; };
+  return { held, complete, others, one, first: c => listed.has(c), list: () => { const s = state(); return { state: s.state, tipTime: s.tipTime || 0, tokens: tokens.map(([symbol, name, contract, decimals]) => { const r = row(contract), ready = r.supply !== null && r.next > (s.height || 0) - 200 && !left(contract); return { symbol, name, contract, decimals, supply: r.supply, transfers: ready ? r.transfers : null, holders: ready ? db.prepare("SELECT count(*) n FROM bal WHERE c=? AND v<>'0'").get(contract).n : null }; }) }; } };
 };

@@ -413,3 +413,34 @@ Lire la suite
 Bonne nouvelle : la chaîne HTMLCOIN fonctionne
 D'autres nœuds ont continué. Le 25 décembre 2026, le réseau a dépassé le bloc 4,357,620, et un nouveau bloc arrive encore environ chaque minute.
 Nous ne connaissons que quelques nœuds à jour. La chaîne a besoin de plus de nœuds, de mineurs et de stakers indépendants.
+Envoyer des HTML
+Envoyer à cette adresse
+Montant en HTML
+Tout envoyer
+Vérifiez les détails
+Frais de réseau
+Envoyé. Ce sera confirmé à l'arrivée des prochains blocs.
+Numéro de transaction
+Le plus petit montant est 0.01 HTML.
+Écrivez le montant en chiffres, par exemple 12.5.
+Le réseau n'a pas accepté ceci. Aucune pièce n'a été envoyée.
+Vérifiez bien l'adresse. Les pièces envoyées à une mauvaise adresse ne reviennent pas.
+La réponse s'est perdue. Regardez votre solde avant de réessayer.
+Vos pièces sont en beaucoup de petites parts. Envoyez un montant plus petit.
+Le reste de vos pièces revient avec le prochain bloc.
+Jetons référencés
+Tous les jetons HRC20 de la chaîne
+N'importe qui peut créer un jeton avec n'importe quel nom. Comparez le contrat avant de faire confiance.
+Non vérifié
+Portefeuilles qui l'ont utilisé
+Référencer votre jeton
+Contrat du jeton
+Frais de référencement
+L'équipe vérifie d'abord le jeton. Vous ne payez les frais qu'ensuite.
+Payer les frais et le référencer
+Référencé
+En attente de votre paiement
+Ce jeton n'a pas été trouvé sur la chaîne.
+Ce jeton est déjà référencé.
+Chercher par nom, symbole ou contrat
+Afficher plus

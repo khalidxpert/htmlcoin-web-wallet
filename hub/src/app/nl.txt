@@ -413,3 +413,34 @@ Lees meer
 Goed nieuws: de HTMLCOIN-chain draait
 Andere nodes werkten door. Op 25 december 2026 was het netwerk voorbij blok 4,357,620, en er komt nog steeds ongeveer elke minuut een nieuw blok.
 We kennen maar enkele nodes die bij zijn. De chain heeft meer onafhankelijke nodes, miners en stakers nodig.
+HTML versturen
+Naar dit adres versturen
+Bedrag in HTML
+Alles versturen
+Controleer de gegevens
+Netwerkkosten
+Verstuurd. Het wordt bevestigd met de volgende blokken.
+Transactienummer
+Het kleinste bedrag is 0.01 HTML.
+Schrijf het bedrag als getal, bijvoorbeeld 12.5.
+Het netwerk accepteerde dit niet. Er zijn geen munten verstuurd.
+Controleer het adres goed. Munten naar een verkeerd adres komen niet terug.
+Het antwoord ging verloren. Bekijk je saldo voordat je het opnieuw probeert.
+Je munten bestaan uit veel kleine delen. Verstuur een kleiner bedrag.
+De rest van je munten komt terug met het volgende blok.
+Genoteerde tokens
+Alle HRC20-tokens op de chain
+Iedereen kan een token met elke naam maken. Vergelijk het contract voordat je het vertrouwt.
+Niet gecontroleerd
+Wallets die hem gebruikten
+Noteer je token
+Contract van de token
+Noteringskosten
+Het team bekijkt de token eerst. Je betaalt de kosten pas daarna.
+Betaal de kosten en noteer hem
+Genoteerd
+Wacht op je betaling
+Deze token is niet op de chain gevonden.
+Deze token is al genoteerd.
+Zoek op naam, symbool of contract
+Meer tonen

@@ -413,3 +413,34 @@ Magbasa pa
 Magandang balita: tumatakbo ang chain ng HTMLCOIN
 Nagpatuloy ang ibang node. Noong Disyembre 25, 2026, lumampas ang network sa block 4,357,620, at may dumarating pa ring bagong block halos bawat minuto.
 Iilang node lang ang alam naming napapanahon. Kailangan ng chain ng mas maraming hiwalay na node, miner at staker.
+Magpadala ng HTML
+Ipadala sa address na ito
+Halaga sa HTML
+Ipadala lahat
+Suriin ang mga detalye
+Bayad sa network
+Naipadala na. Makukumpirma ito kapag dumating ang mga susunod na block.
+Numero ng transaksiyon
+0.01 HTML ang pinakamaliit na halaga.
+Isulat ang halaga bilang numero, halimbawa 12.5.
+Hindi ito tinanggap ng network. Walang naipadalang coin.
+Suriing mabuti ang address. Hindi na maibabalik ang coin na naipadala sa maling address.
+Hindi natanggap ang sagot. Tingnan muna ang balanse mo bago sumubok ulit.
+Nasa maraming maliliit na bahagi ang coin mo. Magpadala ng mas maliit na halaga.
+Babalik ang natitirang coin mo sa susunod na block.
+Mga nakalistang token
+Lahat ng HRC20 token sa chain
+Kahit sino ay puwedeng gumawa ng token na may anumang pangalan. Ihambing ang contract bago magtiwala.
+Hindi pa nasusuri
+Mga wallet na gumamit nito
+Ilista ang token mo
+Contract ng token
+Bayad sa paglista
+Susuriin muna ng team ang token. Magbabayad ka lang pagkatapos noon.
+Bayaran at ilista ito
+Nakalista
+Naghihintay ng bayad mo
+Hindi nakita ang token na ito sa chain.
+Nakalista na ang token na ito.
+Maghanap ayon sa pangalan, simbolo o contract
+Magpakita pa
