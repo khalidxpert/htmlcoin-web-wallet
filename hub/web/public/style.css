@@ -28,3 +28,5 @@ select{width:100%;font:inherit;font-size:16px;background:#fff;color:#232a52;bord
 .w{overflow-x:clip}
 .top select{width:auto;max-width:170px;font-weight:600;color:#fff;background:#2c3f86;border-color:#ffffff88;border-radius:99px;padding:8px 14px}.top select.no{background:#b3172b}.addr,.words{direction:ltr}
 :lang(ur),:lang(ar),:lang(fa){font-family:Barlow,"Noto Naskh Arabic","Segoe UI",Tahoma,"Geeza Pro","Noto Sans Arabic",system-ui,sans-serif}:lang(ur){line-height:1.85}
+.thead{display:flex;align-items:center;gap:12px}.thead .price{margin-inline-start:auto;color:#555d88;text-align:end;font-size:15px}.thead b.t{padding:0}.coin{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#3d4fae;color:#fff;font-weight:600;font-size:21px}
+.token dl{margin:14px 0}.token dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #e3e7fa}.token dd{margin:0;font-weight:600;text-align:end;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}

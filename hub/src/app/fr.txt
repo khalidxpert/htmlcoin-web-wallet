@@ -136,3 +136,11 @@ Une erreur est survenue. Réessayez.
 Trop de tentatives. Attendez puis réessayez.
 Ticket introuvable. Vérifiez le code.
 Le nœud est occupé ou hors ligne. Réessayez bientôt.
+Jetons HRC20
+Contrat
+Offre totale
+Détenteurs
+Transferts
+Pas de prix de marché
+Nous n'avons pas de prix d'échange pour ce jeton, aucune valeur de marché n'est donc affichée.
+Notre nœud n'a pas encore atteint ce jeton.

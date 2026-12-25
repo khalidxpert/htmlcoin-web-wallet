@@ -136,3 +136,11 @@ Algo deu errado. Tente de novo.
 Tentativas demais. Espere e tente de novo.
 Chamado não encontrado. Confira o código.
 O nó está ocupado ou offline. Tente em breve.
+Tokens HRC20
+Contrato
+Oferta total
+Titulares
+Transferências
+Sem preço de mercado
+Não temos preço de negociação para este token, por isso não mostramos valor de mercado.
+Nosso nó ainda não chegou a este token.

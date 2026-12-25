@@ -136,3 +136,11 @@ Quên trên thiết bị này
 Quá nhiều lần thử. Hãy đợi rồi thử lại.
 Không tìm thấy yêu cầu. Hãy kiểm tra mã.
 Nút đang bận hoặc ngoại tuyến. Hãy thử lại sau.
+Token HRC20
+Hợp đồng
+Tổng cung
+Người nắm giữ
+Lượt chuyển
+Không có giá thị trường
+Chúng tôi không có giá giao dịch cho token này nên không hiển thị giá trị thị trường.
+Nút của chúng tôi chưa tới token này.

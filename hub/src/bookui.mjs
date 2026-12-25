@@ -1,3 +1,4 @@
+import './tg.mjs';
 import { BOOK } from './book.mjs';
 import { NAMES, RTL } from './lang.mjs';
 const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };

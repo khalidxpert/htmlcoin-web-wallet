@@ -1,5 +1,7 @@
+import './tg.mjs';
 import * as W from './wallet.mjs';
 import qrcode from 'qrcode-generator';
+import { units } from './num.mjs';
 import { desk } from './desk.mjs';
 import { t, errText, setLang, startLang, lang, NAMES } from './i18n.mjs';
 const KEY = 'htmlcoinWallet1', $main = document.getElementById('main');
@@ -7,7 +9,6 @@ const h = (tag, a, ...kids) => { const e = document.createElement(tag); for (con
 const raw = x => document.createTextNode(x);   // text that must never be translated, such as recovery words
 const show = (...n) => $main.replaceChildren(...n.flat(9).filter(Boolean));
 const num = n => Number(n).toLocaleString('en-US');
-export function units(s, d) { s = String(s); const neg = s[0] === '-'; if (neg) s = s.slice(1); s = s.padStart(d + 1, '0'); const i = s.slice(0, s.length - d), f = d ? s.slice(-d).replace(/0+$/, '') : ''; return (neg ? '-' : '') + i.replace(/\B(?=(\d{3})+$)/g, ',') + (f ? '.' + f : ''); }
 const date = s => new Date(s * 1000).toLocaleDateString(lang() === 'en' ? 'en-GB' : lang(), { calendar: 'gregory', day: 'numeric', month: 'long', year: 'numeric' });
 const load = () => { try { const w = JSON.parse(localStorage.getItem(KEY)); return w && w.address && w.box ? w : null; } catch { return null; } };
 const get = async u => { const r = await fetch(u), j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong'); return j; };
@@ -29,7 +30,7 @@ function home() {
   const inp = h('input', { id: 'look', autocomplete: 'off', spellcheck: 'false', placeholder: 'H…' }), err = errBox(), out = h('div'), btn = h('button', {}, 'Check balance');
   btn.onclick = () => busy(btn, err, async () => { out.replaceChildren(); const a = inp.value.trim(); if (!W.decodeAddress(a)) throw new Error('This is not an HTMLCOIN address.'); out.replaceChildren(await assets(a)); });
   show(h('h2', {}, 'Network'), h('div', { id: 'net' }, statusCard()), h('h2', {}, 'Start here'),
-    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new')),
+    h('div', { class: 'grid' }, card('#wallet', 'Wallet', load() ? 'Open your wallet and see your assets.' : 'Create a wallet, or open your old one with its 12 words.', 'TEST', 'new'), card('#tokens', 'HRC20 tokens', 'SVM, CDEX', 'HRC20', 'new'), card('#spin', 'Lucky Spin', 'Try the wheel for free. No coins are used.', 'DEMO', 'new')),
     h('h2', {}, 'Check any address'), h('div', { class: 'c' }, h('label', { for: 'look' }, 'HTMLCOIN address'), inp, h('div', { class: 'row' }, btn), err, out));
 }
 const card = (href, name, d, tag, cls) => h('a', { class: 'c', href }, h('span', { class: 'tag ' + cls }, tag), h('b', { class: 't' }, name), h('div', { class: 'm' }, d));
@@ -117,7 +118,19 @@ function spin() {
 }
 
 const D = desk({ h, show, errBox, busy });
-const pages = { home, wallet, spin, news: D.news, support: D.support };
+/* ---------- HRC20 tokens ---------- */
+async function tokensPage() {
+  const box = h('div', {}, h('p', {}, 'Loading…')); show(h('h2', {}, 'HRC20 tokens'), box);
+  try {
+    const r = await get('/api/hrc20'), v = x => x === null ? '…' : typeof x === 'number' ? num(x) : x;
+    box.replaceChildren(...r.tokens.map(k => h('article', { class: 'c token' }, h('div', { class: 'thead' }, h('span', { class: 'coin' }, raw(k.symbol.slice(0, 1))), h('div', {}, h('b', { class: 't' }, raw(k.name)), h('div', { class: 'm' }, raw(k.symbol))), h('div', { class: 'price' }, 'No market price')),
+      k.supply === null ? h('p', { class: 'm' }, 'Our node has not reached this token yet.') : h('dl', {}, [['Total supply', units(k.supply, k.decimals) + ' ' + k.symbol], ['Holders', v(k.holders)], ['Transfers', v(k.transfers)]].map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, raw(b))))),
+      h('div', { class: 'm' }, 'Contract'), h('div', { class: 'addr' }, raw(k.contract)))),
+      h('p', { class: 'm' }, 'We have no trading price for this token, so no market value is shown.'), partial(r) && h('p', { class: 'm' }, partial(r)) || '');
+  } catch (e) { box.replaceChildren(h('p', { class: 'err', role: 'alert' }, errText(e.message))); }
+}
+
+const pages = { home, wallet, tokens: tokensPage, spin, news: D.news, support: D.support };
 function route() { page = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; for (const a of document.querySelectorAll('#nav a')) { const on = a.hash.slice(1) === page; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); } pages[page](); scrollTo(0, 0); }
 async function tick() { try { status = await get('/api/status'); } catch { status = { state: 'offline' }; } const n = document.getElementById('net'); if (n) n.replaceChildren(statusCard()); }
 const sel = document.getElementById('lang'); for (const [k, v] of Object.entries(NAMES)) sel.add(new Option(v, k));

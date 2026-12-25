@@ -136,3 +136,11 @@ Algo salió mal. Inténtalo de nuevo.
 Demasiados intentos. Espera e inténtalo de nuevo.
 No se encontró la consulta. Revisa el código.
 El nodo está ocupado o desconectado. Inténtalo pronto.
+Tokens HRC20
+Contrato
+Suministro total
+Titulares
+Transferencias
+Sin precio de mercado
+No tenemos un precio de negociación para este token, así que no mostramos valor de mercado.
+Nuestro nodo aún no ha llegado a este token.

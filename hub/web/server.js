@@ -5,9 +5,7 @@ const PORT = +(process.env.PORT || 8799), HOST = process.env.HOST || '0.0.0.0';
 const RPC = process.env.RPC_URL || 'http://htmlcoin-node:4889/';
 const AUTH = 'Basic ' + Buffer.from((process.env.RPC_USER || '') + ':' + (process.env.RPC_PASS || '')).toString('base64');
 const KNOWN = 3758979, PUB = path.join(__dirname, 'public');
-const TOKENS = [
-  ['SVM', 'Sovereign Money', '87125f3510cb8bb56fb5177f05f91327bd488ecc', 8], ['CDEX', 'Codex', '911106d88ae972bd06d68dc627c2997a6fe8205f', 8],
-  ['SFUN', 'SuperFun', '91004bf2b100f3a06821e713dbd847b01e4a0d2a', 8], ['ROY', 'Roy', 'aff123aab8e8e2f02ed07e366b18e9a5f2479d32', 8]];
+const TOKENS = [['SVM', 'Sovereign Money', '87125f3510cb8bb56fb5177f05f91327bd488ecc', 8], ['CDEX', 'Codex', '911106d88ae972bd06d68dc627c2997a6fe8205f', 8]];
 const desk = require('./desk.js');
 const now = () => Math.floor(Date.now() / 1000);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
@@ -56,11 +54,12 @@ async function tokens(hash) {
   }
   return { tokens: out, state: st.state };
 }
+const tokenHub = require('./tokens.js')({ rpc, tokens: TOKENS, state: () => st, log });
 const hits = new Map(); setInterval(() => hits.clear(), 60000).unref();
 const lim = (ip, n) => { const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); return c > n; };
-const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Cross-Origin-Opener-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+const HEAD = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Strict-Transport-Security': 'max-age=31536000',
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors https://web.telegram.org" };
 const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
 const FILES = { '/': 'landing.html', '/app': 'app.html', '/whitepaper': 'book.html', '/admin': 'admin.html' };
 for (const f of ['landing.js', 'app.js', 'book.js', 'admin.js', 'style.css', 'site.css', 'logo.png', 'map.svg', 'b3.woff2', 'b6.woff2']) FILES['/' + f] = f;
@@ -74,6 +73,7 @@ http.createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Not allowed' });
     if (f) { const x = f.split('.').pop(); res.writeHead(200, { ...HEAD, 'Content-Type': T[x], 'Cache-Control': /png|svg|woff2/.test(x) ? 'public, max-age=604800' : 'no-cache' }); return res.end(req.method === 'HEAD' ? '' : fs.readFileSync(path.join(PUB, f))); }
     if (p === '/api/status') return json(res, 200, st);
+    if (p === '/api/hrc20') return json(res, 200, tokenHub());
     const m = /^\/api\/(address|tokens)\/([A-Za-z0-9]{26,64})$/.exec(p); if (!m) return json(res, 404, { error: 'Not found' });
     if (lim(ip, 60)) return json(res, 429, { error: 'Too many requests. Wait a minute.' });
     if (m[1] === 'tokens' && !/^[0-9a-f]{40}$/.test(m[2])) return json(res, 400, { error: 'Bad address' });

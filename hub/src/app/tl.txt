@@ -136,3 +136,11 @@ May nangyaring mali. Subukan muli.
 Masyadong maraming pagsubok. Maghintay at subukan muli.
 Hindi nakita ang ticket. Suriin ang code.
 Abala o offline ang node. Subukan muli mamaya.
+Mga HRC20 token
+Kontrata
+Kabuuang supply
+Mga may hawak
+Mga paglilipat
+Walang presyo sa merkado
+Wala kaming presyo ng kalakalan para sa token na ito, kaya walang ipinapakitang halaga sa merkado.
+Hindi pa naaabot ng aming node ang token na ito.

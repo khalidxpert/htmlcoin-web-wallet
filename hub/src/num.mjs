@@ -1,0 +1,1 @@
+export function units(s, d) { s = String(s); const neg = s[0] === '-'; if (neg) s = s.slice(1); s = s.padStart(d + 1, '0'); const i = s.slice(0, s.length - d), f = d ? s.slice(-d).replace(/0+$/, '') : ''; return (neg ? '-' : '') + i.replace(/\B(?=(\d{3})+$)/g, ',') + (f ? '.' + f : ''); }

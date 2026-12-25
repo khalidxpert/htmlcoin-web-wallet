@@ -136,3 +136,11 @@ Etwas ist schiefgelaufen. Bitte versuche es erneut.
 Zu viele Versuche. Warte kurz und versuche es erneut.
 Ticket nicht gefunden. Prüfe den Code.
 Der Node ist ausgelastet oder offline. Versuche es bald erneut.
+HRC20-Token
+Vertrag
+Gesamtmenge
+Inhaber
+Übertragungen
+Kein Marktpreis
+Wir haben keinen Handelspreis für diesen Token und zeigen deshalb keinen Marktwert.
+Unser Node hat diesen Token noch nicht erreicht.

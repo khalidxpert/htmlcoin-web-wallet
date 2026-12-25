@@ -136,3 +136,11 @@ Something went wrong. Please try again.
 Too many tries. Please wait and try again.
 Ticket not found. Check the code.
 The node is busy or offline. Try again soon.
+HRC20 tokens
+Contract
+Total supply
+Holders
+Transfers
+No market price
+We have no trading price for this token, so no market value is shown.
+Our node has not reached this token yet.

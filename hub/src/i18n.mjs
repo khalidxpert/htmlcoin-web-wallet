@@ -24,6 +24,8 @@ export function setLang(l) { L = A[l] ? l : 'en'; cur = lines(A[L]); document.do
 export function startLang() { let l; try { l = localStorage.getItem('hcLang'); } catch {} if (!A[l]) l = (navigator.languages || []).map(x => x.toLowerCase().replace(/^fil/, 'tl').slice(0, 2)).find(x => A[x]) || 'en'; setLang(l); }
 // The English line is the key. Unknown text is returned unchanged.
 export const t = (s, ...v) => { const i = KEYS.get(s); return (i === undefined ? s : cur[i]).replace(/\{(\d)\}/g, (_, n) => v[n]); };
+export const has = l => !!A[l];
+export const inLang = (l, s, ...v) => { const i = KEYS.get(s); return (i === undefined ? s : lines(A[l] || en)[i]).replace(/\{(\d)\}/g, (_, n) => v[n]); };
 export const known = s => KEYS.has(s);
 export const errText = m => known(m) || L === 'en' ? t(m) : t('Something went wrong. Please try again.');
 export { NAMES };

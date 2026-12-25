@@ -136,3 +136,11 @@ Er ging iets mis. Probeer het opnieuw.
 Te veel pogingen. Wacht even en probeer het opnieuw.
 Ticket niet gevonden. Controleer de code.
 De node is bezet of offline. Probeer het straks opnieuw.
+HRC20-tokens
+Contract
+Totale voorraad
+Houders
+Overdrachten
+Geen marktprijs
+We hebben geen handelsprijs voor deze token en tonen daarom geen marktwaarde.
+Onze node heeft deze token nog niet bereikt.

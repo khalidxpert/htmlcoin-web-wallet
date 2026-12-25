@@ -136,3 +136,11 @@ Terjadi kesalahan. Coba lagi.
 Terlalu banyak percobaan. Tunggu lalu coba lagi.
 Tiket tidak ditemukan. Periksa kodenya.
 Node sibuk atau offline. Coba lagi sebentar.
+Token HRC20
+Kontrak
+Total pasokan
+Pemegang
+Transfer
+Tidak ada harga pasar
+Kami tidak punya harga perdagangan untuk token ini, jadi nilai pasar tidak ditampilkan.
+Node kami belum mencapai token ini.

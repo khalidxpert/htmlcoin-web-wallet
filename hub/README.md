@@ -31,3 +31,11 @@ Tickets and news are stored in `DATA_DIR/hub.db`. Set the team password for `/ad
 ## Languages
 
 The site, wallet, support pages and white paper have 18 languages (`src/lang.mjs`, `src/app`, `src/book`). Native speakers are welcome to correct them.
+
+## Telegram bot
+
+`web/bot.mjs` opens the site as an app inside Telegram and shows public balances. It needs `TG_TOKEN`, `HUB_URL`, `SITE_URL` and `DATA_DIR`.
+
+## HRC20 tokens
+
+`web/tokens.js` counts holders and transfers from the node's event index, so the node must run with `-logevents=1`. The listed tokens are in `web/server.js`.

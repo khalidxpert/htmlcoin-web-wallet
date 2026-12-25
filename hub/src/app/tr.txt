@@ -136,3 +136,11 @@ Bir sorun oluştu. Yeniden dene.
 Çok fazla deneme oldu. Bekleyip yeniden dene.
 Talep bulunamadı. Kodu kontrol et.
 Düğüm meşgul veya çevrimdışı. Biraz sonra dene.
+HRC20 tokenları
+Sözleşme
+Toplam arz
+Sahipler
+Transferler
+Piyasa fiyatı yok
+Bu token için işlem fiyatımız yok, bu yüzden piyasa değeri gösterilmiyor.
+Düğümümüz henüz bu tokena ulaşmadı.
